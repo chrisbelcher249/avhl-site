@@ -5,8 +5,8 @@ for(const key of ["name","on","permissions","concurrency","jobs"]){
   const hits=futuresWorkflow.match(new RegExp("^"+key+":","gm"))||[];
   assert.equal(hits.length,1,"GitHub futures workflow requires exactly one root "+key+" key");
 }
-assert.match(futuresWorkflow,/cron: "7,37 \* \* \* \*"/,
-  "Futures refresh must remain scheduled twice per hour");
+assert.match(futuresWorkflow,/cron: "7 17 \* \* \*"/,
+  "Futures refresh must remain scheduled once daily");
 
 import {generateKeyPairSync,sign} from "node:crypto";
 import {POST} from "../src/app/api/odds/v7-futures-control/route.js";
