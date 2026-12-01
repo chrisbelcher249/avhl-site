@@ -49,7 +49,6 @@ const navGroups = [
   {
     title: "League Tools",
     links: [
-      ["Sportsbook", "/odds"],
       ["Cap", "/cap"],
       ["Transactions", "/transactions"],
       ["Trades", "/trades"],

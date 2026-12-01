@@ -31,6 +31,8 @@ concurrency:
 
 jobs:
   compute:
+    # Temporarily suspend sportsbook jobs to preserve Redis quota for league operations.
+    if: ${{ false }}
     runs-on: ubuntu-latest
     timeout-minutes: 120
     steps:

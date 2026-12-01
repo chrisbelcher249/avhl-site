@@ -15,7 +15,6 @@ const navItems = [
   ["Transactions", "/transactions"],
   ["Draft", "/draft"],
   ["Statistics", "/statistics"],
-  ["Sportsbook", "/odds"],
   ["Rivals", "/rivals"],
   ["Info", "/info"],
 ];
