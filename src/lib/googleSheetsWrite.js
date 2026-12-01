@@ -5,7 +5,7 @@ const base64Url = (value) => Buffer.from(value).toString("base64url");
 const spreadsheetId = () => process.env.AVHL_SEASON_SHEET_ID || SEASON_SHEET_ID;
 function credentials() { const clientEmail = String(process.env.GOOGLE_SERVICE_ACCOUNT_EMAIL || "").trim(); const privateKey = String(process.env.GOOGLE_SERVICE_ACCOUNT_PRIVATE_KEY || "").replace(/\\n/g, "\n").trim(); if (!clientEmail || !privateKey) throw new Error("Google Sheets write credentials are not configured."); return { clientEmail, privateKey }; }
 async function accessToken() { const { clientEmail, privateKey } = credentials(); const now = Math.floor(Date.now() / 1000); const unsigned = `${base64Url(JSON.stringify({ alg: "RS256", typ: "JWT" }))}.${base64Url(JSON.stringify({ iss: clientEmail, scope: SHEETS_SCOPE, aud: TOKEN_URL, iat: now, exp: now + 3600 }))}`; const signer = crypto.createSign("RSA-SHA256"); signer.update(unsigned); signer.end(); const assertion = `${unsigned}.${signer.sign(privateKey).toString("base64url")}`; const response = await fetch(TOKEN_URL, { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: new URLSearchParams({ grant_type: "urn:ietf:params:oauth:grant-type:jwt-bearer", assertion }), cache: "no-store" }); const payload = await response.json().catch(() => ({})); if (!response.ok || !payload.access_token) throw new Error(payload.error_description || payload.error || `Google OAuth returned HTTP ${response.status}`); return payload.access_token; }
-async function sheetsRequest(path, options = {}) { const token = await accessToken(); const response = await fetch(`https://sheets.googleapis.com/v4/spreadsheets/${spreadsheetId()}${path}`, { ...options, headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json", ...(options.headers || {}) }, cache: "no-store" }); const payload = await response.json().catch(() => ({})); if (!response.ok) throw new Error(payload?.error?.message || `Google Sheets API returned HTTP ${response.status}`); return payload; }
+async function sheetsRequest(path, options = {}, targetSpreadsheetId = spreadsheetId()) { const token = await accessToken(); const response = await fetch(`https://sheets.googleapis.com/v4/spreadsheets/${targetSpreadsheetId}${path}`, { ...options, headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json", ...(options.headers || {}) }, cache: "no-store" }); const payload = await response.json().catch(() => ({})); if (!response.ok) throw new Error(payload?.error?.message || `Google Sheets API returned HTTP ${response.status}`); return payload; }
 const a1Tab = (tab) => `'${String(tab).replace(/'/g, "''")}'`;
 const columnARange = (tab) => `${a1Tab(tab)}!A:A`;
 function lastUsedRow(values = []) { let last = 0; values.forEach((row, index) => { if (String(row?.[0] ?? "").trim() !== "") last = index + 1; }); return last; }
@@ -27,3 +27,27 @@ export async function getOfficialWriteState() { const tabs = [SEASON_TABS.teamSt
   return state; }
 const rangeForRows = (tab, startRow, rowCount, endColumn) => `${a1Tab(tab)}!A${startRow}:${endColumn}${startRow + rowCount - 1}`;
 export async function writeOfficialGameRows({ gameId, teamRows, skaterRows, goalieRows }) { if (!teamRows?.length || !skaterRows?.length || !goalieRows?.length) throw new Error("Official game rows are incomplete."); if (goalieRows.some((row) => row.length !== 20)) throw new Error("Expected 18 goalie stats columns plus GS in S and Decision in T."); if (skaterRows.some((row) => row.length !== 24)) throw new Error("Expected 23 stats columns plus the private PPT provenance marker in X."); const state = await getOfficialWriteState(); const id = String(gameId); for (const tab of [SEASON_TABS.teamStats, SEASON_TABS.skaterStats, SEASON_TABS.goalieStats]) if (state[tab].gameIds.has(id)) throw new Error(`Game ${id} has already been submitted to ${tab}.`); const data = [ { range: `${a1Tab(SEASON_TABS.skaterStats)}!P1`, majorDimension: "ROWS", values: [["PPT"]] }, { range: `${a1Tab(SEASON_TABS.skaterStats)}!X1`, majorDimension: "ROWS", values: [["PPT Provenance"]] }, { range: `${a1Tab(SEASON_TABS.goalieStats)}!S1`, majorDimension: "ROWS", values: [["GS"]] }, { range: `${a1Tab(SEASON_TABS.goalieStats)}!T1`, majorDimension: "ROWS", values: [["Decision"]] }, { range: rangeForRows(SEASON_TABS.teamStats, state[SEASON_TABS.teamStats].nextRow, teamRows.length, "U"), majorDimension: "ROWS", values: teamRows }, { range: rangeForRows(SEASON_TABS.skaterStats, state[SEASON_TABS.skaterStats].nextRow, skaterRows.length, "X"), majorDimension: "ROWS", values: skaterRows }, { range: rangeForRows(SEASON_TABS.goalieStats, state[SEASON_TABS.goalieStats].nextRow, goalieRows.length, "T"), majorDimension: "ROWS", values: goalieRows } ]; const result = await sheetsRequest("/values:batchUpdate", { method: "POST", body: JSON.stringify({ valueInputOption: "RAW", data }) }); return { gameId: id, teamRows: teamRows.length, skaterRows: skaterRows.length, goalieRows: goalieRows.length, updatedRanges: result.responses?.map((r) => r.updatedRange) || [] }; }
+
+/** Write only the dedicated LTIR snapshot inputs; never touch formulas or contracts. */
+export async function writeLtirSheetSnapshot(snapshot, targetSpreadsheetId) {
+  const range = "Cap!W1:X41";
+  const current = await sheetsRequest("/values/" + encodeURIComponent(range), {}, targetSpreadsheetId);
+  const values = current.values || [];
+  if (values.length !== 41 || values[0]?.[0] !== "Team" || values[0]?.[1] !== "Team code") {
+    throw new Error("Cap LTIR team map/header does not match the expected layout.");
+  }
+  const byCode = new Map(snapshot.teams.map(row => [row.team, row]));
+  const used = new Set();
+  const rows = values.slice(1).map(([name, code]) => {
+    const row = byCode.get(code);
+    if (!row || row.name !== name || used.has(code)) throw new Error("Cap LTIR team map does not match the official teams.");
+    used.add(code);
+    return [row.activeIds.join("|"), row.pendingIds.join("|"), snapshot.checkedAt, row.status];
+  });
+  if (used.size !== 40 || byCode.size !== 40) throw new Error("LTIR snapshot does not cover all 40 teams.");
+  const result = await sheetsRequest("/values:batchUpdate", { method: "POST", body: JSON.stringify({
+    valueInputOption: "RAW", data: [{ range: "Cap!Y2:AB41", majorDimension: "ROWS", values: rows }]
+  }) }, targetSpreadsheetId);
+  if (result.totalUpdatedRows !== 40) throw new Error("LTIR sheet did not acknowledge all 40 rows.");
+  return { ok: true, checkedAt: snapshot.checkedAt, teams: 40 };
+}

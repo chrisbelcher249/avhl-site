@@ -4,6 +4,7 @@ import { buildOfficialSheetRows } from "@/lib/officialGame";
 import { getSchedule } from "@/lib/schedule";
 import { getTeamGameRows } from "@/lib/seasonStats";
 import { writeOfficialGameRows } from "@/lib/googleSheetsWrite";
+import { syncLtirSheetSafely } from "@/lib/ltirSheetSync";
 import { normalizePlayerId } from "@/lib/seasonSheets";
 import { deleteInjuryRecords, injuryStorageStatus, saveInjuryRecords } from "@/lib/injuryStorage";
 import { deleteOfficialReplay, replayStorageStatus, saveOfficialReplay, validateReplayArchive } from "@/lib/replayStorage";
@@ -337,6 +338,7 @@ export async function POST(request) {
     // next sim repairs it. Compare-and-save also protects any owner edit made
     // after puck drop from being overwritten here.
     const lineupRepairs = await persistVerifiedSimulatorRepairs(number, body.packet, replaySnapshot);
+    const ltirSheetSync = await syncLtirSheetSafely({ completedGameIds: [number] });
 
     return Response.json({
       ok: true,
@@ -359,6 +361,7 @@ export async function POST(request) {
         lineupRepairs,
       },
       replay: replayMetadata,
+      ltirSheetSync,
     }, { headers: { "Cache-Control": "no-store, max-age=0" } });
   } catch (error) {
     console.error("Official simulator game submission failed", error);

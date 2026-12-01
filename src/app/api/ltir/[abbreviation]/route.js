@@ -5,6 +5,7 @@ import { getPlayers } from "@/lib/players";
 import { getCurrentInjuryState } from "@/lib/injuries";
 import { getCapContext, teamCapOptions } from "@/lib/capContext";
 import { ltirStorageStatus, saveLtirDesignation } from "@/lib/ltirStorage";
+import { syncLtirSheetSafely } from "@/lib/ltirSheetSync";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -91,7 +92,8 @@ export async function POST(request, { params }) {
         expectedReturnDate: activeInjury.expectedReturnDate,
       };
       await saveLtirDesignation(record);
-      return Response.json({ ok: true, action, playerId, payroll: projected.payroll, relief: projected.capBreakdown.ltirRelief }, { headers: responseHeaders });
+      const ltirSheetSync = await syncLtirSheetSafely();
+      return Response.json({ ok: true, action, playerId, payroll: projected.payroll, relief: projected.capBreakdown.ltirRelief, ltirSheetSync }, { headers: responseHeaders });
     }
 
     if (!previous || previous.status !== "designated" || previous.team !== abbreviation) return fail("Player has no active LTIR designation.");
@@ -110,7 +112,8 @@ export async function POST(request, { params }) {
       return fail(`Activation blocked: ${projected.count} active players would exceed the ${rosterRules.maximumPlayers}-player maximum.`);
     }
     await saveLtirDesignation({ ...previous, status: "reactivated", reactivatedAt: new Date().toISOString() });
-    return Response.json({ ok: true, action, playerId, payroll: projected.payroll }, { headers: responseHeaders });
+    const ltirSheetSync = await syncLtirSheetSafely();
+    return Response.json({ ok: true, action, playerId, payroll: projected.payroll, ltirSheetSync }, { headers: responseHeaders });
   } catch (error) {
     console.error("LTIR transaction failed", abbreviation, playerId, error);
     return fail("LTIR transaction could not be saved; no designation was changed.", 503);

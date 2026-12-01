@@ -52,7 +52,8 @@ export function teamReadinessForRoster(rosterPlayers, activeInjuries = []) {
   };
 }
 
-export async function getCurrentInjuryState(players = []) {
+export async function getCurrentInjuryState(players = [], { completedGameIds = [] } = {}) {
+  const confirmedCompleted = new Set(completedGameIds.map(Number));
   const storage = injuryStorageStatus();
   if (!storage.configured && manualInjuryRecords.length === 0) {
     return {
@@ -88,7 +89,7 @@ export async function getCurrentInjuryState(players = []) {
     const injuryIndex = games.findIndex((game) => Number(game.id) === injuryGameId);
     const gamesMissed = Math.max(1, Number.parseInt(String(record.gamesMissed ?? "1"), 10) || 1);
     const missedGames = injuryIndex >= 0 ? games.slice(injuryIndex + 1, injuryIndex + 1 + gamesMissed) : [];
-    const completedMissed = missedGames.filter(completed).length;
+    const completedMissed = missedGames.filter(game => completed(game) || confirmedCompleted.has(Number(game.id))).length;
     const gamesRemaining = Math.max(0, gamesMissed - completedMissed);
     const returnGame = injuryIndex >= 0 ? games[injuryIndex + 1 + gamesMissed] || null : null;
     const player = playerById.get(playerId) || null;
