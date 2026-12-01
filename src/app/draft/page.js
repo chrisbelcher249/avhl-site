@@ -5,11 +5,12 @@ export const dynamic = "force-dynamic";
 
 export const metadata = {
   title: "Draft Capital",
-  description: "Live 2027 and 2028 AVHL draft-pick ownership, current team portfolios, traded picks, and league draft capital.",
+  description: "Live AVHL draft-pick ownership, current team portfolios, traded picks, and league draft capital.",
 };
 
 export default async function DraftPage() {
   const { picks, error } = await getAllDraftPicks();
+  const years = [...new Set(picks.map((pick) => pick.year))].sort((a, b) => a - b);
 
   return (
     <main className="min-h-screen bg-[#F4F7FB] text-[#000B36]">
@@ -22,13 +23,13 @@ export default async function DraftPage() {
               <p className="text-sm font-black uppercase tracking-[0.24em] text-cyan-200">Future Assets</p>
               <h1 className="mt-3 text-5xl font-black tracking-tight md:text-7xl">Draft Capital</h1>
               <p className="mt-5 max-w-3xl text-base font-semibold leading-7 text-white/62 md:text-lg">
-                The live AVHL draft board for 2027 and 2028. See every club&apos;s current pick inventory, which assets have changed hands, and where the league&apos;s future capital sits right now.
+                The live AVHL draft board for all tracked draft years. See every club&apos;s current pick inventory, which assets have changed hands, and where the league&apos;s future capital sits right now.
               </p>
             </div>
             <div className="grid grid-cols-2 gap-3 lg:w-[330px]">
               <div className="rounded-2xl border border-white/10 bg-white/[0.06] p-4 backdrop-blur">
                 <p className="text-[10px] font-black uppercase tracking-[0.16em] text-white/40">Draft years</p>
-                <p className="mt-1 text-2xl font-black">2027 · 2028</p>
+                <p className="mt-1 text-2xl font-black">{years.join(" · ") || "—"}</p>
               </div>
               <div className="rounded-2xl border border-white/10 bg-white/[0.06] p-4 backdrop-blur">
                 <p className="text-[10px] font-black uppercase tracking-[0.16em] text-white/40">Rounds</p>

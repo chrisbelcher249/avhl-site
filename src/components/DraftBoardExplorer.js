@@ -5,7 +5,6 @@ import Link from "next/link";
 import { useMemo, useState } from "react";
 import { teams, teamByAbbreviation } from "../../data/teams";
 
-const YEARS = [2027, 2028];
 const ROUND_LABELS = { 1: "1st", 2: "2nd", 3: "3rd" };
 
 function hexToRgb(hex) {
@@ -138,7 +137,9 @@ function SummaryCard({ eyebrow, value, copy, accent = "#18BDFC" }) {
 }
 
 export default function DraftBoardExplorer({ picks }) {
-  const [year, setYear] = useState(2027);
+  const years = useMemo(() => [...new Set(picks.map((pick) => pick.year))].sort((a, b) => a - b), [picks]);
+  const [selectedYear, setYear] = useState(null);
+  const year = years.includes(selectedYear) ? selectedYear : years[0];
   const [round, setRound] = useState("all");
   const [query, setQuery] = useState("");
   const [ownership, setOwnership] = useState("all");
@@ -185,6 +186,10 @@ export default function DraftBoardExplorer({ picks }) {
       .sort((a, b) => b.picks.length - a.picks.length || a.team.name.localeCompare(b.team.name));
   }, [yearPicks, round, query, ownership]);
 
+  if (!years.length) {
+    return <p className="text-sm font-semibold text-[#000B36]/50">No draft picks are currently tracked.</p>;
+  }
+
   return (
     <>
       <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
@@ -196,8 +201,8 @@ export default function DraftBoardExplorer({ picks }) {
 
       <div className="mt-7 rounded-[1.75rem] border border-[#000B36]/10 bg-white p-4 shadow-sm md:p-5">
         <div className="flex flex-col gap-4 xl:flex-row xl:items-center xl:justify-between">
-          <div className="flex w-full rounded-full bg-[#EEF2F7] p-1 xl:w-auto">
-            {YEARS.map((value) => (
+          <div className="flex w-full flex-wrap rounded-full bg-[#EEF2F7] p-1 xl:w-auto">
+            {years.map((value) => (
               <button
                 key={value}
                 onClick={() => setYear(value)}

@@ -132,7 +132,9 @@ export async function getAllDraftPicks() {
 
 export async function getDraftPicksForTeam(teamAbbreviation) {
   try {
-    const picks = (await loadDraftPicks())
+    const allPicks = await loadDraftPicks();
+    const years = [...new Set(allPicks.map((pick) => pick.year))].sort((a, b) => a - b);
+    const picks = allPicks
       .filter((pick) => pick.ownerAbbreviation === teamAbbreviation)
       .sort((a, b) =>
         a.year - b.year ||
@@ -140,11 +142,12 @@ export async function getDraftPicksForTeam(teamAbbreviation) {
         a.originalTeam.name.localeCompare(b.originalTeam.name)
       );
 
-    return { picks, error: null };
+    return { picks, years, error: null };
   } catch (error) {
     console.error("Unable to load AVHL draft picks", error);
     return {
       picks: [],
+      years: [],
       error: "Draft picks are temporarily unavailable. The live league pick tracker could not be reached.",
     };
   }

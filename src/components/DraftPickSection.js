@@ -1,5 +1,3 @@
-const draftPickYears = [2027, 2028];
-
 const roundNames = {
   1: "1st Round",
   2: "2nd Round",
@@ -15,7 +13,7 @@ function headerTextColor(hex) {
   return luminance > 160 ? "#000B36" : "#FFFFFF";
 }
 
-export default function DraftPickSection({ team, picks, error = null }) {
+export default function DraftPickSection({ team, picks, years = [], error = null }) {
   const headerText = headerTextColor(team.colors.primary);
 
   return (
@@ -24,7 +22,7 @@ export default function DraftPickSection({ team, picks, error = null }) {
         <p className="text-xs font-black uppercase tracking-[0.22em] text-[#A90117]">Future assets</p>
         <h2 className="mt-2 text-3xl font-black tracking-tight md:text-4xl">Draft picks</h2>
         <p className="mt-3 text-sm font-semibold leading-6 text-[#000B36]/52 md:text-base">
-          Current 2027 and 2028 draft-pick inventory for the {team.name}, synced from the league&apos;s live pick tracker.
+          Current draft-pick inventory for the {team.name}, synced from the league&apos;s live pick tracker.
         </p>
       </div>
 
@@ -35,7 +33,7 @@ export default function DraftPickSection({ team, picks, error = null }) {
         </div>
       ) : (
         <div className="mt-7 grid gap-5 md:grid-cols-2">
-          {draftPickYears.map((year) => {
+          {years.map((year) => {
             const yearPicks = picks.filter((pick) => pick.year === year);
             return (
               <div key={year} className="overflow-hidden rounded-3xl border border-[#000B36]/10 bg-white shadow-sm">

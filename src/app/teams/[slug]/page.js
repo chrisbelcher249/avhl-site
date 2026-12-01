@@ -96,7 +96,7 @@ export default async function TeamPage({ params }) {
   const rosterTeamName = fallbackTeams.find((candidate) => candidate.abbreviation === team.abbreviation)?.name || team.name;
   const playersWithLiveCareer = players.map((player) => mergePlayerCareer(player, seasonStats));
   const roster = buildTeamRosterAndCap(playersWithLiveCareer, rosterTeamName, teamCapOptions(team.abbreviation, capContext));
-  const { picks: draftPicks, error: draftPickError } = await getDraftPicksForTeam(team.abbreviation);
+  const { picks: draftPicks, years: draftPickYears, error: draftPickError } = await getDraftPicksForTeam(team.abbreviation);
   const rivals = getRivalsForTeam(team.slug).map((rival, index) => ({ ...rival, index, team: teamBySlug[rival.slug] })).filter((rival) => rival.team);
   const franchiseHistory = getFranchiseHistory(team.abbreviation);
   const franchiseSummary = getFranchiseSummary(team.abbreviation);
@@ -260,7 +260,7 @@ export default async function TeamPage({ params }) {
         <RosterSection roster={roster} primary={team.colors.primary} teamSlug={team.slug} injuredPlayerIds={injuredPlayerIds} />
       </section>
 
-      <DraftPickSection team={team} picks={draftPicks} error={draftPickError} />
+      <DraftPickSection team={team} picks={draftPicks} years={draftPickYears} error={draftPickError} />
 
       <FranchiseHistorySection team={team} history={franchiseHistory} summary={franchiseSummary} />
 
