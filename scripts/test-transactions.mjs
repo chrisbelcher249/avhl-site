@@ -39,10 +39,23 @@ assert.equal(source[0].currentTeam, "UFA");
 assert.equal(source[0].aav, 3_000_000);
 assert.equal(buildTeamRosterAndCap(signed.players, teamName("CHI")).payroll, 4_500_000);
 
-// Do not let a historical signing undo a later transfer in the official roster.
-const moved = applySignings([{ ...source[0], currentTeam: teamName("DEN") }], parsed.records);
-assert.equal(moved.players[0].currentTeam, teamName("DEN"));
-assert.ok(moved.warnings.some((warning) => warning.includes("older signing")));
+// Superseded transactions must preserve live ownership without false warnings.
+const liveMoved = { ...source[0], currentTeam: teamName("DEN") };
+const moved = applySignings([liveMoved], [parsed.records[0]]);
+assert.deepEqual(moved.players[0], liveMoved);
+assert.deepEqual(moved.warnings, []);
+// A missing player is still a genuine warning.
+assert.equal(applySignings([liveMoved], [parsed.records[1]]).warnings.length, 1);
+
+const oldClaim = { row: 10, team: "ARI", player: "John Smith", outcome: "Claimed", claimedBy: "CHI" };
+const oldClearance = { ...oldClaim, outcome: "Cleared", claimedBy: "" };
+for (const record of [oldClaim, oldClearance]) {
+  const result = applyWaiverOutcomes([liveMoved], [record]);
+  assert.deepEqual(result.players[0], liveMoved);
+  assert.deepEqual(result.warnings, []);
+}
+// Invalid claims still produce a warning.
+assert.equal(applyWaiverOutcomes([liveMoved], [{ ...oldClaim, claimedBy: "" }]).warnings.length, 1);
 
 // A released player signed to a new team still leaves a 25% dead cap
 // obligation on the original club, using the OLD contract.
