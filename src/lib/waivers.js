@@ -83,13 +83,12 @@ export function applyWaiverOutcomes(players, records) {
       }
       if (player.currentTeam === original.name || player.currentTeam === destination.name) {
         player.currentTeam = destination.name;
-      } else {
-        warnings.push(`Waivers row ${record.row}: live roster has ${player.name} on ${player.currentTeam}, not ${original.name}; ownership was not overridden.`);
       }
+      // A later move may supersede this claim; preserve live ownership silently.
     }
     if (record.outcome === "Cleared") {
       if (player.currentTeam === original.name || player.currentTeam === "UFA") player.currentTeam = "UFA";
-      else warnings.push(`Waivers row ${record.row}: ${player.name} is on ${player.currentTeam}; historical clearance was not applied to the current roster.`);
+      // A later signing or trade may supersede this clearance.
     }
   }
   return { players: updated, warnings };
