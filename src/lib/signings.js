@@ -93,7 +93,7 @@ export function applySignings(players = [], signings = []) {
     }
     const player = matches[0];
     if (player.currentTeam !== "UFA" && player.currentTeam !== team.name) {
-      warnings.push(`Signings row ${signing.row}: ${player.name} is currently on ${player.currentTeam}, not ${team.name}; the older signing was not reapplied.`);
+      // A later trade or other transaction may supersede this signing.
       continue;
     }
     if (player.signedContract && player.signedContract.row === signing.row) continue;
