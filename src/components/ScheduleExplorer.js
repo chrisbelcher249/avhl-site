@@ -176,7 +176,7 @@ export default function ScheduleExplorer({ schedule, recordsByDate = {}, snsGame
             <span className="mb-2 block text-[10px] font-black uppercase tracking-[0.16em] text-[#000B36]/42">Team</span>
             <select value={teamSlug} onChange={(event) => { setTeamSlug(event.target.value); setVenue(""); setVisibleDateCount(INITIAL_DATE_COUNT); }} className={selectClass}>
               <option value="">All 40 teams</option>
-              {teams.map((team) => <option key={team.slug} value={team.slug}>{team.name}</option>)}
+              {[...teams].sort((a, b) => a.name.localeCompare(b.name)).map((team) => <option key={team.slug} value={team.slug}>{team.name}</option>)}
             </select>
           </label>
           <label>

@@ -65,7 +65,7 @@ function FuturePicker({forecast,onAdd,selectedTeams=[],atCapacity=false,stale=fa
     </p>
     <div className="mt-4 grid gap-3 sm:grid-cols-2">
       <Control label="Team" value={team?.abbreviation||""} onChange={setSelectedTeam}
-        options={teams.map(t=>[t.abbreviation,t.name])}/>
+        options={[...teams].sort((a,b)=>a.name.localeCompare(b.name)).map(t=>[t.abbreviation,t.name])}/>
       <Control label="Season market" value={market} onChange={setMarket} options={FUTURE_MARKETS}/>
       {win?<>
         <Control label="Win total" value={line} onChange={setLine}

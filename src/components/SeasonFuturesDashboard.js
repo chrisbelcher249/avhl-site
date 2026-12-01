@@ -315,7 +315,7 @@ export default function SeasonFuturesDashboard({initialMarket="wins"}){
               <p className="text-xs text-[#62718A]">{explorer?.division} · {explorer?.conference}</p></div>
           </div>
           <Select label="Explore club" value={selectedTeam} onChange={setSelectedTeam}
-            options={teams.map(t=>({value:t.abbreviation,label:t.name}))}/>
+            options={[...teams].sort((a,b)=>a.name.localeCompare(b.name)).map(t=>({value:t.abbreviation,label:t.name}))}/>
         </section>
         {explorer?<div className="grid gap-3 sm:grid-cols-3">
           {[["Expected wins",explorer.projectedWins.toFixed(1)],["Expected points",explorer.projectedPoints.toFixed(1)],
