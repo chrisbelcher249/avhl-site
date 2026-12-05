@@ -125,11 +125,18 @@ const standings = [
   { team: { name: "Alpha" }, pts: 8, gp: 10, wins: 3, losses: 5, otl: 2, ptsPct: 0.4, rw: 2, gfPerGame: 1.8, gaPerGame: 3.2, gf: 18, ga: 32, gd: -14 },
   { team: { name: "Bravo" }, pts: 6, gp: 8, wins: 2, losses: 4, otl: 2, ptsPct: 0.375, rw: 2, gfPerGame: 2.5, gaPerGame: 3.3, gf: 20, ga: 26, gd: -6 }
 ];
-assert.equal(LEAGUE_STANDINGS_COLUMNS.length, 14);
+assert.equal(LEAGUE_STANDINGS_COLUMNS.length, 16);
+assert.deepEqual(LEAGUE_STANDINGS_COLUMNS.slice(-2).map((c) => c.key), ["last10", "streak"]);
+Object.assign(standings[0], { last10: { wins: 3, losses: 3, otl: 3 }, streak: -3 });
+Object.assign(standings[1], { last10: { wins: 3, losses: 5, otl: 2 }, streak: 2 });
+Object.assign(standings[2], { last10: { wins: 2, losses: 4, otl: 2 }, streak: -1 });
+assert.deepEqual(sortLeagueStandings(standings, { key: "last10", direction: "desc" }).map((r) => r.officialRank), [1, 2, 3]);
+assert.deepEqual(sortLeagueStandings(standings, { key: "last10", direction: "asc" }).map((r) => r.officialRank), [3, 2, 1]);
+assert.deepEqual(sortLeagueStandings(standings, { key: "streak", direction: "desc" }).map((r) => r.officialRank), [2, 3, 1]);
 assert.deepEqual(sortLeagueStandings(standings).map((r) => r.officialRank), [1, 2, 3]);
 assert.deepEqual(sortLeagueStandings(standings, { key: "team", direction: "asc" }).map((r) => r.record.team.name), ["Alpha", "Bravo", "Zulu"]);
 assert.deepEqual(sortLeagueStandings(standings, { key: "rank", direction: "desc" }).map((r) => r.officialRank), [3, 2, 1]);
-for (const column of LEAGUE_STANDINGS_COLUMNS.filter((c) => c.type === "number" && c.key !== "rank")) {
+for (const column of LEAGUE_STANDINGS_COLUMNS.filter((c) => c.type === "number" && c.key !== "rank" && c.key !== "last10")) {
   const asc = sortLeagueStandings(standings, { key: column.key, direction: "asc" });
   const desc = sortLeagueStandings(standings, { key: column.key, direction: "desc" });
   for (let i = 1; i < asc.length; i += 1) {
@@ -151,3 +158,31 @@ for (const column of LEAGUE_STANDINGS_COLUMNS.filter((c) => c.type === "number" 
 }
 assert.equal(standings[0].team.name, "Zulu", "Sorting must not mutate the official source");
 console.log("League standings all columns, sort direction and official rank: PASS");
+
+ 
+// Exercise the real standings calculation with fixture chronology reversed,
+// one unplayed game, and a streak containing both regulation and OT losses.
+const standingsSource = fs.readFileSync("src/lib/standings.js", "utf8")
+  .replace(/^import .*;\r?\n/gm, "").replace(/export /g, "");
+const formContext = vm.createContext({
+  teams: [
+    { slug: "a", name: "A", conference: "West", division: "One" },
+    { slug: "b", name: "B", conference: "West", division: "One" },
+  ],
+  conferenceMap: { West: ["One"] },
+  gameHasResult: (g) => Number.isFinite(g.awayScore) && Number.isFinite(g.homeScore) && g.awayScore !== g.homeScore,
+});
+vm.runInContext(standingsSource, formContext);
+const outcomes = ["L", "W", "W", "W", "W", "W", "W", "W", "W", "L", "OTL", "L"];
+const fixtures = outcomes.map((outcome, i) => ({
+  id: i + 1, date: `2026-11-${String(i + 1).padStart(2, "0")}`,
+  away: "a", home: "b", awayScore: outcome === "W" ? 3 : 2,
+  homeScore: outcome === "W" ? 2 : 3, overtime: outcome === "OTL",
+}));
+fixtures.push({ id: 13, date: "2026-11-13", away: "a", home: "b", awayScore: null, homeScore: null });
+const form = formContext.calculateStandings(fixtures.reverse());
+assert.equal(form.completedGames, 12);
+assert.equal(JSON.stringify(form.records.a.last10), JSON.stringify({ wins: 7, losses: 2, otl: 1 }));
+assert.equal(form.records.a.streak, -3);
+assert.equal(form.records.b.streak, 3);
+console.log("Rolling L10, mixed loss streak and incomplete fixture handling: PASS");
