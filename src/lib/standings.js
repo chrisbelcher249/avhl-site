@@ -16,6 +16,8 @@ function emptyRecord(team) {
     ptsPct: 0,
     gfPerGame: 0,
     gaPerGame: 0,
+    last10: { wins: 0, losses: 0, otl: 0 },
+    streak: 0,
   };
 }
 
@@ -49,7 +51,7 @@ function assignSeeds(groups) {
   );
 }
 
-function applyCompletedGame(records, game) {
+function applyCompletedGame(records, game, resultsByTeam) {
   if (!gameHasResult(game)) return false;
   const away = records[game.away];
   const home = records[game.home];
@@ -67,6 +69,10 @@ function applyCompletedGame(records, game) {
   const loser = awayWon ? home : away;
   winner.wins += 1;
   winner.pts += 2;
+  if (resultsByTeam) {
+    resultsByTeam[winner.team.slug].push("W");
+    resultsByTeam[loser.team.slug].push(game.overtime ? "OTL" : "L");
+  }
 
   if (game.overtime) {
     loser.otl += 1;
@@ -115,12 +121,29 @@ export function calculateRecordSnapshotsByDate(schedule) {
 export function calculateStandings(schedule) {
   const records = Object.fromEntries(teams.map((team) => [team.slug, emptyRecord(team)]));
   let completedGames = 0;
+  const resultsByTeam = Object.fromEntries(teams.map((team) => [team.slug, []]));
+  // Use fixture chronology, not the order in which stats rows were entered.
+  const chronological = [...schedule].sort((a, b) =>
+    String(a.date).localeCompare(String(b.date)) || Number(a.id) - Number(b.id)
+  );
 
-  for (const game of schedule) {
-    if (applyCompletedGame(records, game)) completedGames += 1;
+  for (const game of chronological) {
+    if (applyCompletedGame(records, game, resultsByTeam)) completedGames += 1;
   }
 
-  Object.values(records).forEach(finalize);
+  for (const record of Object.values(records)) {
+    finalize(record);
+    const results = resultsByTeam[record.team.slug];
+    for (const result of results.slice(-10)) {
+      record.last10[result === "W" ? "wins" : result === "OTL" ? "otl" : "losses"] += 1;
+    }
+    if (results.length) {
+      const winning = results[results.length - 1] === "W";
+      let length = 0;
+      for (let i = results.length - 1; i >= 0 && (results[i] === "W") === winning; i--) length++;
+      record.streak = winning ? length : -length;
+    }
+  }
 
   const league = Object.values(records).sort(compareStandings);
 
