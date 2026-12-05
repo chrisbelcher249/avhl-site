@@ -14,7 +14,9 @@ export const LEAGUE_STANDINGS_COLUMNS = Object.freeze([
   { key: "gaPerGame", label: "GA/G", type: "number" },
   { key: "gf", label: "GF", type: "number" },
   { key: "ga", label: "GA", type: "number" },
-  { key: "gd", label: "GD", type: "number" }
+  { key: "gd", label: "GD", type: "number" },
+  { key: "last10", label: "L10", type: "number" },
+  { key: "streak", label: "Streak", type: "number" }
 ]);
 
 export function sortLeagueStandings(records, sort = { key: "rank", direction: "asc" }) {
@@ -27,6 +29,13 @@ export function sortLeagueStandings(records, sort = { key: "rank", direction: "a
     if (column.key === "rank") return sign * (a.officialRank - b.officialRank);
     if (column.key === "team") {
       return sign * a.record.team.name.localeCompare(b.record.team.name, undefined, { sensitivity: "base" })
+        || a.officialRank - b.officialRank;
+    }
+    if (column.key === "last10") {
+      const ar = a.record.last10 || { wins: 0, losses: 0, otl: 0 };
+      const br = b.record.last10 || { wins: 0, losses: 0, otl: 0 };
+      // Sort by points earned over the most recent ten games, then wins.
+      return sign * ((2 * ar.wins + ar.otl) - (2 * br.wins + br.otl) || ar.wins - br.wins)
         || a.officialRank - b.officialRank;
     }
     const av = Number(a.record[column.key]) || 0;
