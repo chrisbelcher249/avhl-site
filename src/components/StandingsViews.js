@@ -28,14 +28,14 @@ function perGame(value) {
   return Number(value || 0).toFixed(2);
 }
 
-function TeamCell({ record, compact = false }) {
+function TeamCell({ record, compact = false, wrapName = false }) {
   return (
     <Link href={`/teams/${record.team.slug}`} className="flex min-w-0 items-center gap-2.5 font-black transition hover:text-[#A90117]">
       <span className={`flex shrink-0 items-center justify-center rounded-xl bg-[#F1F4F8] p-1 ${compact ? "h-7 w-7" : "h-9 w-9"}`}>
         <Image src={record.team.assets.logo} alt="" width={36} height={36} className="h-full w-full object-contain" />
       </span>
       <span className="min-w-0">
-        <span className={`block truncate ${compact ? "text-[12px]" : "text-sm"}`}>{record.team.name}</span>
+        <span className={`block ${wrapName ? "break-words whitespace-normal" : "truncate"} ${compact ? "text-[12px]" : "text-sm"}`}>{record.team.name}</span>
         {!compact ? <span className="mt-0.5 block text-[9px] uppercase tracking-[0.13em] text-[#000B36]/32">{record.team.abbreviation}</span> : null}
       </span>
     </Link>
@@ -52,51 +52,66 @@ function DetailedTable({ records }) {
     }
     return { key, direction: key === "team" || key === "rank" ? "asc" : "desc" };
   });
+  const statCell = "block min-w-0 whitespace-nowrap px-0.5 py-1.5 text-center tabular-nums before:mb-1 before:block before:text-[8px] before:font-black before:uppercase before:text-[#000B36]/45 before:content-[attr(data-label)] lg:table-cell lg:px-1 lg:py-3 lg:before:hidden";
 
   return (
-    <div className="overflow-hidden rounded-[1.75rem] border border-[#000B36]/10 bg-white shadow-sm">
-      <div className="overflow-x-auto">
-        <table className="w-full min-w-[1180px] border-collapse text-sm">
-          <thead className="bg-[#000B36] text-white">
-            <tr className="text-[9px] font-black uppercase tracking-[0.12em]">
-              {LEAGUE_STANDINGS_COLUMNS.map(({ key, label }) => {
-                const active = sort.key === key;
-                const direction = active ? sort.direction : null;
-                return (
-                  <th key={key} aria-sort={active ? direction === "asc" ? "ascending" : "descending" : "none"} className={`px-2 py-0 ${key === "team" ? "text-left" : "text-center"}`}>
-                    <button type="button" onClick={() => handleSort(key)} title={`Sort by ${label}`} className={`inline-flex w-full min-h-11 items-center gap-1.5 px-1 py-3.5 transition hover:text-cyan-200 ${key === "team" ? "justify-start" : "justify-center"}`}>
-                      <span>{label}</span>
-                      <span className={`text-[9px] ${active ? "opacity-100" : "opacity-40"}`} aria-hidden="true">
-                        {active ? direction === "asc" ? "▲" : "▼" : "↕"}
-                      </span>
-                    </button>
-                  </th>
-                );
-              })}
-            </tr>
-          </thead>
-          <tbody>
-            {rankedRows.map(({ record, officialRank }, index) => (
+    <div className="min-w-0 rounded-[1.75rem] border border-[#000B36]/10 bg-white shadow-sm">
+      <div className="flex flex-wrap items-center gap-2 rounded-t-[1.75rem] bg-[#000B36] px-3 py-3 text-xs font-bold text-white lg:hidden">
+        <label htmlFor="league-standings-sort">Sort by</label>
+        <select id="league-standings-sort" value={sort.key} onChange={(event) => handleSort(event.target.value)} className="min-w-0 rounded-lg bg-white px-2 py-1.5 text-[#000B36]">
+          {LEAGUE_STANDINGS_COLUMNS.map(({ key, label }) => <option key={key} value={key}>{label}</option>)}
+        </select>
+        <button type="button" onClick={() => handleSort(sort.key)} className="rounded-lg border border-white/30 px-2 py-1.5" aria-label={sort.direction === "asc" ? "Change to descending" : "Change to ascending"}>{sort.direction === "asc" ? "Ascending ↑" : "Descending ↓"}</button>
+      </div>
+      <table className="block w-full border-collapse text-xs lg:table lg:table-fixed xl:text-sm">
+        <colgroup className="hidden lg:table-column-group">
+          {LEAGUE_STANDINGS_COLUMNS.map(({ key }) => (
+            <col key={key} style={key === "rank" ? { width: "3%" } : key === "team" ? { width: "23%" } : key === "last10" ? { width: "7%" } : key === "streak" ? { width: "6%" } : undefined} />
+          ))}
+        </colgroup>
+        <thead className="hidden bg-[#000B36] text-white lg:table-header-group">
+          <tr className="text-[9px] font-black uppercase xl:tracking-[0.08em]">
+            {LEAGUE_STANDINGS_COLUMNS.map(({ key, label }) => {
+              const active = sort.key === key;
+              const direction = active ? sort.direction : null;
+              return (
+                <th key={key} scope="col" aria-sort={active ? direction === "asc" ? "ascending" : "descending" : "none"} className={`px-0.5 py-0 first:rounded-tl-[1.65rem] last:rounded-tr-[1.65rem] ${key === "team" ? "text-left" : "text-center"}`}>
+                  <button type="button" onClick={() => handleSort(key)} title={`Sort by ${label}`} className={`inline-flex w-full min-h-11 items-center gap-0.5 whitespace-nowrap py-3.5 transition hover:text-cyan-200 xl:gap-1 ${key === "team" ? "justify-start px-2" : "justify-center"}`}>
+                    <span>{label}</span>
+                    <span className={`text-[8px] ${active ? "opacity-100" : "opacity-40"}`} aria-hidden="true">{active ? direction === "asc" ? "▲" : "▼" : "↕"}</span>
+                  </button>
+                </th>
+              );
+            })}
+          </tr>
+        </thead>
+        <tbody className="block lg:table-row-group">
+          {rankedRows.map(({ record, officialRank }, index) => {
+            const last10 = record.last10 || { wins: 0, losses: 0, otl: 0 };
+            const streak = record.streak || 0;
+            return (
               <Fragment key={record.team.slug}>
-                <tr className="border-t border-[#000B36]/8 bg-white even:bg-[#FAFBFD]">
-                  <td className="px-3 py-3 text-center text-xs font-black text-[#000B36]/45" title="Official AVHL rank">{officialRank}</td>
-                  <td className="min-w-[240px] px-4 py-3"><TeamCell record={record} /></td>
-                  <td className="px-3 py-3 text-center font-black">{record.gp}</td>
-                  <td className="px-3 py-3 text-center font-black">{record.wins}</td>
-                  <td className="px-3 py-3 text-center font-black">{record.losses}</td>
-                  <td className="px-3 py-3 text-center font-black">{record.otl}</td>
-                  <td className="px-3 py-3 text-center text-base font-black">{record.pts}</td>
-                  <td className="px-3 py-3 text-center font-bold">{pct(record.ptsPct)}</td>
-                  <td className="px-3 py-3 text-center font-black">{record.rw}</td>
-                  <td className="px-3 py-3 text-center font-bold">{perGame(record.gfPerGame)}</td>
-                  <td className="px-3 py-3 text-center font-bold">{perGame(record.gaPerGame)}</td>
-                  <td className="px-3 py-3 text-center font-bold">{record.gf}</td>
-                  <td className="px-3 py-3 text-center font-bold">{record.ga}</td>
-                  <td className={`px-3 py-3 text-center font-black ${record.gd > 0 ? "text-emerald-700" : record.gd < 0 ? "text-[#A90117]" : ""}`}>{record.gd > 0 ? `+${record.gd}` : record.gd}</td>
+                <tr className="grid grid-cols-7 border-t border-[#000B36]/8 bg-white px-1 py-2 even:bg-[#FAFBFD] last:rounded-b-[1.65rem] lg:table-row lg:px-0 lg:py-0">
+                  <td className="flex items-center justify-center px-1 py-2 text-center text-xs font-black text-[#000B36]/45 lg:table-cell lg:py-3" title="Official AVHL rank">{officialRank}</td>
+                  <td className="col-span-6 block min-w-0 px-2 py-2 lg:table-cell lg:py-3"><TeamCell record={record} wrapName /></td>
+                  <td data-label="GP" className={statCell + " font-black"}>{record.gp}</td>
+                  <td data-label="W" className={statCell + " font-black"}>{record.wins}</td>
+                  <td data-label="L" className={statCell + " font-black"}>{record.losses}</td>
+                  <td data-label="OTL" className={statCell + " font-black"}>{record.otl}</td>
+                  <td data-label="PTS" className={statCell + " font-black xl:text-base"}>{record.pts}</td>
+                  <td data-label="PTS%" className={statCell + " font-bold"}>{pct(record.ptsPct)}</td>
+                  <td data-label="RW" className={statCell + " font-black"}>{record.rw}</td>
+                  <td data-label="GF/G" className={statCell + " font-bold"}>{perGame(record.gfPerGame)}</td>
+                  <td data-label="GA/G" className={statCell + " font-bold"}>{perGame(record.gaPerGame)}</td>
+                  <td data-label="GF" className={statCell + " font-bold"}>{record.gf}</td>
+                  <td data-label="GA" className={statCell + " font-bold"}>{record.ga}</td>
+                  <td data-label="GD" className={statCell + ` font-black ${record.gd > 0 ? "text-emerald-700" : record.gd < 0 ? "text-[#A90117]" : ""}`}>{record.gd > 0 ? `+${record.gd}` : record.gd}</td>
+                  <td data-label="L10" className={statCell + " font-black"} title="Last 10 games: W-L-OTL">{last10.wins}-{last10.losses}-{last10.otl}</td>
+                  <td data-label="Streak" className={statCell + ` font-black ${streak > 0 ? "text-emerald-700" : streak < 0 ? "text-[#A90117]" : ""}`} title="Current streak; overtime and shootout losses count as losses">{streak > 0 ? `W${streak}` : streak < 0 ? `L${-streak}` : "—"}</td>
                 </tr>
                 {officialRankOrder && index === 36 ? (
-                  <tr aria-hidden="true">
-                    <td colSpan={14} className="p-0">
+                  <tr aria-hidden="true" className="block lg:table-row">
+                    <td colSpan={LEAGUE_STANDINGS_COLUMNS.length} className="block p-0 lg:table-cell">
                       <div className="relative flex h-8 items-center justify-center border-y-2 border-[#A90117]/70 bg-[#A90117]/[0.045]">
                         <span className="rounded-full bg-white px-4 py-1 text-[9px] font-black uppercase tracking-[0.18em] text-[#A90117] shadow-[0_0_0_1px_rgba(169,1,23,0.12)]">
                           Relegation line · Bottom 3
@@ -106,10 +121,10 @@ function DetailedTable({ records }) {
                   </tr>
                 ) : null}
               </Fragment>
-            ))}
-          </tbody>
-        </table>
-      </div>
+            );
+          })}
+        </tbody>
+      </table>
     </div>
   );
 }
