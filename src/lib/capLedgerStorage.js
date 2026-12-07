@@ -90,6 +90,25 @@ export async function reconcileDeadCapLedger(releases = [], waiverRecords = []) 
       recordedAt: new Date().toISOString(),
     });
   }
+  // Backfill the verified waiver #77 snapshot: the live roster had already
+  // cleared Guzda's contract fields before the website could freeze the charge.
+  // Source: Dec 1 roster backup ($950k, one remaining season) and Cap ledger.
+  const guzda = activeRows.get("77");
+  if (guzda?.team === "IOA" && waiverPlayerKey(guzda.player) === waiverPlayerKey("Mack Guzda") &&
+      currentSeasonYear === 2026) {
+    await writeOnce("waiver-row-77", {
+      key: "waiver-row-77",
+      playerId: "1909",
+      playerName: "Mack Guzda",
+      team: "IOA",
+      annualCharge: 237500,
+      originalRemainingSeasons: 1,
+      startsSeasonYear: 2026,
+      expiresAfterSeasonYear: 2026,
+      waiverRow: 77,
+      recordedAt: new Date().toISOString(),
+    });
+  }
   const stored = await readRecords();
   const deadCapByTeam = {};
   const activeLedger = [];
