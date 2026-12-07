@@ -139,8 +139,8 @@ teams.forEach((team,i) => {
   r[6] = 0;
 });
 fixture[1][12] = 2026;
-Object.assign(fixture[46], {0:"Player ID",7:"Annual dead cap",10:"Player ID",18:"Annual retained",20:"Live credit team",21:"Trade #"});
-Object.assign(fixture[47], {0:"0001",1:"John Smith",2:teamName("DEN"),3:3000000,4:2026,5:3,6:"25%",7:750000,8:2028,
+Object.assign(fixture[46], {0:"Player ID",7:"Annual dead cap",9:"Waiver row",10:"Player ID",18:"Annual retained",20:"Live credit team",21:"Trade #"});
+Object.assign(fixture[47], {0:"0001",1:"John Smith",2:teamName("DEN"),3:3000000,4:2026,5:3,6:"25%",7:750000,8:2028,9:2,
   10:"0001",11:"John Smith",12:teamName("ARI"),13:teamName("CHI"),14:12000000,15:"50%",16:2026,17:3,18:6000000,19:2028,20:"UFA",21:1});
 Object.assign(fixture[48], {10:"0001",11:"John Smith",12:teamName("CHI"),13:teamName("DEN"),14:6000000,15:"50%",16:2026,17:3,18:3000000,19:2028,20:"UFA",21:2});
 const asCsv = () => fixture.map(csvRow).join("\n");
@@ -154,3 +154,18 @@ assert.ok(parseCapSheetLedger(asCsv()).errors.some(e => e.includes("sequential")
 fixture[48] = [...fixture[47]];
 assert.ok(parseCapSheetLedger(asCsv()).errors.some(e => e.includes("duplicate")));
 console.log("Structured Cap sheet snapshot validation PASS");
+
+// A later contract must not erase an earlier cleared-waiver obligation.
+fixture[48] = Array(22).fill("");
+fixture[47] = Array(22).fill("");
+fixture[47][0] = "0001"; fixture[47][1] = "John Smith"; fixture[47][2] = teamName("DEN");
+Object.assign(fixture[47], {3:3000000,4:2026,5:3,6:"25%",7:750000,8:2028,9:2});
+for (const r of fixture.slice(1,41)) { r[5]=0; r[6]=0; }
+const resigned = {...basePlayer, aav:900000, yearsLeft:1, signedContract:{}};
+const reSigningLedger = parseCapSheetLedger(asCsv(), [resigned], [], [clearance]);
+assert.deepEqual(reSigningLedger.errors, []);
+assert.deepEqual(reSigningLedger.warnings, []);
+assert.equal(buildTeamRosterAndCap([resigned], teamName("DEN"), {obligations:reSigningLedger}).payroll, 1650000);
+fixture[47][9] = 3;
+assert.ok(parseCapSheetLedger(asCsv(), [resigned], [], [clearance]).errors.length);
+console.log("Authoritative waiver snapshot survives re-signing PASS");

@@ -1,6 +1,6 @@
 import { teams } from "../../data/teams.js";
 import { parseCsv } from "./trades.js";
-import { waiverPlayerKey, latestWaiverRecords, isLegacyWaiver } from "./waivers.js";
+import { waiverPlayerKey, isLegacyWaiver } from "./waivers.js";
 
 const teamByName = new Map(teams.map(team => [team.name, team.abbreviation]));
 const clean = value => String(value ?? "").trim();
@@ -23,7 +23,7 @@ export function parseCapSheetLedger(csv, players = [], trades = [], waivers = []
   const headerIndex = rows.findIndex(r => r[0] === "Player ID" && r[7] === "Annual dead cap" && r[10] === "Player ID");
   const header = rows[headerIndex] || [];
   if (rows[0]?.[0] !== "Team" || header[0] !== "Player ID" ||
-      header[7] !== "Annual dead cap" || header[10] !== "Player ID" ||
+      header[7] !== "Annual dead cap" || header[9] !== "Waiver row" || header[10] !== "Player ID" ||
       header[18] !== "Annual retained" || header[20] !== "Live credit team" ||
       header[21] !== "Trade #") throw new Error("Unexpected Cap sheet ledger schema");
   const season = number(rows[1]?.[12]);
@@ -33,22 +33,27 @@ export function parseCapSheetLedger(csv, players = [], trades = [], waivers = []
   const deadKeys = new Set(), retentionKeys = new Set(), deadNames = new Set(),
     retentionNames = new Set(), retentionGroups = new Map();
   const playerMap = new Map(players.map(p => [playerId(p.id), p]));
+  const waiverByRow = new Map(waivers.map(w => [Number(w.row), w]));
+  const tradeByNumber = new Map(trades.map(t => [Number(t.number), t]));
+  const pattern = /^(?:[FDG]\s+)?(.+?)\s*[—–-]\s*([A-Z]{2,4})\s+retains\s+(\d+(?:\.\d+)?)%\s*(?:of\s+remaining)?\s*$/i;
   for (let i = headerIndex + 1; i < rows.length; i++) {
     const r = rows[i], row = i + 1;
     if (clean(r[0]) || clean(r[1])) {
       const id = playerId(r[0]), name = clean(r[1]), team = teamByName.get(clean(r[2]));
       const basis = number(r[3]), start = number(r[4]), years = number(r[5]),
         rate = percent(r[6]), amount = number(r[7]), end = number(r[8]);
-      const key = [id, team, start].join(":");
+      const waiverRow = number(r[9]), key = String(waiverRow);
+      const event = waiverByRow.get(waiverRow);
       if (!id || !name || !team || !(basis > 0) || rate !== 0.25 ||
           !validTerm(start, years, end) || amount !== Math.round(basis * rate) ||
-          deadKeys.has(key)) { errors.push("Invalid or duplicate dead-cap snapshot at row " + row); continue; }
+          !Number.isInteger(waiverRow) || waiverRow < 2 || deadKeys.has(key) ||
+          (waivers.length && (!event || event.outcome !== "Cleared" || isLegacyWaiver(event) || event.team !== team || waiverPlayerKey(event.player) !== waiverPlayerKey(name)))) { errors.push("Invalid or duplicate dead-cap snapshot at row " + row); continue; }
       deadKeys.add(key);
       if (!active(start, end, season)) continue;
-      deadNames.add(team + ":" + waiverPlayerKey(name));
+      deadNames.add(key);
       add(deadCapByTeam, team, amount);
       ledger.push({ type: "release", team, playerId: id, playerName: name, annualCharge: amount,
-        yearsLeft: end - season + 1, startsSeasonYear: start, expiresAfterSeasonYear: end, sourceRow: row });
+        yearsLeft: end - season + 1, startsSeasonYear: start, expiresAfterSeasonYear: end, waiverRow, sourceRow: row });
     }
     if (clean(r[10]) || clean(r[11])) {
       const id = playerId(r[10]), name = clean(r[11]), team = teamByName.get(clean(r[12]));
@@ -56,10 +61,15 @@ export function parseCapSheetLedger(csv, players = [], trades = [], waivers = []
         start = number(r[16]), years = number(r[17]), amount = number(r[18]),
         end = number(r[19]), creditName = clean(r[20]), tradeNumber = number(r[21]);
       const key = [tradeNumber, id, team].join(":");
+      const trade = tradeByNumber.get(tradeNumber);
+      const eventMatches = trade && clean(trade.salaryRetention).split(/[;\n]+/).some(raw => {
+        const match = clean(raw).match(pattern);
+        return match && waiverPlayerKey(match[1]) === waiverPlayerKey(name) && match[2].toUpperCase() === team && Number(match[3]) / 100 === rate;
+      });
       if (!id || !name || !team || !recipient || team === recipient || !(basis > 0) ||
           !(rate > 0 && rate <= 0.5) || !validTerm(start, years, end) ||
           amount !== Math.round(basis * rate) || !Number.isInteger(tradeNumber) || tradeNumber <= 0 ||
-          retentionKeys.has(key)) { errors.push("Invalid or duplicate retention snapshot at row " + row); continue; }
+          retentionKeys.has(key) || (trades.length && !eventMatches)) { errors.push("Invalid or duplicate retention snapshot at row " + row); continue; }
       retentionKeys.add(key);
       if (!active(start, end, season)) continue;
       retentionNames.add([tradeNumber, team, waiverPlayerKey(name)].join(":"));
@@ -102,7 +112,6 @@ export function parseCapSheetLedger(csv, players = [], trades = [], waivers = []
   if (seen.size !== teams.length) errors.push("Sheet summary does not cover every official team");
   // Detect completed transactions that lack financial snapshots, without guessing
   // their historical AAV from a player's mutable current contract.
-  const pattern = /^(?:[FDG]\s+)?(.+?)\s*[—–-]\s*([A-Z]{2,4})\s+retains\s+(\d+(?:\.\d+)?)%\s*(?:of\s+remaining)?\s*$/i;
   for (const trade of trades) {
     const date = new Date(trade.date);
     const tradeSeason = date.getUTCMonth() >= 6 ? date.getUTCFullYear() : date.getUTCFullYear() - 1;
@@ -114,20 +123,20 @@ export function parseCapSheetLedger(csv, players = [], trades = [], waivers = []
       }
     }
   }
-  for (const w of latestWaiverRecords(waivers)) {
+  for (const w of waivers) {
     if (w.outcome === "Cleared" && !isLegacyWaiver(w) &&
-        !deadNames.has(w.team + ":" + waiverPlayerKey(w.player))) {
+        !deadKeys.has(String(w.row))) {
       warnings.push("Waivers row " + w.row + " requires a verified release snapshot: " + w.player);
     }
   }
-  return { season, retainedByPlayer, retainedByTeam, deadCapByTeam, creditByTeam, ledger, errors, warnings };
+  return { season, authoritativeCredits: true, retainedByPlayer, retainedByTeam, deadCapByTeam, creditByTeam, ledger, errors, warnings };
 }
 
 export function compareCapLedgers(sheet, legacy, players) {
   const mismatches = [];
   for (const team of teams) {
     const code = team.abbreviation;
-    const legacyCredit = players.filter(p => p.currentTeam === team.name && !p.signedContract)
+    const legacyCredit = players.filter(p => p.currentTeam === team.name && (legacy.authoritativeCredits || !p.signedContract))
       .reduce((sum,p) => sum + (legacy.retainedByPlayer?.[p.id]?.total || 0), 0);
     if ((sheet.deadCapByTeam[code] || 0) !== (legacy.deadCapByTeam?.[code] || 0) ||
         (sheet.retainedByTeam[code] || 0) !== (legacy.retainedByTeam?.[code] || 0) ||
@@ -137,12 +146,11 @@ export function compareCapLedgers(sheet, legacy, players) {
     errors: sheet.errors, warnings: sheet.warnings, snapshots: sheet.ledger.length };
 }
 
-export async function auditCapSheet(legacy, players, trades, waivers, readValues) {
+export async function loadCapSheet(players, trades, waivers, readValues) {
   try {
-    const sheet = parseCapSheetLedger(await readValues(), players, trades, waivers);
-    return compareCapLedgers(sheet, legacy, players);
+    return parseCapSheetLedger(await readValues(), players, trades, waivers);
   } catch (error) {
-    return { total: teams.length, matched: null, mismatches: [],
-      errors: [error.message || "Cap sheet unavailable"], warnings: [], snapshots: null };
+    return { authoritativeCredits: true, retainedByPlayer: {}, retainedByTeam: {}, deadCapByTeam: {}, creditByTeam: {}, ledger: [],
+      errors: [error.message || "Cap sheet unavailable"], warnings: [] };
   }
 }

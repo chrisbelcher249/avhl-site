@@ -10,7 +10,7 @@ The existing Google Trade Tracker remains the authoritative record of completed 
 - `F John Smith — ARI retains 50%; F John Smith — CHI retains 50% of remaining`
 - `D Jane Smith — DEN retains 25%`
 
-Use **actual AVHL franchise abbreviations** (e.g. ARI, CHI, DEN). A retention event can be 0–50% of the transferring team's currently remaining salary obligation; there may be at most two events on the same original contract, split across up to three teams. The backend freezes the annual shares and their original remaining contract terms in the persistent ledger on its first observation of the official trade. Invalid text is surfaced as a commissioner warning rather than silently processed.
+Use **actual AVHL franchise abbreviations** (e.g. ARI, CHI, DEN). A retention event can be 0–50% of the transferring team's currently remaining salary obligation; there may be at most two events on the same original contract, split across up to three teams. Record each event in the Cap tab retention ledger (K:V) before committing the roster change. The basis is the transferring team’s remaining salary, not the full AAV; use an immutable original term and unique trade number/player/paying-team combination. Annual charge = ROUND(basis × rate), final season = start + years − 1. The website reads this structured ledger; wording is informational, not a prerequisite for sequential retention. Invalid text is surfaced as a commissioner warning rather than silently processed.
 
 ## Waiver form, Discord, and the Waivers tab
 
@@ -22,7 +22,7 @@ Use **actual AVHL franchise abbreviations** (e.g. ARI, CHI, DEN). A retention ev
 
 **Waiver dead-cap cutoff:** The 25% release penalty applies to waiver submissions dated **November 6, 2026 or later** (inclusive). The imported September–November 5 waivers are marked `Cleared` for history but carry **no penalty and no current roster/contract change**, even if a former player was later traded or signed elsewhere. The optional `Submitted At` field (Column E) identifies historical waiver dates. Leave it blank for new transactions; blank dates are treated as post-cutoff. The imported 52 historical waiver form submissions produced 53 player entries because one request listed two players.
 
-The Waivers tab is the **official decision log**, not an automated Discord bot. Never delete historical waiver rows. The website applies valid manual ownership changes as a read-time overlay, without editing the original player/contract Sheet. A release or retained salary is frozen in Redis when first observed, so later roster/contract changes cannot erase its recorded remaining-term charge. If the player name is ambiguous or a claimed destination is missing, the system warns instead of guessing.
+The Waivers tab is the **official decision log**, not an automated Discord bot. Never delete historical waiver rows. The website applies valid manual ownership changes as a read-time overlay, without editing the original player/contract Sheet. Before clearing the player’s live contract, append a permanent Cap tab dead-cap snapshot (A:J), including the original remaining salary obligation, remaining term, start season, 25% charge, inclusive final season, and official Waivers row number in J. Never delete or reuse waiver rows. Re-signing does not remove the previous charge. If the player name is ambiguous or a claimed destination is missing, the system warns instead of guessing.
 
 ## Public transactions and the Signings tab
 
@@ -54,8 +54,10 @@ Waiver stages are archived in a separate Redis transaction journal when first ob
 
 ## Audit and infrastructure
 
-The backend reads the Trade Tracker, the official live player database, the injury tracker/schedule, and persistent Redis (the existing injury/lineup backend). Release snapshots, retained-cap snapshots, and LTIR designations live in their own Redis hashes. The original contracts Sheet is **never written**.
+The backend reads the Trade Tracker, the official live player database, the injury tracker/schedule, and persistent Redis (the existing injury/lineup backend). The Cap tab structured ledger is authoritative for releases and retained salary. Legacy Redis financial hashes are retained only for rollback/audit and are not used for live calculations. Redis remains authoritative for LTIR designations. Missing, invalid, or duplicate financial snapshots mark cap compliance unverified. The original contracts Sheet is **never written**.
 
 The page /cap and each team page show derived cap status. The standalone /trades page continues to show two-team and three-team trades without revealing the private Notes column. Cap data read failures show a warning rather than silently treating a team as fully compliant.
+
+**Transaction bot handoff:** Zac’s bot must write the complete financial snapshot before changing roster ownership, salary or term, preferably in the same atomic Sheets batch. Read the final cap columns AG:AQ only after recalculation and validate the official team code. Do not approve transactions with missing snapshots or unresolved ledger review. Bot integration must be confirmed separately.
 
 **Manual responsibilities remain:** announcing and adjudicating Discord claims; entering the final Waivers status and Claiming Team; confirming all trading teams approve; and updating any separate real-world roster administration required outside the site's read-time overlay.

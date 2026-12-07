@@ -105,8 +105,7 @@ export default async function CapPage() {
         ) : null}
         {context.capSheetAudit && (
           <div className="mb-4 rounded-xl border border-[#000B36]/10 bg-white p-3 text-xs font-semibold text-[#000B36]/75">
-            Cap ledger cross-check (sheet vs website): {context.capSheetAudit.matched ?? "unavailable"}/{context.capSheetAudit.total} teams; {context.capSheetAudit.snapshots ?? "unknown"} active snapshots.
-            {context.capSheetAudit.mismatches.length ? <p>Differences: {context.capSheetAudit.mismatches.join(", ")}</p> : null}
+            Official Cap sheet ledger: {context.capSheetAudit.snapshots} active snapshots; {context.capSheetAudit.errors.length || context.capSheetAudit.warnings.length ? "review required" : "validated"}.
             {context.capSheetAudit.errors.map((message, index) => <p key={"e" + index}>Validation: {message}</p>)}
             {context.capSheetAudit.warnings.map((message, index) => <p key={"w" + index}>Review: {message}</p>)}
           </div>
