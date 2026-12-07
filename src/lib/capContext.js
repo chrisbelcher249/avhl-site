@@ -1,5 +1,7 @@
 import { getTrades } from "./trades";
 import { auditCapSheet } from "./capSheetLedger";
+import { readCapLedgerValues } from "./googleSheetsWrite";
+import { PLAYER_SHEET_ID } from "./players";
 import { computeCapObligations } from "./capObligations";
 import { reconcileDeadCapLedger, reconcileRetainedCapLedger } from "./capLedgerStorage";
 import { getLtirDesignations, ltirStorageStatus } from "./ltirStorage";
@@ -7,7 +9,7 @@ import { teams } from "../../data/teams";
 
 const teamByName = new Map(teams.map((team) => [team.name, team]));
 
-export async function getCapContext(players = [], waiverRecords = [], injuryState = null, waiverError = null, signingError = null) {
+export async function getCapContext(players = [], waiverRecords = [], injuryState = null, waiverError = null, signingError = null, options = {}) {
   const [tradeResult, designationsResult] = await Promise.all([
     getTrades(),
     getLtirDesignations().then((records) => ({ records, error: null })).catch((error) => {
@@ -85,7 +87,7 @@ export async function getCapContext(players = [], waiverRecords = [], injuryStat
   const error = waiverError || signingError || tradeResult.error || designationsResult.error || retainedResult.error || ledgerResult.error ||
     (!ltirStorageStatus().configured ? "Persistent LTIR storage is not configured." : null);
 
-  const capSheetAudit = await auditCapSheet(obligations, players, tradeResult.trades, waiverRecords);
+  const capSheetAudit = options.auditSheet ? await auditCapSheet(obligations, players, tradeResult.trades, waiverRecords, () => readCapLedgerValues(PLAYER_SHEET_ID)) : null;
   return {
     obligations,
     capSheetAudit,

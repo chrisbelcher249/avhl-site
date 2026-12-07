@@ -3,7 +3,6 @@ import { parseCsv } from "./trades.js";
 import { waiverPlayerKey, latestWaiverRecords, isLegacyWaiver } from "./waivers.js";
 
 const teamByName = new Map(teams.map(team => [team.name, team.abbreviation]));
-const sheetUrl = "https://docs.google.com/spreadsheets/d/1TK2gNvYwXGb_eoVyITBjsgVqZ5m6QnQje6qQtZtxv64/export?format=csv&gid=260327003";
 const clean = value => String(value ?? "").trim();
 const playerId = value => /^\d{1,4}$/.test(clean(value)) ? clean(value).padStart(4, "0") : "";
 function number(value) {
@@ -20,7 +19,7 @@ const validTerm = (start, years, end) => Number.isInteger(start) && start >= 202
 const active = (start, end, season) => start <= season && season <= end;
 
 export function parseCapSheetLedger(csv, players = [], trades = [], waivers = []) {
-  const rows = parseCsv(csv);
+  const rows = Array.isArray(csv) ? csv : parseCsv(csv);
   const headerIndex = rows.findIndex(r => r[0] === "Player ID" && r[7] === "Annual dead cap" && r[10] === "Player ID");
   const header = rows[headerIndex] || [];
   if (rows[0]?.[0] !== "Team" || header[0] !== "Player ID" ||
@@ -138,11 +137,9 @@ export function compareCapLedgers(sheet, legacy, players) {
     errors: sheet.errors, warnings: sheet.warnings, snapshots: sheet.ledger.length };
 }
 
-export async function auditCapSheet(legacy, players, trades, waivers) {
+export async function auditCapSheet(legacy, players, trades, waivers, readValues) {
   try {
-    const response = await fetch(sheetUrl, { cache: "no-store", signal: AbortSignal.timeout(8000) });
-    if (!response.ok) throw new Error("Cap sheet HTTP " + response.status);
-    const sheet = parseCapSheetLedger(await response.text(), players, trades, waivers);
+    const sheet = parseCapSheetLedger(await readValues(), players, trades, waivers);
     return compareCapLedgers(sheet, legacy, players);
   } catch (error) {
     return { total: teams.length, matched: null, mismatches: [],

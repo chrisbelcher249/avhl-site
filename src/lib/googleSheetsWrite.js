@@ -51,3 +51,11 @@ export async function writeLtirSheetSnapshot(snapshot, targetSpreadsheetId) {
   if (result.totalUpdatedRows !== 40) throw new Error("LTIR sheet did not acknowledge all 40 rows.");
   return { ok: true, checkedAt: snapshot.checkedAt, teams: 40 };
 }
+
+/** Read raw numbers so a formatted 28.5% retention cannot be rounded to 29%. */
+export async function readCapLedgerValues(targetSpreadsheetId) {
+  const range = "Cap!A1:V";
+  const data = await sheetsRequest("/values/" + encodeURIComponent(range) + "?valueRenderOption=UNFORMATTED_VALUE", {}, targetSpreadsheetId);
+  if (!Array.isArray(data.values)) throw new Error("Cap ledger is empty");
+  return data.values;
+}
