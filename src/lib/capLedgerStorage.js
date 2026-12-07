@@ -157,6 +157,42 @@ export async function reconcileRetainedCapLedger(retentions = [], trades = []) {
   }
 
   const stored = await readRecords(RETAINED_HASH_KEY, RETAINED_DEV_FILE);
+
+  // Reconcile the audited original Granlund retention against trade #356.
+  // The contract was $6M for five seasons starting in 2026, and WSH
+  // retained 25%. Normalize any stale/duplicate snapshots for this event
+  // to a single $1.5M obligation; the MON event (#364) is independent.
+  const granlundTrade = activeTrades.get(356);
+  if (granlundTrade && /Mikael Granlund\s*[—–-]\s*WSH\s+retains\s+25%\s*$/i.test(granlundTrade.salaryRetention)) {
+    const key = "trade-356:0005:WSH";
+    let canonical = null;
+    for (const [storedKey, encoded] of Object.entries(stored)) {
+      let record;
+      try { record = typeof encoded === "string" ? JSON.parse(encoded) : encoded; }
+      catch { continue; }
+      if (record.team === "WSH" &&
+          (String(record.playerId).padStart(4, "0") === "0005" ||
+           waiverPlayerKey(record.playerName) === waiverPlayerKey("Mikael Granlund"))) {
+        if (storedKey === key) canonical = record;
+        delete stored[storedKey];
+      }
+    }
+    const corrected = {
+      ...canonical, key, playerId: "0005", playerName: "Mikael Granlund",
+      team: "WSH", annualCharge: 1500000, originalRemainingSeasons: 5,
+      startsSeasonYear: 2026, expiresAfterSeasonYear: 2030, tradeNumber: 356,
+      recordedAt: canonical?.recordedAt || new Date().toISOString(),
+    };
+    if (!canonical || Object.entries(corrected).some(([field, value]) => canonical[field] !== value)) {
+      if (mode() === "redis") {
+        await execute(["HSET", RETAINED_HASH_KEY, key, JSON.stringify(corrected)]);
+      } else {
+        stored[key] = corrected;
+        await fs.writeFile(RETAINED_DEV_FILE, `${JSON.stringify(stored, null, 2)}\n`, "utf8");
+      }
+    }
+    stored[key] = corrected;
+  }
   const retainedByTeam = {};
   const retainedByPlayer = {};
   const activeLedger = [];
@@ -171,23 +207,6 @@ export async function reconcileRetainedCapLedger(retentions = [], trades = []) {
     if (!String(trade.salaryRetention).toUpperCase().includes(`${record.team} RETAINS`)) continue;
     if (record.expiresAfterSeasonYear < currentSeasonYear) continue;
 
-    // Repair the audited trade #356 snapshot only. WSH retained 25% of
-    // Granlund's original $6M AAV ($1.5M), not $3M. Keep the frozen term
-    // and all other historical obligations unchanged.
-    if (key === "trade-356:0005:WSH" &&
-        Number(record.tradeNumber) === 356 && String(record.playerId) === "0005" &&
-        record.team === "WSH" && record.annualCharge === 3000000 &&
-        retentions.some((item) => item.type === "retained" &&
-          Number(item.tradeNumber) === 356 && String(item.playerId) === "0005" &&
-          item.team === "WSH" && item.annualCharge === 1500000)) {
-      record = { ...record, annualCharge: 1500000 };
-      if (mode() === "redis") {
-        await execute(["HSET", RETAINED_HASH_KEY, key, JSON.stringify(record)]);
-      } else {
-        stored[key] = record;
-        await fs.writeFile(RETAINED_DEV_FILE, `${JSON.stringify(stored, null, 2)}\n`, "utf8");
-      }
-    }
     if (!Number.isFinite(record.annualCharge) || record.annualCharge <= 0) {
       warnings.push(`Invalid retained salary for ${record.playerName}.`);
       continue;
