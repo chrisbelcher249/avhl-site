@@ -21,7 +21,8 @@ const active = (start, end, season) => start <= season && season <= end;
 
 export function parseCapSheetLedger(csv, players = [], trades = [], waivers = []) {
   const rows = parseCsv(csv);
-  const header = rows[46] || [];
+  const headerIndex = rows.findIndex(r => r[0] === "Player ID" && r[7] === "Annual dead cap" && r[10] === "Player ID");
+  const header = rows[headerIndex] || [];
   if (rows[0]?.[0] !== "Team" || header[0] !== "Player ID" ||
       header[7] !== "Annual dead cap" || header[10] !== "Player ID" ||
       header[18] !== "Annual retained" || header[20] !== "Live credit team" ||
@@ -33,7 +34,7 @@ export function parseCapSheetLedger(csv, players = [], trades = [], waivers = []
   const deadKeys = new Set(), retentionKeys = new Set(), deadNames = new Set(),
     retentionNames = new Set(), retentionGroups = new Map();
   const playerMap = new Map(players.map(p => [playerId(p.id), p]));
-  for (let i = 47; i < rows.length; i++) {
+  for (let i = headerIndex + 1; i < rows.length; i++) {
     const r = rows[i], row = i + 1;
     if (clean(r[0]) || clean(r[1])) {
       const id = playerId(r[0]), name = clean(r[1]), team = teamByName.get(clean(r[2]));
