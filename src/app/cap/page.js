@@ -103,6 +103,14 @@ export default async function CapPage() {
             Cap calculations are not fully verified: {context.error} The roster-only figures are provisional.
           </p>
         ) : null}
+        {context.capSheetAudit && (
+          <div className="mb-4 rounded-xl border border-[#000B36]/10 bg-white p-3 text-xs font-semibold text-[#000B36]/75">
+            Cap ledger cross-check (sheet vs website): {context.capSheetAudit.matched ?? "unavailable"}/{context.capSheetAudit.total} teams; {context.capSheetAudit.snapshots ?? "unknown"} active snapshots.
+            {context.capSheetAudit.mismatches.length ? <p>Differences: {context.capSheetAudit.mismatches.join(", ")}</p> : null}
+            {context.capSheetAudit.errors.map((message, index) => <p key={"e" + index}>Validation: {message}</p>)}
+            {context.capSheetAudit.warnings.map((message, index) => <p key={"w" + index}>Review: {message}</p>)}
+          </div>
+        )}
         {accountingWarnings.length ? (
           <div className="mb-5 rounded-2xl border border-amber-300 bg-amber-50 p-4">
             <p className="text-sm font-black text-amber-950">Commissioner accounting checks ({accountingWarnings.length})</p>

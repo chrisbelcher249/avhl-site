@@ -1,4 +1,5 @@
 import { getTrades } from "./trades";
+import { auditCapSheet } from "./capSheetLedger";
 import { computeCapObligations } from "./capObligations";
 import { reconcileDeadCapLedger, reconcileRetainedCapLedger } from "./capLedgerStorage";
 import { getLtirDesignations, ltirStorageStatus } from "./ltirStorage";
@@ -84,8 +85,10 @@ export async function getCapContext(players = [], waiverRecords = [], injuryStat
   const error = waiverError || signingError || tradeResult.error || designationsResult.error || retainedResult.error || ledgerResult.error ||
     (!ltirStorageStatus().configured ? "Persistent LTIR storage is not configured." : null);
 
+  const capSheetAudit = await auditCapSheet(obligations, players, tradeResult.trades, waiverRecords);
   return {
     obligations,
+    capSheetAudit,
     designations,
     ltirPlayerIdsByTeam,
     ltirPendingByTeam,

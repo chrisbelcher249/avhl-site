@@ -3,6 +3,7 @@ import { teams } from "../data/teams.js";
 import { buildTeamRosterAndCap, rosterRules } from "../data/salaryCap.js";
 import { computeCapObligations } from "../src/lib/capObligations.js";
 import { applyWaiverOutcomes } from "../src/lib/waivers.js";
+import { parseCapSheetLedger, compareCapLedgers } from "../src/lib/capSheetLedger.js";
 
 const teamName = (abbreviation) => {
   const team = teams.find((item) => item.abbreviation === abbreviation);
@@ -128,3 +129,28 @@ assert.equal(invalidFloor.compliant, false);
 assert.ok(invalidFloor.issues.some((issue) => issue.includes("below floor before LTIR")));
 
 console.log("AVHL cap accounting: retention, double retention, waivers, 28 players, and LTIR-only floor exception PASS");
+
+const csvRow = row => row.map(value => '"' + String(value ?? "").replaceAll('"', '""') + '"').join(",");
+const fixture = Array.from({length: 50}, () => Array(22).fill(""));
+fixture[0][0] = "Team";
+teams.forEach((team,i) => {
+  const r = fixture[i+1]; r[0] = team.name; r[4] = team.abbreviation === "DEN" ? 750000 : 0;
+  r[5] = team.abbreviation === "ARI" ? 6000000 : team.abbreviation === "CHI" ? 3000000 : 0;
+  r[6] = 0;
+});
+fixture[1][12] = 2026;
+Object.assign(fixture[46], {0:"Player ID",7:"Annual dead cap",10:"Player ID",18:"Annual retained",20:"Live credit team",21:"Trade #"});
+Object.assign(fixture[47], {0:"0001",1:"John Smith",2:teamName("DEN"),3:3000000,4:2026,5:3,6:"25%",7:750000,8:2028,
+  10:"0001",11:"John Smith",12:teamName("ARI"),13:teamName("CHI"),14:12000000,15:"50%",16:2026,17:3,18:6000000,19:2028,20:"UFA",21:1});
+Object.assign(fixture[48], {10:"0001",11:"John Smith",12:teamName("CHI"),13:teamName("DEN"),14:6000000,15:"50%",16:2026,17:3,18:3000000,19:2028,20:"UFA",21:2});
+const asCsv = () => fixture.map(csvRow).join("\n");
+const sheetLedger = parseCapSheetLedger(asCsv(), waived.players);
+assert.deepEqual(sheetLedger.errors, []);
+assert.equal(sheetLedger.deadCapByTeam.DEN, 750000);
+assert.equal(sheetLedger.retainedByTeam.CHI, 3000000);
+assert.equal(compareCapLedgers(sheetLedger, released, waived.players).matched, 40);
+fixture[48][14] = 12000000; fixture[48][18] = 6000000;
+assert.ok(parseCapSheetLedger(asCsv()).errors.some(e => e.includes("sequential")));
+fixture[48] = [...fixture[47]];
+assert.ok(parseCapSheetLedger(asCsv()).errors.some(e => e.includes("duplicate")));
+console.log("Structured Cap sheet snapshot validation PASS");
