@@ -149,6 +149,21 @@ assert.deepEqual(sheetLedger.errors, []);
 assert.equal(sheetLedger.deadCapByTeam.DEN, 750000);
 assert.equal(sheetLedger.retainedByTeam.CHI, 3000000);
 assert.equal(compareCapLedgers(sheetLedger, released, waived.players).matched, 40);
+// Regression: a missing waiver reference must not erase a valid retention
+// event in the other half of the same physical spreadsheet row.
+fixture[47][9] = "";
+const missingWaiverRef = parseCapSheetLedger(asCsv());
+assert.ok(missingWaiverRef.errors.some(e => e.includes("dead-cap snapshot")));
+assert.equal(missingWaiverRef.retainedByTeam.ARI, 6000000);
+assert.equal(missingWaiverRef.retainedByTeam.CHI, 3000000);
+assert.equal(missingWaiverRef.deadCapByTeam.DEN || 0, 0);
+fixture[47][9] = 2;
+// An expired dead-cap row must not erase an active retention either.
+fixture[47][5] = 1; fixture[47][8] = 2026; fixture[1][12] = 2027;
+const oldDeadCap = parseCapSheetLedger(asCsv());
+assert.equal(oldDeadCap.retainedByTeam.ARI, 6000000);
+assert.equal(oldDeadCap.deadCapByTeam.DEN || 0, 0);
+fixture[47][5] = 3; fixture[47][8] = 2028; fixture[1][12] = 2026;
 fixture[48][14] = 12000000; fixture[48][18] = 6000000;
 assert.ok(parseCapSheetLedger(asCsv()).errors.some(e => e.includes("sequential")));
 fixture[48] = [...fixture[47]];
