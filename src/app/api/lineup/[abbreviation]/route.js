@@ -4,7 +4,7 @@ import { fallbackTeamByAbbreviation, rosterForTeam } from "@/lib/lineupService";
 import { validateLineupRecord } from "@/lib/lineupRecords";
 import { getSavedLineup, lineupStorageStatus, saveLineupIfRevision } from "@/lib/lineupStorage";
 import { getCurrentInjuryState, healthyRosterForTeam } from "@/lib/injuries";
-import { getCapContext } from "@/lib/capContext";
+import { getLtirContext } from "@/lib/capContext";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -59,11 +59,11 @@ export async function POST(request, { params }) {
     const rosterPlayers = rosterForTeam(players, abbreviation);
     const injuryState = await getCurrentInjuryState(players);
     const activeInjuries = injuryState.byTeam?.[abbreviation] || [];
-    const capContext = await getCapContext(players, playerData.waiverRecords, injuryState, playerData.waiverError);
-    if (capContext.error) {
-      return Response.json({ ok: false, error: "LTIR/cap records cannot be verified; lineup changes are paused." }, { status: 503 });
+    const ltirContext = await getLtirContext(players, injuryState, playerData.waiverError, playerData.signingError);
+    if (ltirContext.error || injuryState.storage?.configured === false) {
+      return Response.json({ ok: false, error: "Roster, injury or LTIR eligibility cannot be verified; lineup changes are paused." }, { status: 503 });
     }
-    const pendingLtir = new Set((capContext.ltirPendingByTeam[abbreviation] || []).map((record) => String(record.playerId)));
+    const pendingLtir = new Set((ltirContext.ltirPendingByTeam[abbreviation] || []).map((record) => String(record.playerId)));
     const eligibleRosterPlayers = healthyRosterForTeam(rosterPlayers, activeInjuries)
       .filter((player) => !pendingLtir.has(String(player.id)));
     const validation = validateLineupRecord(body?.lineup, eligibleRosterPlayers, abbreviation);

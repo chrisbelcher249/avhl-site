@@ -7,7 +7,7 @@ import { blankUnavailableLineupRecord, repairLineupRecord } from "@/lib/lineupRe
 import { getCurrentInjuryState, healthyRosterForTeam } from "@/lib/injuries";
 import { getWaiverRecords } from "@/lib/waivers";
 import { getSignings } from "@/lib/signings";
-import { getCapContext, teamCapOptions } from "@/lib/capContext";
+import { getCapContext, getLtirContext, teamCapOptions } from "@/lib/capContext";
 import { buildTeamRosterAndCap, salaryCapRules } from "../../data/salaryCap";
 
 export function fallbackTeamByAbbreviation(abbreviation) {
@@ -45,8 +45,9 @@ export async function getEffectiveLineup(abbreviation) {
   const rosterPlayers = rosterForTeam(players, code);
   const activeInjuries = injuryState?.byTeam?.[code] || [];
   const [waiverResult, signingResult] = await Promise.all([getWaiverRecords(), getSignings()]);
-  const capContext = injuryState ? await getCapContext(players, waiverResult.records, injuryState, waiverResult.error, signingResult.error) : null;
-  const pendingIds = new Set((capContext?.ltirPendingByTeam?.[code] || []).map((entry) => String(entry.playerId)));
+  const ltirContext = injuryState ? await getLtirContext(players, injuryState, waiverResult.error, signingResult.error) : null;
+  if (ltirContext?.error) storageError = storageError || ltirContext.error;
+  const pendingIds = new Set((ltirContext?.ltirPendingByTeam?.[code] || []).map((entry) => String(entry.playerId)));
   const healthyRosterPlayers = healthyRosterForTeam(rosterPlayers, activeInjuries)
     .filter((player) => !pendingIds.has(String(player.id)));
   const readiness = injuryState?.readiness?.[code] || null;

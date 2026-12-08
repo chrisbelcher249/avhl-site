@@ -47,13 +47,18 @@ export function parseCapSheetLedger(csv, players = [], trades = [], waivers = []
       if (!id || !name || !team || !(basis > 0) || rate !== 0.25 ||
           !validTerm(start, years, end) || amount !== Math.round(basis * rate) ||
           !Number.isInteger(waiverRow) || waiverRow < 2 || deadKeys.has(key) ||
-          (waivers.length && (!event || event.outcome !== "Cleared" || isLegacyWaiver(event) || event.team !== team || waiverPlayerKey(event.player) !== waiverPlayerKey(name)))) { errors.push("Invalid or duplicate dead-cap snapshot at row " + row); continue; }
-      deadKeys.add(key);
-      if (!active(start, end, season)) continue;
-      deadNames.add(key);
-      add(deadCapByTeam, team, amount);
-      ledger.push({ type: "release", team, playerId: id, playerName: name, annualCharge: amount,
-        yearsLeft: end - season + 1, startsSeasonYear: start, expiresAfterSeasonYear: end, waiverRow, sourceRow: row });
+          (waivers.length && (!event || event.outcome !== "Cleared" || isLegacyWaiver(event) || event.team !== team || waiverPlayerKey(event.player) !== waiverPlayerKey(name)))) {
+        // A:J and K:V are independent ledgers sharing the same physical row.
+        errors.push("Invalid or duplicate dead-cap snapshot at row " + row);
+      } else {
+        deadKeys.add(key);
+        if (active(start, end, season)) {
+          deadNames.add(key);
+          add(deadCapByTeam, team, amount);
+          ledger.push({ type: "release", team, playerId: id, playerName: name, annualCharge: amount,
+            yearsLeft: end - season + 1, startsSeasonYear: start, expiresAfterSeasonYear: end, waiverRow, sourceRow: row });
+        }
+      }
     }
     if (clean(r[10]) || clean(r[11])) {
       const id = playerId(r[10]), name = clean(r[11]), team = teamByName.get(clean(r[12]));

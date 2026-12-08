@@ -7,20 +7,14 @@ import { teams } from "../../data/teams";
 
 const teamByName = new Map(teams.map((team) => [team.name, team]));
 
-export async function getCapContext(players = [], waiverRecords = [], injuryState = null, waiverError = null, signingError = null, options = {}) {
-  const [tradeResult, designationsResult] = await Promise.all([
-    getTrades(),
-    getLtirDesignations().then((records) => ({ records, error: null })).catch((error) => {
-      console.error("Unable to read LTIR state", error);
-      return { records: [], error: "LTIR records temporarily unavailable." };
-    }),
-  ]);
-  // The structured spreadsheet ledger is the sole financial source.
-  // Never reconstruct historical obligations from a mutable player roster.
-  const obligations = await loadCapSheet(players, tradeResult.trades, waiverRecords, () => readCapLedgerValues(PLAYER_SHEET_ID));
-  const warnings = [...obligations.warnings, ...obligations.errors];
-  const ledgerError = obligations.errors.length || obligations.warnings.length
-    ? "The official financial ledger requires review." : null;
+// Lineup eligibility depends on live roster/injuries and persistent LTIR state,
+// not on the financial spreadsheet. Do not read cap accounting for lineup edits.
+export async function getLtirContext(players = [], injuryState = null, waiverError = null, signingError = null) {
+  const designationsResult = await getLtirDesignations().then((records) => ({ records, error: null })).catch((error) => {
+    console.error("Unable to read LTIR state", error);
+    return { records: [], error: "LTIR records temporarily unavailable." };
+  });
+  const warnings = [];
   const ltirPlayerIdsByTeam = {};
   const ltirPendingByTeam = {};
   const activeInjuries = new Map((injuryState?.active || []).map((injury) => [String(injury.playerId), injury]));
@@ -53,20 +47,26 @@ export async function getCapContext(players = [], waiverRecords = [], injuryStat
     }
   }
 
-  const error = waiverError || signingError || tradeResult.error || designationsResult.error || ledgerError ||
-    (!ltirStorageStatus().configured ? "Persistent LTIR storage is not configured." : null);
+  const storage = ltirStorageStatus();
+  const error = waiverError || signingError || designationsResult.error ||
+    (injuryState?.scheduleError ? "Injury schedule data is unavailable." : null) ||
+    (!storage.configured ? "Persistent LTIR storage is not configured." : null);
+  return { designations, ltirPlayerIdsByTeam, ltirPendingByTeam, warnings, error, storage };
+}
 
+export async function getCapContext(players = [], waiverRecords = [], injuryState = null, waiverError = null, signingError = null, options = {}) {
+  const [tradeResult, ltir] = await Promise.all([
+    getTrades(),
+    getLtirContext(players, injuryState, waiverError, signingError),
+  ]);
+  // The structured spreadsheet ledger remains the sole financial source.
+  const obligations = await loadCapSheet(players, tradeResult.trades, waiverRecords, () => readCapLedgerValues(PLAYER_SHEET_ID));
+  const warnings = [...obligations.warnings, ...obligations.errors, ...ltir.warnings];
+  const ledgerError = obligations.errors.length || obligations.warnings.length
+    ? "The official financial ledger requires review." : null;
+  const error = ltir.error || tradeResult.error || ledgerError;
   const capSheetAudit = options.auditSheet ? { snapshots: obligations.ledger.length, errors: obligations.errors, warnings: obligations.warnings } : null;
-  return {
-    obligations,
-    capSheetAudit,
-    designations,
-    ltirPlayerIdsByTeam,
-    ltirPendingByTeam,
-    warnings,
-    error,
-    storage: ltirStorageStatus(),
-  };
+  return { ...ltir, obligations, capSheetAudit, warnings, error };
 }
 
 export function teamCapOptions(teamAbbreviation, context) {
