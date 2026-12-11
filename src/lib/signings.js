@@ -93,6 +93,7 @@ function signingAllowedAfterClearance(signing, originalPlayer, clearances, teamN
 
 export function applySignings(players = [], signings = [], { originalPlayers = players, waiverRecords = [] } = {}) {
   const sourceById = new Map(originalPlayers.map((player) => [player.id, player]));
+  const waivedOrUnassigned = new Set(players.filter((player) => player.currentTeam === "UFA").map((player) => player.id));
   const clearedByName = new Map();
   for (const record of latestWaiverRecords(waiverRecords)) {
     if (record.outcome !== "Cleared" || isLegacyWaiver(record)) continue;
@@ -118,7 +119,7 @@ export function applySignings(players = [], signings = [], { originalPlayers = p
       continue;
     }
     const player = matches[0];
-    if (player.currentTeam === "UFA") {
+    if (waivedOrUnassigned.has(player.id)) {
       const original = sourceById.get(player.id);
       const applicable = (clearedByName.get(waiverPlayerKey(player.name)) || [])
         .filter((record) => !original || original.currentTeam === "UFA" ||

@@ -139,4 +139,5 @@ assert.equal(resolveTransactions(reSignedSource, [datedClearance], [{ ...staleSi
 assert.equal(resolveTransactions(reSignedSource, [clearance], [{ ...staleSigning, aav: 1_000_000 }]).players[0].currentTeam, "UFA");
 assert.equal(resolveTransactions(releasedSource, [{ ...clearance, submittedAt: "2026-11-05T12:00:00Z" }], [staleSigning]).players[0].currentTeam, teamName("CHI"));
 
+assert.equal(resolveTransactions(reSignedSource, [clearance], [staleSigning, { ...staleSigning, row: 100, aav: 1_000_000 }]).players[0].aav, 900_000);
 console.log("AVHL transactions: signings, waiver history cutoff, previous liabilities and transaction types PASS");
