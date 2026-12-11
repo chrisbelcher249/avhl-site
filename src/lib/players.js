@@ -262,7 +262,9 @@ export async function getPlayers() {
   // Waiver and signing results update the site's roster/cap view only;
   // the original player contracts and source spreadsheet are never edited.
   const afterWaivers = applyWaiverOutcomes(originalPlayers, waivers.records);
-  const updated = applySignings(afterWaivers.players, signings.records);
+  const updated = applySignings(afterWaivers.players, signings.records, {
+    originalPlayers, waiverRecords: waivers.records,
+  });
   return {
     players: updated.players,
     playerCounts: countsFor(updated.players),

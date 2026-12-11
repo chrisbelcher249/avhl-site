@@ -118,4 +118,25 @@ const olderSigned = applySignings([{ ...source[0], currentTeam: "UFA" }], [histo
 assert.equal(olderSigned.players[0].currentTeam, "UFA");
 assert.equal(olderSigned.players[0].aav, source[0].aav);
 
+
+ // Stale signings cannot resurrect a waived UFA; undated same-team
+ // re-signings already confirmed in the live ratings remain valid.
+const clearance = { row: 82, player: "John Smith", team: "CHI", outcome: "Cleared", submittedAt: "" };
+const staleSigning = { row: 99, player: "John Smith", team: "CHI", term: 1, aav: 900_000, submittedAt: "" };
+const releasedSource = [{ ...source[0], aav: null, yearsLeft: null }];
+const reSignedSource = [{ ...source[0], currentTeam: teamName("CHI"), aav: 900_000, yearsLeft: 1 }];
+const resolveTransactions = (originalPlayers, waiverRecords, signingRecords) =>
+  applySignings(applyWaiverOutcomes(originalPlayers, waiverRecords).players, signingRecords,
+    { originalPlayers, waiverRecords });
+assert.equal(resolveTransactions(releasedSource, [clearance], [staleSigning]).players[0].currentTeam, "UFA");
+assert.equal(resolveTransactions(reSignedSource, [clearance], [staleSigning]).players[0].currentTeam, teamName("CHI"));
+assert.equal(resolveTransactions(releasedSource, [], [staleSigning]).players[0].currentTeam, teamName("CHI"));
+const datedClearance = { ...clearance, submittedAt: "2026-12-01T12:00:00Z" };
+assert.equal(resolveTransactions(releasedSource, [datedClearance], [{ ...staleSigning, submittedAt: "2026-11-30T12:00:00Z" }]).players[0].currentTeam, "UFA");
+assert.equal(resolveTransactions(releasedSource, [datedClearance], [{ ...staleSigning, submittedAt: "2026-12-02T11:59:59Z" }]).players[0].currentTeam, "UFA");
+assert.equal(resolveTransactions(releasedSource, [datedClearance], [{ ...staleSigning, submittedAt: "2026-12-02T12:00:01Z" }]).players[0].currentTeam, teamName("CHI"));
+assert.equal(resolveTransactions(reSignedSource, [datedClearance], [{ ...staleSigning, submittedAt: "2026-11-30T12:00:00Z" }]).players[0].currentTeam, "UFA");
+assert.equal(resolveTransactions(reSignedSource, [clearance], [{ ...staleSigning, aav: 1_000_000 }]).players[0].currentTeam, "UFA");
+assert.equal(resolveTransactions(releasedSource, [{ ...clearance, submittedAt: "2026-11-05T12:00:00Z" }], [staleSigning]).players[0].currentTeam, teamName("CHI"));
+
 console.log("AVHL transactions: signings, waiver history cutoff, previous liabilities and transaction types PASS");

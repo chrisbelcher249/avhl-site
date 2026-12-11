@@ -1,6 +1,6 @@
 import { teams } from "../../data/teams.js";
 import { parseCsv, TRADE_SHEET_ID } from "./trades.js";
-import { waiverPlayerKey } from "./waivers.js";
+import { waiverPlayerKey, latestWaiverRecords, isLegacyWaiver } from "./waivers.js";
 
 export const SIGNINGS_SHEET_GID = "631921187";
 export const SIGNINGS_SHEET_URL =
@@ -73,7 +73,33 @@ export async function getSignings() {
 // player/contract workbook. A signing applies only when the live record is
 // unassigned or already lists that team, preventing an old signing from
 // reversing a later trade or contract change in the authoritative database.
-export function applySignings(players = [], signings = []) {
+function signingAllowedAfterClearance(signing, originalPlayer, clearances, teamName) {
+  if (!clearances.length) return true;
+  const sourceConfirms = originalPlayer?.currentTeam === teamName &&
+    originalPlayer.aav === signing.aav && originalPlayer.yearsLeft === signing.term;
+  const signedAt = Date.parse(signing.submittedAt || "");
+  return clearances.every((waiver) => {
+    const openedAt = Date.parse(waiver.submittedAt || "");
+    // Waiver submissions record opening time, not clearance time; allow
+    // a dated signing only after the normal 24-hour claim window.
+    if (Number.isFinite(signedAt) && Number.isFinite(openedAt)) {
+      return signedAt >= openedAt + 24 * 60 * 60 * 1000;
+    }
+    // Legacy undated entries cannot establish ordering. The live ratings
+    // sheet must corroborate the contract before an old signing can revive it.
+    return sourceConfirms;
+  });
+}
+
+export function applySignings(players = [], signings = [], { originalPlayers = players, waiverRecords = [] } = {}) {
+  const sourceById = new Map(originalPlayers.map((player) => [player.id, player]));
+  const clearedByName = new Map();
+  for (const record of latestWaiverRecords(waiverRecords)) {
+    if (record.outcome !== "Cleared" || isLegacyWaiver(record)) continue;
+    const key = waiverPlayerKey(record.player);
+    if (!clearedByName.has(key)) clearedByName.set(key, []);
+    clearedByName.get(key).push(record);
+  }
   const updated = players.map((player) => ({ ...player }));
   const warnings = [];
   const byName = new Map();
@@ -92,6 +118,13 @@ export function applySignings(players = [], signings = []) {
       continue;
     }
     const player = matches[0];
+    if (player.currentTeam === "UFA") {
+      const original = sourceById.get(player.id);
+      const applicable = (clearedByName.get(waiverPlayerKey(player.name)) || [])
+        .filter((record) => !original || original.currentTeam === "UFA" ||
+          teamByCode.get(record.team)?.name === original.currentTeam);
+      if (!signingAllowedAfterClearance(signing, original, applicable, team.name)) continue;
+    }
     if (player.currentTeam !== "UFA" && player.currentTeam !== team.name) {
       // A later trade or other transaction may supersede this signing.
       continue;
