@@ -189,17 +189,24 @@ export function aggregateGoalies(rows, teamGameRows) {
 }
 
 function emptyTeam(team) {
-  return { abbreviation: team.abbreviation, gp: 0, wins: 0, losses: 0, otl: 0, points: 0, goalsFor: 0, goalsAgainst: 0, shots: 0, hits: 0, timeOnAttack: 0, passingTotal: 0, faceoffsWon: 0, penaltyMinutes: 0, powerPlayGoals: 0, powerPlayOpportunities: 0, powerPlayTime: 0, shorthandedGoals: 0, injuries: 0, manGamesLost: 0, gameRows: [] };
+  return { abbreviation: team.abbreviation, gp: 0, wins: 0, losses: 0, otl: 0, points: 0, goalsFor: 0, goalsAgainst: 0, shots: 0, hits: 0, timeOnAttack: 0, passingTotal: 0, faceoffsWon: 0, penaltyMinutes: 0, powerPlayGoals: 0, powerPlayOpportunities: 0, powerPlayTime: 0, shorthandedGoals: 0, injuries: 0, manGamesLost: 0, powerPlayGoalsAgainst: 0, penaltyKillOpportunities: 0, penaltyKillTrackedGames: 0, gameRows: [] };
 }
 
 function aggregateTeams(rows) {
   const byTeam = new Map(teams.map((team) => [team.abbreviation, emptyTeam(team)]));
+  const byGameTeam = new Map(rows.map((row) => [`${row.gameId}:${row.team}`, row]));
   for (const row of rows) {
     const current = byTeam.get(row.team) || emptyTeam({ abbreviation: row.team });
+    const opponent = byGameTeam.get(`${row.gameId}:${row.opponent}`);
+    if (opponent && opponent.opponent === row.team) {
+      current.powerPlayGoalsAgainst += opponent.powerPlayGoals;
+      current.penaltyKillOpportunities += opponent.powerPlayOpportunities;
+      current.penaltyKillTrackedGames += 1;
+    }
     current.gp += 1; if (row.result === "W") { current.wins += 1; current.points += 2; } else if (row.result === "L" && ["OT", "SO"].includes(row.finish)) { current.otl += 1; current.points += 1; } else if (row.result === "L") current.losses += 1;
     current.goalsFor += row.score; current.goalsAgainst += row.oppScore; current.shots += row.shots; current.hits += row.hits; current.timeOnAttack += row.timeOnAttack; current.passingTotal += row.passing; current.faceoffsWon += row.faceoffsWon; current.penaltyMinutes += row.penaltyMinutes; current.powerPlayGoals += row.powerPlayGoals; current.powerPlayOpportunities += row.powerPlayOpportunities; current.powerPlayTime += row.powerPlayTime; current.shorthandedGoals += row.shorthandedGoals; current.injuries += row.injuries; current.manGamesLost += row.manGamesLost; current.gameRows.push(row); byTeam.set(row.team, current);
   }
-  return [...byTeam.values()].map((team) => ({ ...team, goalDifferential: team.goalsFor - team.goalsAgainst, pointsPct: team.gp ? team.points / (team.gp * 2) : 0, goalsForPerGame: team.gp ? team.goalsFor / team.gp : 0, goalsAgainstPerGame: team.gp ? team.goalsAgainst / team.gp : 0, shotsPerGame: team.gp ? team.shots / team.gp : 0, hitsPerGame: team.gp ? team.hits / team.gp : 0, timeOnAttackPerGame: team.gp ? team.timeOnAttack / team.gp : 0, passing: team.gp ? team.passingTotal / team.gp : 0, faceoffsWonPerGame: team.gp ? team.faceoffsWon / team.gp : 0, penaltyMinutesPerGame: team.gp ? team.penaltyMinutes / team.gp : 0, powerPlayPct: team.powerPlayOpportunities ? team.powerPlayGoals / team.powerPlayOpportunities : 0, teamInfo: teamByAbbreviation[team.abbreviation] || null, gameRows: team.gameRows.sort((a, b) => b.gameId - a.gameId) }));
+  return [...byTeam.values()].map((team) => ({ ...team, goalDifferential: team.goalsFor - team.goalsAgainst, pointsPct: team.gp ? team.points / (team.gp * 2) : 0, goalsForPerGame: team.gp ? team.goalsFor / team.gp : 0, goalsAgainstPerGame: team.gp ? team.goalsAgainst / team.gp : 0, shotsPerGame: team.gp ? team.shots / team.gp : 0, hitsPerGame: team.gp ? team.hits / team.gp : 0, timeOnAttackPerGame: team.gp ? team.timeOnAttack / team.gp : 0, passing: team.gp ? team.passingTotal / team.gp : 0, faceoffsWonPerGame: team.gp ? team.faceoffsWon / team.gp : 0, penaltyMinutesPerGame: team.gp ? team.penaltyMinutes / team.gp : 0, powerPlayPct: team.powerPlayOpportunities ? team.powerPlayGoals / team.powerPlayOpportunities : 0, penaltyKillPct: team.penaltyKillTrackedGames === team.gp && team.penaltyKillOpportunities > 0 ? (team.penaltyKillOpportunities - team.powerPlayGoalsAgainst) / team.penaltyKillOpportunities : null, teamInfo: teamByAbbreviation[team.abbreviation] || null, gameRows: team.gameRows.sort((a, b) => b.gameId - a.gameId) }));
 }
 
 export async function getTeamGameRows() {
