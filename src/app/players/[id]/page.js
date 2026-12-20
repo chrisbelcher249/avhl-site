@@ -1,5 +1,3 @@
-import { teamCaptains } from "@/lib/captains";
-import { getTeams } from "@/lib/teams";
 import SeasonTeam from "@/components/SeasonTeam";
 import { historicalLogo, liveClubs } from "@/lib/historicalTeams";
 import Image from "next/image";
@@ -52,7 +50,7 @@ export default async function PlayerProfilePage({ params }) {
   const { id } = await params;
   const playerId = normalizeId(id);
   const history = getHistoricalPlayer(playerId);
-  const [{ players }, seasonStats, branding] = await Promise.all([getPlayers(), getSeasonStats(), getTeams()]);
+  const [{ players }, seasonStats] = await Promise.all([getPlayers(), getSeasonStats()]);
   const current = players.find((player) => player.id === playerId) || null;
 
   if (!current && !history) notFound();
@@ -61,8 +59,6 @@ export default async function PlayerProfilePage({ params }) {
   const role = current?.role || history.role;
   const goalie = role === "Goalie";
   const currentTeam = current && current.currentTeam !== "UFA" ? teams.find((team) => team.name === current.currentTeam) : null;
-  const leadership = teamCaptains(branding.teams.find(t => t.abbreviation === currentTeam?.abbreviation), players)
-    .find(p => p.id === playerId);
   const accent = currentTeam?.colors?.primary || "#18BDFC";
   const hasCurrentRecord = Boolean(current);
   const currentSeasonStats = goalie ? seasonStats.goalieById[playerId] || null : seasonStats.skaterById[playerId] || null;
@@ -99,7 +95,6 @@ export default async function PlayerProfilePage({ params }) {
               <div className="mt-4 flex flex-wrap items-center gap-2 text-xs font-black uppercase tracking-wide">
                 {current?.position ? <span className="rounded-full border border-white/15 bg-white/[0.08] px-3 py-1.5">{current.position}</span> : <span className="rounded-full border border-white/15 bg-white/[0.08] px-3 py-1.5">{role}</span>}
                 {current?.number !== null && current?.number !== undefined ? <span className="rounded-full border border-white/15 bg-white/[0.08] px-3 py-1.5">#{current.number}</span> : null}
-                {leadership ? <Link href="/teams/captains" className="rounded-full bg-white px-3 py-1.5 text-[#000B36] hover:bg-cyan-100">{leadership.letter === "C" ? "Captain" : "Alternate captain"}</Link> : null}
                 {currentTeam ? <Link href={`/teams/${currentTeam.slug}`} className="rounded-full border border-white/15 bg-white/[0.08] px-3 py-1.5 transition hover:bg-white hover:text-[#000B36]">{currentTeam.name}</Link> : null}
                 {current && current.currentTeam === "UFA" ? <span className="rounded-full bg-[#A90117] px-3 py-1.5">UFA</span> : null}
                 {!current ? <span className="rounded-full border border-white/15 bg-white/[0.08] px-3 py-1.5 text-white/55">Historical player</span> : null}

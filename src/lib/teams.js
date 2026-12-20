@@ -1,4 +1,4 @@
-import { teams as fallbackTeams } from "../../data/teams.js";
+import { teams as fallbackTeams } from "../../data/teams";
 
 export const TEAM_BRANDING_SHEET_ID = "1wi3Flw2LkO39wZH2MtaKGjfePbBsXoiLQDjfUYT0Ef4";
 
@@ -189,11 +189,6 @@ function mergeTeam(base, row) {
   return {
     ...base,
     name: fullName,
-    captainNames: "Team Captain" in row ? [
-      clean(row["Team Captain"]),
-      clean(row["Team Alternate Captain 1"]),
-      clean(row["Team Alternate Captain 2"]),
-    ] : null,
     city,
     nickname,
     playByPlayName: clean(row["Play by Play Team Name"]) || base.playByPlayName,

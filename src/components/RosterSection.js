@@ -1,6 +1,5 @@
 "use client";
 
-import { Letter } from "./Captains";
 import Link from "next/link";
 import { useMemo, useState } from "react";
 
@@ -97,7 +96,7 @@ function SortHeader({ label, column, sort, onSort, align = "left" }) {
   );
 }
 
-export default function RosterSection({ roster, primary, teamSlug, injuredPlayerIds = [], leaders = [] }) {
+export default function RosterSection({ roster, primary, teamSlug, injuredPlayerIds = [] }) {
   const hasSkaters = roster.skaters.length > 0;
   const hasGoalies = roster.goalies.length > 0;
   const [type, setType] = useState(hasSkaters ? "skaters" : "goalies");
@@ -187,7 +186,6 @@ export default function RosterSection({ roster, primary, teamSlug, injuredPlayer
                 <td className="px-5 py-4">
                   <Link href={`/players/${player.id}`} className="font-black hover:underline" style={{ textDecorationColor: primary }}>
                     {player.name}
-                    {leaders.filter(p => p.id === player.id).map(p => <span key={p.id} className="ml-2"><Letter letter={p.letter} /></span>)}
                     {injuredPlayerIds.includes(String(player.id)) ? <span className="ml-2 rounded-full bg-[#A90117]/10 px-2 py-0.5 text-[10px] font-black uppercase tracking-wide text-[#A90117]">INJ</span> : null}
                     <span className="ml-2 text-[10px] font-black uppercase tracking-wide text-[#A90117]">profile</span>
                   </Link>
