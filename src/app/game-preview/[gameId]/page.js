@@ -8,7 +8,7 @@ import { getSchedule } from "@/lib/schedule";
 import { currentEasternDate } from "@/lib/scheduleDateGroups";
 import { formatScheduleDate, formatShortScheduleDate, gameHasResult } from "@/lib/scheduleFormat";
 import { previewAvailable } from "@/lib/previewWindow";
-import { headToHead, matchupSides } from "@/lib/gamePreview";
+import { headToHead, matchupSides, seriesScore } from "@/lib/gamePreview";
 import { getSeasonStats } from "@/lib/seasonStats";
 import { getPlayers } from "@/lib/players";
 import { calculateStandings } from "@/lib/standings";
@@ -41,9 +41,12 @@ function Matchup({ sides, series }) {
   const form = r => r.streak ? (r.streak > 0 ? "W" : "L")+Math.abs(r.streak) : "—";
   const rows = [
     ["Division rank", sides.map(s => "#"+s.divisionRank+" "+s.team.division)],
+    ["PTS%", sides.map(s => s.record.gp ? percent(s.record.ptsPct) : "—")],
     ["Last 10", sides.map(s => record(s.record.last10))],
     ["Win / loss streak", sides.map(s => form(s.record))],
     ["Point streak", sides.map(s => s.pointRun ? s.pointRun+" games" : "—")],
+    ["GF/Game", sides.map(s => s.record.gp ? s.record.gfPerGame.toFixed(2) : "—")],
+    ["GA/Game", sides.map(s => s.record.gp ? s.record.gaPerGame.toFixed(2) : "—")],
     ["Power play", sides.map(s => s.special?.powerPlayOpportunities ? percent(s.special.powerPlayPct) : "—")],
     ["Penalty kill", sides.map(s => percent(s.special?.penaltyKillPct))],
     ["Season series", series.season],
@@ -84,13 +87,13 @@ function Series({ series, id }) {
             <li key={g.id} className={`grid flex-1 grid-cols-[1fr_auto_1fr] items-center gap-1 px-3 py-4 text-xs font-bold sm:px-5 sm:text-sm ${g.id===id?"bg-cyan-50":""}`}>
               <span className="text-xs text-slate-600">{formatShortScheduleDate(g.date)}</span>
               <span className="text-center font-black">{text}</span>
-              {final ? <Link prefetch={false} className="text-right font-black text-[#A90117] hover:underline" href={`/box-score/${g.id}`}>{g.awayScore}–{g.homeScore} {g.overtime ? g.finish : "Final"} →</Link> :
+              {final ? <Link prefetch={false} className="text-right font-black text-[#A90117] hover:underline" href={`/box-score/${g.id}`}>{seriesScore(g)}</Link> :
                 <span className="text-right text-xs font-black">{g.id===id?"This game":"Scheduled"}</span>}
             </li>
           );
         })}
       </ul>
-      <p className="border-t border-slate-100 px-5 py-4 text-xs font-semibold leading-5 text-slate-500">Away @ home · Scores follow the same order. Select a final score for the box score.</p>
+      <p className="border-t border-slate-100 px-5 py-4 text-xs font-semibold leading-5 text-slate-500">Away @ home · Scores show the winner first. Select a score for the box score.</p>
     </section>
   );
 }

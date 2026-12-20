@@ -64,3 +64,11 @@ export function matchupSides(game, stats, standings, players, injuries) {
       past, scorers, goalies, hot, targets, injuries: injuries.byTeam?.[code] || [] };
   });
 }
+
+export function seriesScore(game) {
+  if (!gameHasResult(game)) return "";
+  const { awayScore, homeScore, finish } = game;
+  const winner = teamBySlug[awayScore > homeScore ? game.away : game.home];
+  const suffix = finish === "OT" || finish === "SO" ? " (" + finish + ")" : "";
+  return Math.max(awayScore, homeScore) + "-" + Math.min(awayScore, homeScore) + " " + winner.abbreviation + suffix;
+}
