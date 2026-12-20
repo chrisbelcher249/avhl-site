@@ -106,6 +106,7 @@ export default async function StatisticsPage() {
             <Link href="/standings" className="rounded-full bg-white px-5 py-2.5 text-xs font-black uppercase tracking-wide text-[#000B36] transition hover:bg-cyan-100">Full standings →</Link>
             <Link href="/statistics/career" className="rounded-full border border-white/15 px-5 py-2.5 text-xs font-black uppercase tracking-wide text-white transition hover:bg-white hover:text-[#000B36]">Career & historical stats</Link>
             <Link href="/statistics/milestones" className="rounded-full bg-[#18BDFC] px-5 py-2.5 text-xs font-black uppercase tracking-wide text-[#000B36] transition hover:bg-cyan-100">Milestones →</Link>
+            <Link href="/statistics/streaks" className="rounded-full bg-[#18BDFC] px-5 py-2.5 text-xs font-black uppercase tracking-wide text-[#000B36] transition hover:bg-cyan-100">Streaks →</Link>
           </div>
         </div>
       </section>
