@@ -1,6 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import Captains from "@/components/Captains";
+import { teamCaptains } from "@/lib/captains";
 import TeamMark from "@/components/TeamMark";
 import RosterSection from "@/components/RosterSection";
 import DraftPickSection from "@/components/DraftPickSection";
@@ -84,6 +86,7 @@ export default async function TeamPage({ params }) {
     }),
   ]);
   const { players } = playerData;
+  const leaders = teamCaptains(team, players);
   const injuryState = await getCurrentInjuryState(players).catch((error) => {
     console.error("Unable to load team injury status", error);
     return { byTeam: {}, active: [], recovered: [], error: true, scheduleError: "Unavailable" };
@@ -163,6 +166,10 @@ export default async function TeamPage({ params }) {
         <div className="grid gap-6 lg:grid-cols-[1.35fr_0.65fr]">
           <div className="rounded-3xl border border-[#000B36]/10 bg-white p-6 shadow-sm md:p-8">
             <SectionHeading eyebrow="Club identity" title="2026–27 team profile" />
+            <div className="mt-6 rounded-2xl bg-slate-50 p-4">
+              <Link href="/teams/captains" className="mb-3 inline-block text-xs font-black uppercase tracking-widest text-[#A90117] hover:underline">Team captains →</Link>
+              <Captains leaders={leaders} available={Boolean(team.captainNames)} />
+            </div>
             <div className="mt-6 grid gap-3 sm:grid-cols-2 xl:grid-cols-5">
               <Fact label="Arena" value={team.arena} />
               <Fact label="Mascot" value={team.mascot?.name} />
@@ -257,7 +264,7 @@ export default async function TeamPage({ params }) {
       <LtirControls team={team} />
 
       <section id="roster" className="mx-auto max-w-7xl scroll-mt-24 px-6 pb-14 md:px-8 md:pb-20">
-        <RosterSection roster={roster} primary={team.colors.primary} teamSlug={team.slug} injuredPlayerIds={injuredPlayerIds} />
+        <RosterSection leaders={leaders} roster={roster} primary={team.colors.primary} teamSlug={team.slug} injuredPlayerIds={injuredPlayerIds} />
       </section>
 
       <DraftPickSection team={team} picks={draftPicks} years={draftPickYears} error={draftPickError} />

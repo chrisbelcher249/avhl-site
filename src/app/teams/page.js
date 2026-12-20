@@ -47,6 +47,9 @@ export default async function TeamsPage({ searchParams }) {
               Minor League Teams
               <span aria-hidden="true">→</span>
             </Link>
+            <Link href="/teams/captains" className="inline-flex items-center gap-2 rounded-full bg-[#A90117] px-5 py-3 text-sm font-black text-white hover:bg-[#000B36]">
+              Team Captains <span aria-hidden="true">→</span>
+            </Link>
             <Link
               href="/horns"
               className="inline-flex items-center gap-2 rounded-full border border-[#000B36]/12 bg-white px-5 py-3 text-sm font-black text-[#000B36] shadow-sm transition hover:border-[#18BDFC] hover:bg-cyan-50"
