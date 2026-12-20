@@ -1,3 +1,5 @@
+import FranchiseLeaders from "@/components/FranchiseLeaders";
+import { franchiseLeaders, MIN_FRANCHISE_SHOTS } from "@/lib/franchiseLeaders";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -43,6 +45,7 @@ export default async function MinorLeagueTeamPage({ params }) {
   if (!team) notFound();
 
   const { schedule, error } = await getMinorLeagueSchedule();
+  const boards = franchiseLeaders(team.abbreviation);
   const teamGames = gamesForMinorTeam(schedule, slug);
   const standings = calculateMinorLeagueStandings(schedule);
   const record = standings.bySlug[slug];
@@ -125,6 +128,7 @@ export default async function MinorLeagueTeamPage({ params }) {
           </div>
         ) : null}
 
+        {boards.pts.length > 0 ? <FranchiseLeaders boards={boards} minimum={MIN_FRANCHISE_SHOTS} /> : null}
         <div className="mt-12 border-t border-[#000B36]/10 pt-10">
           <div className="mb-6">
             <p className="text-xs font-black uppercase tracking-[0.18em] text-[#A90117]">2026–27</p>

@@ -1,3 +1,5 @@
+import FranchiseLeaders from "@/components/FranchiseLeaders";
+import { franchiseLeaders, MIN_FRANCHISE_SHOTS } from "@/lib/franchiseLeaders";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -148,6 +150,9 @@ export default async function TeamPage({ params }) {
                 <Link href={`/schedule/${team.slug}`} className="inline-flex rounded-full border border-white/20 bg-white/10 px-5 py-3 text-sm font-black uppercase tracking-wide text-white backdrop-blur transition hover:bg-white hover:text-[#000B36]">
                   Schedule
                 </Link>
+                <Link href="#franchise-leaders" className="inline-flex rounded-full border border-white/20 bg-white/10 px-5 py-3 text-sm font-black uppercase tracking-wide text-white backdrop-blur transition hover:bg-white hover:text-[#000B36]">
+                  Franchise leaders
+                </Link>
                 <Link href="#branding" className="inline-flex rounded-full border border-white/20 bg-white/10 px-5 py-3 text-sm font-black uppercase tracking-wide text-white backdrop-blur transition hover:bg-white hover:text-[#000B36]">
                   Branding
                 </Link>
@@ -268,6 +273,8 @@ export default async function TeamPage({ params }) {
       </section>
 
       <DraftPickSection team={team} picks={draftPicks} years={draftPickYears} error={draftPickError} />
+
+      <FranchiseLeaders boards={franchiseLeaders(team.abbreviation, seasonStats)} minimum={MIN_FRANCHISE_SHOTS} live partial={Boolean(seasonStats.error)} />
 
       <FranchiseHistorySection team={team} history={franchiseHistory} summary={franchiseSummary} />
 
