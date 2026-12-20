@@ -2,8 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 
 const format = n => n.toLocaleString("en-US");
 const normalize = s => s.normalize("NFD").toLowerCase().replace(/[^a-z0-9]/g,"");
@@ -11,7 +10,6 @@ const field = "min-w-0 rounded-xl border border-slate-200 bg-slate-50 px-3 py-3 
 const date = s => /^\d{4}-\d\d-\d\d$/.test(s) ? new Date(s + "T12:00:00Z").toLocaleDateString("en-US",{month:"short",day:"numeric",timeZone:"UTC"}) : s;
 
 export default function MilestoneTracker({ upcoming, reached, clubs }) {
-  const router = useRouter();
   const [done, setDone] = useState(false);
   const [teams, setTeams] = useState(false);
   const [club, setClub] = useState("");
@@ -19,10 +17,6 @@ export default function MilestoneTracker({ upcoming, reached, clubs }) {
   const [query, setQuery] = useState("");
   const [range, setRange] = useState("close");
   const [limit, setLimit] = useState(40);
-  useEffect(() => {
-    const timer = setInterval(() => { if (!document.hidden) router.refresh(); }, 120000);
-    return () => clearInterval(timer);
-  }, [router]);
   const byCode = new Map(clubs.map(t => [t.code,t]));
   const needle = normalize(query);
   const rows = (done ? reached : upcoming).filter(r => {

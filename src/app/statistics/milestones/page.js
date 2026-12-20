@@ -35,7 +35,7 @@ export default async function MilestonesPage() {
           <summary className="cursor-pointer font-black text-[#000B36]">How milestones are counted</summary>
           <p className="mt-3">Players with a 2026–27 game log carry their career totals across trades. Upcoming rows use their current team. Completed rows show the team at the time. Franchise totals include previous names and locations.</p>
           <p className="mt-2">Skaters reach their first goal, assist and point, then every 50. Goalies reach every 500 saves. Teams reach every 50 wins and every 100 games, goals for and standings points.</p>
-          <p className="mt-2">Close means within five for skaters, wins and games, ten for team goals and standings points, or 100 saves for goalies. Firsts have their own filter. The page refreshes every two minutes while open.</p>
+          <p className="mt-2">Close means within five for skaters, wins and games, ten for team goals and standings points, or 100 saves for goalies. Firsts have their own filter. Refresh the page to see new results.</p>
         </details>
       </section>
     </main>

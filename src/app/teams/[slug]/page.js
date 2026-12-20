@@ -274,7 +274,7 @@ export default async function TeamPage({ params }) {
 
       <DraftPickSection team={team} picks={draftPicks} years={draftPickYears} error={draftPickError} />
 
-      <FranchiseLeaders boards={franchiseLeaders(team.abbreviation, seasonStats)} minimum={MIN_FRANCHISE_SHOTS} live partial={Boolean(seasonStats.error)} />
+      <FranchiseLeaders boards={franchiseLeaders(team.abbreviation, seasonStats)} minimum={MIN_FRANCHISE_SHOTS} partial={Boolean(seasonStats.error)} />
 
       <FranchiseHistorySection team={team} history={franchiseHistory} summary={franchiseSummary} />
 

@@ -1,31 +1,20 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
-import { useRouter } from "next/navigation";
+import { useState } from "react";
 
 const labels = { pts: "Points", g: "Goals", a: "Assists", pct: "SV%", sv: "Saves" };
 const stats = { g: "G", a: "A", pts: "PTS", sa: "SA", sv: "SV", pct: "SV%" };
 
-export default function FranchiseLeaders({ boards, minimum, live = false, partial = false }) {
+export default function FranchiseLeaders({ boards, minimum, partial = false }) {
   const [category, select] = useState("pts");
-  const section = useRef(null);
-  const router = useRouter();
   const goalies = category === "sv" || category === "pct";
   const columns = goalies ? ["sa", "sv", "pct"] : ["g", "a", "pts"];
   const rows = boards[category];
 
-  useEffect(() => {
-    if (!live) return;
-    const timer = setInterval(() => {
-      const rect = section.current?.getBoundingClientRect();
-      if (!document.hidden && rect && rect.bottom > 0 && rect.top < window.innerHeight) router.refresh();
-    }, 120000);
-    return () => clearInterval(timer);
-  }, [live, router]);
 
   return (
-    <section ref={section} id="franchise-leaders" className="mx-auto max-w-7xl scroll-mt-24 px-4 py-10 text-[#000B36] md:px-8">
+    <section id="franchise-leaders" className="mx-auto max-w-7xl scroll-mt-24 px-4 py-10 text-[#000B36] md:px-8">
       <p className="text-xs font-black uppercase tracking-[0.18em] text-[#A90117]">Major League · Regular season · Top 10</p>
       <h2 className="mt-2 text-3xl font-black tracking-tight md:text-4xl">Franchise leaders</h2>
       <p className="mt-2 text-sm font-semibold text-slate-600">

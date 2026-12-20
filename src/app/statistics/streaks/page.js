@@ -29,7 +29,7 @@ export default async function StreaksPage() {
           <summary className="cursor-pointer font-black text-[#000B36]">How streaks work</summary>
           <p className="mt-3">Player streaks follow appearances across trades. Missed games and unused backups do not interrupt a streak. Season best shows each player’s or team’s longest run, using the most recent run for ties.</p>
           <p className="mt-2">Goalie wins count consecutive official decisions. A verified no-decision is skipped. An unverified result breaks the run. Shutouts count consecutive appearances with individual shutout credit.</p>
-          <p className="mt-2">Overtime and shootout losses count as losses and also earn a standings point. The tracker checks the game logs every two minutes while visible.</p>
+          <p className="mt-2">Overtime and shootout losses count as losses and also earn a standings point. Refresh the page to see new results.</p>
         </details>
       </section>
     </main>

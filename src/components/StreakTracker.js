@@ -2,8 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useState } from "react";
-import { useRouter } from "next/navigation";
+import { useState } from "react";
 
 const categories = {
   Skaters: { points: "Points", goals: "Goals", assists: "Assists" },
@@ -13,16 +12,11 @@ const categories = {
 const normalize = s => s.normalize("NFD").toLowerCase().replace(/[^a-z0-9]/g, "");
 
 export default function StreakTracker({ boards, clubs, dates }) {
-  const router = useRouter();
   const [best, setBest] = useState(false);
   const [group, setGroup] = useState("Skaters");
   const [key, setKey] = useState("points");
   const [query, setQuery] = useState("");
   const [limit, setLimit] = useState(30);
-  useEffect(() => {
-    const timer = setInterval(() => { if (!document.hidden) router.refresh(); }, 120000);
-    return () => clearInterval(timer);
-  }, [router]);
 
   function button(label, selected, action) {
     return <button key={label} type="button" aria-pressed={selected}
