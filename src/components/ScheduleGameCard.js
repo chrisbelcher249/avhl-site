@@ -1,3 +1,4 @@
+import { previewAvailable } from "@/lib/previewWindow";
 import Image from "next/image";
 import Link from "next/link";
 import { teamBySlug } from "../../data/teams";
@@ -27,7 +28,7 @@ function TeamRow({ slug, venue, score, winner, focusTeamSlug, record }) {
   );
 }
 
-export default function ScheduleGameCard({ game, recordsBySlug = {}, focusTeamSlug = null }) {
+export default function ScheduleGameCard({ game, todayDate, recordsBySlug = {}, focusTeamSlug = null }) {
   const complete = gameHasResult(game);
   const awayWinner = complete && game.awayScore > game.homeScore;
   const homeWinner = complete && game.homeScore > game.awayScore;
@@ -38,6 +39,13 @@ export default function ScheduleGameCard({ game, recordsBySlug = {}, focusTeamSl
         <span>Game {game.id}</span>
         <div className="flex flex-wrap items-center justify-end gap-2">
           <span>{complete ? (game.finish === "SO" ? "Final · SO" : game.finish === "OT" ? "Final · OT" : "Final") : "Scheduled"}</span>
+          {previewAvailable(game, todayDate) && (
+            <Link href={`/game-preview/${game.id}`} prefetch={false}
+              aria-label={`Game Preview for game ${game.id}`}
+              className="inline-flex whitespace-nowrap rounded-full bg-[#000B36] px-3 py-1.5 text-[10px] font-black tracking-wide text-white transition hover:bg-[#A90117] focus-visible:ring-2 focus-visible:ring-cyan-400">
+              Game Preview
+            </Link>
+          )}
           {complete && game.replayAvailable ? (
             <Link
               href={game.replayUrl || `/sim/replay/${game.id}`}
@@ -65,4 +73,3 @@ export default function ScheduleGameCard({ game, recordsBySlug = {}, focusTeamSl
     </article>
   );
 }
-

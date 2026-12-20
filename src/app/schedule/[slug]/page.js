@@ -1,3 +1,4 @@
+import { currentEasternDate } from "@/lib/scheduleDateGroups";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -95,7 +96,7 @@ export default async function TeamSchedulePage({ params }) {
           ))}
         </div>
         {error ? <p className="mb-5 rounded-2xl border border-amber-300/50 bg-amber-50 px-4 py-3 text-sm font-bold text-amber-800">{error}</p> : null}
-        <TeamScheduleExplorer teamSlug={team.slug} primary={team.colors.primary} games={games} recordsByDate={recordsByDate} />
+        <TeamScheduleExplorer todayDate={currentEasternDate()} teamSlug={team.slug} primary={team.colors.primary} games={games} recordsByDate={recordsByDate} />
       </section>
     </main>
   );

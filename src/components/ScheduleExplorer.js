@@ -149,7 +149,7 @@ export default function ScheduleExplorer({ schedule, recordsByDate = {}, snsGame
           <span className="text-xs font-black uppercase tracking-wide text-[#000B36]/32">{group.games.length} game{group.games.length === 1 ? "" : "s"}</span>
         </div>
         <div className="grid gap-4 lg:grid-cols-2">
-          {group.games.map((game) => <ScheduleGameCard key={game.id} game={game} recordsBySlug={recordsByDate[group.date] || {}} focusTeamSlug={teamSlug || null} />)}
+          {group.games.map((game) => <ScheduleGameCard todayDate={liveTodayDate} key={game.id} game={game} recordsBySlug={recordsByDate[group.date] || {}} focusTeamSlug={teamSlug || null} />)}
         </div>
       </section>
     );

@@ -1,10 +1,12 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { useLeagueToday } from "@/lib/useLeagueToday";
 import ScheduleGameCard from "@/components/ScheduleGameCard";
 import { formatScheduleDate, formatScheduleMonth } from "@/lib/scheduleFormat";
 
-export default function TeamScheduleExplorer({ teamSlug, primary, games, recordsByDate = {} }) {
+export default function TeamScheduleExplorer({ teamSlug, primary, games, todayDate, recordsByDate = {} }) {
+  const liveTodayDate = useLeagueToday(todayDate);
   const months = useMemo(() => [...new Set(games.map((game) => game.date.slice(0, 7)))], [games]);
   const [month, setMonth] = useState("");
   const [venue, setVenue] = useState("");
@@ -46,7 +48,7 @@ export default function TeamScheduleExplorer({ teamSlug, primary, games, records
               <p className="text-[10px] font-black uppercase tracking-[0.17em] text-[#A90117]">Day {game.day} · Game {game.id}</p>
               <h2 className="mt-1 text-xl font-black">{formatScheduleDate(game.date, { weekday: "short", year: undefined })}</h2>
             </div>
-            <ScheduleGameCard game={game} recordsBySlug={recordsByDate[game.date] || {}} focusTeamSlug={teamSlug} />
+            <ScheduleGameCard todayDate={liveTodayDate} game={game} recordsBySlug={recordsByDate[game.date] || {}} focusTeamSlug={teamSlug} />
           </section>
         ))}
       </div>
