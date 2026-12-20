@@ -1,3 +1,5 @@
+import SeasonTeam from "@/components/SeasonTeam";
+import { historicalLogo, liveClubs } from "@/lib/historicalTeams";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -60,6 +62,7 @@ export default async function PlayerProfilePage({ params }) {
   const accent = currentTeam?.colors?.primary || "#18BDFC";
   const hasCurrentRecord = Boolean(current);
   const currentSeasonStats = goalie ? seasonStats.goalieById[playerId] || null : seasonStats.skaterById[playerId] || null;
+  const liveTeams = liveClubs(currentSeasonStats);
   const careerTotals = mergeCareerStats(role, history?.career || current?.career || {}, currentSeasonStats);
   const careerBlocks = goalie
     ? [["Shots against", careerTotals.sa.toLocaleString()], ["Saves", careerTotals.sv.toLocaleString()], ["Save percentage", pct(careerTotals.svPct)]]
@@ -152,27 +155,34 @@ export default async function PlayerProfilePage({ params }) {
             <div className="border-b border-[#000B36]/8 p-6 md:p-7">
               <p className="text-xs font-black uppercase tracking-[0.18em] text-[#A90117]">Season by season</p>
               <h2 className="mt-1 text-3xl font-black">Season-by-season statistics</h2>
-              <p className="mt-2 text-sm font-semibold text-[#000B36]/45">Past seasons remain independent of team assignment; 2026–27 updates live from official game-by-game data.</p>
+              <p className="mt-2 text-sm font-semibold text-[#000B36]/45">Historical team names appear with current franchise logos. The 2026–27 row updates from game logs.</p>
             </div>
             {history || current ? (
               <div className="overflow-x-auto">
-                <table className="w-full min-w-[540px] border-collapse text-left">
+                <table className="w-full min-w-[620px] border-collapse text-left">
                   <thead className="bg-[#F6F8FC] text-[10px] font-black uppercase tracking-[0.14em] text-[#000B36]/42">
                     <tr>
                       <th className="px-6 py-3">Season</th>
+                      <th className="px-4 py-3">Team</th>
                       {goalie ? <><th className="px-6 py-3 text-center">SA</th><th className="px-6 py-3 text-center">SV</th><th className="px-6 py-3 text-center">SV%</th></> : <><th className="px-6 py-3 text-center">G</th><th className="px-6 py-3 text-center">A</th><th className="px-6 py-3 text-center">PTS</th></>}
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-[#000B36]/8">
-                    {(history?.seasons || []).map((row) => (
+                    {(history?.seasons || []).filter(row => row.team).map((row) => (
                       <tr key={row.season}>
                         <td className="px-6 py-4 font-black">{row.season}</td>
-                        {goalie ? <><td className="px-6 py-4 text-center font-bold tabular-nums">{row.sa}</td><td className="px-6 py-4 text-center font-bold tabular-nums">{row.sv}</td><td className="px-6 py-4 text-center font-black tabular-nums">{pct(row.svPct)}</td></> : <><td className="px-6 py-4 text-center font-bold tabular-nums">{row.g}</td><td className="px-6 py-4 text-center font-bold tabular-nums">{row.a}</td><td className="px-6 py-4 text-center font-black tabular-nums">{row.pts}</td></>}
+                        <td className="px-4 py-3"><SeasonTeam name={row.team} logo={historicalLogo(row)} /></td>
+                        {goalie ? <><td className="px-6 py-4 text-center font-bold tabular-nums">{row.sa}</td><td className="px-6 py-4 text-center font-bold tabular-nums">{row.sv}</td><td className="px-6 py-4 text-center font-black tabular-nums">{row.sa ? pct(row.svPct) : "—"}</td></> : <><td className="px-6 py-4 text-center font-bold tabular-nums">{row.g}</td><td className="px-6 py-4 text-center font-bold tabular-nums">{row.a}</td><td className="px-6 py-4 text-center font-black tabular-nums">{row.pts}</td></>}
                       </tr>
                     ))}
                     {current ? (
                       <tr className="bg-[#18BDFC]/[0.06]">
                         <td className="px-6 py-4 font-black">2026–27 <span className="ml-2 text-[9px] font-black uppercase tracking-[0.12em] text-[#A90117]">Live</span></td>
+                        <td className="px-4 py-3">
+                          <div className="flex flex-col gap-1">
+                            {liveTeams.length ? liveTeams.map(team => <SeasonTeam key={team.name} {...team} />) : "—"}
+                          </div>
+                        </td>
                         {goalie ? (
                           <>
                             <td className="px-6 py-4 text-center font-bold tabular-nums">{currentSeasonStats?.shotsAgainst ?? 0}</td>
@@ -189,7 +199,7 @@ export default async function PlayerProfilePage({ params }) {
                       </tr>
                     ) : null}
                     <tr className="bg-[#000B36] text-white">
-                      <td className="px-6 py-4 font-black">Career</td>
+                      <td className="px-6 py-4 font-black" colSpan={2}>Career</td>
                       {goalie ? <><td className="px-6 py-4 text-center font-black tabular-nums">{careerTotals.sa}</td><td className="px-6 py-4 text-center font-black tabular-nums">{careerTotals.sv}</td><td className="px-6 py-4 text-center font-black tabular-nums">{pct(careerTotals.svPct)}</td></> : <><td className="px-6 py-4 text-center font-black tabular-nums">{careerTotals.g}</td><td className="px-6 py-4 text-center font-black tabular-nums">{careerTotals.a}</td><td className="px-6 py-4 text-center font-black tabular-nums">{careerTotals.pts}</td></>}
                     </tr>
                   </tbody>
