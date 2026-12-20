@@ -42,3 +42,12 @@ for (const [id, pts] of Object.entries({"0156":145,"0280":14,"0777":14,"0991":16
 }
 assert.equal(liveClubs({gameRows:[{team:"ARI"},{team:"ARI"},{team:"MEM"}]}).length, 2);
 console.log("Verified 160 rosters, 3,200 assignments, scoring corrections and franchise logo mappings.");
+
+const gameRows = Object.freeze([
+  { gameId: 726, team: "WSH" }, { gameId: 711, team: "WSH" },
+  { gameId: 39, team: "COL" }, { gameId: 10, team: "COL" }
+]);
+assert.deepEqual(liveClubs({ gameRows }).map(t => t.name), ["Columbus Cougars", "Washington Admirals"]);
+const returned = liveClubs({ gameRows: [{ gameId: 801, team: "COL" }, ...gameRows] });
+assert.deepEqual(returned.map(t => t.firstGameId), [10, 711, 801]);
+assert.deepEqual(liveClubs(null), []);

@@ -180,7 +180,7 @@ export default async function PlayerProfilePage({ params }) {
                         <td className="px-6 py-4 font-black">2026–27 <span className="ml-2 text-[9px] font-black uppercase tracking-[0.12em] text-[#A90117]">Live</span></td>
                         <td className="px-4 py-3">
                           <div className="flex flex-col gap-1">
-                            {liveTeams.length ? liveTeams.map(team => <SeasonTeam key={team.name} {...team} />) : "—"}
+                            {liveTeams.length ? liveTeams.map(team => <SeasonTeam key={team.firstGameId} {...team} />) : "—"}
                           </div>
                         </td>
                         {goalie ? (

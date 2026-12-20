@@ -12,9 +12,11 @@ export function historicalLogo(row) {
 }
 
 export function liveClubs(stats) {
-  const codes = new Set((stats?.gameRows || []).map(game => game.team).filter(Boolean));
-  return [...codes].map(code => {
+  // Game logs display newest first. Order a copy and retain separate return stints.
+  const games = (stats?.gameRows || []).filter(game => game.team).sort((a, b) => a.gameId - b.gameId);
+  const stints = games.filter((game, index) => game.team !== games[index - 1]?.team);
+  return stints.map(({ team: code, gameId }) => {
     const club = teams.find(team => team.abbreviation === code);
-    return { name: club?.name || code, logo: club?.assets.logo };
+    return { firstGameId: gameId, name: club?.name || code, logo: club?.assets.logo };
   });
 }
