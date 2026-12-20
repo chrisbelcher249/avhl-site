@@ -2,8 +2,8 @@
 // Run: python scripts/generate-player-history.py
 
 export const historicalPlayerSummary = {
-  "total": 1144,
-  "skaters": 1028,
+  "total": 1147,
+  "skaters": 1031,
   "goalies": 116,
   "seasons": 4
 };
@@ -18,25 +18,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 5,
         "a": 20,
-        "pts": 25
+        "pts": 25,
+        "team": "Tennessee Wolverines"
       },
       {
         "season": "2023-24",
         "g": 11,
         "a": 43,
-        "pts": 54
+        "pts": 54,
+        "team": "Albuquerque Pioneers"
       },
       {
         "season": "2024-25",
         "g": 13,
         "a": 66,
-        "pts": 79
+        "pts": 79,
+        "team": "Charleston Tsunami"
       },
       {
         "season": "2025-26",
         "g": 9,
         "a": 37,
-        "pts": 46
+        "pts": 46,
+        "team": "Charleston Tsunami"
       }
     ],
     "career": {
@@ -66,13 +70,15 @@ export const historicalPlayers = [
         "season": "2024-25",
         "g": 16,
         "a": 36,
-        "pts": 52
+        "pts": 52,
+        "team": "North Dakota Bison"
       },
       {
         "season": "2025-26",
         "g": 23,
         "a": 36,
-        "pts": 59
+        "pts": 59,
+        "team": "North Dakota Bison"
       }
     ],
     "career": {
@@ -102,13 +108,15 @@ export const historicalPlayers = [
         "season": "2024-25",
         "g": 11,
         "a": 16,
-        "pts": 27
+        "pts": 27,
+        "team": "San Antonio Bandits"
       },
       {
         "season": "2025-26",
         "g": 8,
         "a": 26,
-        "pts": 34
+        "pts": 34,
+        "team": "San Antonio Bandits"
       }
     ],
     "career": {
@@ -126,25 +134,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 20,
         "a": 28,
-        "pts": 48
+        "pts": 48,
+        "team": "San Francisco Maniacs"
       },
       {
         "season": "2023-24",
         "g": 26,
         "a": 35,
-        "pts": 61
+        "pts": 61,
+        "team": "San Francisco Maniacs"
       },
       {
         "season": "2024-25",
         "g": 16,
         "a": 29,
-        "pts": 45
+        "pts": 45,
+        "team": "San Francisco Maniacs"
       },
       {
         "season": "2025-26",
         "g": 31,
         "a": 34,
-        "pts": 65
+        "pts": 65,
+        "team": "Puerto Rico Toros"
       }
     ],
     "career": {
@@ -162,25 +174,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 15,
         "a": 17,
-        "pts": 32
+        "pts": 32,
+        "team": "Alaska Icecaps"
       },
       {
         "season": "2023-24",
         "g": 24,
         "a": 39,
-        "pts": 63
+        "pts": 63,
+        "team": "Alaska Icecaps"
       },
       {
         "season": "2024-25",
         "g": 16,
         "a": 22,
-        "pts": 38
+        "pts": 38,
+        "team": "Baltimore Oceanics"
       },
       {
         "season": "2025-26",
         "g": 27,
         "a": 28,
-        "pts": 55
+        "pts": 55,
+        "team": "Baltimore Oceanics"
       }
     ],
     "career": {
@@ -216,7 +232,8 @@ export const historicalPlayers = [
         "season": "2025-26",
         "g": 7,
         "a": 20,
-        "pts": 27
+        "pts": 27,
+        "team": "New York Steamrollers"
       }
     ],
     "career": {
@@ -234,25 +251,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 5,
         "a": 25,
-        "pts": 30
+        "pts": 30,
+        "team": "Richmond Robbers"
       },
       {
         "season": "2023-24",
         "g": 9,
         "a": 20,
-        "pts": 29
+        "pts": 29,
+        "team": "Iowa Rebels"
       },
       {
         "season": "2024-25",
         "g": 10,
         "a": 17,
-        "pts": 27
+        "pts": 27,
+        "team": "Iowa Rebels"
       },
       {
         "season": "2025-26",
         "g": 6,
         "a": 21,
-        "pts": 27
+        "pts": 27,
+        "team": "Iowa Rebels"
       }
     ],
     "career": {
@@ -270,25 +291,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 2,
         "a": 3,
-        "pts": 5
+        "pts": 5,
+        "team": "Bristol Bombers"
       },
       {
         "season": "2023-24",
         "g": 20,
         "a": 32,
-        "pts": 52
+        "pts": 52,
+        "team": "Boise Grinders"
       },
       {
         "season": "2024-25",
         "g": 26,
         "a": 39,
-        "pts": 65
+        "pts": 65,
+        "team": "North Dakota Bison"
       },
       {
         "season": "2025-26",
         "g": 21,
         "a": 47,
-        "pts": 68
+        "pts": 68,
+        "team": "North Dakota Bison"
       }
     ],
     "career": {
@@ -306,25 +331,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 18,
         "a": 13,
-        "pts": 31
+        "pts": 31,
+        "team": "Baltimore Oceanics"
       },
       {
         "season": "2023-24",
         "g": 27,
         "a": 45,
-        "pts": 72
+        "pts": 72,
+        "team": "New York Steamrollers"
       },
       {
         "season": "2024-25",
         "g": 25,
         "a": 40,
-        "pts": 65
+        "pts": 65,
+        "team": "New York Steamrollers"
       },
       {
         "season": "2025-26",
         "g": 27,
         "a": 29,
-        "pts": 56
+        "pts": 56,
+        "team": "New York Steamrollers"
       }
     ],
     "career": {
@@ -348,19 +377,22 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 2,
         "a": 6,
-        "pts": 8
+        "pts": 8,
+        "team": "Honolulu Hawks"
       },
       {
         "season": "2024-25",
         "g": 2,
         "a": 15,
-        "pts": 17
+        "pts": 17,
+        "team": "Honolulu Hawks"
       },
       {
         "season": "2025-26",
         "g": 8,
         "a": 30,
-        "pts": 38
+        "pts": 38,
+        "team": "Honolulu Hawks"
       }
     ],
     "career": {
@@ -390,13 +422,15 @@ export const historicalPlayers = [
         "season": "2024-25",
         "g": 5,
         "a": 12,
-        "pts": 17
+        "pts": 17,
+        "team": "San Antonio Bandits"
       },
       {
         "season": "2025-26",
         "g": 1,
         "a": 9,
-        "pts": 10
+        "pts": 10,
+        "team": "San Antonio Bandits"
       }
     ],
     "career": {
@@ -426,13 +460,15 @@ export const historicalPlayers = [
         "season": "2024-25",
         "g": 6,
         "a": 21,
-        "pts": 27
+        "pts": 27,
+        "team": "Richmond Robbers"
       },
       {
         "season": "2025-26",
         "g": 5,
         "a": 12,
-        "pts": 17
+        "pts": 17,
+        "team": "Richmond Robbers"
       }
     ],
     "career": {
@@ -450,25 +486,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 16,
         "a": 20,
-        "pts": 36
+        "pts": 36,
+        "team": "Jacksonville Blood Hounds"
       },
       {
         "season": "2023-24",
         "g": 21,
         "a": 42,
-        "pts": 63
+        "pts": 63,
+        "team": "North Dakota Bison"
       },
       {
         "season": "2024-25",
         "g": 17,
         "a": 30,
-        "pts": 47
+        "pts": 47,
+        "team": "North Dakota Bison"
       },
       {
         "season": "2025-26",
         "g": 21,
         "a": 22,
-        "pts": 43
+        "pts": 43,
+        "team": "North Dakota Bison"
       }
     ],
     "career": {
@@ -486,25 +526,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 10,
         "a": 8,
-        "pts": 18
+        "pts": 18,
+        "team": "Atlanta Cobalts"
       },
       {
         "season": "2023-24",
         "g": 17,
         "a": 34,
-        "pts": 51
+        "pts": 51,
+        "team": "Atlanta Cobalts"
       },
       {
         "season": "2024-25",
         "g": 16,
         "a": 29,
-        "pts": 45
+        "pts": 45,
+        "team": "Atlanta Cobalts"
       },
       {
         "season": "2025-26",
         "g": 19,
         "a": 36,
-        "pts": 55
+        "pts": 55,
+        "team": "Atlanta Cobalts"
       }
     ],
     "career": {
@@ -528,19 +572,22 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 8,
         "a": 17,
-        "pts": 25
+        "pts": 25,
+        "team": "Jacksonville Blood Hounds"
       },
       {
         "season": "2024-25",
         "g": 18,
         "a": 10,
-        "pts": 28
+        "pts": 28,
+        "team": "Jacksonville Blood Hounds"
       },
       {
         "season": "2025-26",
         "g": 11,
         "a": 19,
-        "pts": 30
+        "pts": 30,
+        "team": "Jacksonville Blood Hounds"
       }
     ],
     "career": {
@@ -564,7 +611,8 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 10,
         "a": 6,
-        "pts": 16
+        "pts": 16,
+        "team": "New York Steamrollers"
       },
       {
         "season": "2024-25",
@@ -594,19 +642,22 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 2,
         "a": 4,
-        "pts": 6
+        "pts": 6,
+        "team": "Madison Supernovas"
       },
       {
         "season": "2023-24",
         "g": 7,
         "a": 14,
-        "pts": 21
+        "pts": 21,
+        "team": "Madison Supernovas"
       },
       {
         "season": "2024-25",
         "g": 8,
         "a": 10,
-        "pts": 18
+        "pts": 18,
+        "team": "Las Vegas Vipers"
       },
       {
         "season": "2025-26",
@@ -630,25 +681,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 19,
         "a": 23,
-        "pts": 42
+        "pts": 42,
+        "team": "Pennsylvania Destroyers"
       },
       {
         "season": "2023-24",
         "g": 29,
         "a": 66,
-        "pts": 95
+        "pts": 95,
+        "team": "Pennsylvania Destroyers"
       },
       {
         "season": "2024-25",
         "g": 43,
         "a": 62,
-        "pts": 105
+        "pts": 105,
+        "team": "Pennsylvania Destroyers"
       },
       {
         "season": "2025-26",
         "g": 52,
         "a": 42,
-        "pts": 94
+        "pts": 94,
+        "team": "Philadelphia Destroyers"
       }
     ],
     "career": {
@@ -666,25 +721,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 5,
         "a": 22,
-        "pts": 27
+        "pts": 27,
+        "team": "New Orleans Whalers"
       },
       {
         "season": "2023-24",
         "g": 14,
         "a": 44,
-        "pts": 58
+        "pts": 58,
+        "team": "New Orleans Whalers"
       },
       {
         "season": "2024-25",
         "g": 14,
         "a": 53,
-        "pts": 67
+        "pts": 67,
+        "team": "New Orleans Whalers"
       },
       {
         "season": "2025-26",
         "g": 14,
         "a": 43,
-        "pts": 57
+        "pts": 57,
+        "team": "San Antonio Bandits"
       }
     ],
     "career": {
@@ -702,25 +761,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 12,
         "a": 21,
-        "pts": 33
+        "pts": 33,
+        "team": "Madison Supernovas"
       },
       {
         "season": "2023-24",
         "g": 10,
         "a": 12,
-        "pts": 22
+        "pts": 22,
+        "team": "St. Louis Leopards"
       },
       {
         "season": "2024-25",
         "g": 15,
         "a": 23,
-        "pts": 38
+        "pts": 38,
+        "team": "St. Louis Leopards"
       },
       {
         "season": "2025-26",
         "g": 19,
         "a": 18,
-        "pts": 37
+        "pts": 37,
+        "team": "St. Louis Leopards"
       }
     ],
     "career": {
@@ -738,25 +801,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 6,
         "a": 18,
-        "pts": 24
+        "pts": 24,
+        "team": "Brooklyn Bulldogs"
       },
       {
         "season": "2023-24",
         "g": 4,
         "a": 32,
-        "pts": 36
+        "pts": 36,
+        "team": "Brooklyn Bulldogs"
       },
       {
         "season": "2024-25",
         "g": 3,
         "a": 26,
-        "pts": 29
+        "pts": 29,
+        "team": "Long Island Blizzards"
       },
       {
         "season": "2025-26",
         "g": 9,
         "a": 39,
-        "pts": 48
+        "pts": 48,
+        "team": "Long Island Blizzards"
       }
     ],
     "career": {
@@ -774,25 +841,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 12,
         "a": 17,
-        "pts": 29
+        "pts": 29,
+        "team": "New Orleans Whalers"
       },
       {
         "season": "2023-24",
         "g": 16,
         "a": 17,
-        "pts": 33
+        "pts": 33,
+        "team": "New Orleans Whalers"
       },
       {
         "season": "2024-25",
         "g": 14,
         "a": 28,
-        "pts": 42
+        "pts": 42,
+        "team": "New Orleans Whalers"
       },
       {
         "season": "2025-26",
         "g": 6,
         "a": 38,
-        "pts": 44
+        "pts": 44,
+        "team": "Raleigh Wildcats"
       }
     ],
     "career": {
@@ -810,25 +881,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 2,
         "a": 7,
-        "pts": 9
+        "pts": 9,
+        "team": "Cleveland Demons"
       },
       {
         "season": "2023-24",
         "g": 0,
         "a": 29,
-        "pts": 29
+        "pts": 29,
+        "team": "New York Steamrollers"
       },
       {
         "season": "2024-25",
         "g": 8,
         "a": 22,
-        "pts": 30
+        "pts": 30,
+        "team": "New York Steamrollers"
       },
       {
         "season": "2025-26",
         "g": 6,
         "a": 25,
-        "pts": 31
+        "pts": 31,
+        "team": "New York Steamrollers"
       }
     ],
     "career": {
@@ -846,25 +921,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 16,
         "a": 25,
-        "pts": 41
+        "pts": 41,
+        "team": "Cincinnati Thunderbolts"
       },
       {
         "season": "2023-24",
         "g": 25,
         "a": 37,
-        "pts": 62
+        "pts": 62,
+        "team": "Albuquerque Pioneers"
       },
       {
         "season": "2024-25",
         "g": 17,
         "a": 42,
-        "pts": 59
+        "pts": 59,
+        "team": "Montana Miners"
       },
       {
         "season": "2025-26",
         "g": 16,
         "a": 41,
-        "pts": 57
+        "pts": 57,
+        "team": "Montana Miners"
       }
     ],
     "career": {
@@ -894,13 +973,15 @@ export const historicalPlayers = [
         "season": "2024-25",
         "g": 8,
         "a": 11,
-        "pts": 19
+        "pts": 19,
+        "team": "Richmond Robbers"
       },
       {
         "season": "2025-26",
         "g": 4,
         "a": 20,
-        "pts": 24
+        "pts": 24,
+        "team": "Richmond Robbers"
       }
     ],
     "career": {
@@ -918,25 +999,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 3,
         "a": 3,
-        "pts": 6
+        "pts": 6,
+        "team": "Brooklyn Bulldogs"
       },
       {
         "season": "2023-24",
         "g": 19,
         "a": 30,
-        "pts": 49
+        "pts": 49,
+        "team": "Iowa Rebels"
       },
       {
         "season": "2024-25",
         "g": 22,
         "a": 60,
-        "pts": 82
+        "pts": 82,
+        "team": "Iowa Rebels"
       },
       {
         "season": "2025-26",
         "g": 24,
         "a": 40,
-        "pts": 64
+        "pts": 64,
+        "team": "Iowa Rebels"
       }
     ],
     "career": {
@@ -954,25 +1039,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 13,
         "a": 23,
-        "pts": 36
+        "pts": 36,
+        "team": "Arizona Heat"
       },
       {
         "season": "2023-24",
         "g": 20,
         "a": 35,
-        "pts": 55
+        "pts": 55,
+        "team": "Arizona Heat"
       },
       {
         "season": "2024-25",
         "g": 17,
         "a": 28,
-        "pts": 45
+        "pts": 45,
+        "team": "Arizona Heat"
       },
       {
         "season": "2025-26",
         "g": 16,
         "a": 36,
-        "pts": 52
+        "pts": 52,
+        "team": "Arizona Heat"
       }
     ],
     "career": {
@@ -1008,7 +1097,8 @@ export const historicalPlayers = [
         "season": "2025-26",
         "g": 2,
         "a": 10,
-        "pts": 12
+        "pts": 12,
+        "team": "South Dakota Spartans"
       }
     ],
     "career": {
@@ -1038,13 +1128,15 @@ export const historicalPlayers = [
         "season": "2024-25",
         "g": 9,
         "a": 16,
-        "pts": 25
+        "pts": 25,
+        "team": "Richmond Robbers"
       },
       {
         "season": "2025-26",
         "g": 13,
         "a": 22,
-        "pts": 35
+        "pts": 35,
+        "team": "Richmond Robbers"
       }
     ],
     "career": {
@@ -1062,25 +1154,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 1,
         "a": 3,
-        "pts": 4
+        "pts": 4,
+        "team": "Madison Supernovas"
       },
       {
         "season": "2023-24",
         "g": 7,
         "a": 12,
-        "pts": 19
+        "pts": 19,
+        "team": "Madison Supernovas"
       },
       {
         "season": "2024-25",
         "g": 6,
         "a": 9,
-        "pts": 15
+        "pts": 15,
+        "team": "Washington Admirals"
       },
       {
         "season": "2025-26",
         "g": 1,
         "a": 18,
-        "pts": 19
+        "pts": 19,
+        "team": "Washington Admirals"
       }
     ],
     "career": {
@@ -1098,25 +1194,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 0,
         "a": 4,
-        "pts": 4
+        "pts": 4,
+        "team": "Lincoln Lumberjacks"
       },
       {
         "season": "2023-24",
         "g": 11,
         "a": 23,
-        "pts": 34
+        "pts": 34,
+        "team": "Charleston Tsunami"
       },
       {
         "season": "2024-25",
         "g": 2,
         "a": 12,
-        "pts": 14
+        "pts": 14,
+        "team": "Charleston Tsunami"
       },
       {
         "season": "2025-26",
         "g": 5,
         "a": 10,
-        "pts": 15
+        "pts": 15,
+        "team": "Charleston Tsunami"
       }
     ],
     "career": {
@@ -1146,13 +1246,15 @@ export const historicalPlayers = [
         "season": "2024-25",
         "g": 5,
         "a": 7,
-        "pts": 12
+        "pts": 12,
+        "team": "Long Island Blizzards"
       },
       {
         "season": "2025-26",
         "g": 2,
         "a": 10,
-        "pts": 12
+        "pts": 12,
+        "team": "Long Island Blizzards"
       }
     ],
     "career": {
@@ -1176,19 +1278,22 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 5,
         "a": 20,
-        "pts": 25
+        "pts": 25,
+        "team": "Rhode Island Rays"
       },
       {
         "season": "2024-25",
         "g": 18,
         "a": 21,
-        "pts": 39
+        "pts": 39,
+        "team": "Rhode Island Rays"
       },
       {
         "season": "2025-26",
         "g": 12,
         "a": 9,
-        "pts": 21
+        "pts": 21,
+        "team": "Madison Supernovas"
       }
     ],
     "career": {
@@ -1212,19 +1317,22 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 12,
         "a": 26,
-        "pts": 38
+        "pts": 38,
+        "team": "South Dakota Spartans"
       },
       {
         "season": "2024-25",
         "g": 13,
         "a": 13,
-        "pts": 26
+        "pts": 26,
+        "team": "South Dakota Spartans"
       },
       {
         "season": "2025-26",
         "g": 6,
         "a": 23,
-        "pts": 29
+        "pts": 29,
+        "team": "South Dakota Spartans"
       }
     ],
     "career": {
@@ -1242,25 +1350,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 3,
         "a": 1,
-        "pts": 4
+        "pts": 4,
+        "team": "Cincinnati Thunderbolts"
       },
       {
         "season": "2023-24",
         "g": 12,
         "a": 25,
-        "pts": 37
+        "pts": 37,
+        "team": "Minnesota Mallards"
       },
       {
         "season": "2024-25",
         "g": 13,
         "a": 15,
-        "pts": 28
+        "pts": 28,
+        "team": "New York Steamrollers"
       },
       {
         "season": "2025-26",
         "g": 4,
         "a": 13,
-        "pts": 17
+        "pts": 17,
+        "team": "New York Steamrollers"
       }
     ],
     "career": {
@@ -1284,19 +1396,22 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 7,
         "a": 9,
-        "pts": 16
+        "pts": 16,
+        "team": "Houston Hammerheads"
       },
       {
         "season": "2024-25",
         "g": 12,
         "a": 19,
-        "pts": 31
+        "pts": 31,
+        "team": "Houston Hammerheads"
       },
       {
         "season": "2025-26",
         "g": 11,
         "a": 17,
-        "pts": 28
+        "pts": 28,
+        "team": "Houston Hammerheads"
       }
     ],
     "career": {
@@ -1314,25 +1429,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 3,
         "a": 19,
-        "pts": 22
+        "pts": 22,
+        "team": "Pennsylvania Destroyers"
       },
       {
         "season": "2023-24",
         "g": 16,
         "a": 24,
-        "pts": 40
+        "pts": 40,
+        "team": "Pennsylvania Destroyers"
       },
       {
         "season": "2024-25",
         "g": 9,
         "a": 61,
-        "pts": 70
+        "pts": 70,
+        "team": "Pennsylvania Destroyers"
       },
       {
         "season": "2025-26",
         "g": 10,
         "a": 43,
-        "pts": 53
+        "pts": 53,
+        "team": "Philadelphia Destroyers"
       }
     ],
     "career": {
@@ -1356,19 +1475,22 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 29,
         "a": 43,
-        "pts": 72
+        "pts": 72,
+        "team": "Pennsylvania Destroyers"
       },
       {
         "season": "2024-25",
         "g": 31,
         "a": 53,
-        "pts": 84
+        "pts": 84,
+        "team": "Pennsylvania Destroyers"
       },
       {
         "season": "2025-26",
         "g": 31,
         "a": 45,
-        "pts": 76
+        "pts": 76,
+        "team": "Philadelphia Destroyers"
       }
     ],
     "career": {
@@ -1386,25 +1508,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 13,
         "a": 21,
-        "pts": 34
+        "pts": 34,
+        "team": "Lincoln Lumberjacks"
       },
       {
         "season": "2023-24",
         "g": 23,
         "a": 42,
-        "pts": 65
+        "pts": 65,
+        "team": "Lincoln Lumberjacks"
       },
       {
         "season": "2024-25",
         "g": 16,
         "a": 41,
-        "pts": 57
+        "pts": 57,
+        "team": "Lincoln Lumberjacks"
       },
       {
         "season": "2025-26",
         "g": 31,
         "a": 43,
-        "pts": 74
+        "pts": 74,
+        "team": "Lincoln Lumberjacks"
       }
     ],
     "career": {
@@ -1422,25 +1548,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 2,
         "a": 13,
-        "pts": 15
+        "pts": 15,
+        "team": "Las Vegas Vipers"
       },
       {
         "season": "2023-24",
         "g": 8,
         "a": 27,
-        "pts": 35
+        "pts": 35,
+        "team": "Albuquerque Pioneers"
       },
       {
         "season": "2024-25",
         "g": 5,
         "a": 20,
-        "pts": 25
+        "pts": 25,
+        "team": "Chicago Rockets"
       },
       {
         "season": "2025-26",
         "g": 12,
         "a": 18,
-        "pts": 30
+        "pts": 30,
+        "team": "Chicago Rockets"
       }
     ],
     "career": {
@@ -1458,25 +1588,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 20,
         "a": 28,
-        "pts": 48
+        "pts": 48,
+        "team": "Kansas City Metrostars"
       },
       {
         "season": "2023-24",
         "g": 21,
         "a": 22,
-        "pts": 43
+        "pts": 43,
+        "team": "Kansas City Metrostars"
       },
       {
         "season": "2024-25",
         "g": 13,
         "a": 37,
-        "pts": 50
+        "pts": 50,
+        "team": "Kansas City Metrostars"
       },
       {
         "season": "2025-26",
         "g": 19,
         "a": 31,
-        "pts": 50
+        "pts": 50,
+        "team": "Kansas City Metrostars"
       }
     ],
     "career": {
@@ -1494,25 +1628,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 0,
         "a": 7,
-        "pts": 7
+        "pts": 7,
+        "team": "Chicago Rockets"
       },
       {
         "season": "2023-24",
         "g": 7,
         "a": 8,
-        "pts": 15
+        "pts": 15,
+        "team": "Chicago Rockets"
       },
       {
         "season": "2024-25",
         "g": 6,
         "a": 14,
-        "pts": 20
+        "pts": 20,
+        "team": "Chicago Rockets"
       },
       {
         "season": "2025-26",
         "g": 5,
         "a": 7,
-        "pts": 12
+        "pts": 12,
+        "team": "Chicago Rockets"
       }
     ],
     "career": {
@@ -1536,19 +1674,22 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 7,
         "a": 28,
-        "pts": 35
+        "pts": 35,
+        "team": "Honolulu Hawks"
       },
       {
         "season": "2024-25",
         "g": 3,
         "a": 31,
-        "pts": 34
+        "pts": 34,
+        "team": "Honolulu Hawks"
       },
       {
         "season": "2025-26",
         "g": 5,
         "a": 32,
-        "pts": 37
+        "pts": 37,
+        "team": "Honolulu Hawks"
       }
     ],
     "career": {
@@ -1566,25 +1707,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 3,
         "a": 5,
-        "pts": 8
+        "pts": 8,
+        "team": "New Orleans Whalers"
       },
       {
         "season": "2023-24",
         "g": 7,
         "a": 16,
-        "pts": 23
+        "pts": 23,
+        "team": "New Orleans Whalers"
       },
       {
         "season": "2024-25",
         "g": 13,
         "a": 13,
-        "pts": 26
+        "pts": 26,
+        "team": "New Orleans Whalers"
       },
       {
         "season": "2025-26",
         "g": 16,
         "a": 15,
-        "pts": 31
+        "pts": 31,
+        "team": "Delaware Pilots"
       }
     ],
     "career": {
@@ -1614,13 +1759,15 @@ export const historicalPlayers = [
         "season": "2024-25",
         "g": 18,
         "a": 25,
-        "pts": 43
+        "pts": 43,
+        "team": "Iowa Rebels"
       },
       {
         "season": "2025-26",
         "g": 9,
         "a": 4,
-        "pts": 13
+        "pts": 13,
+        "team": "Iowa Rebels"
       }
     ],
     "career": {
@@ -1644,19 +1791,22 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 7,
         "a": 7,
-        "pts": 14
+        "pts": 14,
+        "team": "Montana Miners"
       },
       {
         "season": "2024-25",
         "g": 7,
         "a": 9,
-        "pts": 16
+        "pts": 16,
+        "team": "Montana Miners"
       },
       {
         "season": "2025-26",
         "g": 3,
         "a": 7,
-        "pts": 10
+        "pts": 10,
+        "team": "Montana Miners"
       }
     ],
     "career": {
@@ -1680,19 +1830,22 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 4,
         "a": 9,
-        "pts": 13
+        "pts": 13,
+        "team": "Indianapolis Ghosts"
       },
       {
         "season": "2024-25",
         "g": 3,
         "a": 17,
-        "pts": 20
+        "pts": 20,
+        "team": "Indianapolis Ghosts"
       },
       {
         "season": "2025-26",
         "g": 7,
         "a": 6,
-        "pts": 13
+        "pts": 13,
+        "team": "Indianapolis Ghosts"
       }
     ],
     "career": {
@@ -1722,13 +1875,15 @@ export const historicalPlayers = [
         "season": "2024-25",
         "g": 9,
         "a": 12,
-        "pts": 21
+        "pts": 21,
+        "team": "Atlanta Cobalts"
       },
       {
         "season": "2025-26",
         "g": 9,
         "a": 33,
-        "pts": 42
+        "pts": 42,
+        "team": "Atlanta Cobalts"
       }
     ],
     "career": {
@@ -1746,25 +1901,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 13,
         "a": 8,
-        "pts": 21
+        "pts": 21,
+        "team": "Houston Hammerheads"
       },
       {
         "season": "2023-24",
         "g": 18,
         "a": 28,
-        "pts": 46
+        "pts": 46,
+        "team": "Lexington Chaos"
       },
       {
         "season": "2024-25",
         "g": 19,
         "a": 24,
-        "pts": 43
+        "pts": 43,
+        "team": "Atlanta Cobalts"
       },
       {
         "season": "2025-26",
         "g": 29,
         "a": 28,
-        "pts": 57
+        "pts": 57,
+        "team": "Atlanta Cobalts"
       }
     ],
     "career": {
@@ -1788,19 +1947,22 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 18,
         "a": 15,
-        "pts": 33
+        "pts": 33,
+        "team": "Atlanta Cobalts"
       },
       {
         "season": "2024-25",
         "g": 18,
         "a": 31,
-        "pts": 49
+        "pts": 49,
+        "team": "Atlanta Cobalts"
       },
       {
         "season": "2025-26",
         "g": 21,
         "a": 28,
-        "pts": 49
+        "pts": 49,
+        "team": "Atlanta Cobalts"
       }
     ],
     "career": {
@@ -1830,13 +1992,15 @@ export const historicalPlayers = [
         "season": "2024-25",
         "g": 9,
         "a": 17,
-        "pts": 26
+        "pts": 26,
+        "team": "New Jersey Racers"
       },
       {
         "season": "2025-26",
         "g": 11,
         "a": 12,
-        "pts": 23
+        "pts": 23,
+        "team": "Boise Grinders"
       }
     ],
     "career": {
@@ -1860,7 +2024,8 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 13,
         "a": 5,
-        "pts": 18
+        "pts": 18,
+        "team": "Pennsylvania Destroyers"
       },
       {
         "season": "2024-25",
@@ -1872,7 +2037,8 @@ export const historicalPlayers = [
         "season": "2025-26",
         "g": 8,
         "a": 24,
-        "pts": 32
+        "pts": 32,
+        "team": "Kansas City Metrostars"
       }
     ],
     "career": {
@@ -1890,25 +2056,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 2,
         "a": 2,
-        "pts": 4
+        "pts": 4,
+        "team": "Lincoln Lumberjacks"
       },
       {
         "season": "2023-24",
         "g": 7,
         "a": 21,
-        "pts": 28
+        "pts": 28,
+        "team": "Lincoln Lumberjacks"
       },
       {
         "season": "2024-25",
         "g": 4,
         "a": 11,
-        "pts": 15
+        "pts": 15,
+        "team": "Lincoln Lumberjacks"
       },
       {
         "season": "2025-26",
         "g": 11,
         "a": 16,
-        "pts": 27
+        "pts": 27,
+        "team": "Lincoln Lumberjacks"
       }
     ],
     "career": {
@@ -1944,7 +2114,8 @@ export const historicalPlayers = [
         "season": "2025-26",
         "g": 15,
         "a": 12,
-        "pts": 27
+        "pts": 27,
+        "team": "Boise Grinders"
       }
     ],
     "career": {
@@ -1962,25 +2133,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 15,
         "a": 15,
-        "pts": 30
+        "pts": 30,
+        "team": "Cleveland Demons"
       },
       {
         "season": "2023-24",
         "g": 17,
         "a": 37,
-        "pts": 54
+        "pts": 54,
+        "team": "Cleveland Demons"
       },
       {
         "season": "2024-25",
         "g": 10,
         "a": 7,
-        "pts": 17
+        "pts": 17,
+        "team": "Cleveland Demons"
       },
       {
         "season": "2025-26",
         "g": 10,
         "a": 11,
-        "pts": 21
+        "pts": 21,
+        "team": "Cleveland Demons"
       }
     ],
     "career": {
@@ -2010,13 +2185,15 @@ export const historicalPlayers = [
         "season": "2024-25",
         "g": 16,
         "a": 24,
-        "pts": 40
+        "pts": 40,
+        "team": "Long Island Blizzards"
       },
       {
         "season": "2025-26",
         "g": 18,
         "a": 21,
-        "pts": 39
+        "pts": 39,
+        "team": "Long Island Blizzards"
       }
     ],
     "career": {
@@ -2046,13 +2223,15 @@ export const historicalPlayers = [
         "season": "2024-25",
         "g": 5,
         "a": 12,
-        "pts": 17
+        "pts": 17,
+        "team": "South Dakota Spartans"
       },
       {
         "season": "2025-26",
         "g": 13,
         "a": 23,
-        "pts": 36
+        "pts": 36,
+        "team": "South Dakota Spartans"
       }
     ],
     "career": {
@@ -2070,25 +2249,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 8,
         "a": 16,
-        "pts": 24
+        "pts": 24,
+        "team": "Salt Lake City Scorpions"
       },
       {
         "season": "2023-24",
         "g": 16,
         "a": 33,
-        "pts": 49
+        "pts": 49,
+        "team": "Honolulu Hawks"
       },
       {
         "season": "2024-25",
         "g": 15,
         "a": 22,
-        "pts": 37
+        "pts": 37,
+        "team": "Honolulu Hawks"
       },
       {
         "season": "2025-26",
         "g": 11,
         "a": 24,
-        "pts": 35
+        "pts": 35,
+        "team": "Honolulu Hawks"
       }
     ],
     "career": {
@@ -2106,25 +2289,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 0,
         "a": 5,
-        "pts": 5
+        "pts": 5,
+        "team": "Brooklyn Bulldogs"
       },
       {
         "season": "2023-24",
         "g": 7,
         "a": 13,
-        "pts": 20
+        "pts": 20,
+        "team": "St. Louis Leopards"
       },
       {
         "season": "2024-25",
         "g": 7,
         "a": 8,
-        "pts": 15
+        "pts": 15,
+        "team": "St. Louis Leopards"
       },
       {
         "season": "2025-26",
         "g": 2,
         "a": 10,
-        "pts": 12
+        "pts": 12,
+        "team": "St. Louis Leopards"
       }
     ],
     "career": {
@@ -2142,25 +2329,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 29,
         "a": 23,
-        "pts": 52
+        "pts": 52,
+        "team": "Richmond Robbers"
       },
       {
         "season": "2023-24",
         "g": 16,
         "a": 63,
-        "pts": 79
+        "pts": 79,
+        "team": "Richmond Robbers"
       },
       {
         "season": "2024-25",
         "g": 16,
         "a": 31,
-        "pts": 47
+        "pts": 47,
+        "team": "Richmond Robbers"
       },
       {
         "season": "2025-26",
         "g": 28,
         "a": 46,
-        "pts": 74
+        "pts": 74,
+        "team": "Richmond Robbers"
       }
     ],
     "career": {
@@ -2178,25 +2369,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 15,
         "a": 7,
-        "pts": 22
+        "pts": 22,
+        "team": "Seattle Dragons"
       },
       {
         "season": "2023-24",
         "g": 17,
         "a": 33,
-        "pts": 50
+        "pts": 50,
+        "team": "Glendale Comets"
       },
       {
         "season": "2024-25",
         "g": 12,
         "a": 23,
-        "pts": 35
+        "pts": 35,
+        "team": "Pennsylvania Destroyers"
       },
       {
         "season": "2025-26",
         "g": 15,
         "a": 24,
-        "pts": 39
+        "pts": 39,
+        "team": "Philadelphia Destroyers"
       }
     ],
     "career": {
@@ -2214,25 +2409,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 13,
         "a": 21,
-        "pts": 34
+        "pts": 34,
+        "team": "Kansas City Metrostars"
       },
       {
         "season": "2023-24",
         "g": 22,
         "a": 28,
-        "pts": 50
+        "pts": 50,
+        "team": "Kansas City Metrostars"
       },
       {
         "season": "2024-25",
         "g": 24,
         "a": 31,
-        "pts": 55
+        "pts": 55,
+        "team": "Kansas City Metrostars"
       },
       {
         "season": "2025-26",
         "g": 18,
         "a": 38,
-        "pts": 56
+        "pts": 56,
+        "team": "Kansas City Metrostars"
       }
     ],
     "career": {
@@ -2256,19 +2455,22 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 3,
         "a": 5,
-        "pts": 8
+        "pts": 8,
+        "team": "San Antonio Bandits"
       },
       {
         "season": "2024-25",
         "g": 2,
         "a": 9,
-        "pts": 11
+        "pts": 11,
+        "team": "San Antonio Bandits"
       },
       {
         "season": "2025-26",
         "g": 6,
         "a": 13,
-        "pts": 19
+        "pts": 19,
+        "team": "San Antonio Bandits"
       }
     ],
     "career": {
@@ -2298,13 +2500,15 @@ export const historicalPlayers = [
         "season": "2024-25",
         "g": 14,
         "a": 15,
-        "pts": 29
+        "pts": 29,
+        "team": "Cleveland Demons"
       },
       {
         "season": "2025-26",
         "g": 15,
         "a": 22,
-        "pts": 37
+        "pts": 37,
+        "team": "Cleveland Demons"
       }
     ],
     "career": {
@@ -2328,19 +2532,22 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 16,
         "a": 35,
-        "pts": 51
+        "pts": 51,
+        "team": "Cincinnati Thunderbolts"
       },
       {
         "season": "2024-25",
         "g": 11,
         "a": 29,
-        "pts": 40
+        "pts": 40,
+        "team": "Cincinnati Thunderbolts"
       },
       {
         "season": "2025-26",
         "g": 17,
         "a": 23,
-        "pts": 40
+        "pts": 40,
+        "team": "Cincinnati Thunderbolts"
       }
     ],
     "career": {
@@ -2358,25 +2565,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 24,
         "a": 15,
-        "pts": 39
+        "pts": 39,
+        "team": "Seattle Dragons"
       },
       {
         "season": "2023-24",
         "g": 18,
         "a": 41,
-        "pts": 59
+        "pts": 59,
+        "team": "Minnesota Mallards"
       },
       {
         "season": "2024-25",
         "g": 22,
         "a": 28,
-        "pts": 50
+        "pts": 50,
+        "team": "Salt Lake City Scorpions"
       },
       {
         "season": "2025-26",
         "g": 2,
         "a": 20,
-        "pts": 22
+        "pts": 22,
+        "team": "Delaware Pilots"
       }
     ],
     "career": {
@@ -2394,25 +2605,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 15,
         "a": 20,
-        "pts": 35
+        "pts": 35,
+        "team": "Richmond Robbers"
       },
       {
         "season": "2023-24",
         "g": 22,
         "a": 35,
-        "pts": 57
+        "pts": 57,
+        "team": "Richmond Robbers"
       },
       {
         "season": "2024-25",
         "g": 22,
         "a": 26,
-        "pts": 48
+        "pts": 48,
+        "team": "Richmond Robbers"
       },
       {
         "season": "2025-26",
         "g": 20,
         "a": 24,
-        "pts": 44
+        "pts": 44,
+        "team": "Richmond Robbers"
       }
     ],
     "career": {
@@ -2430,25 +2645,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 8,
         "a": 16,
-        "pts": 24
+        "pts": 24,
+        "team": "Salt Lake City Scorpions"
       },
       {
         "season": "2023-24",
         "g": 10,
         "a": 39,
-        "pts": 49
+        "pts": 49,
+        "team": "Salt Lake City Scorpions"
       },
       {
         "season": "2024-25",
         "g": 12,
         "a": 35,
-        "pts": 47
+        "pts": 47,
+        "team": "Salt Lake City Scorpions"
       },
       {
         "season": "2025-26",
         "g": 17,
         "a": 28,
-        "pts": 45
+        "pts": 45,
+        "team": "Puerto Rico Toros"
       }
     ],
     "career": {
@@ -2466,25 +2685,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 4,
         "a": 12,
-        "pts": 16
+        "pts": 16,
+        "team": "Florida Sunshine"
       },
       {
         "season": "2023-24",
         "g": 2,
         "a": 15,
-        "pts": 17
+        "pts": 17,
+        "team": "Florida Sunshine"
       },
       {
         "season": "2024-25",
         "g": 5,
         "a": 18,
-        "pts": 23
+        "pts": 23,
+        "team": "Florida Sunshine"
       },
       {
         "season": "2025-26",
         "g": 2,
         "a": 23,
-        "pts": 25
+        "pts": 25,
+        "team": "Florida Sunshine"
       }
     ],
     "career": {
@@ -2502,25 +2725,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 21,
         "a": 18,
-        "pts": 39
+        "pts": 39,
+        "team": "Florida Sunshine"
       },
       {
         "season": "2023-24",
         "g": 33,
         "a": 34,
-        "pts": 67
+        "pts": 67,
+        "team": "Honolulu Hawks"
       },
       {
         "season": "2024-25",
         "g": 18,
         "a": 35,
-        "pts": 53
+        "pts": 53,
+        "team": "Honolulu Hawks"
       },
       {
         "season": "2025-26",
         "g": 6,
         "a": 37,
-        "pts": 43
+        "pts": 43,
+        "team": "Honolulu Hawks"
       }
     ],
     "career": {
@@ -2544,19 +2771,22 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 13,
         "a": 8,
-        "pts": 21
+        "pts": 21,
+        "team": "North Dakota Bison"
       },
       {
         "season": "2024-25",
         "g": 11,
         "a": 19,
-        "pts": 30
+        "pts": 30,
+        "team": "North Dakota Bison"
       },
       {
         "season": "2025-26",
         "g": 11,
         "a": 27,
-        "pts": 38
+        "pts": 38,
+        "team": "North Dakota Bison"
       }
     ],
     "career": {
@@ -2580,19 +2810,22 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 3,
         "a": 15,
-        "pts": 18
+        "pts": 18,
+        "team": "Kansas City Metrostars"
       },
       {
         "season": "2024-25",
         "g": 10,
         "a": 14,
-        "pts": 24
+        "pts": 24,
+        "team": "Kansas City Metrostars"
       },
       {
         "season": "2025-26",
         "g": 5,
         "a": 6,
-        "pts": 11
+        "pts": 11,
+        "team": "Kansas City Metrostars"
       }
     ],
     "career": {
@@ -2610,25 +2843,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 4,
         "a": 27,
-        "pts": 31
+        "pts": 31,
+        "team": "Cleveland Demons"
       },
       {
         "season": "2023-24",
         "g": 13,
         "a": 25,
-        "pts": 38
+        "pts": 38,
+        "team": "Washington Admirals"
       },
       {
         "season": "2024-25",
         "g": 10,
         "a": 17,
-        "pts": 27
+        "pts": 27,
+        "team": "Washington Admirals"
       },
       {
         "season": "2025-26",
         "g": 9,
         "a": 21,
-        "pts": 30
+        "pts": 30,
+        "team": "Washington Admirals"
       }
     ],
     "career": {
@@ -2658,13 +2895,15 @@ export const historicalPlayers = [
         "season": "2024-25",
         "g": 11,
         "a": 10,
-        "pts": 21
+        "pts": 21,
+        "team": "Raleigh Wildcats"
       },
       {
         "season": "2025-26",
         "g": 10,
         "a": 29,
-        "pts": 39
+        "pts": 39,
+        "team": "Raleigh Wildcats"
       }
     ],
     "career": {
@@ -2688,7 +2927,8 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 1,
         "a": 11,
-        "pts": 12
+        "pts": 12,
+        "team": "Detroit Motors"
       },
       {
         "season": "2024-25",
@@ -2736,7 +2976,8 @@ export const historicalPlayers = [
         "season": "2025-26",
         "g": 2,
         "a": 12,
-        "pts": 14
+        "pts": 14,
+        "team": "South Dakota Spartans"
       }
     ],
     "career": {
@@ -2760,7 +3001,8 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 11,
         "a": 20,
-        "pts": 31
+        "pts": 31,
+        "team": "New Orleans Whalers"
       },
       {
         "season": "2024-25",
@@ -2772,7 +3014,8 @@ export const historicalPlayers = [
         "season": "2025-26",
         "g": 1,
         "a": 14,
-        "pts": 15
+        "pts": 15,
+        "team": "Rapid City Gladiators"
       }
     ],
     "career": {
@@ -2802,13 +3045,15 @@ export const historicalPlayers = [
         "season": "2024-25",
         "g": 5,
         "a": 15,
-        "pts": 20
+        "pts": 20,
+        "team": "South Dakota Spartans"
       },
       {
         "season": "2025-26",
         "g": 22,
         "a": 10,
-        "pts": 32
+        "pts": 32,
+        "team": "South Dakota Spartans"
       }
     ],
     "career": {
@@ -2844,7 +3089,8 @@ export const historicalPlayers = [
         "season": "2025-26",
         "g": 0,
         "a": 9,
-        "pts": 9
+        "pts": 9,
+        "team": "Seattle Dragons"
       }
     ],
     "career": {
@@ -2880,7 +3126,8 @@ export const historicalPlayers = [
         "season": "2025-26",
         "g": 3,
         "a": 32,
-        "pts": 35
+        "pts": 35,
+        "team": "Puerto Rico Toros"
       }
     ],
     "career": {
@@ -2898,25 +3145,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 30,
         "a": 25,
-        "pts": 55
+        "pts": 55,
+        "team": "Madison Supernovas"
       },
       {
         "season": "2023-24",
         "g": 25,
         "a": 37,
-        "pts": 62
+        "pts": 62,
+        "team": "Madison Supernovas"
       },
       {
         "season": "2024-25",
         "g": 23,
         "a": 62,
-        "pts": 85
+        "pts": 85,
+        "team": "Baltimore Oceanics"
       },
       {
         "season": "2025-26",
         "g": 40,
         "a": 34,
-        "pts": 74
+        "pts": 74,
+        "team": "Baltimore Oceanics"
       }
     ],
     "career": {
@@ -2934,25 +3185,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 1,
         "a": 22,
-        "pts": 23
+        "pts": 23,
+        "team": "Jacksonville Blood Hounds"
       },
       {
         "season": "2023-24",
         "g": 6,
         "a": 33,
-        "pts": 39
+        "pts": 39,
+        "team": "Jacksonville Blood Hounds"
       },
       {
         "season": "2024-25",
         "g": 7,
         "a": 30,
-        "pts": 37
+        "pts": 37,
+        "team": "Jacksonville Blood Hounds"
       },
       {
         "season": "2025-26",
         "g": 7,
         "a": 31,
-        "pts": 38
+        "pts": 38,
+        "team": "Jacksonville Blood Hounds"
       }
     ],
     "career": {
@@ -2970,25 +3225,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 9,
         "a": 9,
-        "pts": 18
+        "pts": 18,
+        "team": "Portland Sea Lions"
       },
       {
         "season": "2023-24",
         "g": 24,
         "a": 25,
-        "pts": 49
+        "pts": 49,
+        "team": "Charleston Tsunami"
       },
       {
         "season": "2024-25",
         "g": 22,
         "a": 33,
-        "pts": 55
+        "pts": 55,
+        "team": "Charleston Tsunami"
       },
       {
         "season": "2025-26",
         "g": 36,
         "a": 53,
-        "pts": 89
+        "pts": 89,
+        "team": "Charleston Tsunami"
       }
     ],
     "career": {
@@ -3006,25 +3265,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 25,
         "a": 30,
-        "pts": 55
+        "pts": 55,
+        "team": "Tennessee Wolverines"
       },
       {
         "season": "2023-24",
         "g": 25,
         "a": 44,
-        "pts": 69
+        "pts": 69,
+        "team": "Washington Admirals"
       },
       {
         "season": "2024-25",
         "g": 22,
         "a": 40,
-        "pts": 62
+        "pts": 62,
+        "team": "Washington Admirals"
       },
       {
         "season": "2025-26",
         "g": 35,
         "a": 34,
-        "pts": 69
+        "pts": 69,
+        "team": "Washington Admirals"
       }
     ],
     "career": {
@@ -3042,25 +3305,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 0,
         "a": 8,
-        "pts": 8
+        "pts": 8,
+        "team": "Baltimore Oceanics"
       },
       {
         "season": "2023-24",
         "g": 7,
         "a": 30,
-        "pts": 37
+        "pts": 37,
+        "team": "Baltimore Oceanics"
       },
       {
         "season": "2024-25",
         "g": 11,
         "a": 34,
-        "pts": 45
+        "pts": 45,
+        "team": "Baltimore Oceanics"
       },
       {
         "season": "2025-26",
         "g": 6,
         "a": 19,
-        "pts": 25
+        "pts": 25,
+        "team": "Baltimore Oceanics"
       }
     ],
     "career": {
@@ -3078,25 +3345,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 0,
         "a": 5,
-        "pts": 5
+        "pts": 5,
+        "team": "Brooklyn Bulldogs"
       },
       {
         "season": "2023-24",
         "g": 10,
         "a": 25,
-        "pts": 35
+        "pts": 35,
+        "team": "Brooklyn Bulldogs"
       },
       {
         "season": "2024-25",
         "g": 6,
         "a": 24,
-        "pts": 30
+        "pts": 30,
+        "team": "North Dakota Bison"
       },
       {
         "season": "2025-26",
         "g": 10,
         "a": 46,
-        "pts": 56
+        "pts": 56,
+        "team": "North Dakota Bison"
       }
     ],
     "career": {
@@ -3114,25 +3385,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 23,
         "a": 28,
-        "pts": 51
+        "pts": 51,
+        "team": "Jacksonville Blood Hounds"
       },
       {
         "season": "2023-24",
         "g": 30,
         "a": 37,
-        "pts": 67
+        "pts": 67,
+        "team": "North Dakota Bison"
       },
       {
         "season": "2024-25",
         "g": 25,
         "a": 42,
-        "pts": 67
+        "pts": 67,
+        "team": "North Dakota Bison"
       },
       {
         "season": "2025-26",
         "g": 28,
         "a": 40,
-        "pts": 68
+        "pts": 68,
+        "team": "North Dakota Bison"
       }
     ],
     "career": {
@@ -3168,7 +3443,8 @@ export const historicalPlayers = [
         "season": "2025-26",
         "g": 12,
         "a": 16,
-        "pts": 28
+        "pts": 28,
+        "team": "Boise Grinders"
       }
     ],
     "career": {
@@ -3198,13 +3474,15 @@ export const historicalPlayers = [
         "season": "2024-25",
         "g": 23,
         "a": 28,
-        "pts": 51
+        "pts": 51,
+        "team": "Delaware Pilots"
       },
       {
         "season": "2025-26",
         "g": 18,
         "a": 18,
-        "pts": 36
+        "pts": 36,
+        "team": "Delaware Pilots"
       }
     ],
     "career": {
@@ -3222,25 +3500,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 0,
         "a": 8,
-        "pts": 8
+        "pts": 8,
+        "team": "Detroit Motors"
       },
       {
         "season": "2023-24",
         "g": 5,
         "a": 16,
-        "pts": 21
+        "pts": 21,
+        "team": "Detroit Motors"
       },
       {
         "season": "2024-25",
         "g": 7,
         "a": 18,
-        "pts": 25
+        "pts": 25,
+        "team": "Detroit Motors"
       },
       {
         "season": "2025-26",
         "g": 7,
         "a": 39,
-        "pts": 46
+        "pts": 46,
+        "team": "Detroit Motors"
       }
     ],
     "career": {
@@ -3258,25 +3540,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 24,
         "a": 23,
-        "pts": 47
+        "pts": 47,
+        "team": "Portland Sea Lions"
       },
       {
         "season": "2023-24",
         "g": 33,
         "a": 36,
-        "pts": 69
+        "pts": 69,
+        "team": "Iowa Rebels"
       },
       {
         "season": "2024-25",
         "g": 21,
         "a": 24,
-        "pts": 45
+        "pts": 45,
+        "team": "Iowa Rebels"
       },
       {
         "season": "2025-26",
         "g": 18,
         "a": 24,
-        "pts": 42
+        "pts": 42,
+        "team": "Iowa Rebels"
       }
     ],
     "career": {
@@ -3294,25 +3580,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 8,
         "a": 15,
-        "pts": 23
+        "pts": 23,
+        "team": "Las Vegas Vipers"
       },
       {
         "season": "2023-24",
         "g": 20,
         "a": 29,
-        "pts": 49
+        "pts": 49,
+        "team": "Las Vegas Vipers"
       },
       {
         "season": "2024-25",
         "g": 17,
         "a": 28,
-        "pts": 45
+        "pts": 45,
+        "team": "Las Vegas Vipers"
       },
       {
         "season": "2025-26",
         "g": 27,
         "a": 27,
-        "pts": 54
+        "pts": 54,
+        "team": "Las Vegas Vipers"
       }
     ],
     "career": {
@@ -3336,19 +3626,22 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 4,
         "a": 5,
-        "pts": 9
+        "pts": 9,
+        "team": "Iowa Rebels"
       },
       {
         "season": "2024-25",
         "g": 2,
         "a": 10,
-        "pts": 12
+        "pts": 12,
+        "team": "Iowa Rebels"
       },
       {
         "season": "2025-26",
         "g": 6,
         "a": 9,
-        "pts": 15
+        "pts": 15,
+        "team": "Iowa Rebels"
       }
     ],
     "career": {
@@ -3372,19 +3665,22 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 5,
         "a": 11,
-        "pts": 16
+        "pts": 16,
+        "team": "Indianapolis Ghosts"
       },
       {
         "season": "2024-25",
         "g": 12,
         "a": 24,
-        "pts": 36
+        "pts": 36,
+        "team": "Indianapolis Ghosts"
       },
       {
         "season": "2025-26",
         "g": 25,
         "a": 15,
-        "pts": 40
+        "pts": 40,
+        "team": "Indianapolis Ghosts"
       }
     ],
     "career": {
@@ -3408,19 +3704,22 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 12,
         "a": 15,
-        "pts": 27
+        "pts": 27,
+        "team": "Glendale Comets"
       },
       {
         "season": "2024-25",
         "g": 10,
         "a": 14,
-        "pts": 24
+        "pts": 24,
+        "team": "Raleigh Wildcats"
       },
       {
         "season": "2025-26",
         "g": 12,
         "a": 24,
-        "pts": 36
+        "pts": 36,
+        "team": "Raleigh Wildcats"
       }
     ],
     "career": {
@@ -3438,25 +3737,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 8,
         "a": 9,
-        "pts": 17
+        "pts": 17,
+        "team": "Cincinnati Thunderbolts"
       },
       {
         "season": "2023-24",
         "g": 14,
         "a": 15,
-        "pts": 29
+        "pts": 29,
+        "team": "Cincinnati Thunderbolts"
       },
       {
         "season": "2024-25",
         "g": 8,
         "a": 13,
-        "pts": 21
+        "pts": 21,
+        "team": "Cincinnati Thunderbolts"
       },
       {
         "season": "2025-26",
         "g": 13,
         "a": 24,
-        "pts": 37
+        "pts": 37,
+        "team": "Cincinnati Thunderbolts"
       }
     ],
     "career": {
@@ -3474,25 +3777,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 19,
         "a": 19,
-        "pts": 38
+        "pts": 38,
+        "team": "Pennsylvania Destroyers"
       },
       {
         "season": "2023-24",
         "g": 17,
         "a": 30,
-        "pts": 47
+        "pts": 47,
+        "team": "Pennsylvania Destroyers"
       },
       {
         "season": "2024-25",
         "g": 8,
         "a": 26,
-        "pts": 34
+        "pts": 34,
+        "team": "Pennsylvania Destroyers"
       },
       {
         "season": "2025-26",
         "g": 22,
         "a": 12,
-        "pts": 34
+        "pts": 34,
+        "team": "Philadelphia Destroyers"
       }
     ],
     "career": {
@@ -3510,25 +3817,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 6,
         "a": 7,
-        "pts": 13
+        "pts": 13,
+        "team": "Madison Supernovas"
       },
       {
         "season": "2023-24",
         "g": 16,
         "a": 21,
-        "pts": 37
+        "pts": 37,
+        "team": "Madison Supernovas"
       },
       {
         "season": "2024-25",
         "g": 6,
         "a": 19,
-        "pts": 25
+        "pts": 25,
+        "team": "Jacksonville Blood Hounds"
       },
       {
         "season": "2025-26",
         "g": 2,
         "a": 17,
-        "pts": 19
+        "pts": 19,
+        "team": "Jacksonville Blood Hounds"
       }
     ],
     "career": {
@@ -3552,7 +3863,8 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 12,
         "a": 18,
-        "pts": 30
+        "pts": 30,
+        "team": "Brooklyn Bulldogs"
       },
       {
         "season": "2024-25",
@@ -3564,7 +3876,8 @@ export const historicalPlayers = [
         "season": "2025-26",
         "g": 7,
         "a": 12,
-        "pts": 19
+        "pts": 19,
+        "team": "Boise Grinders"
       }
     ],
     "career": {
@@ -3582,19 +3895,22 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 4,
         "a": 10,
-        "pts": 14
+        "pts": 14,
+        "team": "Richmond Robbers"
       },
       {
         "season": "2023-24",
         "g": 11,
         "a": 27,
-        "pts": 38
+        "pts": 38,
+        "team": "Richmond Robbers"
       },
       {
         "season": "2024-25",
         "g": 5,
         "a": 10,
-        "pts": 15
+        "pts": 15,
+        "team": "Richmond Robbers"
       },
       {
         "season": "2025-26",
@@ -3624,19 +3940,22 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 15,
         "a": 24,
-        "pts": 39
+        "pts": 39,
+        "team": "Washington Admirals"
       },
       {
         "season": "2024-25",
         "g": 32,
         "a": 44,
-        "pts": 76
+        "pts": 76,
+        "team": "Washington Admirals"
       },
       {
         "season": "2025-26",
         "g": 24,
         "a": 31,
-        "pts": 55
+        "pts": 55,
+        "team": "Washington Admirals"
       }
     ],
     "career": {
@@ -3666,13 +3985,15 @@ export const historicalPlayers = [
         "season": "2024-25",
         "g": 4,
         "a": 11,
-        "pts": 15
+        "pts": 15,
+        "team": "Washington Admirals"
       },
       {
         "season": "2025-26",
         "g": 6,
         "a": 33,
-        "pts": 39
+        "pts": 39,
+        "team": "Washington Admirals"
       }
     ],
     "career": {
@@ -3702,13 +4023,15 @@ export const historicalPlayers = [
         "season": "2024-25",
         "g": 18,
         "a": 16,
-        "pts": 34
+        "pts": 34,
+        "team": "Chicago Rockets"
       },
       {
         "season": "2025-26",
         "g": 7,
         "a": 23,
-        "pts": 30
+        "pts": 30,
+        "team": "Chicago Rockets"
       }
     ],
     "career": {
@@ -3726,25 +4049,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 20,
         "a": 23,
-        "pts": 43
+        "pts": 43,
+        "team": "Cincinnati Thunderbolts"
       },
       {
         "season": "2023-24",
         "g": 17,
         "a": 33,
-        "pts": 50
+        "pts": 50,
+        "team": "Cincinnati Thunderbolts"
       },
       {
         "season": "2024-25",
         "g": 26,
         "a": 55,
-        "pts": 81
+        "pts": 81,
+        "team": "Cincinnati Thunderbolts"
       },
       {
         "season": "2025-26",
         "g": 19,
         "a": 31,
-        "pts": 50
+        "pts": 50,
+        "team": "Cincinnati Thunderbolts"
       }
     ],
     "career": {
@@ -3762,25 +4089,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 26,
         "a": 26,
-        "pts": 52
+        "pts": 52,
+        "team": "San Francisco Maniacs"
       },
       {
         "season": "2023-24",
         "g": 17,
         "a": 52,
-        "pts": 69
+        "pts": 69,
+        "team": "New Jersey Racers"
       },
       {
         "season": "2024-25",
         "g": 27,
         "a": 35,
-        "pts": 62
+        "pts": 62,
+        "team": "New Jersey Racers"
       },
       {
         "season": "2025-26",
         "g": 25,
         "a": 19,
-        "pts": 44
+        "pts": 44,
+        "team": "Madison Supernovas"
       }
     ],
     "career": {
@@ -3798,25 +4129,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 19,
         "a": 17,
-        "pts": 36
+        "pts": 36,
+        "team": "New Orleans Whalers"
       },
       {
         "season": "2023-24",
         "g": 20,
         "a": 35,
-        "pts": 55
+        "pts": 55,
+        "team": "New Orleans Whalers"
       },
       {
         "season": "2024-25",
         "g": 25,
         "a": 24,
-        "pts": 49
+        "pts": 49,
+        "team": "New Orleans Whalers"
       },
       {
         "season": "2025-26",
         "g": 2,
         "a": 26,
-        "pts": 28
+        "pts": 28,
+        "team": "Washington Admirals"
       }
     ],
     "career": {
@@ -3834,25 +4169,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 11,
         "a": 8,
-        "pts": 19
+        "pts": 19,
+        "team": "Madison Supernovas"
       },
       {
         "season": "2023-24",
         "g": 13,
         "a": 19,
-        "pts": 32
+        "pts": 32,
+        "team": "Albuquerque Pioneers"
       },
       {
         "season": "2024-25",
         "g": 15,
         "a": 27,
-        "pts": 42
+        "pts": 42,
+        "team": "Oklahoma Twisters"
       },
       {
         "season": "2025-26",
         "g": 24,
         "a": 30,
-        "pts": 54
+        "pts": 54,
+        "team": "Oklahoma Twisters"
       }
     ],
     "career": {
@@ -3870,25 +4209,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 2,
         "a": 12,
-        "pts": 14
+        "pts": 14,
+        "team": "Delaware Pilots"
       },
       {
         "season": "2023-24",
         "g": 15,
         "a": 32,
-        "pts": 47
+        "pts": 47,
+        "team": "Delaware Pilots"
       },
       {
         "season": "2024-25",
         "g": 6,
         "a": 16,
-        "pts": 22
+        "pts": 22,
+        "team": "Delaware Pilots"
       },
       {
         "season": "2025-26",
         "g": 10,
         "a": 18,
-        "pts": 28
+        "pts": 28,
+        "team": "Delaware Pilots"
       }
     ],
     "career": {
@@ -3906,25 +4249,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 4,
         "a": 12,
-        "pts": 16
+        "pts": 16,
+        "team": "Denver Mountain Lions"
       },
       {
         "season": "2023-24",
         "g": 9,
         "a": 27,
-        "pts": 36
+        "pts": 36,
+        "team": "New Jersey Racers"
       },
       {
         "season": "2024-25",
         "g": 6,
         "a": 25,
-        "pts": 31
+        "pts": 31,
+        "team": "New Jersey Racers"
       },
       {
         "season": "2025-26",
         "g": 0,
         "a": 38,
-        "pts": 38
+        "pts": 38,
+        "team": "Houston Hammerheads"
       }
     ],
     "career": {
@@ -3960,7 +4307,8 @@ export const historicalPlayers = [
         "season": "2025-26",
         "g": 4,
         "a": 8,
-        "pts": 12
+        "pts": 12,
+        "team": "Madison Supernovas"
       }
     ],
     "career": {
@@ -3978,25 +4326,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 18,
         "a": 15,
-        "pts": 33
+        "pts": 33,
+        "team": "Houston Hammerheads"
       },
       {
         "season": "2023-24",
         "g": 29,
         "a": 29,
-        "pts": 58
+        "pts": 58,
+        "team": "Minnesota Mallards"
       },
       {
         "season": "2024-25",
         "g": 18,
         "a": 26,
-        "pts": 44
+        "pts": 44,
+        "team": "Seattle Dragons"
       },
       {
         "season": "2025-26",
         "g": 16,
         "a": 29,
-        "pts": 45
+        "pts": 45,
+        "team": "Seattle Dragons"
       }
     ],
     "career": {
@@ -4020,19 +4372,22 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 8,
         "a": 24,
-        "pts": 32
+        "pts": 32,
+        "team": "Chicago Rockets"
       },
       {
         "season": "2024-25",
         "g": 12,
         "a": 23,
-        "pts": 35
+        "pts": 35,
+        "team": "Chicago Rockets"
       },
       {
         "season": "2025-26",
         "g": 15,
         "a": 8,
-        "pts": 23
+        "pts": 23,
+        "team": "Chicago Rockets"
       }
     ],
     "career": {
@@ -4068,7 +4423,8 @@ export const historicalPlayers = [
         "season": "2025-26",
         "g": 5,
         "a": 14,
-        "pts": 19
+        "pts": 19,
+        "team": "Boise Grinders"
       }
     ],
     "career": {
@@ -4098,13 +4454,15 @@ export const historicalPlayers = [
         "season": "2024-25",
         "g": 3,
         "a": 20,
-        "pts": 23
+        "pts": 23,
+        "team": "Las Vegas Vipers"
       },
       {
         "season": "2025-26",
         "g": 7,
         "a": 11,
-        "pts": 18
+        "pts": 18,
+        "team": "Las Vegas Vipers"
       }
     ],
     "career": {
@@ -4128,7 +4486,8 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 9,
         "a": 6,
-        "pts": 15
+        "pts": 15,
+        "team": "Honolulu Hawks"
       },
       {
         "season": "2024-25",
@@ -4158,13 +4517,15 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 6,
         "a": 13,
-        "pts": 19
+        "pts": 19,
+        "team": "Salt Lake City Scorpions"
       },
       {
         "season": "2023-24",
         "g": 6,
         "a": 29,
-        "pts": 35
+        "pts": 35,
+        "team": "Salt Lake City Scorpions"
       },
       {
         "season": "2024-25",
@@ -4194,7 +4555,8 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 2,
         "a": 20,
-        "pts": 22
+        "pts": 22,
+        "team": "Baltimore Oceanics"
       },
       {
         "season": "2023-24",
@@ -4230,25 +4592,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 24,
         "a": 27,
-        "pts": 51
+        "pts": 51,
+        "team": "San Antonio Bandits"
       },
       {
         "season": "2023-24",
         "g": 53,
         "a": 39,
-        "pts": 92
+        "pts": 92,
+        "team": "San Antonio Bandits"
       },
       {
         "season": "2024-25",
         "g": 41,
         "a": 42,
-        "pts": 83
+        "pts": 83,
+        "team": "San Antonio Bandits"
       },
       {
         "season": "2025-26",
         "g": 59,
         "a": 51,
-        "pts": 110
+        "pts": 110,
+        "team": "San Antonio Bandits"
       }
     ],
     "career": {
@@ -4266,25 +4632,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 1,
         "a": 18,
-        "pts": 19
+        "pts": 19,
+        "team": "Kansas City Metrostars"
       },
       {
         "season": "2023-24",
         "g": 11,
         "a": 63,
-        "pts": 74
+        "pts": 74,
+        "team": "Kansas City Metrostars"
       },
       {
         "season": "2024-25",
         "g": 8,
         "a": 60,
-        "pts": 68
+        "pts": 68,
+        "team": "Kansas City Metrostars"
       },
       {
         "season": "2025-26",
         "g": 25,
         "a": 34,
-        "pts": 59
+        "pts": 59,
+        "team": "Kansas City Metrostars"
       }
     ],
     "career": {
@@ -4302,25 +4672,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 17,
         "a": 21,
-        "pts": 38
+        "pts": 38,
+        "team": "Denver Mountain Lions"
       },
       {
         "season": "2023-24",
         "g": 14,
         "a": 39,
-        "pts": 53
+        "pts": 53,
+        "team": "Charleston Tsunami"
       },
       {
         "season": "2024-25",
         "g": 22,
         "a": 48,
-        "pts": 70
+        "pts": 70,
+        "team": "Charleston Tsunami"
       },
       {
         "season": "2025-26",
         "g": 45,
         "a": 49,
-        "pts": 94
+        "pts": 94,
+        "team": "Charleston Tsunami"
       }
     ],
     "career": {
@@ -4338,25 +4712,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 25,
         "a": 28,
-        "pts": 53
+        "pts": 53,
+        "team": "Seattle Dragons"
       },
       {
         "season": "2023-24",
         "g": 23,
         "a": 46,
-        "pts": 69
+        "pts": 69,
+        "team": "Seattle Dragons"
       },
       {
         "season": "2024-25",
         "g": 24,
         "a": 41,
-        "pts": 65
+        "pts": 65,
+        "team": "Seattle Dragons"
       },
       {
         "season": "2025-26",
         "g": 18,
         "a": 24,
-        "pts": 42
+        "pts": 42,
+        "team": "Seattle Dragons"
       }
     ],
     "career": {
@@ -4374,25 +4752,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 2,
         "a": 10,
-        "pts": 12
+        "pts": 12,
+        "team": "Kansas City Metrostars"
       },
       {
         "season": "2023-24",
         "g": 12,
         "a": 37,
-        "pts": 49
+        "pts": 49,
+        "team": "Kansas City Metrostars"
       },
       {
         "season": "2024-25",
         "g": 7,
         "a": 40,
-        "pts": 47
+        "pts": 47,
+        "team": "Kansas City Metrostars"
       },
       {
         "season": "2025-26",
         "g": 13,
         "a": 25,
-        "pts": 38
+        "pts": 38,
+        "team": "Kansas City Metrostars"
       }
     ],
     "career": {
@@ -4410,25 +4792,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 13,
         "a": 16,
-        "pts": 29
+        "pts": 29,
+        "team": "Alaska Icecaps"
       },
       {
         "season": "2023-24",
         "g": 15,
         "a": 38,
-        "pts": 53
+        "pts": 53,
+        "team": "Glendale Comets"
       },
       {
         "season": "2024-25",
         "g": 19,
         "a": 42,
-        "pts": 61
+        "pts": 61,
+        "team": "South Dakota Spartans"
       },
       {
         "season": "2025-26",
         "g": 26,
         "a": 25,
-        "pts": 51
+        "pts": 51,
+        "team": "South Dakota Spartans"
       }
     ],
     "career": {
@@ -4446,25 +4832,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 2,
         "a": 20,
-        "pts": 22
+        "pts": 22,
+        "team": "Salt Lake City Scorpions"
       },
       {
         "season": "2023-24",
         "g": 12,
         "a": 16,
-        "pts": 28
+        "pts": 28,
+        "team": "Salt Lake City Scorpions"
       },
       {
         "season": "2024-25",
         "g": 5,
         "a": 7,
-        "pts": 12
+        "pts": 12,
+        "team": "Salt Lake City Scorpions"
       },
       {
         "season": "2025-26",
         "g": 11,
         "a": 19,
-        "pts": 30
+        "pts": 30,
+        "team": "Charleston Tsunami"
       }
     ],
     "career": {
@@ -4488,19 +4878,22 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 13,
         "a": 31,
-        "pts": 44
+        "pts": 44,
+        "team": "New Jersey Racers"
       },
       {
         "season": "2024-25",
         "g": 13,
         "a": 30,
-        "pts": 43
+        "pts": 43,
+        "team": "New Jersey Racers"
       },
       {
         "season": "2025-26",
         "g": 4,
         "a": 42,
-        "pts": 46
+        "pts": 46,
+        "team": "Indianapolis Ghosts"
       }
     ],
     "career": {
@@ -4518,25 +4911,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 15,
         "a": 11,
-        "pts": 26
+        "pts": 26,
+        "team": "Cleveland Demons"
       },
       {
         "season": "2023-24",
         "g": 26,
         "a": 41,
-        "pts": 67
+        "pts": 67,
+        "team": "Iowa Rebels"
       },
       {
         "season": "2024-25",
         "g": 18,
         "a": 29,
-        "pts": 47
+        "pts": 47,
+        "team": "Iowa Rebels"
       },
       {
         "season": "2025-26",
         "g": 29,
         "a": 28,
-        "pts": 57
+        "pts": 57,
+        "team": "Iowa Rebels"
       }
     ],
     "career": {
@@ -4554,31 +4951,35 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 2,
         "a": 22,
-        "pts": 24
+        "pts": 24,
+        "team": "Raleigh Wildcats"
       },
       {
         "season": "2023-24",
         "g": 9,
         "a": 25,
-        "pts": 34
+        "pts": 34,
+        "team": "Raleigh Wildcats"
       },
       {
         "season": "2024-25",
         "g": 10,
         "a": 47,
-        "pts": 57
+        "pts": 57,
+        "team": "Raleigh Wildcats"
       },
       {
         "season": "2025-26",
-        "g": 10,
-        "a": 22,
-        "pts": 32
+        "g": 14,
+        "a": 16,
+        "pts": 30,
+        "team": "Raleigh Wildcats"
       }
     ],
     "career": {
-      "g": 31,
-      "a": 116,
-      "pts": 147
+      "g": 35,
+      "a": 110,
+      "pts": 145
     }
   },
   {
@@ -4590,25 +4991,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 19,
         "a": 23,
-        "pts": 42
+        "pts": 42,
+        "team": "Houston Hammerheads"
       },
       {
         "season": "2023-24",
         "g": 16,
         "a": 69,
-        "pts": 85
+        "pts": 85,
+        "team": "Houston Hammerheads"
       },
       {
         "season": "2024-25",
         "g": 26,
         "a": 37,
-        "pts": 63
+        "pts": 63,
+        "team": "Houston Hammerheads"
       },
       {
         "season": "2025-26",
         "g": 20,
         "a": 29,
-        "pts": 49
+        "pts": 49,
+        "team": "Houston Hammerheads"
       }
     ],
     "career": {
@@ -4638,13 +5043,15 @@ export const historicalPlayers = [
         "season": "2024-25",
         "g": 7,
         "a": 14,
-        "pts": 21
+        "pts": 21,
+        "team": "Tennessee Wolverines"
       },
       {
         "season": "2025-26",
         "g": 0,
         "a": 11,
-        "pts": 11
+        "pts": 11,
+        "team": "Tennessee Wolverines"
       }
     ],
     "career": {
@@ -4668,7 +5075,8 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 2,
         "a": 9,
-        "pts": 11
+        "pts": 11,
+        "team": "Glendale Comets"
       },
       {
         "season": "2024-25",
@@ -4680,7 +5088,8 @@ export const historicalPlayers = [
         "season": "2025-26",
         "g": 5,
         "a": 8,
-        "pts": 13
+        "pts": 13,
+        "team": "Rapid City Gladiators"
       }
     ],
     "career": {
@@ -4698,25 +5107,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 3,
         "a": 22,
-        "pts": 25
+        "pts": 25,
+        "team": "Chicago Rockets"
       },
       {
         "season": "2023-24",
         "g": 3,
         "a": 15,
-        "pts": 18
+        "pts": 18,
+        "team": "South Dakota Spartans"
       },
       {
         "season": "2024-25",
         "g": 2,
         "a": 18,
-        "pts": 20
+        "pts": 20,
+        "team": "South Dakota Spartans"
       },
       {
         "season": "2025-26",
         "g": 5,
         "a": 21,
-        "pts": 26
+        "pts": 26,
+        "team": "South Dakota Spartans"
       }
     ],
     "career": {
@@ -4740,19 +5153,22 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 22,
         "a": 30,
-        "pts": 52
+        "pts": 52,
+        "team": "Tennessee Wolverines"
       },
       {
         "season": "2024-25",
         "g": 22,
         "a": 30,
-        "pts": 52
+        "pts": 52,
+        "team": "Tennessee Wolverines"
       },
       {
         "season": "2025-26",
         "g": 18,
         "a": 30,
-        "pts": 48
+        "pts": 48,
+        "team": "Tennessee Wolverines"
       }
     ],
     "career": {
@@ -4770,25 +5186,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 6,
         "a": 4,
-        "pts": 10
+        "pts": 10,
+        "team": "Raleigh Wildcats"
       },
       {
         "season": "2023-24",
         "g": 15,
         "a": 20,
-        "pts": 35
+        "pts": 35,
+        "team": "Raleigh Wildcats"
       },
       {
         "season": "2024-25",
         "g": 20,
         "a": 23,
-        "pts": 43
+        "pts": 43,
+        "team": "Raleigh Wildcats"
       },
       {
         "season": "2025-26",
         "g": 26,
         "a": 31,
-        "pts": 57
+        "pts": 57,
+        "team": "Raleigh Wildcats"
       }
     ],
     "career": {
@@ -4812,19 +5232,22 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 6,
         "a": 8,
-        "pts": 14
+        "pts": 14,
+        "team": "Rhode Island Rays"
       },
       {
         "season": "2024-25",
         "g": 11,
         "a": 12,
-        "pts": 23
+        "pts": 23,
+        "team": "Rhode Island Rays"
       },
       {
         "season": "2025-26",
         "g": 6,
         "a": 15,
-        "pts": 21
+        "pts": 21,
+        "team": "Baltimore Oceanics"
       }
     ],
     "career": {
@@ -4842,25 +5265,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 10,
         "a": 6,
-        "pts": 16
+        "pts": 16,
+        "team": "Baltimore Oceanics"
       },
       {
         "season": "2023-24",
         "g": 19,
         "a": 27,
-        "pts": 46
+        "pts": 46,
+        "team": "St. Louis Leopards"
       },
       {
         "season": "2024-25",
         "g": 15,
         "a": 18,
-        "pts": 33
+        "pts": 33,
+        "team": "St. Louis Leopards"
       },
       {
         "season": "2025-26",
         "g": 9,
         "a": 18,
-        "pts": 27
+        "pts": 27,
+        "team": "St. Louis Leopards"
       }
     ],
     "career": {
@@ -4884,19 +5311,22 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 8,
         "a": 6,
-        "pts": 14
+        "pts": 14,
+        "team": "Las Vegas Vipers"
       },
       {
         "season": "2024-25",
         "g": 12,
         "a": 30,
-        "pts": 42
+        "pts": 42,
+        "team": "Las Vegas Vipers"
       },
       {
         "season": "2025-26",
         "g": 11,
         "a": 20,
-        "pts": 31
+        "pts": 31,
+        "team": "Las Vegas Vipers"
       }
     ],
     "career": {
@@ -4920,7 +5350,8 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 12,
         "a": 13,
-        "pts": 25
+        "pts": 25,
+        "team": "Brooklyn Bulldogs"
       },
       {
         "season": "2024-25",
@@ -4932,7 +5363,8 @@ export const historicalPlayers = [
         "season": "2025-26",
         "g": 7,
         "a": 19,
-        "pts": 26
+        "pts": 26,
+        "team": "Richmond Robbers"
       }
     ],
     "career": {
@@ -4950,25 +5382,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 5,
         "a": 21,
-        "pts": 26
+        "pts": 26,
+        "team": "Lincoln Lumberjacks"
       },
       {
         "season": "2023-24",
         "g": 13,
         "a": 28,
-        "pts": 41
+        "pts": 41,
+        "team": "Lincoln Lumberjacks"
       },
       {
         "season": "2024-25",
         "g": 15,
         "a": 28,
-        "pts": 43
+        "pts": 43,
+        "team": "Lincoln Lumberjacks"
       },
       {
         "season": "2025-26",
         "g": 9,
         "a": 42,
-        "pts": 51
+        "pts": 51,
+        "team": "Lincoln Lumberjacks"
       }
     ],
     "career": {
@@ -4998,13 +5434,15 @@ export const historicalPlayers = [
         "season": "2024-25",
         "g": 20,
         "a": 22,
-        "pts": 42
+        "pts": 42,
+        "team": "Arizona Heat"
       },
       {
         "season": "2025-26",
         "g": 37,
         "a": 35,
-        "pts": 72
+        "pts": 72,
+        "team": "Arizona Heat"
       }
     ],
     "career": {
@@ -5022,25 +5460,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 0,
         "a": 12,
-        "pts": 12
+        "pts": 12,
+        "team": "Oklahoma Twisters"
       },
       {
         "season": "2023-24",
         "g": 5,
         "a": 27,
-        "pts": 32
+        "pts": 32,
+        "team": "Lexington Chaos"
       },
       {
         "season": "2024-25",
         "g": 7,
         "a": 27,
-        "pts": 34
+        "pts": 34,
+        "team": "Salt Lake City Scorpions"
       },
       {
         "season": "2025-26",
         "g": 9,
         "a": 11,
-        "pts": 20
+        "pts": 20,
+        "team": "Philadelphia Destroyers"
       }
     ],
     "career": {
@@ -5070,13 +5512,15 @@ export const historicalPlayers = [
         "season": "2024-25",
         "g": 16,
         "a": 22,
-        "pts": 38
+        "pts": 38,
+        "team": "Pennsylvania Destroyers"
       },
       {
         "season": "2025-26",
         "g": 15,
         "a": 29,
-        "pts": 44
+        "pts": 44,
+        "team": "Philadelphia Destroyers"
       }
     ],
     "career": {
@@ -5094,25 +5538,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 13,
         "a": 19,
-        "pts": 32
+        "pts": 32,
+        "team": "Oklahoma Twisters"
       },
       {
         "season": "2023-24",
         "g": 21,
         "a": 42,
-        "pts": 63
+        "pts": 63,
+        "team": "Lexington Chaos"
       },
       {
         "season": "2024-25",
         "g": 18,
         "a": 35,
-        "pts": 53
+        "pts": 53,
+        "team": "Kansas City Metrostars"
       },
       {
         "season": "2025-26",
         "g": 22,
         "a": 32,
-        "pts": 54
+        "pts": 54,
+        "team": "Kansas City Metrostars"
       }
     ],
     "career": {
@@ -5130,25 +5578,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 12,
         "a": 20,
-        "pts": 32
+        "pts": 32,
+        "team": "Richmond Robbers"
       },
       {
         "season": "2023-24",
         "g": 24,
         "a": 23,
-        "pts": 47
+        "pts": 47,
+        "team": "St. Louis Leopards"
       },
       {
         "season": "2024-25",
         "g": 19,
         "a": 32,
-        "pts": 51
+        "pts": 51,
+        "team": "St. Louis Leopards"
       },
       {
         "season": "2025-26",
         "g": 20,
         "a": 22,
-        "pts": 42
+        "pts": 42,
+        "team": "St. Louis Leopards"
       }
     ],
     "career": {
@@ -5166,25 +5618,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 3,
         "a": 23,
-        "pts": 26
+        "pts": 26,
+        "team": "Madison Supernovas"
       },
       {
         "season": "2023-24",
         "g": 4,
         "a": 23,
-        "pts": 27
+        "pts": 27,
+        "team": "Madison Supernovas"
       },
       {
         "season": "2024-25",
         "g": 5,
         "a": 24,
-        "pts": 29
+        "pts": 29,
+        "team": "New Orleans Whalers"
       },
       {
         "season": "2025-26",
         "g": 10,
         "a": 43,
-        "pts": 53
+        "pts": 53,
+        "team": "Tennessee Wolverines"
       }
     ],
     "career": {
@@ -5214,13 +5670,15 @@ export const historicalPlayers = [
         "season": "2024-25",
         "g": 16,
         "a": 32,
-        "pts": 48
+        "pts": 48,
+        "team": "Lincoln Lumberjacks"
       },
       {
         "season": "2025-26",
         "g": 23,
         "a": 28,
-        "pts": 51
+        "pts": 51,
+        "team": "Lincoln Lumberjacks"
       }
     ],
     "career": {
@@ -5244,19 +5702,22 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 21,
         "a": 22,
-        "pts": 43
+        "pts": 43,
+        "team": "Jacksonville Blood Hounds"
       },
       {
         "season": "2024-25",
         "g": 27,
         "a": 44,
-        "pts": 71
+        "pts": 71,
+        "team": "Jacksonville Blood Hounds"
       },
       {
         "season": "2025-26",
         "g": 37,
         "a": 40,
-        "pts": 77
+        "pts": 77,
+        "team": "Jacksonville Blood Hounds"
       }
     ],
     "career": {
@@ -5274,25 +5735,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 16,
         "a": 13,
-        "pts": 29
+        "pts": 29,
+        "team": "Las Vegas Vipers"
       },
       {
         "season": "2023-24",
         "g": 15,
         "a": 28,
-        "pts": 43
+        "pts": 43,
+        "team": "Boise Grinders"
       },
       {
         "season": "2024-25",
         "g": 21,
         "a": 44,
-        "pts": 65
+        "pts": 65,
+        "team": "Jacksonville Blood Hounds"
       },
       {
         "season": "2025-26",
         "g": 21,
         "a": 33,
-        "pts": 54
+        "pts": 54,
+        "team": "Jacksonville Blood Hounds"
       }
     ],
     "career": {
@@ -5328,7 +5793,8 @@ export const historicalPlayers = [
         "season": "2025-26",
         "g": 2,
         "a": 8,
-        "pts": 10
+        "pts": 10,
+        "team": "Puerto Rico Toros"
       }
     ],
     "career": {
@@ -5352,19 +5818,22 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 8,
         "a": 29,
-        "pts": 37
+        "pts": 37,
+        "team": "Minnesota Mallards"
       },
       {
         "season": "2024-25",
         "g": 15,
         "a": 29,
-        "pts": 44
+        "pts": 44,
+        "team": "Salt Lake City Scorpions"
       },
       {
         "season": "2025-26",
         "g": 20,
         "a": 17,
-        "pts": 37
+        "pts": 37,
+        "team": "Madison Supernovas"
       }
     ],
     "career": {
@@ -5388,7 +5857,8 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 11,
         "a": 7,
-        "pts": 18
+        "pts": 18,
+        "team": "Glendale Comets"
       },
       {
         "season": "2024-25",
@@ -5400,7 +5870,8 @@ export const historicalPlayers = [
         "season": "2025-26",
         "g": 14,
         "a": 28,
-        "pts": 42
+        "pts": 42,
+        "team": "Rapid City Gladiators"
       }
     ],
     "career": {
@@ -5418,25 +5889,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 8,
         "a": 13,
-        "pts": 21
+        "pts": 21,
+        "team": "Arizona Heat"
       },
       {
         "season": "2023-24",
         "g": 16,
         "a": 28,
-        "pts": 44
+        "pts": 44,
+        "team": "Arizona Heat"
       },
       {
         "season": "2024-25",
         "g": 15,
         "a": 32,
-        "pts": 47
+        "pts": 47,
+        "team": "Arizona Heat"
       },
       {
         "season": "2025-26",
         "g": 16,
         "a": 15,
-        "pts": 31
+        "pts": 31,
+        "team": "Arizona Heat"
       }
     ],
     "career": {
@@ -5454,25 +5929,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 4,
         "a": 4,
-        "pts": 8
+        "pts": 8,
+        "team": "Richmond Robbers"
       },
       {
         "season": "2023-24",
         "g": 19,
         "a": 29,
-        "pts": 48
+        "pts": 48,
+        "team": "Minnesota Mallards"
       },
       {
         "season": "2024-25",
         "g": 10,
         "a": 14,
-        "pts": 24
+        "pts": 24,
+        "team": "Florida Sunshine"
       },
       {
         "season": "2025-26",
         "g": 16,
         "a": 20,
-        "pts": 36
+        "pts": 36,
+        "team": "Florida Sunshine"
       }
     ],
     "career": {
@@ -5490,25 +5969,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 2,
         "a": 15,
-        "pts": 17
+        "pts": 17,
+        "team": "San Francisco Maniacs"
       },
       {
         "season": "2023-24",
         "g": 5,
         "a": 32,
-        "pts": 37
+        "pts": 37,
+        "team": "San Francisco Maniacs"
       },
       {
         "season": "2024-25",
         "g": 3,
         "a": 22,
-        "pts": 25
+        "pts": 25,
+        "team": "San Francisco Maniacs"
       },
       {
         "season": "2025-26",
         "g": 6,
         "a": 17,
-        "pts": 23
+        "pts": 23,
+        "team": "Detroit Motors"
       }
     ],
     "career": {
@@ -5526,25 +6009,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 8,
         "a": 15,
-        "pts": 23
+        "pts": 23,
+        "team": "Brooklyn Bulldogs"
       },
       {
         "season": "2023-24",
         "g": 22,
         "a": 29,
-        "pts": 51
+        "pts": 51,
+        "team": "Brooklyn Bulldogs"
       },
       {
         "season": "2024-25",
         "g": 15,
         "a": 17,
-        "pts": 32
+        "pts": 32,
+        "team": "New Jersey Racers"
       },
       {
         "season": "2025-26",
         "g": 17,
         "a": 26,
-        "pts": 43
+        "pts": 43,
+        "team": "Rapid City Gladiators"
       }
     ],
     "career": {
@@ -5562,25 +6049,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 11,
         "a": 10,
-        "pts": 21
+        "pts": 21,
+        "team": "Brooklyn Bulldogs"
       },
       {
         "season": "2023-24",
         "g": 12,
         "a": 31,
-        "pts": 43
+        "pts": 43,
+        "team": "Minnesota Mallards"
       },
       {
         "season": "2024-25",
         "g": 15,
         "a": 15,
-        "pts": 30
+        "pts": 30,
+        "team": "Portland Sea Lions"
       },
       {
         "season": "2025-26",
         "g": 11,
         "a": 32,
-        "pts": 43
+        "pts": 43,
+        "team": "Portland Sea Lions"
       }
     ],
     "career": {
@@ -5598,25 +6089,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 7,
         "a": 8,
-        "pts": 15
+        "pts": 15,
+        "team": "New Orleans Whalers"
       },
       {
         "season": "2023-24",
         "g": 17,
         "a": 27,
-        "pts": 44
+        "pts": 44,
+        "team": "New Orleans Whalers"
       },
       {
         "season": "2024-25",
         "g": 9,
         "a": 20,
-        "pts": 29
+        "pts": 29,
+        "team": "New Orleans Whalers"
       },
       {
         "season": "2025-26",
         "g": 20,
         "a": 25,
-        "pts": 45
+        "pts": 45,
+        "team": "Mississippi Blue Jays"
       }
     ],
     "career": {
@@ -5652,7 +6147,8 @@ export const historicalPlayers = [
         "season": "2025-26",
         "g": 2,
         "a": 8,
-        "pts": 10
+        "pts": 10,
+        "team": "Boise Grinders"
       }
     ],
     "career": {
@@ -5676,19 +6172,22 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 3,
         "a": 10,
-        "pts": 13
+        "pts": 13,
+        "team": "Boise Grinders"
       },
       {
         "season": "2024-25",
         "g": 6,
         "a": 17,
-        "pts": 23
+        "pts": 23,
+        "team": "Cleveland Demons"
       },
       {
         "season": "2025-26",
         "g": 6,
         "a": 12,
-        "pts": 18
+        "pts": 18,
+        "team": "Cleveland Demons"
       }
     ],
     "career": {
@@ -5712,19 +6211,22 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 5,
         "a": 10,
-        "pts": 15
+        "pts": 15,
+        "team": "Albuquerque Pioneers"
       },
       {
         "season": "2024-25",
         "g": 4,
         "a": 9,
-        "pts": 13
+        "pts": 13,
+        "team": "Salt Lake City Scorpions"
       },
       {
         "season": "2025-26",
         "g": 3,
         "a": 13,
-        "pts": 16
+        "pts": 16,
+        "team": "Madison Supernovas"
       }
     ],
     "career": {
@@ -5748,7 +6250,8 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 4,
         "a": 6,
-        "pts": 10
+        "pts": 10,
+        "team": "Raleigh Wildcats"
       },
       {
         "season": "2024-25",
@@ -5778,25 +6281,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 26,
         "a": 13,
-        "pts": 39
+        "pts": 39,
+        "team": "Cincinnati Thunderbolts"
       },
       {
         "season": "2023-24",
         "g": 36,
         "a": 41,
-        "pts": 77
+        "pts": 77,
+        "team": "Cincinnati Thunderbolts"
       },
       {
         "season": "2024-25",
         "g": 60,
         "a": 50,
-        "pts": 110
+        "pts": 110,
+        "team": "Cincinnati Thunderbolts"
       },
       {
         "season": "2025-26",
         "g": 64,
         "a": 27,
-        "pts": 91
+        "pts": 91,
+        "team": "Cincinnati Thunderbolts"
       }
     ],
     "career": {
@@ -5814,25 +6321,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 2,
         "a": 18,
-        "pts": 20
+        "pts": 20,
+        "team": "Chicago Rockets"
       },
       {
         "season": "2023-24",
         "g": 4,
         "a": 29,
-        "pts": 33
+        "pts": 33,
+        "team": "Chicago Rockets"
       },
       {
         "season": "2024-25",
         "g": 7,
         "a": 45,
-        "pts": 52
+        "pts": 52,
+        "team": "Chicago Rockets"
       },
       {
         "season": "2025-26",
         "g": 8,
         "a": 41,
-        "pts": 49
+        "pts": 49,
+        "team": "Chicago Rockets"
       }
     ],
     "career": {
@@ -5850,25 +6361,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 18,
         "a": 21,
-        "pts": 39
+        "pts": 39,
+        "team": "Salt Lake City Scorpions"
       },
       {
         "season": "2023-24",
         "g": 35,
         "a": 38,
-        "pts": 73
+        "pts": 73,
+        "team": "Iowa Rebels"
       },
       {
         "season": "2024-25",
         "g": 53,
         "a": 38,
-        "pts": 91
+        "pts": 91,
+        "team": "Iowa Rebels"
       },
       {
         "season": "2025-26",
         "g": 33,
         "a": 36,
-        "pts": 69
+        "pts": 69,
+        "team": "Iowa Rebels"
       }
     ],
     "career": {
@@ -5892,19 +6407,22 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 8,
         "a": 12,
-        "pts": 20
+        "pts": 20,
+        "team": "Long Island Blizzards"
       },
       {
         "season": "2024-25",
         "g": 16,
         "a": 37,
-        "pts": 53
+        "pts": 53,
+        "team": "Long Island Blizzards"
       },
       {
         "season": "2025-26",
         "g": 29,
         "a": 25,
-        "pts": 54
+        "pts": 54,
+        "team": "Long Island Blizzards"
       }
     ],
     "career": {
@@ -5922,25 +6440,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 26,
         "a": 24,
-        "pts": 50
+        "pts": 50,
+        "team": "Richmond Robbers"
       },
       {
         "season": "2023-24",
         "g": 29,
         "a": 36,
-        "pts": 65
+        "pts": 65,
+        "team": "Richmond Robbers"
       },
       {
         "season": "2024-25",
         "g": 23,
         "a": 25,
-        "pts": 48
+        "pts": 48,
+        "team": "Richmond Robbers"
       },
       {
         "season": "2025-26",
         "g": 34,
         "a": 49,
-        "pts": 83
+        "pts": 83,
+        "team": "Richmond Robbers"
       }
     ],
     "career": {
@@ -5958,25 +6480,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 0,
         "a": 8,
-        "pts": 8
+        "pts": 8,
+        "team": "Oklahoma Twisters"
       },
       {
         "season": "2023-24",
         "g": 2,
         "a": 14,
-        "pts": 16
+        "pts": 16,
+        "team": "Long Island Blizzards"
       },
       {
         "season": "2024-25",
         "g": 14,
         "a": 21,
-        "pts": 35
+        "pts": 35,
+        "team": "Long Island Blizzards"
       },
       {
         "season": "2025-26",
         "g": 10,
         "a": 26,
-        "pts": 36
+        "pts": 36,
+        "team": "Long Island Blizzards"
       }
     ],
     "career": {
@@ -5994,25 +6520,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 16,
         "a": 17,
-        "pts": 33
+        "pts": 33,
+        "team": "Florida Sunshine"
       },
       {
         "season": "2023-24",
         "g": 28,
         "a": 54,
-        "pts": 82
+        "pts": 82,
+        "team": "Honolulu Hawks"
       },
       {
         "season": "2024-25",
         "g": 34,
         "a": 44,
-        "pts": 78
+        "pts": 78,
+        "team": "Honolulu Hawks"
       },
       {
         "season": "2025-26",
         "g": 34,
         "a": 37,
-        "pts": 71
+        "pts": 71,
+        "team": "Honolulu Hawks"
       }
     ],
     "career": {
@@ -6030,25 +6560,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 4,
         "a": 13,
-        "pts": 17
+        "pts": 17,
+        "team": "San Antonio Bandits"
       },
       {
         "season": "2023-24",
         "g": 7,
         "a": 39,
-        "pts": 46
+        "pts": 46,
+        "team": "San Antonio Bandits"
       },
       {
         "season": "2024-25",
         "g": 10,
         "a": 16,
-        "pts": 26
+        "pts": 26,
+        "team": "San Antonio Bandits"
       },
       {
         "season": "2025-26",
         "g": 6,
         "a": 27,
-        "pts": 33
+        "pts": 33,
+        "team": "San Antonio Bandits"
       }
     ],
     "career": {
@@ -6066,25 +6600,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 26,
         "a": 28,
-        "pts": 54
+        "pts": 54,
+        "team": "Detroit Motors"
       },
       {
         "season": "2023-24",
         "g": 26,
         "a": 33,
-        "pts": 59
+        "pts": 59,
+        "team": "Detroit Motors"
       },
       {
         "season": "2024-25",
         "g": 19,
         "a": 43,
-        "pts": 62
+        "pts": 62,
+        "team": "Detroit Motors"
       },
       {
         "season": "2025-26",
         "g": 22,
         "a": 32,
-        "pts": 54
+        "pts": 54,
+        "team": "Detroit Motors"
       }
     ],
     "career": {
@@ -6108,19 +6646,22 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 18,
         "a": 34,
-        "pts": 52
+        "pts": 52,
+        "team": "New Orleans Whalers"
       },
       {
         "season": "2024-25",
         "g": 22,
         "a": 23,
-        "pts": 45
+        "pts": 45,
+        "team": "New Orleans Whalers"
       },
       {
         "season": "2025-26",
         "g": 30,
         "a": 35,
-        "pts": 65
+        "pts": 65,
+        "team": "Florida Sunshine"
       }
     ],
     "career": {
@@ -6138,25 +6679,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 1,
         "a": 9,
-        "pts": 10
+        "pts": 10,
+        "team": "Indianapolis Ghosts"
       },
       {
         "season": "2023-24",
         "g": 6,
         "a": 16,
-        "pts": 22
+        "pts": 22,
+        "team": "Indianapolis Ghosts"
       },
       {
         "season": "2024-25",
         "g": 5,
         "a": 18,
-        "pts": 23
+        "pts": 23,
+        "team": "Indianapolis Ghosts"
       },
       {
         "season": "2025-26",
         "g": 6,
         "a": 24,
-        "pts": 30
+        "pts": 30,
+        "team": "Indianapolis Ghosts"
       }
     ],
     "career": {
@@ -6180,19 +6725,22 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 5,
         "a": 9,
-        "pts": 14
+        "pts": 14,
+        "team": "Charleston Tsunami"
       },
       {
         "season": "2024-25",
         "g": 4,
         "a": 12,
-        "pts": 16
+        "pts": 16,
+        "team": "Charleston Tsunami"
       },
       {
         "season": "2025-26",
         "g": 0,
         "a": 16,
-        "pts": 16
+        "pts": 16,
+        "team": "Charleston Tsunami"
       }
     ],
     "career": {
@@ -6210,25 +6758,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 2,
         "a": 5,
-        "pts": 7
+        "pts": 7,
+        "team": "Salt Lake City Scorpions"
       },
       {
         "season": "2023-24",
         "g": 17,
         "a": 27,
-        "pts": 44
+        "pts": 44,
+        "team": "Salt Lake City Scorpions"
       },
       {
         "season": "2024-25",
         "g": 17,
         "a": 27,
-        "pts": 44
+        "pts": 44,
+        "team": "Salt Lake City Scorpions"
       },
       {
         "season": "2025-26",
         "g": 17,
         "a": 33,
-        "pts": 50
+        "pts": 50,
+        "team": "Rapid City Gladiators"
       }
     ],
     "career": {
@@ -6246,25 +6798,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 7,
         "a": 9,
-        "pts": 16
+        "pts": 16,
+        "team": "Raleigh Wildcats"
       },
       {
         "season": "2023-24",
         "g": 15,
         "a": 42,
-        "pts": 57
+        "pts": 57,
+        "team": "Iowa Rebels"
       },
       {
         "season": "2024-25",
         "g": 14,
         "a": 16,
-        "pts": 30
+        "pts": 30,
+        "team": "Iowa Rebels"
       },
       {
         "season": "2025-26",
         "g": 14,
         "a": 17,
-        "pts": 31
+        "pts": 31,
+        "team": "Iowa Rebels"
       }
     ],
     "career": {
@@ -6294,13 +6850,15 @@ export const historicalPlayers = [
         "season": "2024-25",
         "g": 10,
         "a": 13,
-        "pts": 23
+        "pts": 23,
+        "team": "Detroit Motors"
       },
       {
         "season": "2025-26",
         "g": 10,
         "a": 6,
-        "pts": 16
+        "pts": 16,
+        "team": "Detroit Motors"
       }
     ],
     "career": {
@@ -6318,25 +6876,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 6,
         "a": 16,
-        "pts": 22
+        "pts": 22,
+        "team": "Cleveland Demons"
       },
       {
         "season": "2023-24",
         "g": 15,
         "a": 36,
-        "pts": 51
+        "pts": 51,
+        "team": "Cleveland Demons"
       },
       {
         "season": "2024-25",
         "g": 9,
         "a": 21,
-        "pts": 30
+        "pts": 30,
+        "team": "Cleveland Demons"
       },
       {
         "season": "2025-26",
         "g": 14,
         "a": 34,
-        "pts": 48
+        "pts": 48,
+        "team": "Cleveland Demons"
       }
     ],
     "career": {
@@ -6354,25 +6916,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 4,
         "a": 4,
-        "pts": 8
+        "pts": 8,
+        "team": "San Francisco Maniacs"
       },
       {
         "season": "2023-24",
         "g": 20,
         "a": 26,
-        "pts": 46
+        "pts": 46,
+        "team": "Albuquerque Pioneers"
       },
       {
         "season": "2024-25",
         "g": 13,
         "a": 10,
-        "pts": 23
+        "pts": 23,
+        "team": "Charleston Tsunami"
       },
       {
         "season": "2025-26",
         "g": 6,
         "a": 13,
-        "pts": 19
+        "pts": 19,
+        "team": "Charleston Tsunami"
       }
     ],
     "career": {
@@ -6390,25 +6956,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 2,
         "a": 5,
-        "pts": 7
+        "pts": 7,
+        "team": "Denver Mountain Lions"
       },
       {
         "season": "2023-24",
         "g": 5,
         "a": 19,
-        "pts": 24
+        "pts": 24,
+        "team": "Denver Mountain Lions"
       },
       {
         "season": "2024-25",
         "g": 4,
         "a": 16,
-        "pts": 20
+        "pts": 20,
+        "team": "Denver Mountain Lions"
       },
       {
         "season": "2025-26",
         "g": 0,
         "a": 5,
-        "pts": 5
+        "pts": 5,
+        "team": "Denver Mountain Lions"
       }
     ],
     "career": {
@@ -6444,7 +7014,8 @@ export const historicalPlayers = [
         "season": "2025-26",
         "g": 5,
         "a": 28,
-        "pts": 33
+        "pts": 33,
+        "team": "Rapid City Gladiators"
       }
     ],
     "career": {
@@ -6468,19 +7039,22 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 11,
         "a": 13,
-        "pts": 24
+        "pts": 24,
+        "team": "Honolulu Hawks"
       },
       {
         "season": "2024-25",
         "g": 15,
         "a": 14,
-        "pts": 29
+        "pts": 29,
+        "team": "Honolulu Hawks"
       },
       {
         "season": "2025-26",
         "g": 12,
         "a": 18,
-        "pts": 30
+        "pts": 30,
+        "team": "Honolulu Hawks"
       }
     ],
     "career": {
@@ -6498,13 +7072,15 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 9,
         "a": 14,
-        "pts": 23
+        "pts": 23,
+        "team": "Cleveland Demons"
       },
       {
         "season": "2023-24",
         "g": 13,
         "a": 17,
-        "pts": 30
+        "pts": 30,
+        "team": "Cleveland Demons"
       },
       {
         "season": "2024-25",
@@ -6534,25 +7110,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 22,
         "a": 31,
-        "pts": 53
+        "pts": 53,
+        "team": "Montana Miners"
       },
       {
         "season": "2023-24",
         "g": 23,
         "a": 53,
-        "pts": 76
+        "pts": 76,
+        "team": "Montana Miners"
       },
       {
         "season": "2024-25",
         "g": 22,
         "a": 54,
-        "pts": 76
+        "pts": 76,
+        "team": "Montana Miners"
       },
       {
         "season": "2025-26",
         "g": 32,
         "a": 38,
-        "pts": 70
+        "pts": 70,
+        "team": "Montana Miners"
       }
     ],
     "career": {
@@ -6570,25 +7150,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 19,
         "a": 24,
-        "pts": 43
+        "pts": 43,
+        "team": "Kansas City Metrostars"
       },
       {
         "season": "2023-24",
         "g": 26,
         "a": 34,
-        "pts": 60
+        "pts": 60,
+        "team": "South Dakota Spartans"
       },
       {
         "season": "2024-25",
         "g": 29,
         "a": 39,
-        "pts": 68
+        "pts": 68,
+        "team": "South Dakota Spartans"
       },
       {
         "season": "2025-26",
         "g": 33,
         "a": 28,
-        "pts": 61
+        "pts": 61,
+        "team": "South Dakota Spartans"
       }
     ],
     "career": {
@@ -6606,25 +7190,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 0,
         "a": 13,
-        "pts": 13
+        "pts": 13,
+        "team": "Indianapolis Ghosts"
       },
       {
         "season": "2023-24",
         "g": 13,
         "a": 29,
-        "pts": 42
+        "pts": 42,
+        "team": "Indianapolis Ghosts"
       },
       {
         "season": "2024-25",
         "g": 6,
         "a": 25,
-        "pts": 31
+        "pts": 31,
+        "team": "Indianapolis Ghosts"
       },
       {
         "season": "2025-26",
         "g": 14,
         "a": 26,
-        "pts": 40
+        "pts": 40,
+        "team": "Indianapolis Ghosts"
       }
     ],
     "career": {
@@ -6642,25 +7230,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 23,
         "a": 16,
-        "pts": 39
+        "pts": 39,
+        "team": "Florida Sunshine"
       },
       {
         "season": "2023-24",
         "g": 39,
         "a": 50,
-        "pts": 89
+        "pts": 89,
+        "team": "Florida Sunshine"
       },
       {
         "season": "2024-25",
         "g": 30,
         "a": 25,
-        "pts": 55
+        "pts": 55,
+        "team": "Florida Sunshine"
       },
       {
         "season": "2025-26",
         "g": 26,
         "a": 36,
-        "pts": 62
+        "pts": 62,
+        "team": "Florida Sunshine"
       }
     ],
     "career": {
@@ -6678,25 +7270,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 32,
         "a": 22,
-        "pts": 54
+        "pts": 54,
+        "team": "Detroit Motors"
       },
       {
         "season": "2023-24",
         "g": 49,
         "a": 37,
-        "pts": 86
+        "pts": 86,
+        "team": "Detroit Motors"
       },
       {
         "season": "2024-25",
         "g": 33,
         "a": 54,
-        "pts": 87
+        "pts": 87,
+        "team": "Detroit Motors"
       },
       {
         "season": "2025-26",
         "g": 21,
         "a": 33,
-        "pts": 54
+        "pts": 54,
+        "team": "Detroit Motors"
       }
     ],
     "career": {
@@ -6714,25 +7310,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 4,
         "a": 16,
-        "pts": 20
+        "pts": 20,
+        "team": "Brooklyn Bulldogs"
       },
       {
         "season": "2023-24",
         "g": 7,
         "a": 27,
-        "pts": 34
+        "pts": 34,
+        "team": "Lexington Chaos"
       },
       {
         "season": "2024-25",
         "g": 7,
         "a": 25,
-        "pts": 32
+        "pts": 32,
+        "team": "Baltimore Oceanics"
       },
       {
         "season": "2025-26",
         "g": 8,
         "a": 48,
-        "pts": 56
+        "pts": 56,
+        "team": "Baltimore Oceanics"
       }
     ],
     "career": {
@@ -6756,19 +7356,22 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 0,
         "a": 17,
-        "pts": 17
+        "pts": 17,
+        "team": "Minnesota Mallards"
       },
       {
         "season": "2024-25",
         "g": 4,
         "a": 16,
-        "pts": 20
+        "pts": 20,
+        "team": "Las Vegas Vipers"
       },
       {
         "season": "2025-26",
         "g": 7,
         "a": 9,
-        "pts": 16
+        "pts": 16,
+        "team": "Las Vegas Vipers"
       }
     ],
     "career": {
@@ -6786,25 +7389,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 13,
         "a": 14,
-        "pts": 27
+        "pts": 27,
+        "team": "Detroit Motors"
       },
       {
         "season": "2023-24",
         "g": 21,
         "a": 34,
-        "pts": 55
+        "pts": 55,
+        "team": "Detroit Motors"
       },
       {
         "season": "2024-25",
         "g": 10,
         "a": 23,
-        "pts": 33
+        "pts": 33,
+        "team": "Detroit Motors"
       },
       {
         "season": "2025-26",
         "g": 14,
         "a": 21,
-        "pts": 35
+        "pts": 35,
+        "team": "Detroit Motors"
       }
     ],
     "career": {
@@ -6840,7 +7447,8 @@ export const historicalPlayers = [
         "season": "2025-26",
         "g": 0,
         "a": 7,
-        "pts": 7
+        "pts": 7,
+        "team": "Denver Mountain Lions"
       }
     ],
     "career": {
@@ -6858,25 +7466,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 13,
         "a": 22,
-        "pts": 35
+        "pts": 35,
+        "team": "Indianapolis Ghosts"
       },
       {
         "season": "2023-24",
         "g": 19,
         "a": 34,
-        "pts": 53
+        "pts": 53,
+        "team": "Indianapolis Ghosts"
       },
       {
         "season": "2024-25",
         "g": 12,
         "a": 32,
-        "pts": 44
+        "pts": 44,
+        "team": "Indianapolis Ghosts"
       },
       {
         "season": "2025-26",
         "g": 19,
         "a": 20,
-        "pts": 39
+        "pts": 39,
+        "team": "Indianapolis Ghosts"
       }
     ],
     "career": {
@@ -6894,25 +7506,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 20,
         "a": 20,
-        "pts": 40
+        "pts": 40,
+        "team": "Seattle Dragons"
       },
       {
         "season": "2023-24",
         "g": 30,
         "a": 22,
-        "pts": 52
+        "pts": 52,
+        "team": "Seattle Dragons"
       },
       {
         "season": "2024-25",
         "g": 23,
         "a": 25,
-        "pts": 48
+        "pts": 48,
+        "team": "Seattle Dragons"
       },
       {
         "season": "2025-26",
         "g": 18,
         "a": 29,
-        "pts": 47
+        "pts": 47,
+        "team": "Seattle Dragons"
       }
     ],
     "career": {
@@ -6930,25 +7546,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 7,
         "a": 10,
-        "pts": 17
+        "pts": 17,
+        "team": "Montana Miners"
       },
       {
         "season": "2023-24",
         "g": 11,
         "a": 36,
-        "pts": 47
+        "pts": 47,
+        "team": "Rhode Island Rays"
       },
       {
         "season": "2024-25",
         "g": 24,
         "a": 28,
-        "pts": 52
+        "pts": 52,
+        "team": "Rhode Island Rays"
       },
       {
         "season": "2025-26",
         "g": 6,
         "a": 24,
-        "pts": 30
+        "pts": 30,
+        "team": "Cincinnati Thunderbolts"
       }
     ],
     "career": {
@@ -6984,7 +7604,8 @@ export const historicalPlayers = [
         "season": "2025-26",
         "g": 7,
         "a": 16,
-        "pts": 23
+        "pts": 23,
+        "team": "Lincoln Lumberjacks"
       }
     ],
     "career": {
@@ -7002,25 +7623,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 3,
         "a": 10,
-        "pts": 13
+        "pts": 13,
+        "team": "Denver Mountain Lions"
       },
       {
         "season": "2023-24",
         "g": 6,
         "a": 10,
-        "pts": 16
+        "pts": 16,
+        "team": "Lexington Chaos"
       },
       {
         "season": "2024-25",
         "g": 6,
         "a": 14,
-        "pts": 20
+        "pts": 20,
+        "team": "Rhode Island Rays"
       },
       {
         "season": "2025-26",
         "g": 3,
         "a": 18,
-        "pts": 21
+        "pts": 21,
+        "team": "Honolulu Hawks"
       }
     ],
     "career": {
@@ -7038,25 +7663,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 4,
         "a": 9,
-        "pts": 13
+        "pts": 13,
+        "team": "Baltimore Oceanics"
       },
       {
         "season": "2023-24",
         "g": 11,
         "a": 22,
-        "pts": 33
+        "pts": 33,
+        "team": "Baltimore Oceanics"
       },
       {
         "season": "2024-25",
         "g": 8,
         "a": 23,
-        "pts": 31
+        "pts": 31,
+        "team": "Baltimore Oceanics"
       },
       {
         "season": "2025-26",
         "g": 18,
         "a": 29,
-        "pts": 47
+        "pts": 47,
+        "team": "Baltimore Oceanics"
       }
     ],
     "career": {
@@ -7074,25 +7703,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 8,
         "a": 7,
-        "pts": 15
+        "pts": 15,
+        "team": "Montana Miners"
       },
       {
         "season": "2023-24",
         "g": 20,
         "a": 16,
-        "pts": 36
+        "pts": 36,
+        "team": "Montana Miners"
       },
       {
         "season": "2024-25",
         "g": 23,
         "a": 26,
-        "pts": 49
+        "pts": 49,
+        "team": "Montana Miners"
       },
       {
         "season": "2025-26",
         "g": 17,
         "a": 27,
-        "pts": 44
+        "pts": 44,
+        "team": "Montana Miners"
       }
     ],
     "career": {
@@ -7110,25 +7743,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 0,
         "a": 11,
-        "pts": 11
+        "pts": 11,
+        "team": "Tennessee Wolverines"
       },
       {
         "season": "2023-24",
         "g": 7,
         "a": 20,
-        "pts": 27
+        "pts": 27,
+        "team": "Tennessee Wolverines"
       },
       {
         "season": "2024-25",
         "g": 3,
         "a": 9,
-        "pts": 12
+        "pts": 12,
+        "team": "Tennessee Wolverines"
       },
       {
         "season": "2025-26",
         "g": 4,
         "a": 13,
-        "pts": 17
+        "pts": 17,
+        "team": "Tennessee Wolverines"
       }
     ],
     "career": {
@@ -7152,13 +7789,15 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 4,
         "a": 11,
-        "pts": 15
+        "pts": 15,
+        "team": "South Dakota Spartans"
       },
       {
         "season": "2024-25",
         "g": 6,
         "a": 11,
-        "pts": 17
+        "pts": 17,
+        "team": "South Dakota Spartans"
       },
       {
         "season": "2025-26",
@@ -7182,25 +7821,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 43,
         "a": 32,
-        "pts": 75
+        "pts": 75,
+        "team": "Brooklyn Bulldogs"
       },
       {
         "season": "2023-24",
         "g": 41,
         "a": 63,
-        "pts": 104
+        "pts": 104,
+        "team": "Honolulu Hawks"
       },
       {
         "season": "2024-25",
         "g": 34,
         "a": 56,
-        "pts": 90
+        "pts": 90,
+        "team": "Honolulu Hawks"
       },
       {
         "season": "2025-26",
         "g": 55,
         "a": 35,
-        "pts": 90
+        "pts": 90,
+        "team": "Honolulu Hawks"
       }
     ],
     "career": {
@@ -7218,25 +7861,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 28,
         "a": 26,
-        "pts": 54
+        "pts": 54,
+        "team": "Salt Lake City Scorpions"
       },
       {
         "season": "2023-24",
         "g": 39,
         "a": 38,
-        "pts": 77
+        "pts": 77,
+        "team": "Salt Lake City Scorpions"
       },
       {
         "season": "2024-25",
         "g": 31,
         "a": 44,
-        "pts": 75
+        "pts": 75,
+        "team": "Salt Lake City Scorpions"
       },
       {
         "season": "2025-26",
         "g": 43,
         "a": 26,
-        "pts": 69
+        "pts": 69,
+        "team": "Puerto Rico Toros"
       }
     ],
     "career": {
@@ -7254,25 +7901,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 0,
         "a": 19,
-        "pts": 19
+        "pts": 19,
+        "team": "Chicago Rockets"
       },
       {
         "season": "2023-24",
         "g": 8,
         "a": 16,
-        "pts": 24
+        "pts": 24,
+        "team": "Chicago Rockets"
       },
       {
         "season": "2024-25",
         "g": 17,
         "a": 31,
-        "pts": 48
+        "pts": 48,
+        "team": "Chicago Rockets"
       },
       {
         "season": "2025-26",
         "g": 10,
         "a": 41,
-        "pts": 51
+        "pts": 51,
+        "team": "Chicago Rockets"
       }
     ],
     "career": {
@@ -7290,25 +7941,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 23,
         "a": 20,
-        "pts": 43
+        "pts": 43,
+        "team": "Tennessee Wolverines"
       },
       {
         "season": "2023-24",
         "g": 29,
         "a": 32,
-        "pts": 61
+        "pts": 61,
+        "team": "Tennessee Wolverines"
       },
       {
         "season": "2024-25",
         "g": 25,
         "a": 32,
-        "pts": 57
+        "pts": 57,
+        "team": "Tennessee Wolverines"
       },
       {
         "season": "2025-26",
         "g": 21,
         "a": 29,
-        "pts": 50
+        "pts": 50,
+        "team": "Tennessee Wolverines"
       }
     ],
     "career": {
@@ -7326,25 +7981,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 19,
         "a": 19,
-        "pts": 38
+        "pts": 38,
+        "team": "San Antonio Bandits"
       },
       {
         "season": "2023-24",
         "g": 23,
         "a": 32,
-        "pts": 55
+        "pts": 55,
+        "team": "San Antonio Bandits"
       },
       {
         "season": "2024-25",
         "g": 23,
         "a": 47,
-        "pts": 70
+        "pts": 70,
+        "team": "San Antonio Bandits"
       },
       {
         "season": "2025-26",
         "g": 23,
         "a": 37,
-        "pts": 60
+        "pts": 60,
+        "team": "San Antonio Bandits"
       }
     ],
     "career": {
@@ -7362,25 +8021,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 1,
         "a": 15,
-        "pts": 16
+        "pts": 16,
+        "team": "Arizona Heat"
       },
       {
         "season": "2023-24",
         "g": 6,
         "a": 23,
-        "pts": 29
+        "pts": 29,
+        "team": "Arizona Heat"
       },
       {
         "season": "2024-25",
         "g": 9,
         "a": 24,
-        "pts": 33
+        "pts": 33,
+        "team": "Arizona Heat"
       },
       {
         "season": "2025-26",
         "g": 6,
         "a": 35,
-        "pts": 41
+        "pts": 41,
+        "team": "Arizona Heat"
       }
     ],
     "career": {
@@ -7404,19 +8067,22 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 4,
         "a": 12,
-        "pts": 16
+        "pts": 16,
+        "team": "Delaware Pilots"
       },
       {
         "season": "2024-25",
         "g": 11,
         "a": 8,
-        "pts": 19
+        "pts": 19,
+        "team": "Delaware Pilots"
       },
       {
         "season": "2025-26",
         "g": 10,
         "a": 30,
-        "pts": 40
+        "pts": 40,
+        "team": "Delaware Pilots"
       }
     ],
     "career": {
@@ -7434,25 +8100,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 4,
         "a": 15,
-        "pts": 19
+        "pts": 19,
+        "team": "Portland Sea Lions"
       },
       {
         "season": "2023-24",
         "g": 10,
         "a": 24,
-        "pts": 34
+        "pts": 34,
+        "team": "Portland Sea Lions"
       },
       {
         "season": "2024-25",
         "g": 9,
         "a": 31,
-        "pts": 40
+        "pts": 40,
+        "team": "Portland Sea Lions"
       },
       {
         "season": "2025-26",
         "g": 9,
         "a": 23,
-        "pts": 32
+        "pts": 32,
+        "team": "Portland Sea Lions"
       }
     ],
     "career": {
@@ -7470,25 +8140,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 21,
         "a": 14,
-        "pts": 35
+        "pts": 35,
+        "team": "Lincoln Lumberjacks"
       },
       {
         "season": "2023-24",
         "g": 25,
         "a": 34,
-        "pts": 59
+        "pts": 59,
+        "team": "Rhode Island Rays"
       },
       {
         "season": "2024-25",
         "g": 14,
         "a": 34,
-        "pts": 48
+        "pts": 48,
+        "team": "Rhode Island Rays"
       },
       {
         "season": "2025-26",
         "g": 21,
         "a": 14,
-        "pts": 35
+        "pts": 35,
+        "team": "New York Steamrollers"
       }
     ],
     "career": {
@@ -7506,25 +8180,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 0,
         "a": 9,
-        "pts": 9
+        "pts": 9,
+        "team": "Oklahoma Twisters"
       },
       {
         "season": "2023-24",
         "g": 8,
         "a": 16,
-        "pts": 24
+        "pts": 24,
+        "team": "Oklahoma Twisters"
       },
       {
         "season": "2024-25",
         "g": 8,
         "a": 13,
-        "pts": 21
+        "pts": 21,
+        "team": "Oklahoma Twisters"
       },
       {
         "season": "2025-26",
         "g": 6,
         "a": 23,
-        "pts": 29
+        "pts": 29,
+        "team": "Oklahoma Twisters"
       }
     ],
     "career": {
@@ -7548,19 +8226,22 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 14,
         "a": 19,
-        "pts": 33
+        "pts": 33,
+        "team": "Alaska Icecaps"
       },
       {
         "season": "2024-25",
         "g": 9,
         "a": 10,
-        "pts": 19
+        "pts": 19,
+        "team": "Iowa Rebels"
       },
       {
         "season": "2025-26",
         "g": 8,
         "a": 7,
-        "pts": 15
+        "pts": 15,
+        "team": "Iowa Rebels"
       }
     ],
     "career": {
@@ -7578,25 +8259,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 13,
         "a": 10,
-        "pts": 23
+        "pts": 23,
+        "team": "Portland Sea Lions"
       },
       {
         "season": "2023-24",
         "g": 11,
         "a": 26,
-        "pts": 37
+        "pts": 37,
+        "team": "Portland Sea Lions"
       },
       {
         "season": "2024-25",
         "g": 19,
         "a": 20,
-        "pts": 39
+        "pts": 39,
+        "team": "Portland Sea Lions"
       },
       {
         "season": "2025-26",
         "g": 16,
         "a": 15,
-        "pts": 31
+        "pts": 31,
+        "team": "Portland Sea Lions"
       }
     ],
     "career": {
@@ -7614,25 +8299,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 25,
         "a": 5,
-        "pts": 30
+        "pts": 30,
+        "team": "Kansas City Metrostars"
       },
       {
         "season": "2023-24",
         "g": 10,
         "a": 34,
-        "pts": 44
+        "pts": 44,
+        "team": "Kansas City Metrostars"
       },
       {
         "season": "2024-25",
         "g": 19,
         "a": 24,
-        "pts": 43
+        "pts": 43,
+        "team": "Kansas City Metrostars"
       },
       {
         "season": "2025-26",
         "g": 24,
         "a": 15,
-        "pts": 39
+        "pts": 39,
+        "team": "Kansas City Metrostars"
       }
     ],
     "career": {
@@ -7650,25 +8339,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 8,
         "a": 13,
-        "pts": 21
+        "pts": 21,
+        "team": "Houston Hammerheads"
       },
       {
         "season": "2023-24",
         "g": 20,
         "a": 26,
-        "pts": 46
+        "pts": 46,
+        "team": "Houston Hammerheads"
       },
       {
         "season": "2024-25",
         "g": 18,
         "a": 11,
-        "pts": 29
+        "pts": 29,
+        "team": "Houston Hammerheads"
       },
       {
         "season": "2025-26",
         "g": 10,
         "a": 11,
-        "pts": 21
+        "pts": 21,
+        "team": "Houston Hammerheads"
       }
     ],
     "career": {
@@ -7686,25 +8379,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 9,
         "a": 7,
-        "pts": 16
+        "pts": 16,
+        "team": "Indianapolis Ghosts"
       },
       {
         "season": "2023-24",
         "g": 16,
         "a": 30,
-        "pts": 46
+        "pts": 46,
+        "team": "Indianapolis Ghosts"
       },
       {
         "season": "2024-25",
         "g": 16,
         "a": 34,
-        "pts": 50
+        "pts": 50,
+        "team": "Indianapolis Ghosts"
       },
       {
         "season": "2025-26",
         "g": 14,
         "a": 28,
-        "pts": 42
+        "pts": 42,
+        "team": "Indianapolis Ghosts"
       }
     ],
     "career": {
@@ -7722,25 +8419,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 2,
         "a": 6,
-        "pts": 8
+        "pts": 8,
+        "team": "Jacksonville Blood Hounds"
       },
       {
         "season": "2023-24",
         "g": 15,
         "a": 21,
-        "pts": 36
+        "pts": 36,
+        "team": "Jacksonville Blood Hounds"
       },
       {
         "season": "2024-25",
         "g": 18,
         "a": 40,
-        "pts": 58
+        "pts": 58,
+        "team": "Jacksonville Blood Hounds"
       },
       {
         "season": "2025-26",
         "g": 13,
         "a": 23,
-        "pts": 36
+        "pts": 36,
+        "team": "Jacksonville Blood Hounds"
       }
     ],
     "career": {
@@ -7764,19 +8465,22 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 17,
         "a": 18,
-        "pts": 35
+        "pts": 35,
+        "team": "Albuquerque Pioneers"
       },
       {
         "season": "2024-25",
         "g": 10,
         "a": 21,
-        "pts": 31
+        "pts": 31,
+        "team": "Salt Lake City Scorpions"
       },
       {
         "season": "2025-26",
         "g": 8,
         "a": 19,
-        "pts": 27
+        "pts": 27,
+        "team": "Long Island Blizzards"
       }
     ],
     "career": {
@@ -7812,7 +8516,8 @@ export const historicalPlayers = [
         "season": "2025-26",
         "g": 0,
         "a": 11,
-        "pts": 11
+        "pts": 11,
+        "team": "St. Louis Leopards"
       }
     ],
     "career": {
@@ -7830,25 +8535,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 29,
         "a": 22,
-        "pts": 51
+        "pts": 51,
+        "team": "Chicago Rockets"
       },
       {
         "season": "2023-24",
         "g": 28,
         "a": 39,
-        "pts": 67
+        "pts": 67,
+        "team": "Chicago Rockets"
       },
       {
         "season": "2024-25",
         "g": 17,
         "a": 54,
-        "pts": 71
+        "pts": 71,
+        "team": "Chicago Rockets"
       },
       {
         "season": "2025-26",
         "g": 48,
         "a": 32,
-        "pts": 80
+        "pts": 80,
+        "team": "Chicago Rockets"
       }
     ],
     "career": {
@@ -7866,25 +8575,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 27,
         "a": 19,
-        "pts": 46
+        "pts": 46,
+        "team": "Arizona Heat"
       },
       {
         "season": "2023-24",
         "g": 23,
         "a": 45,
-        "pts": 68
+        "pts": 68,
+        "team": "Arizona Heat"
       },
       {
         "season": "2024-25",
         "g": 22,
         "a": 43,
-        "pts": 65
+        "pts": 65,
+        "team": "Arizona Heat"
       },
       {
         "season": "2025-26",
         "g": 41,
         "a": 38,
-        "pts": 79
+        "pts": 79,
+        "team": "Arizona Heat"
       }
     ],
     "career": {
@@ -7902,25 +8615,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 21,
         "a": 15,
-        "pts": 36
+        "pts": 36,
+        "team": "Alaska Icecaps"
       },
       {
         "season": "2023-24",
         "g": 20,
         "a": 38,
-        "pts": 58
+        "pts": 58,
+        "team": "Alaska Icecaps"
       },
       {
         "season": "2024-25",
         "g": 13,
         "a": 60,
-        "pts": 73
+        "pts": 73,
+        "team": "Florida Sunshine"
       },
       {
         "season": "2025-26",
         "g": 54,
         "a": 37,
-        "pts": 91
+        "pts": 91,
+        "team": "Florida Sunshine"
       }
     ],
     "career": {
@@ -7938,25 +8655,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 20,
         "a": 24,
-        "pts": 44
+        "pts": 44,
+        "team": "Bristol Bombers"
       },
       {
         "season": "2023-24",
         "g": 41,
         "a": 41,
-        "pts": 82
+        "pts": 82,
+        "team": "Memphis Cannons"
       },
       {
         "season": "2024-25",
         "g": 38,
         "a": 41,
-        "pts": 79
+        "pts": 79,
+        "team": "Memphis Cannons"
       },
       {
         "season": "2025-26",
         "g": 30,
         "a": 36,
-        "pts": 66
+        "pts": 66,
+        "team": "Memphis Cannons"
       }
     ],
     "career": {
@@ -7974,25 +8695,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 5,
         "a": 14,
-        "pts": 19
+        "pts": 19,
+        "team": "Delaware Pilots"
       },
       {
         "season": "2023-24",
         "g": 6,
         "a": 35,
-        "pts": 41
+        "pts": 41,
+        "team": "Delaware Pilots"
       },
       {
         "season": "2024-25",
         "g": 16,
         "a": 25,
-        "pts": 41
+        "pts": 41,
+        "team": "Delaware Pilots"
       },
       {
         "season": "2025-26",
         "g": 8,
         "a": 31,
-        "pts": 39
+        "pts": 39,
+        "team": "Delaware Pilots"
       }
     ],
     "career": {
@@ -8010,25 +8735,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 5,
         "a": 31,
-        "pts": 36
+        "pts": 36,
+        "team": "Arizona Heat"
       },
       {
         "season": "2023-24",
         "g": 12,
         "a": 16,
-        "pts": 28
+        "pts": 28,
+        "team": "Arizona Heat"
       },
       {
         "season": "2024-25",
         "g": 13,
         "a": 27,
-        "pts": 40
+        "pts": 40,
+        "team": "Arizona Heat"
       },
       {
         "season": "2025-26",
         "g": 9,
         "a": 50,
-        "pts": 59
+        "pts": 59,
+        "team": "Arizona Heat"
       }
     ],
     "career": {
@@ -8046,25 +8775,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 3,
         "a": 23,
-        "pts": 26
+        "pts": 26,
+        "team": "Seattle Dragons"
       },
       {
         "season": "2023-24",
         "g": 14,
         "a": 30,
-        "pts": 44
+        "pts": 44,
+        "team": "New Jersey Racers"
       },
       {
         "season": "2024-25",
         "g": 18,
         "a": 30,
-        "pts": 48
+        "pts": 48,
+        "team": "New Jersey Racers"
       },
       {
         "season": "2025-26",
         "g": 10,
         "a": 29,
-        "pts": 39
+        "pts": 39,
+        "team": "Rapid City Gladiators"
       }
     ],
     "career": {
@@ -8082,25 +8815,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 8,
         "a": 13,
-        "pts": 21
+        "pts": 21,
+        "team": "San Antonio Bandits"
       },
       {
         "season": "2023-24",
         "g": 19,
         "a": 40,
-        "pts": 59
+        "pts": 59,
+        "team": "San Antonio Bandits"
       },
       {
         "season": "2024-25",
         "g": 13,
         "a": 40,
-        "pts": 53
+        "pts": 53,
+        "team": "San Antonio Bandits"
       },
       {
         "season": "2025-26",
         "g": 37,
         "a": 41,
-        "pts": 78
+        "pts": 78,
+        "team": "San Antonio Bandits"
       }
     ],
     "career": {
@@ -8118,25 +8855,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 12,
         "a": 10,
-        "pts": 22
+        "pts": 22,
+        "team": "Kansas City Metrostars"
       },
       {
         "season": "2023-24",
         "g": 18,
         "a": 38,
-        "pts": 56
+        "pts": 56,
+        "team": "Minnesota Mallards"
       },
       {
         "season": "2024-25",
         "g": 25,
         "a": 27,
-        "pts": 52
+        "pts": 52,
+        "team": "Atlanta Cobalts"
       },
       {
         "season": "2025-26",
         "g": 24,
         "a": 26,
-        "pts": 50
+        "pts": 50,
+        "team": "Atlanta Cobalts"
       }
     ],
     "career": {
@@ -8154,25 +8895,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 19,
         "a": 19,
-        "pts": 38
+        "pts": 38,
+        "team": "Seattle Dragons"
       },
       {
         "season": "2023-24",
         "g": 18,
         "a": 34,
-        "pts": 52
+        "pts": 52,
+        "team": "Seattle Dragons"
       },
       {
         "season": "2024-25",
         "g": 21,
         "a": 43,
-        "pts": 64
+        "pts": 64,
+        "team": "Seattle Dragons"
       },
       {
         "season": "2025-26",
         "g": 29,
         "a": 42,
-        "pts": 71
+        "pts": 71,
+        "team": "Seattle Dragons"
       }
     ],
     "career": {
@@ -8196,19 +8941,22 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 5,
         "a": 18,
-        "pts": 23
+        "pts": 23,
+        "team": "Baltimore Oceanics"
       },
       {
         "season": "2024-25",
         "g": 3,
         "a": 7,
-        "pts": 10
+        "pts": 10,
+        "team": "Baltimore Oceanics"
       },
       {
         "season": "2025-26",
         "g": 3,
         "a": 26,
-        "pts": 29
+        "pts": 29,
+        "team": "Baltimore Oceanics"
       }
     ],
     "career": {
@@ -8226,25 +8974,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 9,
         "a": 13,
-        "pts": 22
+        "pts": 22,
+        "team": "Atlanta Cobalts"
       },
       {
         "season": "2023-24",
         "g": 17,
         "a": 28,
-        "pts": 45
+        "pts": 45,
+        "team": "Albuquerque Pioneers"
       },
       {
         "season": "2024-25",
         "g": 19,
         "a": 39,
-        "pts": 58
+        "pts": 58,
+        "team": "Oklahoma Twisters"
       },
       {
         "season": "2025-26",
         "g": 21,
         "a": 32,
-        "pts": 53
+        "pts": 53,
+        "team": "Oklahoma Twisters"
       }
     ],
     "career": {
@@ -8280,7 +9032,8 @@ export const historicalPlayers = [
         "season": "2025-26",
         "g": 2,
         "a": 14,
-        "pts": 16
+        "pts": 16,
+        "team": "North Dakota Bison"
       }
     ],
     "career": {
@@ -8298,25 +9051,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 13,
         "a": 9,
-        "pts": 22
+        "pts": 22,
+        "team": "Oklahoma Twisters"
       },
       {
         "season": "2023-24",
         "g": 18,
         "a": 18,
-        "pts": 36
+        "pts": 36,
+        "team": "South Dakota Spartans"
       },
       {
         "season": "2024-25",
         "g": 12,
         "a": 27,
-        "pts": 39
+        "pts": 39,
+        "team": "South Dakota Spartans"
       },
       {
         "season": "2025-26",
         "g": 17,
         "a": 19,
-        "pts": 36
+        "pts": 36,
+        "team": "South Dakota Spartans"
       }
     ],
     "career": {
@@ -8340,19 +9097,22 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 1,
         "a": 15,
-        "pts": 16
+        "pts": 16,
+        "team": "Montana Miners"
       },
       {
         "season": "2024-25",
         "g": 3,
         "a": 18,
-        "pts": 21
+        "pts": 21,
+        "team": "Montana Miners"
       },
       {
         "season": "2025-26",
         "g": 2,
         "a": 22,
-        "pts": 24
+        "pts": 24,
+        "team": "Montana Miners"
       }
     ],
     "career": {
@@ -8376,19 +9136,22 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 7,
         "a": 14,
-        "pts": 21
+        "pts": 21,
+        "team": "Atlanta Cobalts"
       },
       {
         "season": "2024-25",
         "g": 9,
         "a": 10,
-        "pts": 19
+        "pts": 19,
+        "team": "Atlanta Cobalts"
       },
       {
         "season": "2025-26",
         "g": 7,
         "a": 29,
-        "pts": 36
+        "pts": 36,
+        "team": "Atlanta Cobalts"
       }
     ],
     "career": {
@@ -8412,19 +9175,22 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 7,
         "a": 8,
-        "pts": 15
+        "pts": 15,
+        "team": "San Antonio Bandits"
       },
       {
         "season": "2024-25",
         "g": 5,
         "a": 9,
-        "pts": 14
+        "pts": 14,
+        "team": "San Antonio Bandits"
       },
       {
         "season": "2025-26",
         "g": 10,
         "a": 12,
-        "pts": 22
+        "pts": 22,
+        "team": "San Antonio Bandits"
       }
     ],
     "career": {
@@ -8460,7 +9226,8 @@ export const historicalPlayers = [
         "season": "2025-26",
         "g": 3,
         "a": 29,
-        "pts": 32
+        "pts": 32,
+        "team": "Rapid City Gladiators"
       }
     ],
     "career": {
@@ -8478,31 +9245,72 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 9,
         "a": 12,
-        "pts": 21
+        "pts": 21,
+        "team": "Cincinnati Thunderbolts"
       },
       {
         "season": "2023-24",
         "g": 15,
         "a": 25,
-        "pts": 40
+        "pts": 40,
+        "team": "Cincinnati Thunderbolts"
       },
       {
         "season": "2024-25",
         "g": 17,
         "a": 32,
-        "pts": 49
+        "pts": 49,
+        "team": "Cincinnati Thunderbolts"
       },
       {
         "season": "2025-26",
         "g": 14,
         "a": 23,
-        "pts": 37
+        "pts": 37,
+        "team": "Cincinnati Thunderbolts"
       }
     ],
     "career": {
       "g": 55,
       "a": 92,
       "pts": 147
+    }
+  },
+  {
+    "id": "0280",
+    "name": "Jonah Gadjovich",
+    "role": "Skater",
+    "seasons": [
+      {
+        "season": "2022-23",
+        "g": 0,
+        "a": 0,
+        "pts": 0
+      },
+      {
+        "season": "2023-24",
+        "g": 8,
+        "a": 6,
+        "pts": 14,
+        "team": "Detroit Motors"
+      },
+      {
+        "season": "2024-25",
+        "g": 0,
+        "a": 0,
+        "pts": 0
+      },
+      {
+        "season": "2025-26",
+        "g": 0,
+        "a": 0,
+        "pts": 0
+      }
+    ],
+    "career": {
+      "g": 8,
+      "a": 6,
+      "pts": 14
     }
   },
   {
@@ -8520,19 +9328,22 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 12,
         "a": 22,
-        "pts": 34
+        "pts": 34,
+        "team": "Denver Mountain Lions"
       },
       {
         "season": "2024-25",
         "g": 5,
         "a": 16,
-        "pts": 21
+        "pts": 21,
+        "team": "Denver Mountain Lions"
       },
       {
         "season": "2025-26",
         "g": 16,
         "a": 26,
-        "pts": 42
+        "pts": 42,
+        "team": "Denver Mountain Lions"
       }
     ],
     "career": {
@@ -8556,19 +9367,22 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 9,
         "a": 25,
-        "pts": 34
+        "pts": 34,
+        "team": "Jacksonville Blood Hounds"
       },
       {
         "season": "2024-25",
         "g": 9,
         "a": 30,
-        "pts": 39
+        "pts": 39,
+        "team": "Jacksonville Blood Hounds"
       },
       {
         "season": "2025-26",
         "g": 4,
         "a": 13,
-        "pts": 17
+        "pts": 17,
+        "team": "Jacksonville Blood Hounds"
       }
     ],
     "career": {
@@ -8586,19 +9400,22 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 5,
         "a": 6,
-        "pts": 11
+        "pts": 11,
+        "team": "Arizona Heat"
       },
       {
         "season": "2023-24",
         "g": 15,
         "a": 24,
-        "pts": 39
+        "pts": 39,
+        "team": "New York Steamrollers"
       },
       {
         "season": "2024-25",
         "g": 12,
         "a": 19,
-        "pts": 31
+        "pts": 31,
+        "team": "New York Steamrollers"
       },
       {
         "season": "2025-26",
@@ -8622,25 +9439,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 23,
         "a": 19,
-        "pts": 42
+        "pts": 42,
+        "team": "Lincoln Lumberjacks"
       },
       {
         "season": "2023-24",
         "g": 39,
         "a": 56,
-        "pts": 95
+        "pts": 95,
+        "team": "Lincoln Lumberjacks"
       },
       {
         "season": "2024-25",
         "g": 34,
         "a": 45,
-        "pts": 79
+        "pts": 79,
+        "team": "Lincoln Lumberjacks"
       },
       {
         "season": "2025-26",
         "g": 60,
         "a": 30,
-        "pts": 90
+        "pts": 90,
+        "team": "Lincoln Lumberjacks"
       }
     ],
     "career": {
@@ -8658,25 +9479,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 12,
         "a": 17,
-        "pts": 29
+        "pts": 29,
+        "team": "Bristol Bombers"
       },
       {
         "season": "2023-24",
         "g": 18,
         "a": 37,
-        "pts": 55
+        "pts": 55,
+        "team": "Memphis Cannons"
       },
       {
         "season": "2024-25",
         "g": 13,
         "a": 44,
-        "pts": 57
+        "pts": 57,
+        "team": "Memphis Cannons"
       },
       {
         "season": "2025-26",
         "g": 28,
         "a": 41,
-        "pts": 69
+        "pts": 69,
+        "team": "Memphis Cannons"
       }
     ],
     "career": {
@@ -8694,25 +9519,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 21,
         "a": 28,
-        "pts": 49
+        "pts": 49,
+        "team": "San Francisco Maniacs"
       },
       {
         "season": "2023-24",
         "g": 19,
         "a": 35,
-        "pts": 54
+        "pts": 54,
+        "team": "San Francisco Maniacs"
       },
       {
         "season": "2024-25",
         "g": 23,
         "a": 30,
-        "pts": 53
+        "pts": 53,
+        "team": "San Francisco Maniacs"
       },
       {
         "season": "2025-26",
         "g": 29,
         "a": 18,
-        "pts": 47
+        "pts": 47,
+        "team": "Madison Supernovas"
       }
     ],
     "career": {
@@ -8730,25 +9559,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 14,
         "a": 26,
-        "pts": 40
+        "pts": 40,
+        "team": "Madison Supernovas"
       },
       {
         "season": "2023-24",
         "g": 17,
         "a": 27,
-        "pts": 44
+        "pts": 44,
+        "team": "Madison Supernovas"
       },
       {
         "season": "2024-25",
         "g": 23,
         "a": 33,
-        "pts": 56
+        "pts": 56,
+        "team": "Rhode Island Rays"
       },
       {
         "season": "2025-26",
         "g": 26,
         "a": 39,
-        "pts": 65
+        "pts": 65,
+        "team": "Puerto Rico Toros"
       }
     ],
     "career": {
@@ -8766,25 +9599,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 3,
         "a": 14,
-        "pts": 17
+        "pts": 17,
+        "team": "San Francisco Maniacs"
       },
       {
         "season": "2023-24",
         "g": 6,
         "a": 58,
-        "pts": 64
+        "pts": 64,
+        "team": "San Francisco Maniacs"
       },
       {
         "season": "2024-25",
         "g": 10,
         "a": 23,
-        "pts": 33
+        "pts": 33,
+        "team": "San Francisco Maniacs"
       },
       {
         "season": "2025-26",
         "g": 13,
         "a": 35,
-        "pts": 48
+        "pts": 48,
+        "team": "Richmond Robbers"
       }
     ],
     "career": {
@@ -8802,25 +9639,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 0,
         "a": 4,
-        "pts": 4
+        "pts": 4,
+        "team": "Bristol Bombers"
       },
       {
         "season": "2023-24",
         "g": 9,
         "a": 16,
-        "pts": 25
+        "pts": 25,
+        "team": "Long Island Blizzards"
       },
       {
         "season": "2024-25",
         "g": 3,
         "a": 12,
-        "pts": 15
+        "pts": 15,
+        "team": "Long Island Blizzards"
       },
       {
         "season": "2025-26",
         "g": 13,
         "a": 14,
-        "pts": 27
+        "pts": 27,
+        "team": "Long Island Blizzards"
       }
     ],
     "career": {
@@ -8838,25 +9679,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 0,
         "a": 1,
-        "pts": 1
+        "pts": 1,
+        "team": "Montana Miners"
       },
       {
         "season": "2023-24",
         "g": 3,
         "a": 12,
-        "pts": 15
+        "pts": 15,
+        "team": "Boise Grinders"
       },
       {
         "season": "2024-25",
         "g": 4,
         "a": 19,
-        "pts": 23
+        "pts": 23,
+        "team": "Salt Lake City Scorpions"
       },
       {
         "season": "2025-26",
         "g": 8,
         "a": 19,
-        "pts": 27
+        "pts": 27,
+        "team": "Boise Grinders"
       }
     ],
     "career": {
@@ -8874,25 +9719,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 4,
         "a": 14,
-        "pts": 18
+        "pts": 18,
+        "team": "Lincoln Lumberjacks"
       },
       {
         "season": "2023-24",
         "g": 11,
         "a": 18,
-        "pts": 29
+        "pts": 29,
+        "team": "Lincoln Lumberjacks"
       },
       {
         "season": "2024-25",
         "g": 28,
         "a": 29,
-        "pts": 57
+        "pts": 57,
+        "team": "Lincoln Lumberjacks"
       },
       {
         "season": "2025-26",
         "g": 20,
         "a": 38,
-        "pts": 58
+        "pts": 58,
+        "team": "Lincoln Lumberjacks"
       }
     ],
     "career": {
@@ -8922,13 +9771,15 @@ export const historicalPlayers = [
         "season": "2024-25",
         "g": 21,
         "a": 15,
-        "pts": 36
+        "pts": 36,
+        "team": "San Antonio Bandits"
       },
       {
         "season": "2025-26",
         "g": 18,
         "a": 41,
-        "pts": 59
+        "pts": 59,
+        "team": "San Antonio Bandits"
       }
     ],
     "career": {
@@ -8946,25 +9797,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 19,
         "a": 13,
-        "pts": 32
+        "pts": 32,
+        "team": "Bristol Bombers"
       },
       {
         "season": "2023-24",
         "g": 10,
         "a": 48,
-        "pts": 58
+        "pts": 58,
+        "team": "Memphis Cannons"
       },
       {
         "season": "2024-25",
         "g": 11,
         "a": 44,
-        "pts": 55
+        "pts": 55,
+        "team": "Memphis Cannons"
       },
       {
         "season": "2025-26",
         "g": 18,
         "a": 35,
-        "pts": 53
+        "pts": 53,
+        "team": "Memphis Cannons"
       }
     ],
     "career": {
@@ -8988,19 +9843,22 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 26,
         "a": 23,
-        "pts": 49
+        "pts": 49,
+        "team": "Kansas City Metrostars"
       },
       {
         "season": "2024-25",
         "g": 26,
         "a": 27,
-        "pts": 53
+        "pts": 53,
+        "team": "Kansas City Metrostars"
       },
       {
         "season": "2025-26",
         "g": 13,
         "a": 22,
-        "pts": 35
+        "pts": 35,
+        "team": "Kansas City Metrostars"
       }
     ],
     "career": {
@@ -9018,25 +9876,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 0,
         "a": 11,
-        "pts": 11
+        "pts": 11,
+        "team": "Tennessee Wolverines"
       },
       {
         "season": "2023-24",
         "g": 7,
         "a": 36,
-        "pts": 43
+        "pts": 43,
+        "team": "Tennessee Wolverines"
       },
       {
         "season": "2024-25",
         "g": 11,
         "a": 17,
-        "pts": 28
+        "pts": 28,
+        "team": "Tennessee Wolverines"
       },
       {
         "season": "2025-26",
         "g": 3,
         "a": 20,
-        "pts": 23
+        "pts": 23,
+        "team": "Tennessee Wolverines"
       }
     ],
     "career": {
@@ -9054,25 +9916,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 1,
         "a": 10,
-        "pts": 11
+        "pts": 11,
+        "team": "Houston Hammerheads"
       },
       {
         "season": "2023-24",
         "g": 11,
         "a": 16,
-        "pts": 27
+        "pts": 27,
+        "team": "Houston Hammerheads"
       },
       {
         "season": "2024-25",
         "g": 8,
         "a": 17,
-        "pts": 25
+        "pts": 25,
+        "team": "Houston Hammerheads"
       },
       {
         "season": "2025-26",
         "g": 6,
         "a": 11,
-        "pts": 17
+        "pts": 17,
+        "team": "Houston Hammerheads"
       }
     ],
     "career": {
@@ -9090,25 +9956,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 2,
         "a": 17,
-        "pts": 19
+        "pts": 19,
+        "team": "Arizona Heat"
       },
       {
         "season": "2023-24",
         "g": 16,
         "a": 22,
-        "pts": 38
+        "pts": 38,
+        "team": "North Dakota Bison"
       },
       {
         "season": "2024-25",
         "g": 6,
         "a": 6,
-        "pts": 12
+        "pts": 12,
+        "team": "North Dakota Bison"
       },
       {
         "season": "2025-26",
         "g": 2,
         "a": 13,
-        "pts": 15
+        "pts": 15,
+        "team": "North Dakota Bison"
       }
     ],
     "career": {
@@ -9126,25 +9996,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 9,
         "a": 5,
-        "pts": 14
+        "pts": 14,
+        "team": "Bristol Bombers"
       },
       {
         "season": "2023-24",
         "g": 9,
         "a": 18,
-        "pts": 27
+        "pts": 27,
+        "team": "Memphis Cannons"
       },
       {
         "season": "2024-25",
         "g": 11,
         "a": 16,
-        "pts": 27
+        "pts": 27,
+        "team": "South Dakota Spartans"
       },
       {
         "season": "2025-26",
         "g": 9,
         "a": 15,
-        "pts": 24
+        "pts": 24,
+        "team": "South Dakota Spartans"
       }
     ],
     "career": {
@@ -9162,25 +10036,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 3,
         "a": 6,
-        "pts": 9
+        "pts": 9,
+        "team": "Tennessee Wolverines"
       },
       {
         "season": "2023-24",
         "g": 9,
         "a": 19,
-        "pts": 28
+        "pts": 28,
+        "team": "Lexington Chaos"
       },
       {
         "season": "2024-25",
         "g": 7,
         "a": 8,
-        "pts": 15
+        "pts": 15,
+        "team": "New York Steamrollers"
       },
       {
         "season": "2025-26",
         "g": 7,
         "a": 8,
-        "pts": 15
+        "pts": 15,
+        "team": "Tennessee Wolverines"
       }
     ],
     "career": {
@@ -9198,25 +10076,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 9,
         "a": 12,
-        "pts": 21
+        "pts": 21,
+        "team": "Alaska Icecaps"
       },
       {
         "season": "2023-24",
         "g": 10,
         "a": 20,
-        "pts": 30
+        "pts": 30,
+        "team": "Alaska Icecaps"
       },
       {
         "season": "2024-25",
         "g": 17,
         "a": 20,
-        "pts": 37
+        "pts": 37,
+        "team": "Florida Sunshine"
       },
       {
         "season": "2025-26",
         "g": 13,
         "a": 34,
-        "pts": 47
+        "pts": 47,
+        "team": "Florida Sunshine"
       }
     ],
     "career": {
@@ -9234,25 +10116,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 7,
         "a": 13,
-        "pts": 20
+        "pts": 20,
+        "team": "Jacksonville Blood Hounds"
       },
       {
         "season": "2023-24",
         "g": 11,
         "a": 28,
-        "pts": 39
+        "pts": 39,
+        "team": "North Dakota Bison"
       },
       {
         "season": "2024-25",
         "g": 20,
         "a": 25,
-        "pts": 45
+        "pts": 45,
+        "team": "North Dakota Bison"
       },
       {
         "season": "2025-26",
         "g": 29,
         "a": 24,
-        "pts": 53
+        "pts": 53,
+        "team": "North Dakota Bison"
       }
     ],
     "career": {
@@ -9270,25 +10156,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 3,
         "a": 25,
-        "pts": 28
+        "pts": 28,
+        "team": "Richmond Robbers"
       },
       {
         "season": "2023-24",
         "g": 13,
         "a": 45,
-        "pts": 58
+        "pts": 58,
+        "team": "Richmond Robbers"
       },
       {
         "season": "2024-25",
         "g": 11,
         "a": 46,
-        "pts": 57
+        "pts": 57,
+        "team": "Richmond Robbers"
       },
       {
         "season": "2025-26",
         "g": 31,
         "a": 39,
-        "pts": 70
+        "pts": 70,
+        "team": "Richmond Robbers"
       }
     ],
     "career": {
@@ -9306,25 +10196,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 25,
         "a": 30,
-        "pts": 55
+        "pts": 55,
+        "team": "Baltimore Oceanics"
       },
       {
         "season": "2023-24",
         "g": 43,
         "a": 37,
-        "pts": 80
+        "pts": 80,
+        "team": "Baltimore Oceanics"
       },
       {
         "season": "2024-25",
         "g": 40,
         "a": 51,
-        "pts": 91
+        "pts": 91,
+        "team": "Baltimore Oceanics"
       },
       {
         "season": "2025-26",
         "g": 56,
         "a": 37,
-        "pts": 93
+        "pts": 93,
+        "team": "Baltimore Oceanics"
       }
     ],
     "career": {
@@ -9348,19 +10242,22 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 11,
         "a": 35,
-        "pts": 46
+        "pts": 46,
+        "team": "Houston Hammerheads"
       },
       {
         "season": "2024-25",
         "g": 19,
         "a": 22,
-        "pts": 41
+        "pts": 41,
+        "team": "Houston Hammerheads"
       },
       {
         "season": "2025-26",
         "g": 32,
         "a": 35,
-        "pts": 67
+        "pts": 67,
+        "team": "Houston Hammerheads"
       }
     ],
     "career": {
@@ -9390,13 +10287,15 @@ export const historicalPlayers = [
         "season": "2024-25",
         "g": 7,
         "a": 24,
-        "pts": 31
+        "pts": 31,
+        "team": "Oklahoma Twisters"
       },
       {
         "season": "2025-26",
         "g": 11,
         "a": 32,
-        "pts": 43
+        "pts": 43,
+        "team": "Oklahoma Twisters"
       }
     ],
     "career": {
@@ -9414,25 +10313,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 15,
         "a": 20,
-        "pts": 35
+        "pts": 35,
+        "team": "Detroit Motors"
       },
       {
         "season": "2023-24",
         "g": 29,
         "a": 36,
-        "pts": 65
+        "pts": 65,
+        "team": "Boise Grinders"
       },
       {
         "season": "2024-25",
         "g": 20,
         "a": 46,
-        "pts": 66
+        "pts": 66,
+        "team": "Richmond Robbers"
       },
       {
         "season": "2025-26",
         "g": 28,
         "a": 44,
-        "pts": 72
+        "pts": 72,
+        "team": "Richmond Robbers"
       }
     ],
     "career": {
@@ -9450,25 +10353,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 0,
         "a": 10,
-        "pts": 10
+        "pts": 10,
+        "team": "Madison Supernovas"
       },
       {
         "season": "2023-24",
         "g": 8,
         "a": 24,
-        "pts": 32
+        "pts": 32,
+        "team": "Madison Supernovas"
       },
       {
         "season": "2024-25",
         "g": 8,
         "a": 24,
-        "pts": 32
+        "pts": 32,
+        "team": "Houston Hammerheads"
       },
       {
         "season": "2025-26",
         "g": 11,
         "a": 34,
-        "pts": 45
+        "pts": 45,
+        "team": "Houston Hammerheads"
       }
     ],
     "career": {
@@ -9486,25 +10393,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 18,
         "a": 24,
-        "pts": 42
+        "pts": 42,
+        "team": "Cincinnati Thunderbolts"
       },
       {
         "season": "2023-24",
         "g": 16,
         "a": 37,
-        "pts": 53
+        "pts": 53,
+        "team": "Cincinnati Thunderbolts"
       },
       {
         "season": "2024-25",
         "g": 22,
         "a": 58,
-        "pts": 80
+        "pts": 80,
+        "team": "Cincinnati Thunderbolts"
       },
       {
         "season": "2025-26",
         "g": 24,
         "a": 47,
-        "pts": 71
+        "pts": 71,
+        "team": "Cincinnati Thunderbolts"
       }
     ],
     "career": {
@@ -9522,25 +10433,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 3,
         "a": 22,
-        "pts": 25
+        "pts": 25,
+        "team": "Delaware Pilots"
       },
       {
         "season": "2023-24",
         "g": 9,
         "a": 24,
-        "pts": 33
+        "pts": 33,
+        "team": "Delaware Pilots"
       },
       {
         "season": "2024-25",
         "g": 7,
         "a": 30,
-        "pts": 37
+        "pts": 37,
+        "team": "Delaware Pilots"
       },
       {
         "season": "2025-26",
         "g": 10,
         "a": 16,
-        "pts": 26
+        "pts": 26,
+        "team": "Delaware Pilots"
       }
     ],
     "career": {
@@ -9564,19 +10479,22 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 5,
         "a": 12,
-        "pts": 17
+        "pts": 17,
+        "team": "St. Louis Leopards"
       },
       {
         "season": "2024-25",
         "g": 4,
         "a": 15,
-        "pts": 19
+        "pts": 19,
+        "team": "St. Louis Leopards"
       },
       {
         "season": "2025-26",
         "g": 8,
         "a": 15,
-        "pts": 23
+        "pts": 23,
+        "team": "St. Louis Leopards"
       }
     ],
     "career": {
@@ -9594,25 +10512,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 2,
         "a": 4,
-        "pts": 6
+        "pts": 6,
+        "team": "Chicago Rockets"
       },
       {
         "season": "2023-24",
         "g": 10,
         "a": 39,
-        "pts": 49
+        "pts": 49,
+        "team": "Charleston Tsunami"
       },
       {
         "season": "2024-25",
         "g": 13,
         "a": 36,
-        "pts": 49
+        "pts": 49,
+        "team": "Charleston Tsunami"
       },
       {
         "season": "2025-26",
         "g": 10,
         "a": 26,
-        "pts": 36
+        "pts": 36,
+        "team": "Charleston Tsunami"
       }
     ],
     "career": {
@@ -9630,25 +10552,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 21,
         "a": 27,
-        "pts": 48
+        "pts": 48,
+        "team": "Delaware Pilots"
       },
       {
         "season": "2023-24",
         "g": 36,
         "a": 36,
-        "pts": 72
+        "pts": 72,
+        "team": "Washington Admirals"
       },
       {
         "season": "2024-25",
         "g": 28,
         "a": 36,
-        "pts": 64
+        "pts": 64,
+        "team": "Washington Admirals"
       },
       {
         "season": "2025-26",
         "g": 11,
         "a": 22,
-        "pts": 33
+        "pts": 33,
+        "team": "Washington Admirals"
       }
     ],
     "career": {
@@ -9666,25 +10592,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 10,
         "a": 13,
-        "pts": 23
+        "pts": 23,
+        "team": "Oklahoma Twisters"
       },
       {
         "season": "2023-24",
         "g": 20,
         "a": 30,
-        "pts": 50
+        "pts": 50,
+        "team": "Oklahoma Twisters"
       },
       {
         "season": "2024-25",
         "g": 26,
         "a": 27,
-        "pts": 53
+        "pts": 53,
+        "team": "Oklahoma Twisters"
       },
       {
         "season": "2025-26",
         "g": 13,
         "a": 29,
-        "pts": 42
+        "pts": 42,
+        "team": "Oklahoma Twisters"
       }
     ],
     "career": {
@@ -9708,19 +10638,22 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 6,
         "a": 12,
-        "pts": 18
+        "pts": 18,
+        "team": "Delaware Pilots"
       },
       {
         "season": "2024-25",
         "g": 9,
         "a": 34,
-        "pts": 43
+        "pts": 43,
+        "team": "Delaware Pilots"
       },
       {
         "season": "2025-26",
         "g": 14,
         "a": 29,
-        "pts": 43
+        "pts": 43,
+        "team": "Delaware Pilots"
       }
     ],
     "career": {
@@ -9738,25 +10671,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 8,
         "a": 15,
-        "pts": 23
+        "pts": 23,
+        "team": "Delaware Pilots"
       },
       {
         "season": "2023-24",
         "g": 12,
         "a": 20,
-        "pts": 32
+        "pts": 32,
+        "team": "Glendale Comets"
       },
       {
         "season": "2024-25",
         "g": 21,
         "a": 25,
-        "pts": 46
+        "pts": 46,
+        "team": "Honolulu Hawks"
       },
       {
         "season": "2025-26",
         "g": 15,
         "a": 23,
-        "pts": 38
+        "pts": 38,
+        "team": "Honolulu Hawks"
       }
     ],
     "career": {
@@ -9774,25 +10711,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 16,
         "a": 5,
-        "pts": 21
+        "pts": 21,
+        "team": "Arizona Heat"
       },
       {
         "season": "2023-24",
         "g": 14,
         "a": 23,
-        "pts": 37
+        "pts": 37,
+        "team": "Arizona Heat"
       },
       {
         "season": "2024-25",
         "g": 15,
         "a": 26,
-        "pts": 41
+        "pts": 41,
+        "team": "Arizona Heat"
       },
       {
         "season": "2025-26",
         "g": 17,
         "a": 16,
-        "pts": 33
+        "pts": 33,
+        "team": "Arizona Heat"
       }
     ],
     "career": {
@@ -9816,19 +10757,22 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 10,
         "a": 18,
-        "pts": 28
+        "pts": 28,
+        "team": "Cincinnati Thunderbolts"
       },
       {
         "season": "2024-25",
         "g": 2,
         "a": 9,
-        "pts": 11
+        "pts": 11,
+        "team": "Cincinnati Thunderbolts"
       },
       {
         "season": "2025-26",
         "g": 4,
         "a": 8,
-        "pts": 12
+        "pts": 12,
+        "team": "Cincinnati Thunderbolts"
       }
     ],
     "career": {
@@ -9846,25 +10790,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 6,
         "a": 3,
-        "pts": 9
+        "pts": 9,
+        "team": "Atlanta Cobalts"
       },
       {
         "season": "2023-24",
         "g": 13,
         "a": 23,
-        "pts": 36
+        "pts": 36,
+        "team": "Atlanta Cobalts"
       },
       {
         "season": "2024-25",
         "g": 12,
         "a": 12,
-        "pts": 24
+        "pts": 24,
+        "team": "Atlanta Cobalts"
       },
       {
         "season": "2025-26",
         "g": 8,
         "a": 12,
-        "pts": 20
+        "pts": 20,
+        "team": "Atlanta Cobalts"
       }
     ],
     "career": {
@@ -9888,19 +10836,22 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 10,
         "a": 14,
-        "pts": 24
+        "pts": 24,
+        "team": "Arizona Heat"
       },
       {
         "season": "2024-25",
         "g": 11,
         "a": 11,
-        "pts": 22
+        "pts": 22,
+        "team": "Arizona Heat"
       },
       {
         "season": "2025-26",
         "g": 14,
         "a": 12,
-        "pts": 26
+        "pts": 26,
+        "team": "Arizona Heat"
       }
     ],
     "career": {
@@ -9924,19 +10875,22 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 7,
         "a": 18,
-        "pts": 25
+        "pts": 25,
+        "team": "Minnesota Mallards"
       },
       {
         "season": "2024-25",
         "g": 10,
         "a": 12,
-        "pts": 22
+        "pts": 22,
+        "team": "Rhode Island Rays"
       },
       {
         "season": "2025-26",
         "g": 15,
         "a": 24,
-        "pts": 39
+        "pts": 39,
+        "team": "Mississippi Blue Jays"
       }
     ],
     "career": {
@@ -9954,25 +10908,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 3,
         "a": 13,
-        "pts": 16
+        "pts": 16,
+        "team": "Arizona Heat"
       },
       {
         "season": "2023-24",
         "g": 9,
         "a": 25,
-        "pts": 34
+        "pts": 34,
+        "team": "Arizona Heat"
       },
       {
         "season": "2024-25",
         "g": 8,
         "a": 28,
-        "pts": 36
+        "pts": 36,
+        "team": "Arizona Heat"
       },
       {
         "season": "2025-26",
         "g": 2,
         "a": 24,
-        "pts": 26
+        "pts": 26,
+        "team": "Arizona Heat"
       }
     ],
     "career": {
@@ -9990,25 +10948,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 21,
         "a": 12,
-        "pts": 33
+        "pts": 33,
+        "team": "Denver Mountain Lions"
       },
       {
         "season": "2023-24",
         "g": 15,
         "a": 37,
-        "pts": 52
+        "pts": 52,
+        "team": "Denver Mountain Lions"
       },
       {
         "season": "2024-25",
         "g": 13,
         "a": 29,
-        "pts": 42
+        "pts": 42,
+        "team": "Denver Mountain Lions"
       },
       {
         "season": "2025-26",
         "g": 10,
         "a": 20,
-        "pts": 30
+        "pts": 30,
+        "team": "Denver Mountain Lions"
       }
     ],
     "career": {
@@ -10026,25 +10988,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 17,
         "a": 20,
-        "pts": 37
+        "pts": 37,
+        "team": "Detroit Motors"
       },
       {
         "season": "2023-24",
         "g": 11,
         "a": 59,
-        "pts": 70
+        "pts": 70,
+        "team": "Detroit Motors"
       },
       {
         "season": "2024-25",
         "g": 16,
         "a": 59,
-        "pts": 75
+        "pts": 75,
+        "team": "Detroit Motors"
       },
       {
         "season": "2025-26",
         "g": 29,
         "a": 30,
-        "pts": 59
+        "pts": 59,
+        "team": "Detroit Motors"
       }
     ],
     "career": {
@@ -10062,25 +11028,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 7,
         "a": 13,
-        "pts": 20
+        "pts": 20,
+        "team": "Las Vegas Vipers"
       },
       {
         "season": "2023-24",
         "g": 24,
         "a": 27,
-        "pts": 51
+        "pts": 51,
+        "team": "Las Vegas Vipers"
       },
       {
         "season": "2024-25",
         "g": 29,
         "a": 48,
-        "pts": 77
+        "pts": 77,
+        "team": "Las Vegas Vipers"
       },
       {
         "season": "2025-26",
         "g": 41,
         "a": 32,
-        "pts": 73
+        "pts": 73,
+        "team": "Las Vegas Vipers"
       }
     ],
     "career": {
@@ -10110,13 +11080,15 @@ export const historicalPlayers = [
         "season": "2024-25",
         "g": 5,
         "a": 23,
-        "pts": 28
+        "pts": 28,
+        "team": "New Jersey Racers"
       },
       {
         "season": "2025-26",
         "g": 13,
         "a": 28,
-        "pts": 41
+        "pts": 41,
+        "team": "Detroit Motors"
       }
     ],
     "career": {
@@ -10134,25 +11106,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 1,
         "a": 23,
-        "pts": 24
+        "pts": 24,
+        "team": "Denver Mountain Lions"
       },
       {
         "season": "2023-24",
         "g": 9,
         "a": 22,
-        "pts": 31
+        "pts": 31,
+        "team": "Denver Mountain Lions"
       },
       {
         "season": "2024-25",
         "g": 8,
         "a": 50,
-        "pts": 58
+        "pts": 58,
+        "team": "Denver Mountain Lions"
       },
       {
         "season": "2025-26",
         "g": 12,
         "a": 41,
-        "pts": 53
+        "pts": 53,
+        "team": "Denver Mountain Lions"
       }
     ],
     "career": {
@@ -10188,7 +11164,8 @@ export const historicalPlayers = [
         "season": "2025-26",
         "g": 8,
         "a": 21,
-        "pts": 29
+        "pts": 29,
+        "team": "Boise Grinders"
       }
     ],
     "career": {
@@ -10212,19 +11189,22 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 8,
         "a": 29,
-        "pts": 37
+        "pts": 37,
+        "team": "Memphis Cannons"
       },
       {
         "season": "2024-25",
         "g": 8,
         "a": 30,
-        "pts": 38
+        "pts": 38,
+        "team": "Memphis Cannons"
       },
       {
         "season": "2025-26",
         "g": 13,
         "a": 42,
-        "pts": 55
+        "pts": 55,
+        "team": "Memphis Cannons"
       }
     ],
     "career": {
@@ -10248,19 +11228,22 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 15,
         "a": 11,
-        "pts": 26
+        "pts": 26,
+        "team": "Iowa Rebels"
       },
       {
         "season": "2024-25",
         "g": 12,
         "a": 29,
-        "pts": 41
+        "pts": 41,
+        "team": "Iowa Rebels"
       },
       {
         "season": "2025-26",
         "g": 14,
         "a": 37,
-        "pts": 51
+        "pts": 51,
+        "team": "Iowa Rebels"
       }
     ],
     "career": {
@@ -10284,19 +11267,22 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 3,
         "a": 7,
-        "pts": 10
+        "pts": 10,
+        "team": "Denver Mountain Lions"
       },
       {
         "season": "2024-25",
         "g": 8,
         "a": 13,
-        "pts": 21
+        "pts": 21,
+        "team": "Denver Mountain Lions"
       },
       {
         "season": "2025-26",
         "g": 10,
         "a": 51,
-        "pts": 61
+        "pts": 61,
+        "team": "Denver Mountain Lions"
       }
     ],
     "career": {
@@ -10314,25 +11300,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 26,
         "a": 18,
-        "pts": 44
+        "pts": 44,
+        "team": "Brooklyn Bulldogs"
       },
       {
         "season": "2023-24",
         "g": 46,
         "a": 33,
-        "pts": 79
+        "pts": 79,
+        "team": "Brooklyn Bulldogs"
       },
       {
         "season": "2024-25",
         "g": 30,
         "a": 21,
-        "pts": 51
+        "pts": 51,
+        "team": "Detroit Motors"
       },
       {
         "season": "2025-26",
         "g": 20,
         "a": 30,
-        "pts": 50
+        "pts": 50,
+        "team": "Detroit Motors"
       }
     ],
     "career": {
@@ -10350,25 +11340,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 21,
         "a": 21,
-        "pts": 42
+        "pts": 42,
+        "team": "Jacksonville Blood Hounds"
       },
       {
         "season": "2023-24",
         "g": 11,
         "a": 34,
-        "pts": 45
+        "pts": 45,
+        "team": "Jacksonville Blood Hounds"
       },
       {
         "season": "2024-25",
         "g": 23,
         "a": 31,
-        "pts": 54
+        "pts": 54,
+        "team": "Jacksonville Blood Hounds"
       },
       {
         "season": "2025-26",
         "g": 21,
         "a": 26,
-        "pts": 47
+        "pts": 47,
+        "team": "Jacksonville Blood Hounds"
       }
     ],
     "career": {
@@ -10404,7 +11398,8 @@ export const historicalPlayers = [
         "season": "2025-26",
         "g": 4,
         "a": 8,
-        "pts": 12
+        "pts": 12,
+        "team": "Rapid City Gladiators"
       }
     ],
     "career": {
@@ -10422,25 +11417,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 9,
         "a": 10,
-        "pts": 19
+        "pts": 19,
+        "team": "Atlanta Cobalts"
       },
       {
         "season": "2023-24",
         "g": 18,
         "a": 31,
-        "pts": 49
+        "pts": 49,
+        "team": "Atlanta Cobalts"
       },
       {
         "season": "2024-25",
         "g": 15,
         "a": 40,
-        "pts": 55
+        "pts": 55,
+        "team": "Atlanta Cobalts"
       },
       {
         "season": "2025-26",
         "g": 25,
         "a": 26,
-        "pts": 51
+        "pts": 51,
+        "team": "Atlanta Cobalts"
       }
     ],
     "career": {
@@ -10458,25 +11457,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 7,
         "a": 3,
-        "pts": 10
+        "pts": 10,
+        "team": "Montana Miners"
       },
       {
         "season": "2023-24",
         "g": 14,
         "a": 42,
-        "pts": 56
+        "pts": 56,
+        "team": "Boise Grinders"
       },
       {
         "season": "2024-25",
         "g": 12,
         "a": 35,
-        "pts": 47
+        "pts": 47,
+        "team": "Oklahoma Twisters"
       },
       {
         "season": "2025-26",
         "g": 16,
         "a": 17,
-        "pts": 33
+        "pts": 33,
+        "team": "Oklahoma Twisters"
       }
     ],
     "career": {
@@ -10494,25 +11497,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 0,
         "a": 5,
-        "pts": 5
+        "pts": 5,
+        "team": "Raleigh Wildcats"
       },
       {
         "season": "2023-24",
         "g": 5,
         "a": 30,
-        "pts": 35
+        "pts": 35,
+        "team": "Honolulu Hawks"
       },
       {
         "season": "2024-25",
         "g": 8,
         "a": 19,
-        "pts": 27
+        "pts": 27,
+        "team": "Honolulu Hawks"
       },
       {
         "season": "2025-26",
         "g": 5,
         "a": 19,
-        "pts": 24
+        "pts": 24,
+        "team": "Honolulu Hawks"
       }
     ],
     "career": {
@@ -10536,19 +11543,22 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 13,
         "a": 23,
-        "pts": 36
+        "pts": 36,
+        "team": "Seattle Dragons"
       },
       {
         "season": "2024-25",
         "g": 12,
         "a": 20,
-        "pts": 32
+        "pts": 32,
+        "team": "Seattle Dragons"
       },
       {
         "season": "2025-26",
         "g": 21,
         "a": 20,
-        "pts": 41
+        "pts": 41,
+        "team": "Seattle Dragons"
       }
     ],
     "career": {
@@ -10584,7 +11594,8 @@ export const historicalPlayers = [
         "season": "2025-26",
         "g": 2,
         "a": 11,
-        "pts": 13
+        "pts": 13,
+        "team": "Puerto Rico Toros"
       }
     ],
     "career": {
@@ -10602,25 +11613,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 13,
         "a": 10,
-        "pts": 23
+        "pts": 23,
+        "team": "Denver Mountain Lions"
       },
       {
         "season": "2023-24",
         "g": 22,
         "a": 37,
-        "pts": 59
+        "pts": 59,
+        "team": "Denver Mountain Lions"
       },
       {
         "season": "2024-25",
         "g": 17,
         "a": 18,
-        "pts": 35
+        "pts": 35,
+        "team": "Denver Mountain Lions"
       },
       {
         "season": "2025-26",
         "g": 23,
         "a": 34,
-        "pts": 57
+        "pts": 57,
+        "team": "Denver Mountain Lions"
       }
     ],
     "career": {
@@ -10638,25 +11653,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 15,
         "a": 20,
-        "pts": 35
+        "pts": 35,
+        "team": "Seattle Dragons"
       },
       {
         "season": "2023-24",
         "g": 18,
         "a": 27,
-        "pts": 45
+        "pts": 45,
+        "team": "Minnesota Mallards"
       },
       {
         "season": "2024-25",
         "g": 16,
         "a": 13,
-        "pts": 29
+        "pts": 29,
+        "team": "Long Island Blizzards"
       },
       {
         "season": "2025-26",
         "g": 16,
         "a": 33,
-        "pts": 49
+        "pts": 49,
+        "team": "Long Island Blizzards"
       }
     ],
     "career": {
@@ -10692,7 +11711,8 @@ export const historicalPlayers = [
         "season": "2025-26",
         "g": 3,
         "a": 19,
-        "pts": 22
+        "pts": 22,
+        "team": "Puerto Rico Toros"
       }
     ],
     "career": {
@@ -10710,25 +11730,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 6,
         "a": 18,
-        "pts": 24
+        "pts": 24,
+        "team": "Brooklyn Bulldogs"
       },
       {
         "season": "2023-24",
         "g": 12,
         "a": 36,
-        "pts": 48
+        "pts": 48,
+        "team": "Brooklyn Bulldogs"
       },
       {
         "season": "2024-25",
         "g": 13,
         "a": 21,
-        "pts": 34
+        "pts": 34,
+        "team": "Washington Admirals"
       },
       {
         "season": "2025-26",
         "g": 19,
         "a": 8,
-        "pts": 27
+        "pts": 27,
+        "team": "Washington Admirals"
       }
     ],
     "career": {
@@ -10746,25 +11770,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 4,
         "a": 7,
-        "pts": 11
+        "pts": 11,
+        "team": "Las Vegas Vipers"
       },
       {
         "season": "2023-24",
         "g": 17,
         "a": 25,
-        "pts": 42
+        "pts": 42,
+        "team": "Las Vegas Vipers"
       },
       {
         "season": "2024-25",
         "g": 16,
         "a": 35,
-        "pts": 51
+        "pts": 51,
+        "team": "Las Vegas Vipers"
       },
       {
         "season": "2025-26",
         "g": 5,
         "a": 25,
-        "pts": 30
+        "pts": 30,
+        "team": "Las Vegas Vipers"
       }
     ],
     "career": {
@@ -10788,19 +11816,22 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 3,
         "a": 4,
-        "pts": 7
+        "pts": 7,
+        "team": "North Dakota Bison"
       },
       {
         "season": "2024-25",
         "g": 4,
         "a": 3,
-        "pts": 7
+        "pts": 7,
+        "team": "North Dakota Bison"
       },
       {
         "season": "2025-26",
         "g": 3,
         "a": 9,
-        "pts": 12
+        "pts": 12,
+        "team": "North Dakota Bison"
       }
     ],
     "career": {
@@ -10818,25 +11849,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 12,
         "a": 23,
-        "pts": 35
+        "pts": 35,
+        "team": "Florida Sunshine"
       },
       {
         "season": "2023-24",
         "g": 11,
         "a": 60,
-        "pts": 71
+        "pts": 71,
+        "team": "Long Island Blizzards"
       },
       {
         "season": "2024-25",
         "g": 11,
         "a": 50,
-        "pts": 61
+        "pts": 61,
+        "team": "Long Island Blizzards"
       },
       {
         "season": "2025-26",
         "g": 16,
         "a": 27,
-        "pts": 43
+        "pts": 43,
+        "team": "Long Island Blizzards"
       }
     ],
     "career": {
@@ -10854,25 +11889,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 25,
         "a": 21,
-        "pts": 46
+        "pts": 46,
+        "team": "Montana Miners"
       },
       {
         "season": "2023-24",
         "g": 32,
         "a": 40,
-        "pts": 72
+        "pts": 72,
+        "team": "Glendale Comets"
       },
       {
         "season": "2024-25",
         "g": 40,
         "a": 43,
-        "pts": 83
+        "pts": 83,
+        "team": "Cleveland Demons"
       },
       {
         "season": "2025-26",
         "g": 39,
         "a": 34,
-        "pts": 73
+        "pts": 73,
+        "team": "Cleveland Demons"
       }
     ],
     "career": {
@@ -10890,25 +11929,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 22,
         "a": 27,
-        "pts": 49
+        "pts": 49,
+        "team": "Oklahoma Twisters"
       },
       {
         "season": "2023-24",
         "g": 31,
         "a": 32,
-        "pts": 63
+        "pts": 63,
+        "team": "Oklahoma Twisters"
       },
       {
         "season": "2024-25",
         "g": 20,
         "a": 39,
-        "pts": 59
+        "pts": 59,
+        "team": "Oklahoma Twisters"
       },
       {
         "season": "2025-26",
         "g": 21,
         "a": 30,
-        "pts": 51
+        "pts": 51,
+        "team": "Oklahoma Twisters"
       }
     ],
     "career": {
@@ -10926,25 +11969,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 2,
         "a": 11,
-        "pts": 13
+        "pts": 13,
+        "team": "Pennsylvania Destroyers"
       },
       {
         "season": "2023-24",
         "g": 5,
         "a": 15,
-        "pts": 20
+        "pts": 20,
+        "team": "Pennsylvania Destroyers"
       },
       {
         "season": "2024-25",
         "g": 5,
         "a": 26,
-        "pts": 31
+        "pts": 31,
+        "team": "Pennsylvania Destroyers"
       },
       {
         "season": "2025-26",
         "g": 12,
         "a": 31,
-        "pts": 43
+        "pts": 43,
+        "team": "Philadelphia Destroyers"
       }
     ],
     "career": {
@@ -10962,25 +12009,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 19,
         "a": 23,
-        "pts": 42
+        "pts": 42,
+        "team": "Delaware Pilots"
       },
       {
         "season": "2023-24",
         "g": 33,
         "a": 47,
-        "pts": 80
+        "pts": 80,
+        "team": "Delaware Pilots"
       },
       {
         "season": "2024-25",
         "g": 35,
         "a": 38,
-        "pts": 73
+        "pts": 73,
+        "team": "Delaware Pilots"
       },
       {
         "season": "2025-26",
         "g": 21,
         "a": 39,
-        "pts": 60
+        "pts": 60,
+        "team": "Delaware Pilots"
       }
     ],
     "career": {
@@ -10998,25 +12049,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 22,
         "a": 30,
-        "pts": 52
+        "pts": 52,
+        "team": "Portland Sea Lions"
       },
       {
         "season": "2023-24",
         "g": 23,
         "a": 46,
-        "pts": 69
+        "pts": 69,
+        "team": "Portland Sea Lions"
       },
       {
         "season": "2024-25",
         "g": 18,
         "a": 63,
-        "pts": 81
+        "pts": 81,
+        "team": "Portland Sea Lions"
       },
       {
         "season": "2025-26",
         "g": 38,
         "a": 45,
-        "pts": 83
+        "pts": 83,
+        "team": "Portland Sea Lions"
       }
     ],
     "career": {
@@ -11046,13 +12101,15 @@ export const historicalPlayers = [
         "season": "2024-25",
         "g": 7,
         "a": 33,
-        "pts": 40
+        "pts": 40,
+        "team": "Honolulu Hawks"
       },
       {
         "season": "2025-26",
         "g": 11,
         "a": 21,
-        "pts": 32
+        "pts": 32,
+        "team": "Honolulu Hawks"
       }
     ],
     "career": {
@@ -11070,25 +12127,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 4,
         "a": 12,
-        "pts": 16
+        "pts": 16,
+        "team": "Kansas City Metrostars"
       },
       {
         "season": "2023-24",
         "g": 11,
         "a": 22,
-        "pts": 33
+        "pts": 33,
+        "team": "Kansas City Metrostars"
       },
       {
         "season": "2024-25",
         "g": 7,
         "a": 22,
-        "pts": 29
+        "pts": 29,
+        "team": "Kansas City Metrostars"
       },
       {
         "season": "2025-26",
         "g": 7,
         "a": 22,
-        "pts": 29
+        "pts": 29,
+        "team": "Kansas City Metrostars"
       }
     ],
     "career": {
@@ -11106,25 +12167,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 17,
         "a": 20,
-        "pts": 37
+        "pts": 37,
+        "team": "Cincinnati Thunderbolts"
       },
       {
         "season": "2023-24",
         "g": 13,
         "a": 27,
-        "pts": 40
+        "pts": 40,
+        "team": "Albuquerque Pioneers"
       },
       {
         "season": "2024-25",
         "g": 15,
         "a": 29,
-        "pts": 44
+        "pts": 44,
+        "team": "San Francisco Maniacs"
       },
       {
         "season": "2025-26",
         "g": 13,
         "a": 34,
-        "pts": 47
+        "pts": 47,
+        "team": "Delaware Pilots"
       }
     ],
     "career": {
@@ -11148,19 +12213,22 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 0,
         "a": 17,
-        "pts": 17
+        "pts": 17,
+        "team": "Portland Sea Lions"
       },
       {
         "season": "2024-25",
         "g": 4,
         "a": 8,
-        "pts": 12
+        "pts": 12,
+        "team": "Portland Sea Lions"
       },
       {
         "season": "2025-26",
         "g": 6,
         "a": 19,
-        "pts": 25
+        "pts": 25,
+        "team": "Portland Sea Lions"
       }
     ],
     "career": {
@@ -11178,7 +12246,8 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 1,
         "a": 6,
-        "pts": 7
+        "pts": 7,
+        "team": "Las Vegas Vipers"
       },
       {
         "season": "2023-24",
@@ -11190,13 +12259,15 @@ export const historicalPlayers = [
         "season": "2024-25",
         "g": 6,
         "a": 13,
-        "pts": 19
+        "pts": 19,
+        "team": "Las Vegas Vipers"
       },
       {
         "season": "2025-26",
         "g": 3,
         "a": 23,
-        "pts": 26
+        "pts": 26,
+        "team": "Las Vegas Vipers"
       }
     ],
     "career": {
@@ -11232,7 +12303,8 @@ export const historicalPlayers = [
         "season": "2025-26",
         "g": 6,
         "a": 11,
-        "pts": 17
+        "pts": 17,
+        "team": "Mississippi Blue Jays"
       }
     ],
     "career": {
@@ -11268,7 +12340,8 @@ export const historicalPlayers = [
         "season": "2025-26",
         "g": 3,
         "a": 10,
-        "pts": 13
+        "pts": 13,
+        "team": "Rapid City Gladiators"
       }
     ],
     "career": {
@@ -11304,7 +12377,8 @@ export const historicalPlayers = [
         "season": "2025-26",
         "g": 1,
         "a": 16,
-        "pts": 17
+        "pts": 17,
+        "team": "Mississippi Blue Jays"
       }
     ],
     "career": {
@@ -11322,25 +12396,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 3,
         "a": 7,
-        "pts": 10
+        "pts": 10,
+        "team": "Denver Mountain Lions"
       },
       {
         "season": "2023-24",
         "g": 18,
         "a": 22,
-        "pts": 40
+        "pts": 40,
+        "team": "Denver Mountain Lions"
       },
       {
         "season": "2024-25",
         "g": 14,
         "a": 14,
-        "pts": 28
+        "pts": 28,
+        "team": "Denver Mountain Lions"
       },
       {
         "season": "2025-26",
         "g": 7,
         "a": 11,
-        "pts": 18
+        "pts": 18,
+        "team": "Denver Mountain Lions"
       }
     ],
     "career": {
@@ -11358,25 +12436,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 27,
         "a": 23,
-        "pts": 50
+        "pts": 50,
+        "team": "Jacksonville Blood Hounds"
       },
       {
         "season": "2023-24",
         "g": 25,
         "a": 47,
-        "pts": 72
+        "pts": 72,
+        "team": "Jacksonville Blood Hounds"
       },
       {
         "season": "2024-25",
         "g": 27,
         "a": 49,
-        "pts": 76
+        "pts": 76,
+        "team": "Jacksonville Blood Hounds"
       },
       {
         "season": "2025-26",
         "g": 47,
         "a": 33,
-        "pts": 80
+        "pts": 80,
+        "team": "Jacksonville Blood Hounds"
       }
     ],
     "career": {
@@ -11394,25 +12476,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 12,
         "a": 26,
-        "pts": 38
+        "pts": 38,
+        "team": "Las Vegas Vipers"
       },
       {
         "season": "2023-24",
         "g": 26,
         "a": 39,
-        "pts": 65
+        "pts": 65,
+        "team": "Las Vegas Vipers"
       },
       {
         "season": "2024-25",
         "g": 33,
         "a": 50,
-        "pts": 83
+        "pts": 83,
+        "team": "Las Vegas Vipers"
       },
       {
         "season": "2025-26",
         "g": 51,
         "a": 22,
-        "pts": 73
+        "pts": 73,
+        "team": "Rapid City Gladiators"
       }
     ],
     "career": {
@@ -11430,25 +12516,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 22,
         "a": 34,
-        "pts": 56
+        "pts": 56,
+        "team": "Atlanta Cobalts"
       },
       {
         "season": "2023-24",
         "g": 9,
         "a": 32,
-        "pts": 41
+        "pts": 41,
+        "team": "Atlanta Cobalts"
       },
       {
         "season": "2024-25",
         "g": 10,
         "a": 38,
-        "pts": 48
+        "pts": 48,
+        "team": "Atlanta Cobalts"
       },
       {
         "season": "2025-26",
         "g": 37,
         "a": 23,
-        "pts": 60
+        "pts": 60,
+        "team": "Atlanta Cobalts"
       }
     ],
     "career": {
@@ -11466,25 +12556,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 10,
         "a": 21,
-        "pts": 31
+        "pts": 31,
+        "team": "Cleveland Demons"
       },
       {
         "season": "2023-24",
         "g": 16,
         "a": 61,
-        "pts": 77
+        "pts": 77,
+        "team": "Cleveland Demons"
       },
       {
         "season": "2024-25",
         "g": 15,
         "a": 36,
-        "pts": 51
+        "pts": 51,
+        "team": "Cleveland Demons"
       },
       {
         "season": "2025-26",
         "g": 11,
         "a": 43,
-        "pts": 54
+        "pts": 54,
+        "team": "Cleveland Demons"
       }
     ],
     "career": {
@@ -11508,19 +12602,22 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 6,
         "a": 10,
-        "pts": 16
+        "pts": 16,
+        "team": "Seattle Dragons"
       },
       {
         "season": "2024-25",
         "g": 6,
         "a": 12,
-        "pts": 18
+        "pts": 18,
+        "team": "Seattle Dragons"
       },
       {
         "season": "2025-26",
         "g": 9,
         "a": 44,
-        "pts": 53
+        "pts": 53,
+        "team": "Seattle Dragons"
       }
     ],
     "career": {
@@ -11538,25 +12635,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 2,
         "a": 20,
-        "pts": 22
+        "pts": 22,
+        "team": "Brooklyn Bulldogs"
       },
       {
         "season": "2023-24",
         "g": 10,
         "a": 27,
-        "pts": 37
+        "pts": 37,
+        "team": "Brooklyn Bulldogs"
       },
       {
         "season": "2024-25",
         "g": 10,
         "a": 8,
-        "pts": 18
+        "pts": 18,
+        "team": "Raleigh Wildcats"
       },
       {
         "season": "2025-26",
         "g": 12,
         "a": 33,
-        "pts": 45
+        "pts": 45,
+        "team": "Raleigh Wildcats"
       }
     ],
     "career": {
@@ -11586,13 +12687,15 @@ export const historicalPlayers = [
         "season": "2024-25",
         "g": 8,
         "a": 23,
-        "pts": 31
+        "pts": 31,
+        "team": "Rhode Island Rays"
       },
       {
         "season": "2025-26",
         "g": 10,
         "a": 39,
-        "pts": 49
+        "pts": 49,
+        "team": "North Dakota Bison"
       }
     ],
     "career": {
@@ -11610,25 +12713,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 18,
         "a": 22,
-        "pts": 40
+        "pts": 40,
+        "team": "Pennsylvania Destroyers"
       },
       {
         "season": "2023-24",
         "g": 33,
         "a": 42,
-        "pts": 75
+        "pts": 75,
+        "team": "Pennsylvania Destroyers"
       },
       {
         "season": "2024-25",
         "g": 39,
         "a": 39,
-        "pts": 78
+        "pts": 78,
+        "team": "Pennsylvania Destroyers"
       },
       {
         "season": "2025-26",
         "g": 27,
         "a": 42,
-        "pts": 69
+        "pts": 69,
+        "team": "Philadelphia Destroyers"
       }
     ],
     "career": {
@@ -11646,25 +12753,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 0,
         "a": 4,
-        "pts": 4
+        "pts": 4,
+        "team": "Las Vegas Vipers"
       },
       {
         "season": "2023-24",
         "g": 3,
         "a": 13,
-        "pts": 16
+        "pts": 16,
+        "team": "Las Vegas Vipers"
       },
       {
         "season": "2024-25",
         "g": 5,
         "a": 15,
-        "pts": 20
+        "pts": 20,
+        "team": "Las Vegas Vipers"
       },
       {
         "season": "2025-26",
         "g": 6,
         "a": 38,
-        "pts": 44
+        "pts": 44,
+        "team": "Las Vegas Vipers"
       }
     ],
     "career": {
@@ -11694,13 +12805,15 @@ export const historicalPlayers = [
         "season": "2024-25",
         "g": 7,
         "a": 19,
-        "pts": 26
+        "pts": 26,
+        "team": "Cincinnati Thunderbolts"
       },
       {
         "season": "2025-26",
         "g": 3,
         "a": 18,
-        "pts": 21
+        "pts": 21,
+        "team": "Cincinnati Thunderbolts"
       }
     ],
     "career": {
@@ -11718,25 +12831,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 20,
         "a": 22,
-        "pts": 42
+        "pts": 42,
+        "team": "Richmond Robbers"
       },
       {
         "season": "2023-24",
         "g": 19,
         "a": 31,
-        "pts": 50
+        "pts": 50,
+        "team": "New Jersey Racers"
       },
       {
         "season": "2024-25",
         "g": 15,
         "a": 44,
-        "pts": 59
+        "pts": 59,
+        "team": "New Jersey Racers"
       },
       {
         "season": "2025-26",
         "g": 8,
         "a": 25,
-        "pts": 33
+        "pts": 33,
+        "team": "Madison Supernovas"
       }
     ],
     "career": {
@@ -11760,7 +12877,8 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 8,
         "a": 6,
-        "pts": 14
+        "pts": 14,
+        "team": "Madison Supernovas"
       },
       {
         "season": "2024-25",
@@ -11772,7 +12890,8 @@ export const historicalPlayers = [
         "season": "2025-26",
         "g": 3,
         "a": 27,
-        "pts": 30
+        "pts": 30,
+        "team": "Madison Supernovas"
       }
     ],
     "career": {
@@ -11796,19 +12915,22 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 18,
         "a": 18,
-        "pts": 36
+        "pts": 36,
+        "team": "New Orleans Whalers"
       },
       {
         "season": "2024-25",
         "g": 16,
         "a": 24,
-        "pts": 40
+        "pts": 40,
+        "team": "New Orleans Whalers"
       },
       {
         "season": "2025-26",
         "g": 14,
         "a": 24,
-        "pts": 38
+        "pts": 38,
+        "team": "New York Steamrollers"
       }
     ],
     "career": {
@@ -11826,25 +12948,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 9,
         "a": 15,
-        "pts": 24
+        "pts": 24,
+        "team": "Baltimore Oceanics"
       },
       {
         "season": "2023-24",
         "g": 13,
         "a": 32,
-        "pts": 45
+        "pts": 45,
+        "team": "Baltimore Oceanics"
       },
       {
         "season": "2024-25",
         "g": 16,
         "a": 17,
-        "pts": 33
+        "pts": 33,
+        "team": "Baltimore Oceanics"
       },
       {
         "season": "2025-26",
         "g": 16,
         "a": 8,
-        "pts": 24
+        "pts": 24,
+        "team": "Baltimore Oceanics"
       }
     ],
     "career": {
@@ -11862,25 +12988,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 1,
         "a": 6,
-        "pts": 7
+        "pts": 7,
+        "team": "Madison Supernovas"
       },
       {
         "season": "2023-24",
         "g": 14,
         "a": 10,
-        "pts": 24
+        "pts": 24,
+        "team": "New York Steamrollers"
       },
       {
         "season": "2024-25",
         "g": 13,
         "a": 34,
-        "pts": 47
+        "pts": 47,
+        "team": "New York Steamrollers"
       },
       {
         "season": "2025-26",
         "g": 22,
         "a": 29,
-        "pts": 51
+        "pts": 51,
+        "team": "New York Steamrollers"
       }
     ],
     "career": {
@@ -11904,19 +13034,22 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 14,
         "a": 4,
-        "pts": 18
+        "pts": 18,
+        "team": "St. Louis Leopards"
       },
       {
         "season": "2024-25",
         "g": 11,
         "a": 19,
-        "pts": 30
+        "pts": 30,
+        "team": "St. Louis Leopards"
       },
       {
         "season": "2025-26",
         "g": 19,
         "a": 24,
-        "pts": 43
+        "pts": 43,
+        "team": "St. Louis Leopards"
       }
     ],
     "career": {
@@ -11934,25 +13067,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 14,
         "a": 10,
-        "pts": 24
+        "pts": 24,
+        "team": "Indianapolis Ghosts"
       },
       {
         "season": "2023-24",
         "g": 21,
         "a": 28,
-        "pts": 49
+        "pts": 49,
+        "team": "Indianapolis Ghosts"
       },
       {
         "season": "2024-25",
         "g": 16,
         "a": 17,
-        "pts": 33
+        "pts": 33,
+        "team": "Indianapolis Ghosts"
       },
       {
         "season": "2025-26",
         "g": 14,
         "a": 27,
-        "pts": 41
+        "pts": 41,
+        "team": "Indianapolis Ghosts"
       }
     ],
     "career": {
@@ -11988,7 +13125,8 @@ export const historicalPlayers = [
         "season": "2025-26",
         "g": 18,
         "a": 18,
-        "pts": 36
+        "pts": 36,
+        "team": "Indianapolis Ghosts"
       }
     ],
     "career": {
@@ -12006,25 +13144,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 8,
         "a": 15,
-        "pts": 23
+        "pts": 23,
+        "team": "New Orleans Whalers"
       },
       {
         "season": "2023-24",
         "g": 20,
         "a": 27,
-        "pts": 47
+        "pts": 47,
+        "team": "Long Island Blizzards"
       },
       {
         "season": "2024-25",
         "g": 26,
         "a": 24,
-        "pts": 50
+        "pts": 50,
+        "team": "Long Island Blizzards"
       },
       {
         "season": "2025-26",
         "g": 11,
         "a": 26,
-        "pts": 37
+        "pts": 37,
+        "team": "Long Island Blizzards"
       }
     ],
     "career": {
@@ -12048,19 +13190,22 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 13,
         "a": 20,
-        "pts": 33
+        "pts": 33,
+        "team": "Las Vegas Vipers"
       },
       {
         "season": "2024-25",
         "g": 8,
         "a": 4,
-        "pts": 12
+        "pts": 12,
+        "team": "Las Vegas Vipers"
       },
       {
         "season": "2025-26",
         "g": 1,
         "a": 10,
-        "pts": 11
+        "pts": 11,
+        "team": "Las Vegas Vipers"
       }
     ],
     "career": {
@@ -12078,13 +13223,15 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 1,
         "a": 16,
-        "pts": 17
+        "pts": 17,
+        "team": "Salt Lake City Scorpions"
       },
       {
         "season": "2023-24",
         "g": 6,
         "a": 7,
-        "pts": 13
+        "pts": 13,
+        "team": "Salt Lake City Scorpions"
       },
       {
         "season": "2024-25",
@@ -12114,25 +13261,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 21,
         "a": 24,
-        "pts": 45
+        "pts": 45,
+        "team": "Indianapolis Ghosts"
       },
       {
         "season": "2023-24",
         "g": 27,
         "a": 38,
-        "pts": 65
+        "pts": 65,
+        "team": "Charleston Tsunami"
       },
       {
         "season": "2024-25",
         "g": 28,
         "a": 34,
-        "pts": 62
+        "pts": 62,
+        "team": "Charleston Tsunami"
       },
       {
         "season": "2025-26",
         "g": 27,
         "a": 48,
-        "pts": 75
+        "pts": 75,
+        "team": "Charleston Tsunami"
       }
     ],
     "career": {
@@ -12150,25 +13301,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 0,
         "a": 17,
-        "pts": 17
+        "pts": 17,
+        "team": "Portland Sea Lions"
       },
       {
         "season": "2023-24",
         "g": 6,
         "a": 24,
-        "pts": 30
+        "pts": 30,
+        "team": "Portland Sea Lions"
       },
       {
         "season": "2024-25",
         "g": 4,
         "a": 16,
-        "pts": 20
+        "pts": 20,
+        "team": "Portland Sea Lions"
       },
       {
         "season": "2025-26",
         "g": 9,
         "a": 34,
-        "pts": 43
+        "pts": 43,
+        "team": "Portland Sea Lions"
       }
     ],
     "career": {
@@ -12186,25 +13341,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 6,
         "a": 22,
-        "pts": 28
+        "pts": 28,
+        "team": "Jacksonville Blood Hounds"
       },
       {
         "season": "2023-24",
         "g": 13,
         "a": 20,
-        "pts": 33
+        "pts": 33,
+        "team": "Charleston Tsunami"
       },
       {
         "season": "2024-25",
         "g": 17,
         "a": 15,
-        "pts": 32
+        "pts": 32,
+        "team": "Charleston Tsunami"
       },
       {
         "season": "2025-26",
         "g": 10,
         "a": 42,
-        "pts": 52
+        "pts": 52,
+        "team": "Charleston Tsunami"
       }
     ],
     "career": {
@@ -12222,25 +13381,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 31,
         "a": 40,
-        "pts": 71
+        "pts": 71,
+        "team": "Tennessee Wolverines"
       },
       {
         "season": "2023-24",
         "g": 21,
         "a": 54,
-        "pts": 75
+        "pts": 75,
+        "team": "Tennessee Wolverines"
       },
       {
         "season": "2024-25",
         "g": 16,
         "a": 54,
-        "pts": 70
+        "pts": 70,
+        "team": "Tennessee Wolverines"
       },
       {
         "season": "2025-26",
         "g": 28,
         "a": 25,
-        "pts": 53
+        "pts": 53,
+        "team": "Tennessee Wolverines"
       }
     ],
     "career": {
@@ -12258,25 +13421,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 18,
         "a": 15,
-        "pts": 33
+        "pts": 33,
+        "team": "Madison Supernovas"
       },
       {
         "season": "2023-24",
         "g": 14,
         "a": 31,
-        "pts": 45
+        "pts": 45,
+        "team": "Madison Supernovas"
       },
       {
         "season": "2024-25",
         "g": 14,
         "a": 36,
-        "pts": 50
+        "pts": 50,
+        "team": "Denver Mountain Lions"
       },
       {
         "season": "2025-26",
         "g": 22,
         "a": 27,
-        "pts": 49
+        "pts": 49,
+        "team": "Denver Mountain Lions"
       }
     ],
     "career": {
@@ -12294,25 +13461,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 13,
         "a": 14,
-        "pts": 27
+        "pts": 27,
+        "team": "Denver Mountain Lions"
       },
       {
         "season": "2023-24",
         "g": 16,
         "a": 31,
-        "pts": 47
+        "pts": 47,
+        "team": "Denver Mountain Lions"
       },
       {
         "season": "2024-25",
         "g": 21,
         "a": 22,
-        "pts": 43
+        "pts": 43,
+        "team": "Denver Mountain Lions"
       },
       {
         "season": "2025-26",
         "g": 24,
         "a": 31,
-        "pts": 55
+        "pts": 55,
+        "team": "Denver Mountain Lions"
       }
     ],
     "career": {
@@ -12330,25 +13501,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 15,
         "a": 10,
-        "pts": 25
+        "pts": 25,
+        "team": "Cleveland Demons"
       },
       {
         "season": "2023-24",
         "g": 29,
         "a": 31,
-        "pts": 60
+        "pts": 60,
+        "team": "Cleveland Demons"
       },
       {
         "season": "2024-25",
         "g": 14,
         "a": 25,
-        "pts": 39
+        "pts": 39,
+        "team": "Cleveland Demons"
       },
       {
         "season": "2025-26",
         "g": 23,
         "a": 33,
-        "pts": 56
+        "pts": 56,
+        "team": "Cleveland Demons"
       }
     ],
     "career": {
@@ -12366,25 +13541,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 0,
         "a": 7,
-        "pts": 7
+        "pts": 7,
+        "team": "San Francisco Maniacs"
       },
       {
         "season": "2023-24",
         "g": 7,
         "a": 16,
-        "pts": 23
+        "pts": 23,
+        "team": "Boise Grinders"
       },
       {
         "season": "2024-25",
         "g": 2,
         "a": 22,
-        "pts": 24
+        "pts": 24,
+        "team": "Indianapolis Ghosts"
       },
       {
         "season": "2025-26",
         "g": 7,
         "a": 23,
-        "pts": 30
+        "pts": 30,
+        "team": "Indianapolis Ghosts"
       }
     ],
     "career": {
@@ -12408,19 +13587,22 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 9,
         "a": 13,
-        "pts": 22
+        "pts": 22,
+        "team": "North Dakota Bison"
       },
       {
         "season": "2024-25",
         "g": 14,
         "a": 20,
-        "pts": 34
+        "pts": 34,
+        "team": "North Dakota Bison"
       },
       {
         "season": "2025-26",
         "g": 26,
         "a": 32,
-        "pts": 58
+        "pts": 58,
+        "team": "North Dakota Bison"
       }
     ],
     "career": {
@@ -12438,25 +13620,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 1,
         "a": 14,
-        "pts": 15
+        "pts": 15,
+        "team": "Baltimore Oceanics"
       },
       {
         "season": "2023-24",
         "g": 4,
         "a": 15,
-        "pts": 19
+        "pts": 19,
+        "team": "Honolulu Hawks"
       },
       {
         "season": "2024-25",
         "g": 6,
         "a": 20,
-        "pts": 26
+        "pts": 26,
+        "team": "Honolulu Hawks"
       },
       {
         "season": "2025-26",
         "g": 3,
         "a": 6,
-        "pts": 9
+        "pts": 9,
+        "team": "Honolulu Hawks"
       }
     ],
     "career": {
@@ -12492,7 +13678,8 @@ export const historicalPlayers = [
         "season": "2025-26",
         "g": 7,
         "a": 8,
-        "pts": 15
+        "pts": 15,
+        "team": "Rapid City Gladiators"
       }
     ],
     "career": {
@@ -12510,25 +13697,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 4,
         "a": 17,
-        "pts": 21
+        "pts": 21,
+        "team": "Cincinnati Thunderbolts"
       },
       {
         "season": "2023-24",
         "g": 7,
         "a": 26,
-        "pts": 33
+        "pts": 33,
+        "team": "Cincinnati Thunderbolts"
       },
       {
         "season": "2024-25",
         "g": 4,
         "a": 15,
-        "pts": 19
+        "pts": 19,
+        "team": "Cincinnati Thunderbolts"
       },
       {
         "season": "2025-26",
         "g": 1,
         "a": 14,
-        "pts": 15
+        "pts": 15,
+        "team": "Cincinnati Thunderbolts"
       }
     ],
     "career": {
@@ -12546,25 +13737,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 3,
         "a": 16,
-        "pts": 19
+        "pts": 19,
+        "team": "Portland Sea Lions"
       },
       {
         "season": "2023-24",
         "g": 14,
         "a": 35,
-        "pts": 49
+        "pts": 49,
+        "team": "Long Island Blizzards"
       },
       {
         "season": "2024-25",
         "g": 10,
         "a": 27,
-        "pts": 37
+        "pts": 37,
+        "team": "Long Island Blizzards"
       },
       {
         "season": "2025-26",
         "g": 2,
         "a": 8,
-        "pts": 10
+        "pts": 10,
+        "team": "Long Island Blizzards"
       }
     ],
     "career": {
@@ -12582,25 +13777,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 13,
         "a": 17,
-        "pts": 30
+        "pts": 30,
+        "team": "Seattle Dragons"
       },
       {
         "season": "2023-24",
         "g": 13,
         "a": 35,
-        "pts": 48
+        "pts": 48,
+        "team": "Seattle Dragons"
       },
       {
         "season": "2024-25",
         "g": 12,
         "a": 34,
-        "pts": 46
+        "pts": 46,
+        "team": "Seattle Dragons"
       },
       {
         "season": "2025-26",
         "g": 19,
         "a": 27,
-        "pts": 46
+        "pts": 46,
+        "team": "Seattle Dragons"
       }
     ],
     "career": {
@@ -12618,25 +13817,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 4,
         "a": 12,
-        "pts": 16
+        "pts": 16,
+        "team": "Cleveland Demons"
       },
       {
         "season": "2023-24",
         "g": 8,
         "a": 18,
-        "pts": 26
+        "pts": 26,
+        "team": "Cleveland Demons"
       },
       {
         "season": "2024-25",
         "g": 12,
         "a": 14,
-        "pts": 26
+        "pts": 26,
+        "team": "Cleveland Demons"
       },
       {
         "season": "2025-26",
         "g": 2,
         "a": 21,
-        "pts": 23
+        "pts": 23,
+        "team": "Cleveland Demons"
       }
     ],
     "career": {
@@ -12654,25 +13857,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 26,
         "a": 30,
-        "pts": 56
+        "pts": 56,
+        "team": "Cleveland Demons"
       },
       {
         "season": "2023-24",
         "g": 22,
         "a": 29,
-        "pts": 51
+        "pts": 51,
+        "team": "Cleveland Demons"
       },
       {
         "season": "2024-25",
         "g": 14,
         "a": 26,
-        "pts": 40
+        "pts": 40,
+        "team": "Cleveland Demons"
       },
       {
         "season": "2025-26",
         "g": 23,
         "a": 33,
-        "pts": 56
+        "pts": 56,
+        "team": "Cleveland Demons"
       }
     ],
     "career": {
@@ -12690,25 +13897,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 5,
         "a": 4,
-        "pts": 9
+        "pts": 9,
+        "team": "Seattle Dragons"
       },
       {
         "season": "2023-24",
         "g": 10,
         "a": 23,
-        "pts": 33
+        "pts": 33,
+        "team": "Seattle Dragons"
       },
       {
         "season": "2024-25",
         "g": 16,
         "a": 13,
-        "pts": 29
+        "pts": 29,
+        "team": "Seattle Dragons"
       },
       {
         "season": "2025-26",
         "g": 10,
         "a": 14,
-        "pts": 24
+        "pts": 24,
+        "team": "Seattle Dragons"
       }
     ],
     "career": {
@@ -12744,7 +13955,8 @@ export const historicalPlayers = [
         "season": "2025-26",
         "g": 1,
         "a": 10,
-        "pts": 11
+        "pts": 11,
+        "team": "Long Island Blizzards"
       }
     ],
     "career": {
@@ -12762,25 +13974,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 2,
         "a": 5,
-        "pts": 7
+        "pts": 7,
+        "team": "Indianapolis Ghosts"
       },
       {
         "season": "2023-24",
         "g": 16,
         "a": 17,
-        "pts": 33
+        "pts": 33,
+        "team": "Lexington Chaos"
       },
       {
         "season": "2024-25",
         "g": 9,
         "a": 22,
-        "pts": 31
+        "pts": 31,
+        "team": "San Francisco Maniacs"
       },
       {
         "season": "2025-26",
         "g": 1,
         "a": 15,
-        "pts": 16
+        "pts": 16,
+        "team": "Chicago Rockets"
       }
     ],
     "career": {
@@ -12798,25 +14014,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 22,
         "a": 26,
-        "pts": 48
+        "pts": 48,
+        "team": "San Antonio Bandits"
       },
       {
         "season": "2023-24",
         "g": 13,
         "a": 43,
-        "pts": 56
+        "pts": 56,
+        "team": "San Antonio Bandits"
       },
       {
         "season": "2024-25",
         "g": 25,
         "a": 25,
-        "pts": 50
+        "pts": 50,
+        "team": "San Antonio Bandits"
       },
       {
         "season": "2025-26",
         "g": 13,
         "a": 18,
-        "pts": 31
+        "pts": 31,
+        "team": "San Antonio Bandits"
       }
     ],
     "career": {
@@ -12834,25 +14054,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 5,
         "a": 17,
-        "pts": 22
+        "pts": 22,
+        "team": "Delaware Pilots"
       },
       {
         "season": "2023-24",
         "g": 10,
         "a": 71,
-        "pts": 81
+        "pts": 81,
+        "team": "Iowa Rebels"
       },
       {
         "season": "2024-25",
         "g": 7,
         "a": 49,
-        "pts": 56
+        "pts": 56,
+        "team": "Iowa Rebels"
       },
       {
         "season": "2025-26",
         "g": 13,
         "a": 29,
-        "pts": 42
+        "pts": 42,
+        "team": "Iowa Rebels"
       }
     ],
     "career": {
@@ -12870,25 +14094,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 15,
         "a": 22,
-        "pts": 37
+        "pts": 37,
+        "team": "Indianapolis Ghosts"
       },
       {
         "season": "2023-24",
         "g": 22,
         "a": 29,
-        "pts": 51
+        "pts": 51,
+        "team": "Charleston Tsunami"
       },
       {
         "season": "2024-25",
         "g": 22,
         "a": 39,
-        "pts": 61
+        "pts": 61,
+        "team": "Charleston Tsunami"
       },
       {
         "season": "2025-26",
         "g": 36,
         "a": 51,
-        "pts": 87
+        "pts": 87,
+        "team": "Charleston Tsunami"
       }
     ],
     "career": {
@@ -12906,25 +14134,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 22,
         "a": 33,
-        "pts": 55
+        "pts": 55,
+        "team": "Cleveland Demons"
       },
       {
         "season": "2023-24",
         "g": 28,
         "a": 54,
-        "pts": 82
+        "pts": 82,
+        "team": "North Dakota Bison"
       },
       {
         "season": "2024-25",
         "g": 35,
         "a": 54,
-        "pts": 89
+        "pts": 89,
+        "team": "North Dakota Bison"
       },
       {
         "season": "2025-26",
         "g": 52,
         "a": 30,
-        "pts": 82
+        "pts": 82,
+        "team": "North Dakota Bison"
       }
     ],
     "career": {
@@ -12942,25 +14174,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 23,
         "a": 24,
-        "pts": 47
+        "pts": 47,
+        "team": "Bristol Bombers"
       },
       {
         "season": "2023-24",
         "g": 29,
         "a": 40,
-        "pts": 69
+        "pts": 69,
+        "team": "Memphis Cannons"
       },
       {
         "season": "2024-25",
         "g": 30,
         "a": 37,
-        "pts": 67
+        "pts": 67,
+        "team": "Memphis Cannons"
       },
       {
         "season": "2025-26",
         "g": 29,
         "a": 45,
-        "pts": 74
+        "pts": 74,
+        "team": "Memphis Cannons"
       }
     ],
     "career": {
@@ -12984,19 +14220,22 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 4,
         "a": 8,
-        "pts": 12
+        "pts": 12,
+        "team": "Raleigh Wildcats"
       },
       {
         "season": "2024-25",
         "g": 3,
         "a": 10,
-        "pts": 13
+        "pts": 13,
+        "team": "Raleigh Wildcats"
       },
       {
         "season": "2025-26",
         "g": 7,
         "a": 9,
-        "pts": 16
+        "pts": 16,
+        "team": "Raleigh Wildcats"
       }
     ],
     "career": {
@@ -13014,25 +14253,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 2,
         "a": 2,
-        "pts": 4
+        "pts": 4,
+        "team": "Alaska Icecaps"
       },
       {
         "season": "2023-24",
         "g": 9,
         "a": 16,
-        "pts": 25
+        "pts": 25,
+        "team": "Iowa Rebels"
       },
       {
         "season": "2024-25",
         "g": 3,
         "a": 20,
-        "pts": 23
+        "pts": 23,
+        "team": "Iowa Rebels"
       },
       {
         "season": "2025-26",
         "g": 5,
         "a": 25,
-        "pts": 30
+        "pts": 30,
+        "team": "Iowa Rebels"
       }
     ],
     "career": {
@@ -13056,19 +14299,22 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 13,
         "a": 4,
-        "pts": 17
+        "pts": 17,
+        "team": "Minnesota Mallards"
       },
       {
         "season": "2024-25",
         "g": 11,
         "a": 19,
-        "pts": 30
+        "pts": 30,
+        "team": "Cincinnati Thunderbolts"
       },
       {
         "season": "2025-26",
         "g": 28,
         "a": 46,
-        "pts": 74
+        "pts": 74,
+        "team": "Cincinnati Thunderbolts"
       }
     ],
     "career": {
@@ -13086,25 +14332,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 13,
         "a": 26,
-        "pts": 39
+        "pts": 39,
+        "team": "Alaska Icecaps"
       },
       {
         "season": "2023-24",
         "g": 24,
         "a": 41,
-        "pts": 65
+        "pts": 65,
+        "team": "Alaska Icecaps"
       },
       {
         "season": "2024-25",
         "g": 24,
         "a": 35,
-        "pts": 59
+        "pts": 59,
+        "team": "Cleveland Demons"
       },
       {
         "season": "2025-26",
         "g": 25,
         "a": 51,
-        "pts": 76
+        "pts": 76,
+        "team": "Cleveland Demons"
       }
     ],
     "career": {
@@ -13128,19 +14378,22 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 2,
         "a": 3,
-        "pts": 5
+        "pts": 5,
+        "team": "Florida Sunshine"
       },
       {
         "season": "2024-25",
         "g": 3,
         "a": 14,
-        "pts": 17
+        "pts": 17,
+        "team": "Florida Sunshine"
       },
       {
         "season": "2025-26",
         "g": 3,
         "a": 8,
-        "pts": 11
+        "pts": 11,
+        "team": "Florida Sunshine"
       }
     ],
     "career": {
@@ -13164,19 +14417,22 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 22,
         "a": 19,
-        "pts": 41
+        "pts": 41,
+        "team": "Madison Supernovas"
       },
       {
         "season": "2024-25",
         "g": 15,
         "a": 10,
-        "pts": 25
+        "pts": 25,
+        "team": "Arizona Heat"
       },
       {
         "season": "2025-26",
         "g": 14,
         "a": 26,
-        "pts": 40
+        "pts": 40,
+        "team": "Arizona Heat"
       }
     ],
     "career": {
@@ -13206,13 +14462,15 @@ export const historicalPlayers = [
         "season": "2024-25",
         "g": 13,
         "a": 6,
-        "pts": 19
+        "pts": 19,
+        "team": "Indianapolis Ghosts"
       },
       {
         "season": "2025-26",
         "g": 8,
         "a": 25,
-        "pts": 33
+        "pts": 33,
+        "team": "Indianapolis Ghosts"
       }
     ],
     "career": {
@@ -13242,13 +14500,15 @@ export const historicalPlayers = [
         "season": "2024-25",
         "g": 6,
         "a": 18,
-        "pts": 24
+        "pts": 24,
+        "team": "Montana Miners"
       },
       {
         "season": "2025-26",
         "g": 8,
         "a": 18,
-        "pts": 26
+        "pts": 26,
+        "team": "Montana Miners"
       }
     ],
     "career": {
@@ -13284,7 +14544,8 @@ export const historicalPlayers = [
         "season": "2025-26",
         "g": 10,
         "a": 13,
-        "pts": 23
+        "pts": 23,
+        "team": "Mississippi Blue Jays"
       }
     ],
     "career": {
@@ -13314,13 +14575,15 @@ export const historicalPlayers = [
         "season": "2024-25",
         "g": 13,
         "a": 28,
-        "pts": 41
+        "pts": 41,
+        "team": "North Dakota Bison"
       },
       {
         "season": "2025-26",
         "g": 13,
         "a": 10,
-        "pts": 23
+        "pts": 23,
+        "team": "North Dakota Bison"
       }
     ],
     "career": {
@@ -13338,25 +14601,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 0,
         "a": 5,
-        "pts": 5
+        "pts": 5,
+        "team": "Delaware Pilots"
       },
       {
         "season": "2023-24",
         "g": 6,
         "a": 18,
-        "pts": 24
+        "pts": 24,
+        "team": "Rhode Island Rays"
       },
       {
         "season": "2024-25",
         "g": 2,
         "a": 11,
-        "pts": 13
+        "pts": 13,
+        "team": "Rhode Island Rays"
       },
       {
         "season": "2025-26",
         "g": 3,
         "a": 13,
-        "pts": 16
+        "pts": 16,
+        "team": "Indianapolis Ghosts"
       }
     ],
     "career": {
@@ -13392,7 +14659,8 @@ export const historicalPlayers = [
         "season": "2025-26",
         "g": 0,
         "a": 11,
-        "pts": 11
+        "pts": 11,
+        "team": "Florida Sunshine"
       }
     ],
     "career": {
@@ -13416,7 +14684,8 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 3,
         "a": 3,
-        "pts": 6
+        "pts": 6,
+        "team": "Houston Hammerheads"
       },
       {
         "season": "2024-25",
@@ -13446,19 +14715,22 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 13,
         "a": 12,
-        "pts": 25
+        "pts": 25,
+        "team": "San Francisco Maniacs"
       },
       {
         "season": "2023-24",
         "g": 14,
         "a": 22,
-        "pts": 36
+        "pts": 36,
+        "team": "San Francisco Maniacs"
       },
       {
         "season": "2024-25",
         "g": 9,
         "a": 20,
-        "pts": 29
+        "pts": 29,
+        "team": "San Francisco Maniacs"
       },
       {
         "season": "2025-26",
@@ -13482,25 +14754,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 14,
         "a": 33,
-        "pts": 47
+        "pts": 47,
+        "team": "Brooklyn Bulldogs"
       },
       {
         "season": "2023-24",
         "g": 21,
         "a": 52,
-        "pts": 73
+        "pts": 73,
+        "team": "Brooklyn Bulldogs"
       },
       {
         "season": "2024-25",
         "g": 21,
         "a": 49,
-        "pts": 70
+        "pts": 70,
+        "team": "San Antonio Bandits"
       },
       {
         "season": "2025-26",
         "g": 35,
         "a": 62,
-        "pts": 97
+        "pts": 97,
+        "team": "San Antonio Bandits"
       }
     ],
     "career": {
@@ -13518,25 +14794,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 7,
         "a": 8,
-        "pts": 15
+        "pts": 15,
+        "team": "Detroit Motors"
       },
       {
         "season": "2023-24",
         "g": 22,
         "a": 38,
-        "pts": 60
+        "pts": 60,
+        "team": "Detroit Motors"
       },
       {
         "season": "2024-25",
         "g": 24,
         "a": 36,
-        "pts": 60
+        "pts": 60,
+        "team": "Detroit Motors"
       },
       {
         "season": "2025-26",
         "g": 34,
         "a": 26,
-        "pts": 60
+        "pts": 60,
+        "team": "Detroit Motors"
       }
     ],
     "career": {
@@ -13560,19 +14840,22 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 5,
         "a": 23,
-        "pts": 28
+        "pts": 28,
+        "team": "Cleveland Demons"
       },
       {
         "season": "2024-25",
         "g": 5,
         "a": 16,
-        "pts": 21
+        "pts": 21,
+        "team": "Cleveland Demons"
       },
       {
         "season": "2025-26",
         "g": 7,
         "a": 46,
-        "pts": 53
+        "pts": 53,
+        "team": "Cleveland Demons"
       }
     ],
     "career": {
@@ -13590,25 +14873,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 17,
         "a": 24,
-        "pts": 41
+        "pts": 41,
+        "team": "New Orleans Whalers"
       },
       {
         "season": "2023-24",
         "g": 20,
         "a": 40,
-        "pts": 60
+        "pts": 60,
+        "team": "New Orleans Whalers"
       },
       {
         "season": "2024-25",
         "g": 26,
         "a": 35,
-        "pts": 61
+        "pts": 61,
+        "team": "New Orleans Whalers"
       },
       {
         "season": "2025-26",
         "g": 27,
         "a": 19,
-        "pts": 46
+        "pts": 46,
+        "team": "Mississippi Blue Jays"
       }
     ],
     "career": {
@@ -13626,25 +14913,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 6,
         "a": 17,
-        "pts": 23
+        "pts": 23,
+        "team": "Bristol Bombers"
       },
       {
         "season": "2023-24",
         "g": 9,
         "a": 38,
-        "pts": 47
+        "pts": 47,
+        "team": "Memphis Cannons"
       },
       {
         "season": "2024-25",
         "g": 12,
         "a": 24,
-        "pts": 36
+        "pts": 36,
+        "team": "Memphis Cannons"
       },
       {
         "season": "2025-26",
         "g": 6,
         "a": 24,
-        "pts": 30
+        "pts": 30,
+        "team": "Memphis Cannons"
       }
     ],
     "career": {
@@ -13662,25 +14953,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 18,
         "a": 17,
-        "pts": 35
+        "pts": 35,
+        "team": "Baltimore Oceanics"
       },
       {
         "season": "2023-24",
         "g": 29,
         "a": 40,
-        "pts": 69
+        "pts": 69,
+        "team": "Baltimore Oceanics"
       },
       {
         "season": "2024-25",
         "g": 19,
         "a": 19,
-        "pts": 38
+        "pts": 38,
+        "team": "Baltimore Oceanics"
       },
       {
         "season": "2025-26",
         "g": 27,
         "a": 27,
-        "pts": 54
+        "pts": 54,
+        "team": "Baltimore Oceanics"
       }
     ],
     "career": {
@@ -13698,25 +14993,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 2,
         "a": 21,
-        "pts": 23
+        "pts": 23,
+        "team": "Florida Sunshine"
       },
       {
         "season": "2023-24",
         "g": 9,
         "a": 24,
-        "pts": 33
+        "pts": 33,
+        "team": "Florida Sunshine"
       },
       {
         "season": "2024-25",
         "g": 6,
         "a": 21,
-        "pts": 27
+        "pts": 27,
+        "team": "Florida Sunshine"
       },
       {
         "season": "2025-26",
         "g": 12,
         "a": 36,
-        "pts": 48
+        "pts": 48,
+        "team": "Florida Sunshine"
       }
     ],
     "career": {
@@ -13734,25 +15033,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 28,
         "a": 17,
-        "pts": 45
+        "pts": 45,
+        "team": "Lincoln Lumberjacks"
       },
       {
         "season": "2023-24",
         "g": 23,
         "a": 42,
-        "pts": 65
+        "pts": 65,
+        "team": "Lincoln Lumberjacks"
       },
       {
         "season": "2024-25",
         "g": 21,
         "a": 24,
-        "pts": 45
+        "pts": 45,
+        "team": "Lincoln Lumberjacks"
       },
       {
         "season": "2025-26",
         "g": 19,
         "a": 44,
-        "pts": 63
+        "pts": 63,
+        "team": "Lincoln Lumberjacks"
       }
     ],
     "career": {
@@ -13770,25 +15073,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 4,
         "a": 9,
-        "pts": 13
+        "pts": 13,
+        "team": "Oklahoma Twisters"
       },
       {
         "season": "2023-24",
         "g": 14,
         "a": 17,
-        "pts": 31
+        "pts": 31,
+        "team": "Oklahoma Twisters"
       },
       {
         "season": "2024-25",
         "g": 19,
         "a": 24,
-        "pts": 43
+        "pts": 43,
+        "team": "Oklahoma Twisters"
       },
       {
         "season": "2025-26",
         "g": 12,
         "a": 18,
-        "pts": 30
+        "pts": 30,
+        "team": "Oklahoma Twisters"
       }
     ],
     "career": {
@@ -13818,13 +15125,15 @@ export const historicalPlayers = [
         "season": "2024-25",
         "g": 10,
         "a": 22,
-        "pts": 32
+        "pts": 32,
+        "team": "South Dakota Spartans"
       },
       {
         "season": "2025-26",
         "g": 7,
         "a": 15,
-        "pts": 22
+        "pts": 22,
+        "team": "South Dakota Spartans"
       }
     ],
     "career": {
@@ -13854,13 +15163,15 @@ export const historicalPlayers = [
         "season": "2024-25",
         "g": 18,
         "a": 28,
-        "pts": 46
+        "pts": 46,
+        "team": "Denver Mountain Lions"
       },
       {
         "season": "2025-26",
         "g": 12,
         "a": 20,
-        "pts": 32
+        "pts": 32,
+        "team": "Denver Mountain Lions"
       }
     ],
     "career": {
@@ -13884,19 +15195,22 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 4,
         "a": 16,
-        "pts": 20
+        "pts": 20,
+        "team": "Florida Sunshine"
       },
       {
         "season": "2024-25",
         "g": 2,
         "a": 11,
-        "pts": 13
+        "pts": 13,
+        "team": "Lincoln Lumberjacks"
       },
       {
         "season": "2025-26",
         "g": 7,
         "a": 13,
-        "pts": 20
+        "pts": 20,
+        "team": "Lincoln Lumberjacks"
       }
     ],
     "career": {
@@ -13920,19 +15234,22 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 11,
         "a": 16,
-        "pts": 27
+        "pts": 27,
+        "team": "Montana Miners"
       },
       {
         "season": "2024-25",
         "g": 18,
         "a": 37,
-        "pts": 55
+        "pts": 55,
+        "team": "Montana Miners"
       },
       {
         "season": "2025-26",
         "g": 22,
         "a": 31,
-        "pts": 53
+        "pts": 53,
+        "team": "Montana Miners"
       }
     ],
     "career": {
@@ -13956,19 +15273,22 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 16,
         "a": 12,
-        "pts": 28
+        "pts": 28,
+        "team": "Cleveland Demons"
       },
       {
         "season": "2024-25",
         "g": 11,
         "a": 23,
-        "pts": 34
+        "pts": 34,
+        "team": "Cleveland Demons"
       },
       {
         "season": "2025-26",
         "g": 10,
         "a": 17,
-        "pts": 27
+        "pts": 27,
+        "team": "Cleveland Demons"
       }
     ],
     "career": {
@@ -13986,25 +15306,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 5,
         "a": 13,
-        "pts": 18
+        "pts": 18,
+        "team": "Bristol Bombers"
       },
       {
         "season": "2023-24",
         "g": 17,
         "a": 28,
-        "pts": 45
+        "pts": 45,
+        "team": "South Dakota Spartans"
       },
       {
         "season": "2024-25",
         "g": 21,
         "a": 27,
-        "pts": 48
+        "pts": 48,
+        "team": "Memphis Cannons"
       },
       {
         "season": "2025-26",
         "g": 21,
         "a": 32,
-        "pts": 53
+        "pts": 53,
+        "team": "Memphis Cannons"
       }
     ],
     "career": {
@@ -14022,25 +15346,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 8,
         "a": 25,
-        "pts": 33
+        "pts": 33,
+        "team": "Alaska Icecaps"
       },
       {
         "season": "2023-24",
         "g": 10,
         "a": 28,
-        "pts": 38
+        "pts": 38,
+        "team": "New Jersey Racers"
       },
       {
         "season": "2024-25",
         "g": 8,
         "a": 26,
-        "pts": 34
+        "pts": 34,
+        "team": "New Jersey Racers"
       },
       {
         "season": "2025-26",
         "g": 18,
         "a": 16,
-        "pts": 34
+        "pts": 34,
+        "team": "Honolulu Hawks"
       }
     ],
     "career": {
@@ -14058,25 +15386,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 2,
         "a": 4,
-        "pts": 6
+        "pts": 6,
+        "team": "Chicago Rockets"
       },
       {
         "season": "2023-24",
         "g": 14,
         "a": 43,
-        "pts": 57
+        "pts": 57,
+        "team": "Chicago Rockets"
       },
       {
         "season": "2024-25",
         "g": 11,
         "a": 9,
-        "pts": 20
+        "pts": 20,
+        "team": "Chicago Rockets"
       },
       {
         "season": "2025-26",
         "g": 13,
         "a": 6,
-        "pts": 19
+        "pts": 19,
+        "team": "Chicago Rockets"
       }
     ],
     "career": {
@@ -14100,7 +15432,8 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 4,
         "a": 3,
-        "pts": 7
+        "pts": 7,
+        "team": "Cleveland Demons"
       },
       {
         "season": "2024-25",
@@ -14136,7 +15469,8 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 5,
         "a": 14,
-        "pts": 19
+        "pts": 19,
+        "team": "Long Island Blizzards"
       },
       {
         "season": "2024-25",
@@ -14166,25 +15500,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 14,
         "a": 17,
-        "pts": 31
+        "pts": 31,
+        "team": "Salt Lake City Scorpions"
       },
       {
         "season": "2023-24",
         "g": 14,
         "a": 42,
-        "pts": 56
+        "pts": 56,
+        "team": "Iowa Rebels"
       },
       {
         "season": "2024-25",
         "g": 16,
         "a": 50,
-        "pts": 66
+        "pts": 66,
+        "team": "Iowa Rebels"
       },
       {
         "season": "2025-26",
         "g": 32,
         "a": 39,
-        "pts": 71
+        "pts": 71,
+        "team": "Iowa Rebels"
       }
     ],
     "career": {
@@ -14202,25 +15540,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 3,
         "a": 23,
-        "pts": 26
+        "pts": 26,
+        "team": "Cincinnati Thunderbolts"
       },
       {
         "season": "2023-24",
         "g": 6,
         "a": 22,
-        "pts": 28
+        "pts": 28,
+        "team": "Cincinnati Thunderbolts"
       },
       {
         "season": "2024-25",
         "g": 6,
         "a": 32,
-        "pts": 38
+        "pts": 38,
+        "team": "Cincinnati Thunderbolts"
       },
       {
         "season": "2025-26",
         "g": 6,
         "a": 27,
-        "pts": 33
+        "pts": 33,
+        "team": "Cincinnati Thunderbolts"
       }
     ],
     "career": {
@@ -14238,25 +15580,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 20,
         "a": 20,
-        "pts": 40
+        "pts": 40,
+        "team": "Pennsylvania Destroyers"
       },
       {
         "season": "2023-24",
         "g": 29,
         "a": 39,
-        "pts": 68
+        "pts": 68,
+        "team": "Long Island Blizzards"
       },
       {
         "season": "2024-25",
         "g": 27,
         "a": 23,
-        "pts": 50
+        "pts": 50,
+        "team": "Long Island Blizzards"
       },
       {
         "season": "2025-26",
         "g": 16,
         "a": 34,
-        "pts": 50
+        "pts": 50,
+        "team": "Long Island Blizzards"
       }
     ],
     "career": {
@@ -14292,7 +15638,8 @@ export const historicalPlayers = [
         "season": "2025-26",
         "g": 28,
         "a": 21,
-        "pts": 49
+        "pts": 49,
+        "team": "Rapid City Gladiators"
       }
     ],
     "career": {
@@ -14310,25 +15657,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 27,
         "a": 21,
-        "pts": 48
+        "pts": 48,
+        "team": "Las Vegas Vipers"
       },
       {
         "season": "2023-24",
         "g": 25,
         "a": 52,
-        "pts": 77
+        "pts": 77,
+        "team": "Las Vegas Vipers"
       },
       {
         "season": "2024-25",
         "g": 21,
         "a": 27,
-        "pts": 48
+        "pts": 48,
+        "team": "Las Vegas Vipers"
       },
       {
         "season": "2025-26",
         "g": 16,
         "a": 27,
-        "pts": 43
+        "pts": 43,
+        "team": "Las Vegas Vipers"
       }
     ],
     "career": {
@@ -14346,25 +15697,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 10,
         "a": 6,
-        "pts": 16
+        "pts": 16,
+        "team": "Kansas City Metrostars"
       },
       {
         "season": "2023-24",
         "g": 22,
         "a": 18,
-        "pts": 40
+        "pts": 40,
+        "team": "Kansas City Metrostars"
       },
       {
         "season": "2024-25",
         "g": 18,
         "a": 28,
-        "pts": 46
+        "pts": 46,
+        "team": "Kansas City Metrostars"
       },
       {
         "season": "2025-26",
         "g": 21,
         "a": 48,
-        "pts": 69
+        "pts": 69,
+        "team": "Kansas City Metrostars"
       }
     ],
     "career": {
@@ -14382,25 +15737,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 1,
         "a": 5,
-        "pts": 6
+        "pts": 6,
+        "team": "Cincinnati Thunderbolts"
       },
       {
         "season": "2023-24",
         "g": 7,
         "a": 21,
-        "pts": 28
+        "pts": 28,
+        "team": "Glendale Comets"
       },
       {
         "season": "2024-25",
         "g": 9,
         "a": 27,
-        "pts": 36
+        "pts": 36,
+        "team": "Houston Hammerheads"
       },
       {
         "season": "2025-26",
         "g": 4,
         "a": 34,
-        "pts": 38
+        "pts": 38,
+        "team": "Houston Hammerheads"
       }
     ],
     "career": {
@@ -14418,25 +15777,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 15,
         "a": 21,
-        "pts": 36
+        "pts": 36,
+        "team": "San Francisco Maniacs"
       },
       {
         "season": "2023-24",
         "g": 17,
         "a": 22,
-        "pts": 39
+        "pts": 39,
+        "team": "San Francisco Maniacs"
       },
       {
         "season": "2024-25",
         "g": 19,
         "a": 23,
-        "pts": 42
+        "pts": 42,
+        "team": "San Francisco Maniacs"
       },
       {
         "season": "2025-26",
         "g": 12,
         "a": 7,
-        "pts": 19
+        "pts": 19,
+        "team": "San Antonio Bandits"
       }
     ],
     "career": {
@@ -14460,19 +15823,22 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 26,
         "a": 20,
-        "pts": 46
+        "pts": 46,
+        "team": "San Francisco Maniacs"
       },
       {
         "season": "2024-25",
         "g": 11,
         "a": 10,
-        "pts": 21
+        "pts": 21,
+        "team": "San Francisco Maniacs"
       },
       {
         "season": "2025-26",
         "g": 17,
         "a": 8,
-        "pts": 25
+        "pts": 25,
+        "team": "Lincoln Lumberjacks"
       }
     ],
     "career": {
@@ -14490,25 +15856,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 0,
         "a": 10,
-        "pts": 10
+        "pts": 10,
+        "team": "New Orleans Whalers"
       },
       {
         "season": "2023-24",
         "g": 8,
         "a": 28,
-        "pts": 36
+        "pts": 36,
+        "team": "St. Louis Leopards"
       },
       {
         "season": "2024-25",
         "g": 8,
         "a": 30,
-        "pts": 38
+        "pts": 38,
+        "team": "St. Louis Leopards"
       },
       {
         "season": "2025-26",
         "g": 8,
         "a": 18,
-        "pts": 26
+        "pts": 26,
+        "team": "St. Louis Leopards"
       }
     ],
     "career": {
@@ -14526,25 +15896,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 4,
         "a": 1,
-        "pts": 5
+        "pts": 5,
+        "team": "San Francisco Maniacs"
       },
       {
         "season": "2023-24",
         "g": 12,
         "a": 5,
-        "pts": 17
+        "pts": 17,
+        "team": "San Francisco Maniacs"
       },
       {
         "season": "2024-25",
         "g": 13,
         "a": 24,
-        "pts": 37
+        "pts": 37,
+        "team": "San Francisco Maniacs"
       },
       {
         "season": "2025-26",
         "g": 14,
         "a": 28,
-        "pts": 42
+        "pts": 42,
+        "team": "Puerto Rico Toros"
       }
     ],
     "career": {
@@ -14568,7 +15942,8 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 4,
         "a": 7,
-        "pts": 11
+        "pts": 11,
+        "team": "Salt Lake City Scorpions"
       },
       {
         "season": "2024-25",
@@ -14580,7 +15955,8 @@ export const historicalPlayers = [
         "season": "2025-26",
         "g": 6,
         "a": 26,
-        "pts": 32
+        "pts": 32,
+        "team": "Oklahoma Twisters"
       }
     ],
     "career": {
@@ -14616,7 +15992,8 @@ export const historicalPlayers = [
         "season": "2025-26",
         "g": 3,
         "a": 12,
-        "pts": 15
+        "pts": 15,
+        "team": "Rapid City Gladiators"
       }
     ],
     "career": {
@@ -14634,25 +16011,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 5,
         "a": 20,
-        "pts": 25
+        "pts": 25,
+        "team": "Atlanta Cobalts"
       },
       {
         "season": "2023-24",
         "g": 5,
         "a": 19,
-        "pts": 24
+        "pts": 24,
+        "team": "Atlanta Cobalts"
       },
       {
         "season": "2024-25",
         "g": 5,
         "a": 16,
-        "pts": 21
+        "pts": 21,
+        "team": "Atlanta Cobalts"
       },
       {
         "season": "2025-26",
         "g": 3,
         "a": 8,
-        "pts": 11
+        "pts": 11,
+        "team": "Atlanta Cobalts"
       }
     ],
     "career": {
@@ -14670,25 +16051,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 8,
         "a": 10,
-        "pts": 18
+        "pts": 18,
+        "team": "San Antonio Bandits"
       },
       {
         "season": "2023-24",
         "g": 22,
         "a": 26,
-        "pts": 48
+        "pts": 48,
+        "team": "San Antonio Bandits"
       },
       {
         "season": "2024-25",
         "g": 13,
         "a": 22,
-        "pts": 35
+        "pts": 35,
+        "team": "San Antonio Bandits"
       },
       {
         "season": "2025-26",
         "g": 17,
         "a": 26,
-        "pts": 43
+        "pts": 43,
+        "team": "San Antonio Bandits"
       }
     ],
     "career": {
@@ -14712,19 +16097,22 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 4,
         "a": 17,
-        "pts": 21
+        "pts": 21,
+        "team": "Long Island Blizzards"
       },
       {
         "season": "2024-25",
         "g": 2,
         "a": 7,
-        "pts": 9
+        "pts": 9,
+        "team": "Long Island Blizzards"
       },
       {
         "season": "2025-26",
         "g": 10,
         "a": 6,
-        "pts": 16
+        "pts": 16,
+        "team": "Long Island Blizzards"
       }
     ],
     "career": {
@@ -14742,25 +16130,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 8,
         "a": 6,
-        "pts": 14
+        "pts": 14,
+        "team": "Brooklyn Bulldogs"
       },
       {
         "season": "2023-24",
         "g": 14,
         "a": 17,
-        "pts": 31
+        "pts": 31,
+        "team": "Brooklyn Bulldogs"
       },
       {
         "season": "2024-25",
         "g": 10,
         "a": 8,
-        "pts": 18
+        "pts": 18,
+        "team": "Delaware Pilots"
       },
       {
         "season": "2025-26",
         "g": 5,
         "a": 10,
-        "pts": 15
+        "pts": 15,
+        "team": "Delaware Pilots"
       }
     ],
     "career": {
@@ -14778,13 +16170,15 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 1,
         "a": 5,
-        "pts": 6
+        "pts": 6,
+        "team": "Delaware Pilots"
       },
       {
         "season": "2023-24",
         "g": 7,
         "a": 18,
-        "pts": 25
+        "pts": 25,
+        "team": "Delaware Pilots"
       },
       {
         "season": "2024-25",
@@ -14814,25 +16208,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 25,
         "a": 29,
-        "pts": 54
+        "pts": 54,
+        "team": "Denver Mountain Lions"
       },
       {
         "season": "2023-24",
         "g": 21,
         "a": 42,
-        "pts": 63
+        "pts": 63,
+        "team": "Denver Mountain Lions"
       },
       {
         "season": "2024-25",
         "g": 37,
         "a": 49,
-        "pts": 86
+        "pts": 86,
+        "team": "Denver Mountain Lions"
       },
       {
         "season": "2025-26",
         "g": 39,
         "a": 36,
-        "pts": 75
+        "pts": 75,
+        "team": "Denver Mountain Lions"
       }
     ],
     "career": {
@@ -14850,25 +16248,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 19,
         "a": 23,
-        "pts": 42
+        "pts": 42,
+        "team": "Raleigh Wildcats"
       },
       {
         "season": "2023-24",
         "g": 31,
         "a": 55,
-        "pts": 86
+        "pts": 86,
+        "team": "Raleigh Wildcats"
       },
       {
         "season": "2024-25",
         "g": 25,
         "a": 48,
-        "pts": 73
+        "pts": 73,
+        "team": "Raleigh Wildcats"
       },
       {
         "season": "2025-26",
         "g": 33,
         "a": 43,
-        "pts": 76
+        "pts": 76,
+        "team": "Raleigh Wildcats"
       }
     ],
     "career": {
@@ -14886,25 +16288,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 7,
         "a": 16,
-        "pts": 23
+        "pts": 23,
+        "team": "Lincoln Lumberjacks"
       },
       {
         "season": "2023-24",
         "g": 14,
         "a": 42,
-        "pts": 56
+        "pts": 56,
+        "team": "Lincoln Lumberjacks"
       },
       {
         "season": "2024-25",
         "g": 9,
         "a": 50,
-        "pts": 59
+        "pts": 59,
+        "team": "Florida Sunshine"
       },
       {
         "season": "2025-26",
         "g": 13,
         "a": 48,
-        "pts": 61
+        "pts": 61,
+        "team": "Florida Sunshine"
       }
     ],
     "career": {
@@ -14922,25 +16328,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 3,
         "a": 24,
-        "pts": 27
+        "pts": 27,
+        "team": "Houston Hammerheads"
       },
       {
         "season": "2023-24",
         "g": 11,
         "a": 57,
-        "pts": 68
+        "pts": 68,
+        "team": "St. Louis Leopards"
       },
       {
         "season": "2024-25",
         "g": 18,
         "a": 34,
-        "pts": 52
+        "pts": 52,
+        "team": "St. Louis Leopards"
       },
       {
         "season": "2025-26",
         "g": 8,
         "a": 32,
-        "pts": 40
+        "pts": 40,
+        "team": "St. Louis Leopards"
       }
     ],
     "career": {
@@ -14958,25 +16368,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 0,
         "a": 23,
-        "pts": 23
+        "pts": 23,
+        "team": "Seattle Dragons"
       },
       {
         "season": "2023-24",
         "g": 7,
         "a": 53,
-        "pts": 60
+        "pts": 60,
+        "team": "Seattle Dragons"
       },
       {
         "season": "2024-25",
         "g": 4,
         "a": 34,
-        "pts": 38
+        "pts": 38,
+        "team": "Seattle Dragons"
       },
       {
         "season": "2025-26",
         "g": 10,
         "a": 28,
-        "pts": 38
+        "pts": 38,
+        "team": "Seattle Dragons"
       }
     ],
     "career": {
@@ -14994,25 +16408,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 24,
         "a": 16,
-        "pts": 40
+        "pts": 40,
+        "team": "Oklahoma Twisters"
       },
       {
         "season": "2023-24",
         "g": 21,
         "a": 44,
-        "pts": 65
+        "pts": 65,
+        "team": "Oklahoma Twisters"
       },
       {
         "season": "2024-25",
         "g": 19,
         "a": 34,
-        "pts": 53
+        "pts": 53,
+        "team": "Oklahoma Twisters"
       },
       {
         "season": "2025-26",
         "g": 23,
         "a": 31,
-        "pts": 54
+        "pts": 54,
+        "team": "Oklahoma Twisters"
       }
     ],
     "career": {
@@ -15030,25 +16448,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 25,
         "a": 22,
-        "pts": 47
+        "pts": 47,
+        "team": "New Orleans Whalers"
       },
       {
         "season": "2023-24",
         "g": 24,
         "a": 41,
-        "pts": 65
+        "pts": 65,
+        "team": "Long Island Blizzards"
       },
       {
         "season": "2024-25",
         "g": 17,
         "a": 37,
-        "pts": 54
+        "pts": 54,
+        "team": "Long Island Blizzards"
       },
       {
         "season": "2025-26",
         "g": 27,
         "a": 36,
-        "pts": 63
+        "pts": 63,
+        "team": "Long Island Blizzards"
       }
     ],
     "career": {
@@ -15066,25 +16488,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 20,
         "a": 20,
-        "pts": 40
+        "pts": 40,
+        "team": "Pennsylvania Destroyers"
       },
       {
         "season": "2023-24",
         "g": 17,
         "a": 30,
-        "pts": 47
+        "pts": 47,
+        "team": "Pennsylvania Destroyers"
       },
       {
         "season": "2024-25",
         "g": 19,
         "a": 19,
-        "pts": 38
+        "pts": 38,
+        "team": "Pennsylvania Destroyers"
       },
       {
         "season": "2025-26",
         "g": 18,
         "a": 20,
-        "pts": 38
+        "pts": 38,
+        "team": "Philadelphia Destroyers"
       }
     ],
     "career": {
@@ -15120,7 +16546,8 @@ export const historicalPlayers = [
         "season": "2025-26",
         "g": 15,
         "a": 20,
-        "pts": 35
+        "pts": 35,
+        "team": "Boise Grinders"
       }
     ],
     "career": {
@@ -15150,13 +16577,15 @@ export const historicalPlayers = [
         "season": "2024-25",
         "g": 15,
         "a": 30,
-        "pts": 45
+        "pts": 45,
+        "team": "Raleigh Wildcats"
       },
       {
         "season": "2025-26",
         "g": 8,
         "a": 26,
-        "pts": 34
+        "pts": 34,
+        "team": "Raleigh Wildcats"
       }
     ],
     "career": {
@@ -15180,19 +16609,22 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 22,
         "a": 20,
-        "pts": 42
+        "pts": 42,
+        "team": "Charleston Tsunami"
       },
       {
         "season": "2024-25",
         "g": 18,
         "a": 30,
-        "pts": 48
+        "pts": 48,
+        "team": "Charleston Tsunami"
       },
       {
         "season": "2025-26",
         "g": 17,
         "a": 21,
-        "pts": 38
+        "pts": 38,
+        "team": "Charleston Tsunami"
       }
     ],
     "career": {
@@ -15216,19 +16648,22 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 6,
         "a": 12,
-        "pts": 18
+        "pts": 18,
+        "team": "Raleigh Wildcats"
       },
       {
         "season": "2024-25",
         "g": 3,
         "a": 11,
-        "pts": 14
+        "pts": 14,
+        "team": "Raleigh Wildcats"
       },
       {
         "season": "2025-26",
         "g": 7,
         "a": 18,
-        "pts": 25
+        "pts": 25,
+        "team": "Raleigh Wildcats"
       }
     ],
     "career": {
@@ -15246,25 +16681,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 16,
         "a": 14,
-        "pts": 30
+        "pts": 30,
+        "team": "Chicago Rockets"
       },
       {
         "season": "2023-24",
         "g": 24,
         "a": 41,
-        "pts": 65
+        "pts": 65,
+        "team": "Long Island Blizzards"
       },
       {
         "season": "2024-25",
         "g": 11,
         "a": 31,
-        "pts": 42
+        "pts": 42,
+        "team": "Long Island Blizzards"
       },
       {
         "season": "2025-26",
         "g": 20,
         "a": 24,
-        "pts": 44
+        "pts": 44,
+        "team": "Long Island Blizzards"
       }
     ],
     "career": {
@@ -15288,19 +16727,22 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 10,
         "a": 18,
-        "pts": 28
+        "pts": 28,
+        "team": "Denver Mountain Lions"
       },
       {
         "season": "2024-25",
         "g": 14,
         "a": 14,
-        "pts": 28
+        "pts": 28,
+        "team": "Denver Mountain Lions"
       },
       {
         "season": "2025-26",
         "g": 0,
         "a": 9,
-        "pts": 9
+        "pts": 9,
+        "team": "Denver Mountain Lions"
       }
     ],
     "career": {
@@ -15324,19 +16766,22 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 18,
         "a": 26,
-        "pts": 44
+        "pts": 44,
+        "team": "Detroit Motors"
       },
       {
         "season": "2024-25",
         "g": 17,
         "a": 11,
-        "pts": 28
+        "pts": 28,
+        "team": "Detroit Motors"
       },
       {
         "season": "2025-26",
         "g": 10,
         "a": 14,
-        "pts": 24
+        "pts": 24,
+        "team": "Detroit Motors"
       }
     ],
     "career": {
@@ -15360,19 +16805,22 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 8,
         "a": 21,
-        "pts": 29
+        "pts": 29,
+        "team": "Oklahoma Twisters"
       },
       {
         "season": "2024-25",
         "g": 4,
         "a": 13,
-        "pts": 17
+        "pts": 17,
+        "team": "Oklahoma Twisters"
       },
       {
         "season": "2025-26",
         "g": 9,
         "a": 10,
-        "pts": 19
+        "pts": 19,
+        "team": "Oklahoma Twisters"
       }
     ],
     "career": {
@@ -15396,19 +16844,22 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 9,
         "a": 14,
-        "pts": 23
+        "pts": 23,
+        "team": "St. Louis Leopards"
       },
       {
         "season": "2024-25",
         "g": 9,
         "a": 16,
-        "pts": 25
+        "pts": 25,
+        "team": "St. Louis Leopards"
       },
       {
         "season": "2025-26",
         "g": 7,
         "a": 12,
-        "pts": 19
+        "pts": 19,
+        "team": "St. Louis Leopards"
       }
     ],
     "career": {
@@ -15426,19 +16877,22 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 0,
         "a": 8,
-        "pts": 8
+        "pts": 8,
+        "team": "Madison Supernovas"
       },
       {
         "season": "2023-24",
         "g": 9,
         "a": 18,
-        "pts": 27
+        "pts": 27,
+        "team": "New Jersey Racers"
       },
       {
         "season": "2024-25",
         "g": 3,
         "a": 10,
-        "pts": 13
+        "pts": 13,
+        "team": "New Jersey Racers"
       },
       {
         "season": "2025-26",
@@ -15480,7 +16934,8 @@ export const historicalPlayers = [
         "season": "2025-26",
         "g": 6,
         "a": 26,
-        "pts": 32
+        "pts": 32,
+        "team": "Richmond Robbers"
       }
     ],
     "career": {
@@ -15516,7 +16971,8 @@ export const historicalPlayers = [
         "season": "2025-26",
         "g": 19,
         "a": 13,
-        "pts": 32
+        "pts": 32,
+        "team": "New York Steamrollers"
       }
     ],
     "career": {
@@ -15534,25 +16990,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 4,
         "a": 13,
-        "pts": 17
+        "pts": 17,
+        "team": "Houston Hammerheads"
       },
       {
         "season": "2023-24",
         "g": 7,
         "a": 40,
-        "pts": 47
+        "pts": 47,
+        "team": "Houston Hammerheads"
       },
       {
         "season": "2024-25",
         "g": 8,
         "a": 28,
-        "pts": 36
+        "pts": 36,
+        "team": "Houston Hammerheads"
       },
       {
         "season": "2025-26",
         "g": 5,
         "a": 16,
-        "pts": 21
+        "pts": 21,
+        "team": "Houston Hammerheads"
       }
     ],
     "career": {
@@ -15570,25 +17030,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 4,
         "a": 3,
-        "pts": 7
+        "pts": 7,
+        "team": "Cleveland Demons"
       },
       {
         "season": "2023-24",
         "g": 12,
         "a": 17,
-        "pts": 29
+        "pts": 29,
+        "team": "Cleveland Demons"
       },
       {
         "season": "2024-25",
         "g": 13,
         "a": 20,
-        "pts": 33
+        "pts": 33,
+        "team": "Cleveland Demons"
       },
       {
         "season": "2025-26",
         "g": 21,
         "a": 29,
-        "pts": 50
+        "pts": 50,
+        "team": "Cleveland Demons"
       }
     ],
     "career": {
@@ -15606,25 +17070,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 13,
         "a": 18,
-        "pts": 31
+        "pts": 31,
+        "team": "Raleigh Wildcats"
       },
       {
         "season": "2023-24",
         "g": 19,
         "a": 39,
-        "pts": 58
+        "pts": 58,
+        "team": "Raleigh Wildcats"
       },
       {
         "season": "2024-25",
         "g": 15,
         "a": 48,
-        "pts": 63
+        "pts": 63,
+        "team": "Raleigh Wildcats"
       },
       {
         "season": "2025-26",
         "g": 27,
         "a": 38,
-        "pts": 65
+        "pts": 65,
+        "team": "Raleigh Wildcats"
       }
     ],
     "career": {
@@ -15642,25 +17110,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 10,
         "a": 12,
-        "pts": 22
+        "pts": 22,
+        "team": "Cincinnati Thunderbolts"
       },
       {
         "season": "2023-24",
         "g": 10,
         "a": 50,
-        "pts": 60
+        "pts": 60,
+        "team": "Washington Admirals"
       },
       {
         "season": "2024-25",
         "g": 9,
         "a": 37,
-        "pts": 46
+        "pts": 46,
+        "team": "Washington Admirals"
       },
       {
         "season": "2025-26",
         "g": 19,
         "a": 15,
-        "pts": 34
+        "pts": 34,
+        "team": "Washington Admirals"
       }
     ],
     "career": {
@@ -15678,25 +17150,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 4,
         "a": 4,
-        "pts": 8
+        "pts": 8,
+        "team": "Baltimore Oceanics"
       },
       {
         "season": "2023-24",
         "g": 5,
         "a": 9,
-        "pts": 14
+        "pts": 14,
+        "team": "St. Louis Leopards"
       },
       {
         "season": "2024-25",
         "g": 14,
         "a": 12,
-        "pts": 26
+        "pts": 26,
+        "team": "St. Louis Leopards"
       },
       {
         "season": "2025-26",
         "g": 30,
         "a": 28,
-        "pts": 58
+        "pts": 58,
+        "team": "St. Louis Leopards"
       }
     ],
     "career": {
@@ -15714,25 +17190,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 2,
         "a": 19,
-        "pts": 21
+        "pts": 21,
+        "team": "Florida Sunshine"
       },
       {
         "season": "2023-24",
         "g": 12,
         "a": 12,
-        "pts": 24
+        "pts": 24,
+        "team": "Florida Sunshine"
       },
       {
         "season": "2024-25",
         "g": 4,
         "a": 14,
-        "pts": 18
+        "pts": 18,
+        "team": "Florida Sunshine"
       },
       {
         "season": "2025-26",
         "g": 10,
         "a": 20,
-        "pts": 30
+        "pts": 30,
+        "team": "Florida Sunshine"
       }
     ],
     "career": {
@@ -15750,19 +17230,22 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 7,
         "a": 23,
-        "pts": 30
+        "pts": 30,
+        "team": "Indianapolis Ghosts"
       },
       {
         "season": "2023-24",
         "g": 5,
         "a": 30,
-        "pts": 35
+        "pts": 35,
+        "team": "Indianapolis Ghosts"
       },
       {
         "season": "2024-25",
         "g": 10,
         "a": 26,
-        "pts": 36
+        "pts": 36,
+        "team": "Indianapolis Ghosts"
       },
       {
         "season": "2025-26",
@@ -15792,7 +17275,8 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 13,
         "a": 29,
-        "pts": 42
+        "pts": 42,
+        "team": "Indianapolis Ghosts"
       },
       {
         "season": "2024-25",
@@ -15804,7 +17288,8 @@ export const historicalPlayers = [
         "season": "2025-26",
         "g": 11,
         "a": 12,
-        "pts": 23
+        "pts": 23,
+        "team": "Madison Supernovas"
       }
     ],
     "career": {
@@ -15822,25 +17307,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 4,
         "a": 11,
-        "pts": 15
+        "pts": 15,
+        "team": "Madison Supernovas"
       },
       {
         "season": "2023-24",
         "g": 8,
         "a": 26,
-        "pts": 34
+        "pts": 34,
+        "team": "South Dakota Spartans"
       },
       {
         "season": "2024-25",
         "g": 6,
         "a": 23,
-        "pts": 29
+        "pts": 29,
+        "team": "South Dakota Spartans"
       },
       {
         "season": "2025-26",
         "g": 10,
         "a": 36,
-        "pts": 46
+        "pts": 46,
+        "team": "South Dakota Spartans"
       }
     ],
     "career": {
@@ -15864,19 +17353,22 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 12,
         "a": 21,
-        "pts": 33
+        "pts": 33,
+        "team": "Denver Mountain Lions"
       },
       {
         "season": "2024-25",
         "g": 16,
         "a": 36,
-        "pts": 52
+        "pts": 52,
+        "team": "Denver Mountain Lions"
       },
       {
         "season": "2025-26",
         "g": 8,
         "a": 10,
-        "pts": 18
+        "pts": 18,
+        "team": "Denver Mountain Lions"
       }
     ],
     "career": {
@@ -15912,7 +17404,8 @@ export const historicalPlayers = [
         "season": "2025-26",
         "g": 4,
         "a": 17,
-        "pts": 21
+        "pts": 21,
+        "team": "Boise Grinders"
       }
     ],
     "career": {
@@ -15936,19 +17429,22 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 12,
         "a": 19,
-        "pts": 31
+        "pts": 31,
+        "team": "Raleigh Wildcats"
       },
       {
         "season": "2024-25",
         "g": 10,
         "a": 13,
-        "pts": 23
+        "pts": 23,
+        "team": "Raleigh Wildcats"
       },
       {
         "season": "2025-26",
         "g": 9,
         "a": 12,
-        "pts": 21
+        "pts": 21,
+        "team": "Raleigh Wildcats"
       }
     ],
     "career": {
@@ -15966,25 +17462,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 5,
         "a": 5,
-        "pts": 10
+        "pts": 10,
+        "team": "Houston Hammerheads"
       },
       {
         "season": "2023-24",
         "g": 6,
         "a": 14,
-        "pts": 20
+        "pts": 20,
+        "team": "Houston Hammerheads"
       },
       {
         "season": "2024-25",
         "g": 16,
         "a": 17,
-        "pts": 33
+        "pts": 33,
+        "team": "Houston Hammerheads"
       },
       {
         "season": "2025-26",
         "g": 3,
         "a": 21,
-        "pts": 24
+        "pts": 24,
+        "team": "Houston Hammerheads"
       }
     ],
     "career": {
@@ -16008,7 +17508,8 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 8,
         "a": 31,
-        "pts": 39
+        "pts": 39,
+        "team": "North Dakota Bison"
       },
       {
         "season": "2024-25",
@@ -16044,7 +17545,8 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 8,
         "a": 5,
-        "pts": 13
+        "pts": 13,
+        "team": "Alaska Icecaps"
       },
       {
         "season": "2024-25",
@@ -16074,25 +17576,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 8,
         "a": 22,
-        "pts": 30
+        "pts": 30,
+        "team": "Arizona Heat"
       },
       {
         "season": "2023-24",
         "g": 17,
         "a": 55,
-        "pts": 72
+        "pts": 72,
+        "team": "New York Steamrollers"
       },
       {
         "season": "2024-25",
         "g": 20,
         "a": 46,
-        "pts": 66
+        "pts": 66,
+        "team": "New York Steamrollers"
       },
       {
         "season": "2025-26",
         "g": 16,
         "a": 38,
-        "pts": 54
+        "pts": 54,
+        "team": "New York Steamrollers"
       }
     ],
     "career": {
@@ -16110,25 +17616,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 3,
         "a": 12,
-        "pts": 15
+        "pts": 15,
+        "team": "Alaska Icecaps"
       },
       {
         "season": "2023-24",
         "g": 7,
         "a": 31,
-        "pts": 38
+        "pts": 38,
+        "team": "Alaska Icecaps"
       },
       {
         "season": "2024-25",
         "g": 14,
         "a": 30,
-        "pts": 44
+        "pts": 44,
+        "team": "Iowa Rebels"
       },
       {
         "season": "2025-26",
         "g": 9,
         "a": 39,
-        "pts": 48
+        "pts": 48,
+        "team": "Iowa Rebels"
       }
     ],
     "career": {
@@ -16146,25 +17656,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 15,
         "a": 14,
-        "pts": 29
+        "pts": 29,
+        "team": "Montana Miners"
       },
       {
         "season": "2023-24",
         "g": 19,
         "a": 20,
-        "pts": 39
+        "pts": 39,
+        "team": "Glendale Comets"
       },
       {
         "season": "2024-25",
         "g": 36,
         "a": 37,
-        "pts": 73
+        "pts": 73,
+        "team": "Seattle Dragons"
       },
       {
         "season": "2025-26",
         "g": 32,
         "a": 36,
-        "pts": 68
+        "pts": 68,
+        "team": "Seattle Dragons"
       }
     ],
     "career": {
@@ -16182,25 +17696,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 1,
         "a": 21,
-        "pts": 22
+        "pts": 22,
+        "team": "Portland Sea Lions"
       },
       {
         "season": "2023-24",
         "g": 5,
         "a": 27,
-        "pts": 32
+        "pts": 32,
+        "team": "Portland Sea Lions"
       },
       {
         "season": "2024-25",
         "g": 12,
         "a": 61,
-        "pts": 73
+        "pts": 73,
+        "team": "Portland Sea Lions"
       },
       {
         "season": "2025-26",
         "g": 12,
         "a": 19,
-        "pts": 31
+        "pts": 31,
+        "team": "Portland Sea Lions"
       }
     ],
     "career": {
@@ -16224,19 +17742,22 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 22,
         "a": 22,
-        "pts": 44
+        "pts": 44,
+        "team": "St. Louis Leopards"
       },
       {
         "season": "2024-25",
         "g": 13,
         "a": 27,
-        "pts": 40
+        "pts": 40,
+        "team": "St. Louis Leopards"
       },
       {
         "season": "2025-26",
         "g": 17,
         "a": 30,
-        "pts": 47
+        "pts": 47,
+        "team": "St. Louis Leopards"
       }
     ],
     "career": {
@@ -16254,25 +17775,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 2,
         "a": 12,
-        "pts": 14
+        "pts": 14,
+        "team": "Alaska Icecaps"
       },
       {
         "season": "2023-24",
         "g": 6,
         "a": 13,
-        "pts": 19
+        "pts": 19,
+        "team": "New York Steamrollers"
       },
       {
         "season": "2024-25",
         "g": 9,
         "a": 23,
-        "pts": 32
+        "pts": 32,
+        "team": "New York Steamrollers"
       },
       {
         "season": "2025-26",
         "g": 8,
         "a": 19,
-        "pts": 27
+        "pts": 27,
+        "team": "New York Steamrollers"
       }
     ],
     "career": {
@@ -16290,25 +17815,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 17,
         "a": 25,
-        "pts": 42
+        "pts": 42,
+        "team": "Indianapolis Ghosts"
       },
       {
         "season": "2023-24",
         "g": 23,
         "a": 26,
-        "pts": 49
+        "pts": 49,
+        "team": "Indianapolis Ghosts"
       },
       {
         "season": "2024-25",
         "g": 22,
         "a": 33,
-        "pts": 55
+        "pts": 55,
+        "team": "Indianapolis Ghosts"
       },
       {
         "season": "2025-26",
         "g": 24,
         "a": 39,
-        "pts": 63
+        "pts": 63,
+        "team": "Indianapolis Ghosts"
       }
     ],
     "career": {
@@ -16332,19 +17861,22 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 10,
         "a": 22,
-        "pts": 32
+        "pts": 32,
+        "team": "Boise Grinders"
       },
       {
         "season": "2024-25",
         "g": 9,
         "a": 19,
-        "pts": 28
+        "pts": 28,
+        "team": "Houston Hammerheads"
       },
       {
         "season": "2025-26",
         "g": 10,
         "a": 19,
-        "pts": 29
+        "pts": 29,
+        "team": "Houston Hammerheads"
       }
     ],
     "career": {
@@ -16362,25 +17894,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 2,
         "a": 14,
-        "pts": 16
+        "pts": 16,
+        "team": "Montana Miners"
       },
       {
         "season": "2023-24",
         "g": 6,
         "a": 20,
-        "pts": 26
+        "pts": 26,
+        "team": "Montana Miners"
       },
       {
         "season": "2024-25",
         "g": 5,
         "a": 26,
-        "pts": 31
+        "pts": 31,
+        "team": "Montana Miners"
       },
       {
         "season": "2025-26",
         "g": 6,
         "a": 42,
-        "pts": 48
+        "pts": 48,
+        "team": "Montana Miners"
       }
     ],
     "career": {
@@ -16398,25 +17934,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 21,
         "a": 28,
-        "pts": 49
+        "pts": 49,
+        "team": "Atlanta Cobalts"
       },
       {
         "season": "2023-24",
         "g": 24,
         "a": 14,
-        "pts": 38
+        "pts": 38,
+        "team": "Atlanta Cobalts"
       },
       {
         "season": "2024-25",
         "g": 23,
         "a": 24,
-        "pts": 47
+        "pts": 47,
+        "team": "Atlanta Cobalts"
       },
       {
         "season": "2025-26",
         "g": 30,
         "a": 29,
-        "pts": 59
+        "pts": 59,
+        "team": "Atlanta Cobalts"
       }
     ],
     "career": {
@@ -16434,25 +17974,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 9,
         "a": 25,
-        "pts": 34
+        "pts": 34,
+        "team": "Kansas City Metrostars"
       },
       {
         "season": "2023-24",
         "g": 21,
         "a": 28,
-        "pts": 49
+        "pts": 49,
+        "team": "South Dakota Spartans"
       },
       {
         "season": "2024-25",
         "g": 22,
         "a": 35,
-        "pts": 57
+        "pts": 57,
+        "team": "South Dakota Spartans"
       },
       {
         "season": "2025-26",
         "g": 16,
         "a": 29,
-        "pts": 45
+        "pts": 45,
+        "team": "South Dakota Spartans"
       }
     ],
     "career": {
@@ -16470,7 +18014,8 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 1,
         "a": 6,
-        "pts": 7
+        "pts": 7,
+        "team": "Pennsylvania Destroyers"
       },
       {
         "season": "2023-24",
@@ -16488,7 +18033,8 @@ export const historicalPlayers = [
         "season": "2025-26",
         "g": 5,
         "a": 26,
-        "pts": 31
+        "pts": 31,
+        "team": "Seattle Dragons"
       }
     ],
     "career": {
@@ -16506,25 +18052,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 18,
         "a": 16,
-        "pts": 34
+        "pts": 34,
+        "team": "Bristol Bombers"
       },
       {
         "season": "2023-24",
         "g": 14,
         "a": 17,
-        "pts": 31
+        "pts": 31,
+        "team": "Albuquerque Pioneers"
       },
       {
         "season": "2024-25",
         "g": 11,
         "a": 9,
-        "pts": 20
+        "pts": 20,
+        "team": "New Jersey Racers"
       },
       {
         "season": "2025-26",
         "g": 5,
         "a": 16,
-        "pts": 21
+        "pts": 21,
+        "team": "Las Vegas Vipers"
       }
     ],
     "career": {
@@ -16542,25 +18092,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 10,
         "a": 14,
-        "pts": 24
+        "pts": 24,
+        "team": "Detroit Motors"
       },
       {
         "season": "2023-24",
         "g": 16,
         "a": 28,
-        "pts": 44
+        "pts": 44,
+        "team": "Detroit Motors"
       },
       {
         "season": "2024-25",
         "g": 16,
         "a": 16,
-        "pts": 32
+        "pts": 32,
+        "team": "Detroit Motors"
       },
       {
         "season": "2025-26",
         "g": 28,
         "a": 33,
-        "pts": 61
+        "pts": 61,
+        "team": "Detroit Motors"
       }
     ],
     "career": {
@@ -16578,25 +18132,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 1,
         "a": 15,
-        "pts": 16
+        "pts": 16,
+        "team": "Denver Mountain Lions"
       },
       {
         "season": "2023-24",
         "g": 4,
         "a": 14,
-        "pts": 18
+        "pts": 18,
+        "team": "Denver Mountain Lions"
       },
       {
         "season": "2024-25",
         "g": 10,
         "a": 7,
-        "pts": 17
+        "pts": 17,
+        "team": "Denver Mountain Lions"
       },
       {
         "season": "2025-26",
         "g": 2,
         "a": 17,
-        "pts": 19
+        "pts": 19,
+        "team": "Denver Mountain Lions"
       }
     ],
     "career": {
@@ -16620,19 +18178,22 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 13,
         "a": 24,
-        "pts": 37
+        "pts": 37,
+        "team": "Washington Admirals"
       },
       {
         "season": "2024-25",
         "g": 15,
         "a": 13,
-        "pts": 28
+        "pts": 28,
+        "team": "Washington Admirals"
       },
       {
         "season": "2025-26",
         "g": 19,
         "a": 18,
-        "pts": 37
+        "pts": 37,
+        "team": "Washington Admirals"
       }
     ],
     "career": {
@@ -16662,13 +18223,15 @@ export const historicalPlayers = [
         "season": "2024-25",
         "g": 9,
         "a": 14,
-        "pts": 23
+        "pts": 23,
+        "team": "Raleigh Wildcats"
       },
       {
         "season": "2025-26",
         "g": 14,
         "a": 16,
-        "pts": 30
+        "pts": 30,
+        "team": "Raleigh Wildcats"
       }
     ],
     "career": {
@@ -16692,19 +18255,22 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 8,
         "a": 17,
-        "pts": 25
+        "pts": 25,
+        "team": "Lexington Chaos"
       },
       {
         "season": "2024-25",
         "g": 6,
         "a": 7,
-        "pts": 13
+        "pts": 13,
+        "team": "Arizona Heat"
       },
       {
         "season": "2025-26",
         "g": 1,
         "a": 14,
-        "pts": 15
+        "pts": 15,
+        "team": "Arizona Heat"
       }
     ],
     "career": {
@@ -16722,25 +18288,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 1,
         "a": 6,
-        "pts": 7
+        "pts": 7,
+        "team": "Arizona Heat"
       },
       {
         "season": "2023-24",
         "g": 6,
         "a": 8,
-        "pts": 14
+        "pts": 14,
+        "team": "Arizona Heat"
       },
       {
         "season": "2024-25",
         "g": 4,
         "a": 6,
-        "pts": 10
+        "pts": 10,
+        "team": "Arizona Heat"
       },
       {
         "season": "2025-26",
         "g": 2,
         "a": 10,
-        "pts": 12
+        "pts": 12,
+        "team": "Arizona Heat"
       }
     ],
     "career": {
@@ -16758,25 +18328,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 17,
         "a": 9,
-        "pts": 26
+        "pts": 26,
+        "team": "New Orleans Whalers"
       },
       {
         "season": "2023-24",
         "g": 27,
         "a": 34,
-        "pts": 61
+        "pts": 61,
+        "team": "New Orleans Whalers"
       },
       {
         "season": "2024-25",
         "g": 25,
         "a": 42,
-        "pts": 67
+        "pts": 67,
+        "team": "New Orleans Whalers"
       },
       {
         "season": "2025-26",
         "g": 6,
         "a": 23,
-        "pts": 29
+        "pts": 29,
+        "team": "Boise Grinders"
       }
     ],
     "career": {
@@ -16794,25 +18368,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 6,
         "a": 26,
-        "pts": 32
+        "pts": 32,
+        "team": "Pennsylvania Destroyers"
       },
       {
         "season": "2023-24",
         "g": 12,
         "a": 27,
-        "pts": 39
+        "pts": 39,
+        "team": "Pennsylvania Destroyers"
       },
       {
         "season": "2024-25",
         "g": 6,
         "a": 15,
-        "pts": 21
+        "pts": 21,
+        "team": "Pennsylvania Destroyers"
       },
       {
         "season": "2025-26",
         "g": 10,
         "a": 28,
-        "pts": 38
+        "pts": 38,
+        "team": "Philadelphia Destroyers"
       }
     ],
     "career": {
@@ -16830,25 +18408,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 13,
         "a": 19,
-        "pts": 32
+        "pts": 32,
+        "team": "Houston Hammerheads"
       },
       {
         "season": "2023-24",
         "g": 21,
         "a": 43,
-        "pts": 64
+        "pts": 64,
+        "team": "Houston Hammerheads"
       },
       {
         "season": "2024-25",
         "g": 9,
         "a": 40,
-        "pts": 49
+        "pts": 49,
+        "team": "Houston Hammerheads"
       },
       {
         "season": "2025-26",
         "g": 32,
         "a": 51,
-        "pts": 83
+        "pts": 83,
+        "team": "Houston Hammerheads"
       }
     ],
     "career": {
@@ -16866,25 +18448,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 20,
         "a": 23,
-        "pts": 43
+        "pts": 43,
+        "team": "Denver Mountain Lions"
       },
       {
         "season": "2023-24",
         "g": 28,
         "a": 33,
-        "pts": 61
+        "pts": 61,
+        "team": "Denver Mountain Lions"
       },
       {
         "season": "2024-25",
         "g": 12,
         "a": 53,
-        "pts": 65
+        "pts": 65,
+        "team": "Denver Mountain Lions"
       },
       {
         "season": "2025-26",
         "g": 29,
         "a": 39,
-        "pts": 68
+        "pts": 68,
+        "team": "Denver Mountain Lions"
       }
     ],
     "career": {
@@ -16902,25 +18488,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 2,
         "a": 13,
-        "pts": 15
+        "pts": 15,
+        "team": "New Orleans Whalers"
       },
       {
         "season": "2023-24",
         "g": 10,
         "a": 29,
-        "pts": 39
+        "pts": 39,
+        "team": "New Orleans Whalers"
       },
       {
         "season": "2024-25",
         "g": 9,
         "a": 24,
-        "pts": 33
+        "pts": 33,
+        "team": "New Orleans Whalers"
       },
       {
         "season": "2025-26",
         "g": 6,
         "a": 24,
-        "pts": 30
+        "pts": 30,
+        "team": "Atlanta Cobalts"
       }
     ],
     "career": {
@@ -16944,19 +18534,22 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 9,
         "a": 16,
-        "pts": 25
+        "pts": 25,
+        "team": "Charleston Tsunami"
       },
       {
         "season": "2024-25",
         "g": 8,
         "a": 18,
-        "pts": 26
+        "pts": 26,
+        "team": "Charleston Tsunami"
       },
       {
         "season": "2025-26",
         "g": 20,
         "a": 41,
-        "pts": 61
+        "pts": 61,
+        "team": "Charleston Tsunami"
       }
     ],
     "career": {
@@ -16974,25 +18567,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 5,
         "a": 2,
-        "pts": 7
+        "pts": 7,
+        "team": "Tennessee Wolverines"
       },
       {
         "season": "2023-24",
         "g": 16,
         "a": 31,
-        "pts": 47
+        "pts": 47,
+        "team": "Tennessee Wolverines"
       },
       {
         "season": "2024-25",
         "g": 20,
         "a": 22,
-        "pts": 42
+        "pts": 42,
+        "team": "Tennessee Wolverines"
       },
       {
         "season": "2025-26",
         "g": 22,
         "a": 24,
-        "pts": 46
+        "pts": 46,
+        "team": "Tennessee Wolverines"
       }
     ],
     "career": {
@@ -17010,13 +18607,15 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 3,
         "a": 10,
-        "pts": 13
+        "pts": 13,
+        "team": "Lincoln Lumberjacks"
       },
       {
         "season": "2023-24",
         "g": 8,
         "a": 23,
-        "pts": 31
+        "pts": 31,
+        "team": "Rhode Island Rays"
       },
       {
         "season": "2024-25",
@@ -17028,7 +18627,8 @@ export const historicalPlayers = [
         "season": "2025-26",
         "g": 11,
         "a": 23,
-        "pts": 34
+        "pts": 34,
+        "team": "Lincoln Lumberjacks"
       }
     ],
     "career": {
@@ -17046,25 +18646,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 21,
         "a": 9,
-        "pts": 30
+        "pts": 30,
+        "team": "Salt Lake City Scorpions"
       },
       {
         "season": "2023-24",
         "g": 17,
         "a": 33,
-        "pts": 50
+        "pts": 50,
+        "team": "Salt Lake City Scorpions"
       },
       {
         "season": "2024-25",
         "g": 19,
         "a": 20,
-        "pts": 39
+        "pts": 39,
+        "team": "Salt Lake City Scorpions"
       },
       {
         "season": "2025-26",
         "g": 15,
         "a": 15,
-        "pts": 30
+        "pts": 30,
+        "team": "Boise Grinders"
       }
     ],
     "career": {
@@ -17082,25 +18686,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 14,
         "a": 19,
-        "pts": 33
+        "pts": 33,
+        "team": "Richmond Robbers"
       },
       {
         "season": "2023-24",
         "g": 20,
         "a": 40,
-        "pts": 60
+        "pts": 60,
+        "team": "Richmond Robbers"
       },
       {
         "season": "2024-25",
         "g": 14,
         "a": 31,
-        "pts": 45
+        "pts": 45,
+        "team": "Richmond Robbers"
       },
       {
         "season": "2025-26",
         "g": 19,
         "a": 34,
-        "pts": 53
+        "pts": 53,
+        "team": "Richmond Robbers"
       }
     ],
     "career": {
@@ -17136,7 +18744,8 @@ export const historicalPlayers = [
         "season": "2025-26",
         "g": 1,
         "a": 11,
-        "pts": 12
+        "pts": 12,
+        "team": "Mississippi Blue Jays"
       }
     ],
     "career": {
@@ -17154,25 +18763,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 5,
         "a": 18,
-        "pts": 23
+        "pts": 23,
+        "team": "Bristol Bombers"
       },
       {
         "season": "2023-24",
         "g": 12,
         "a": 21,
-        "pts": 33
+        "pts": 33,
+        "team": "Memphis Cannons"
       },
       {
         "season": "2024-25",
         "g": 12,
         "a": 22,
-        "pts": 34
+        "pts": 34,
+        "team": "Memphis Cannons"
       },
       {
         "season": "2025-26",
         "g": 20,
         "a": 27,
-        "pts": 47
+        "pts": 47,
+        "team": "Memphis Cannons"
       }
     ],
     "career": {
@@ -17202,7 +18815,8 @@ export const historicalPlayers = [
         "season": "2024-25",
         "g": 2,
         "a": 7,
-        "pts": 9
+        "pts": 9,
+        "team": "Salt Lake City Scorpions"
       },
       {
         "season": "2025-26",
@@ -17232,19 +18846,22 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 9,
         "a": 10,
-        "pts": 19
+        "pts": 19,
+        "team": "Madison Supernovas"
       },
       {
         "season": "2024-25",
         "g": 8,
         "a": 13,
-        "pts": 21
+        "pts": 21,
+        "team": "Charleston Tsunami"
       },
       {
         "season": "2025-26",
         "g": 11,
         "a": 13,
-        "pts": 24
+        "pts": 24,
+        "team": "Charleston Tsunami"
       }
     ],
     "career": {
@@ -17268,19 +18885,22 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 7,
         "a": 4,
-        "pts": 11
+        "pts": 11,
+        "team": "Albuquerque Pioneers"
       },
       {
         "season": "2024-25",
         "g": 20,
         "a": 17,
-        "pts": 37
+        "pts": 37,
+        "team": "Cincinnati Thunderbolts"
       },
       {
         "season": "2025-26",
         "g": 4,
         "a": 9,
-        "pts": 13
+        "pts": 13,
+        "team": "Cincinnati Thunderbolts"
       }
     ],
     "career": {
@@ -17298,25 +18918,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 2,
         "a": 6,
-        "pts": 8
+        "pts": 8,
+        "team": "Kansas City Metrostars"
       },
       {
         "season": "2023-24",
         "g": 11,
         "a": 12,
-        "pts": 23
+        "pts": 23,
+        "team": "Washington Admirals"
       },
       {
         "season": "2024-25",
         "g": 7,
         "a": 19,
-        "pts": 26
+        "pts": 26,
+        "team": "Washington Admirals"
       },
       {
         "season": "2025-26",
         "g": 3,
         "a": 34,
-        "pts": 37
+        "pts": 37,
+        "team": "Washington Admirals"
       }
     ],
     "career": {
@@ -17340,19 +18964,22 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 7,
         "a": 12,
-        "pts": 19
+        "pts": 19,
+        "team": "Kansas City Metrostars"
       },
       {
         "season": "2024-25",
         "g": 7,
         "a": 12,
-        "pts": 19
+        "pts": 19,
+        "team": "Kansas City Metrostars"
       },
       {
         "season": "2025-26",
         "g": 2,
         "a": 13,
-        "pts": 15
+        "pts": 15,
+        "team": "Kansas City Metrostars"
       }
     ],
     "career": {
@@ -17388,7 +19015,8 @@ export const historicalPlayers = [
         "season": "2025-26",
         "g": 13,
         "a": 9,
-        "pts": 22
+        "pts": 22,
+        "team": "Houston Hammerheads"
       }
     ],
     "career": {
@@ -17424,7 +19052,8 @@ export const historicalPlayers = [
         "season": "2025-26",
         "g": 3,
         "a": 4,
-        "pts": 7
+        "pts": 7,
+        "team": "Rapid City Gladiators"
       }
     ],
     "career": {
@@ -17442,25 +19071,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 8,
         "a": 22,
-        "pts": 30
+        "pts": 30,
+        "team": "Tennessee Wolverines"
       },
       {
         "season": "2023-24",
         "g": 15,
         "a": 42,
-        "pts": 57
+        "pts": 57,
+        "team": "Tennessee Wolverines"
       },
       {
         "season": "2024-25",
         "g": 9,
         "a": 25,
-        "pts": 34
+        "pts": 34,
+        "team": "Tennessee Wolverines"
       },
       {
         "season": "2025-26",
         "g": 7,
         "a": 32,
-        "pts": 39
+        "pts": 39,
+        "team": "Tennessee Wolverines"
       }
     ],
     "career": {
@@ -17478,25 +19111,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 24,
         "a": 20,
-        "pts": 44
+        "pts": 44,
+        "team": "Montana Miners"
       },
       {
         "season": "2023-24",
         "g": 39,
         "a": 50,
-        "pts": 89
+        "pts": 89,
+        "team": "Montana Miners"
       },
       {
         "season": "2024-25",
         "g": 45,
         "a": 42,
-        "pts": 87
+        "pts": 87,
+        "team": "Montana Miners"
       },
       {
         "season": "2025-26",
         "g": 52,
         "a": 28,
-        "pts": 80
+        "pts": 80,
+        "team": "Montana Miners"
       }
     ],
     "career": {
@@ -17514,25 +19151,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 6,
         "a": 23,
-        "pts": 29
+        "pts": 29,
+        "team": "San Francisco Maniacs"
       },
       {
         "season": "2023-24",
         "g": 10,
         "a": 50,
-        "pts": 60
+        "pts": 60,
+        "team": "San Francisco Maniacs"
       },
       {
         "season": "2024-25",
         "g": 9,
         "a": 41,
-        "pts": 50
+        "pts": 50,
+        "team": "San Francisco Maniacs"
       },
       {
         "season": "2025-26",
         "g": 19,
         "a": 25,
-        "pts": 44
+        "pts": 44,
+        "team": "Puerto Rico Toros"
       }
     ],
     "career": {
@@ -17550,25 +19191,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 3,
         "a": 2,
-        "pts": 5
+        "pts": 5,
+        "team": "Bristol Bombers"
       },
       {
         "season": "2023-24",
         "g": 18,
         "a": 32,
-        "pts": 50
+        "pts": 50,
+        "team": "Memphis Cannons"
       },
       {
         "season": "2024-25",
         "g": 24,
         "a": 34,
-        "pts": 58
+        "pts": 58,
+        "team": "Memphis Cannons"
       },
       {
         "season": "2025-26",
         "g": 34,
         "a": 25,
-        "pts": 59
+        "pts": 59,
+        "team": "Memphis Cannons"
       }
     ],
     "career": {
@@ -17586,25 +19231,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 24,
         "a": 29,
-        "pts": 53
+        "pts": 53,
+        "team": "San Antonio Bandits"
       },
       {
         "season": "2023-24",
         "g": 26,
         "a": 34,
-        "pts": 60
+        "pts": 60,
+        "team": "Boise Grinders"
       },
       {
         "season": "2024-25",
         "g": 34,
         "a": 37,
-        "pts": 71
+        "pts": 71,
+        "team": "Charleston Tsunami"
       },
       {
         "season": "2025-26",
         "g": 41,
         "a": 43,
-        "pts": 84
+        "pts": 84,
+        "team": "Charleston Tsunami"
       }
     ],
     "career": {
@@ -17622,25 +19271,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 28,
         "a": 34,
-        "pts": 62
+        "pts": 62,
+        "team": "Cleveland Demons"
       },
       {
         "season": "2023-24",
         "g": 21,
         "a": 58,
-        "pts": 79
+        "pts": 79,
+        "team": "Cleveland Demons"
       },
       {
         "season": "2024-25",
         "g": 20,
         "a": 59,
-        "pts": 79
+        "pts": 79,
+        "team": "Cleveland Demons"
       },
       {
         "season": "2025-26",
         "g": 44,
         "a": 37,
-        "pts": 81
+        "pts": 81,
+        "team": "Cleveland Demons"
       }
     ],
     "career": {
@@ -17658,25 +19311,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 10,
         "a": 20,
-        "pts": 30
+        "pts": 30,
+        "team": "Houston Hammerheads"
       },
       {
         "season": "2023-24",
         "g": 19,
         "a": 39,
-        "pts": 58
+        "pts": 58,
+        "team": "Houston Hammerheads"
       },
       {
         "season": "2024-25",
         "g": 12,
         "a": 35,
-        "pts": 47
+        "pts": 47,
+        "team": "Houston Hammerheads"
       },
       {
         "season": "2025-26",
         "g": 25,
         "a": 28,
-        "pts": 53
+        "pts": 53,
+        "team": "Houston Hammerheads"
       }
     ],
     "career": {
@@ -17706,13 +19363,15 @@ export const historicalPlayers = [
         "season": "2024-25",
         "g": 4,
         "a": 12,
-        "pts": 16
+        "pts": 16,
+        "team": "New Orleans Whalers"
       },
       {
         "season": "2025-26",
         "g": 6,
         "a": 21,
-        "pts": 27
+        "pts": 27,
+        "team": "Madison Supernovas"
       }
     ],
     "career": {
@@ -17730,25 +19389,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 2,
         "a": 17,
-        "pts": 19
+        "pts": 19,
+        "team": "Seattle Dragons"
       },
       {
         "season": "2023-24",
         "g": 6,
         "a": 14,
-        "pts": 20
+        "pts": 20,
+        "team": "Seattle Dragons"
       },
       {
         "season": "2024-25",
         "g": 11,
         "a": 16,
-        "pts": 27
+        "pts": 27,
+        "team": "Seattle Dragons"
       },
       {
         "season": "2025-26",
         "g": 5,
         "a": 24,
-        "pts": 29
+        "pts": 29,
+        "team": "Seattle Dragons"
       }
     ],
     "career": {
@@ -17766,25 +19429,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 3,
         "a": 15,
-        "pts": 18
+        "pts": 18,
+        "team": "Alaska Icecaps"
       },
       {
         "season": "2023-24",
         "g": 6,
         "a": 22,
-        "pts": 28
+        "pts": 28,
+        "team": "Alaska Icecaps"
       },
       {
         "season": "2024-25",
         "g": 8,
         "a": 14,
-        "pts": 22
+        "pts": 22,
+        "team": "Delaware Pilots"
       },
       {
         "season": "2025-26",
         "g": 12,
         "a": 24,
-        "pts": 36
+        "pts": 36,
+        "team": "Delaware Pilots"
       }
     ],
     "career": {
@@ -17802,25 +19469,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 27,
         "a": 20,
-        "pts": 47
+        "pts": 47,
+        "team": "Atlanta Cobalts"
       },
       {
         "season": "2023-24",
         "g": 34,
         "a": 34,
-        "pts": 68
+        "pts": 68,
+        "team": "Rhode Island Rays"
       },
       {
         "season": "2024-25",
         "g": 20,
         "a": 29,
-        "pts": 49
+        "pts": 49,
+        "team": "Rhode Island Rays"
       },
       {
         "season": "2025-26",
         "g": 13,
         "a": 17,
-        "pts": 30
+        "pts": 30,
+        "team": "Madison Supernovas"
       }
     ],
     "career": {
@@ -17838,25 +19509,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 17,
         "a": 21,
-        "pts": 38
+        "pts": 38,
+        "team": "Chicago Rockets"
       },
       {
         "season": "2023-24",
         "g": 20,
         "a": 43,
-        "pts": 63
+        "pts": 63,
+        "team": "South Dakota Spartans"
       },
       {
         "season": "2024-25",
         "g": 20,
         "a": 33,
-        "pts": 53
+        "pts": 53,
+        "team": "South Dakota Spartans"
       },
       {
         "season": "2025-26",
         "g": 17,
         "a": 30,
-        "pts": 47
+        "pts": 47,
+        "team": "South Dakota Spartans"
       }
     ],
     "career": {
@@ -17874,25 +19549,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 1,
         "a": 11,
-        "pts": 12
+        "pts": 12,
+        "team": "Arizona Heat"
       },
       {
         "season": "2023-24",
         "g": 10,
         "a": 8,
-        "pts": 18
+        "pts": 18,
+        "team": "Arizona Heat"
       },
       {
         "season": "2024-25",
         "g": 17,
         "a": 23,
-        "pts": 40
+        "pts": 40,
+        "team": "Arizona Heat"
       },
       {
         "season": "2025-26",
         "g": 20,
         "a": 37,
-        "pts": 57
+        "pts": 57,
+        "team": "Arizona Heat"
       }
     ],
     "career": {
@@ -17916,19 +19595,22 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 4,
         "a": 15,
-        "pts": 19
+        "pts": 19,
+        "team": "Memphis Cannons"
       },
       {
         "season": "2024-25",
         "g": 7,
         "a": 19,
-        "pts": 26
+        "pts": 26,
+        "team": "Memphis Cannons"
       },
       {
         "season": "2025-26",
         "g": 9,
         "a": 23,
-        "pts": 32
+        "pts": 32,
+        "team": "Memphis Cannons"
       }
     ],
     "career": {
@@ -17952,19 +19634,22 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 18,
         "a": 25,
-        "pts": 43
+        "pts": 43,
+        "team": "Salt Lake City Scorpions"
       },
       {
         "season": "2024-25",
         "g": 15,
         "a": 19,
-        "pts": 34
+        "pts": 34,
+        "team": "Salt Lake City Scorpions"
       },
       {
         "season": "2025-26",
         "g": 0,
         "a": 12,
-        "pts": 12
+        "pts": 12,
+        "team": "San Antonio Bandits"
       }
     ],
     "career": {
@@ -18000,7 +19685,8 @@ export const historicalPlayers = [
         "season": "2025-26",
         "g": 1,
         "a": 10,
-        "pts": 11
+        "pts": 11,
+        "team": "Madison Supernovas"
       }
     ],
     "career": {
@@ -18024,7 +19710,8 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 4,
         "a": 3,
-        "pts": 7
+        "pts": 7,
+        "team": "Boise Grinders"
       },
       {
         "season": "2024-25",
@@ -18066,13 +19753,15 @@ export const historicalPlayers = [
         "season": "2024-25",
         "g": 6,
         "a": 21,
-        "pts": 27
+        "pts": 27,
+        "team": "Washington Admirals"
       },
       {
         "season": "2025-26",
         "g": 7,
         "a": 12,
-        "pts": 19
+        "pts": 19,
+        "team": "Washington Admirals"
       }
     ],
     "career": {
@@ -18096,19 +19785,22 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 12,
         "a": 12,
-        "pts": 24
+        "pts": 24,
+        "team": "St. Louis Leopards"
       },
       {
         "season": "2024-25",
         "g": 6,
         "a": 10,
-        "pts": 16
+        "pts": 16,
+        "team": "St. Louis Leopards"
       },
       {
         "season": "2025-26",
         "g": 8,
         "a": 11,
-        "pts": 19
+        "pts": 19,
+        "team": "St. Louis Leopards"
       }
     ],
     "career": {
@@ -18126,25 +19818,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 27,
         "a": 26,
-        "pts": 53
+        "pts": 53,
+        "team": "Denver Mountain Lions"
       },
       {
         "season": "2023-24",
         "g": 26,
         "a": 32,
-        "pts": 58
+        "pts": 58,
+        "team": "Denver Mountain Lions"
       },
       {
         "season": "2024-25",
         "g": 40,
         "a": 44,
-        "pts": 84
+        "pts": 84,
+        "team": "Denver Mountain Lions"
       },
       {
         "season": "2025-26",
         "g": 40,
         "a": 37,
-        "pts": 77
+        "pts": 77,
+        "team": "Denver Mountain Lions"
       }
     ],
     "career": {
@@ -18162,25 +19858,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 25,
         "a": 28,
-        "pts": 53
+        "pts": 53,
+        "team": "Portland Sea Lions"
       },
       {
         "season": "2023-24",
         "g": 36,
         "a": 45,
-        "pts": 81
+        "pts": 81,
+        "team": "Portland Sea Lions"
       },
       {
         "season": "2024-25",
         "g": 44,
         "a": 45,
-        "pts": 89
+        "pts": 89,
+        "team": "Portland Sea Lions"
       },
       {
         "season": "2025-26",
         "g": 45,
         "a": 29,
-        "pts": 74
+        "pts": 74,
+        "team": "Portland Sea Lions"
       }
     ],
     "career": {
@@ -18210,13 +19910,15 @@ export const historicalPlayers = [
         "season": "2024-25",
         "g": 21,
         "a": 25,
-        "pts": 46
+        "pts": 46,
+        "team": "Washington Admirals"
       },
       {
         "season": "2025-26",
         "g": 26,
         "a": 36,
-        "pts": 62
+        "pts": 62,
+        "team": "Washington Admirals"
       }
     ],
     "career": {
@@ -18234,25 +19936,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 18,
         "a": 16,
-        "pts": 34
+        "pts": 34,
+        "team": "Portland Sea Lions"
       },
       {
         "season": "2023-24",
         "g": 30,
         "a": 39,
-        "pts": 69
+        "pts": 69,
+        "team": "Portland Sea Lions"
       },
       {
         "season": "2024-25",
         "g": 32,
         "a": 41,
-        "pts": 73
+        "pts": 73,
+        "team": "Portland Sea Lions"
       },
       {
         "season": "2025-26",
         "g": 18,
         "a": 37,
-        "pts": 55
+        "pts": 55,
+        "team": "Portland Sea Lions"
       }
     ],
     "career": {
@@ -18270,25 +19976,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 4,
         "a": 26,
-        "pts": 30
+        "pts": 30,
+        "team": "San Antonio Bandits"
       },
       {
         "season": "2023-24",
         "g": 4,
         "a": 44,
-        "pts": 48
+        "pts": 48,
+        "team": "San Antonio Bandits"
       },
       {
         "season": "2024-25",
         "g": 7,
         "a": 45,
-        "pts": 52
+        "pts": 52,
+        "team": "San Antonio Bandits"
       },
       {
         "season": "2025-26",
         "g": 12,
         "a": 44,
-        "pts": 56
+        "pts": 56,
+        "team": "San Antonio Bandits"
       }
     ],
     "career": {
@@ -18306,25 +20016,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 2,
         "a": 22,
-        "pts": 24
+        "pts": 24,
+        "team": "Chicago Rockets"
       },
       {
         "season": "2023-24",
         "g": 13,
         "a": 27,
-        "pts": 40
+        "pts": 40,
+        "team": "Chicago Rockets"
       },
       {
         "season": "2024-25",
         "g": 4,
         "a": 14,
-        "pts": 18
+        "pts": 18,
+        "team": "Chicago Rockets"
       },
       {
         "season": "2025-26",
         "g": 12,
         "a": 21,
-        "pts": 33
+        "pts": 33,
+        "team": "Chicago Rockets"
       }
     ],
     "career": {
@@ -18342,25 +20056,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 0,
         "a": 14,
-        "pts": 14
+        "pts": 14,
+        "team": "Atlanta Cobalts"
       },
       {
         "season": "2023-24",
         "g": 6,
         "a": 18,
-        "pts": 24
+        "pts": 24,
+        "team": "Atlanta Cobalts"
       },
       {
         "season": "2024-25",
         "g": 14,
         "a": 21,
-        "pts": 35
+        "pts": 35,
+        "team": "Atlanta Cobalts"
       },
       {
         "season": "2025-26",
         "g": 5,
         "a": 31,
-        "pts": 36
+        "pts": 36,
+        "team": "Atlanta Cobalts"
       }
     ],
     "career": {
@@ -18378,25 +20096,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 1,
         "a": 15,
-        "pts": 16
+        "pts": 16,
+        "team": "Jacksonville Blood Hounds"
       },
       {
         "season": "2023-24",
         "g": 8,
         "a": 19,
-        "pts": 27
+        "pts": 27,
+        "team": "Jacksonville Blood Hounds"
       },
       {
         "season": "2024-25",
         "g": 6,
         "a": 7,
-        "pts": 13
+        "pts": 13,
+        "team": "Jacksonville Blood Hounds"
       },
       {
         "season": "2025-26",
         "g": 3,
         "a": 41,
-        "pts": 44
+        "pts": 44,
+        "team": "Jacksonville Blood Hounds"
       }
     ],
     "career": {
@@ -18414,25 +20136,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 4,
         "a": 10,
-        "pts": 14
+        "pts": 14,
+        "team": "Bristol Bombers"
       },
       {
         "season": "2023-24",
         "g": 7,
         "a": 13,
-        "pts": 20
+        "pts": 20,
+        "team": "Memphis Cannons"
       },
       {
         "season": "2024-25",
         "g": 9,
         "a": 10,
-        "pts": 19
+        "pts": 19,
+        "team": "Memphis Cannons"
       },
       {
         "season": "2025-26",
         "g": 7,
         "a": 41,
-        "pts": 48
+        "pts": 48,
+        "team": "Memphis Cannons"
       }
     ],
     "career": {
@@ -18456,19 +20182,22 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 16,
         "a": 19,
-        "pts": 35
+        "pts": 35,
+        "team": "Charleston Tsunami"
       },
       {
         "season": "2024-25",
         "g": 25,
         "a": 23,
-        "pts": 48
+        "pts": 48,
+        "team": "Charleston Tsunami"
       },
       {
         "season": "2025-26",
         "g": 9,
         "a": 17,
-        "pts": 26
+        "pts": 26,
+        "team": "Charleston Tsunami"
       }
     ],
     "career": {
@@ -18492,19 +20221,22 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 11,
         "a": 21,
-        "pts": 32
+        "pts": 32,
+        "team": "North Dakota Bison"
       },
       {
         "season": "2024-25",
         "g": 14,
         "a": 36,
-        "pts": 50
+        "pts": 50,
+        "team": "North Dakota Bison"
       },
       {
         "season": "2025-26",
         "g": 20,
         "a": 31,
-        "pts": 51
+        "pts": 51,
+        "team": "North Dakota Bison"
       }
     ],
     "career": {
@@ -18522,25 +20254,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 13,
         "a": 10,
-        "pts": 23
+        "pts": 23,
+        "team": "Delaware Pilots"
       },
       {
         "season": "2023-24",
         "g": 19,
         "a": 41,
-        "pts": 60
+        "pts": 60,
+        "team": "Delaware Pilots"
       },
       {
         "season": "2024-25",
         "g": 13,
         "a": 38,
-        "pts": 51
+        "pts": 51,
+        "team": "Delaware Pilots"
       },
       {
         "season": "2025-26",
         "g": 14,
         "a": 17,
-        "pts": 31
+        "pts": 31,
+        "team": "Delaware Pilots"
       }
     ],
     "career": {
@@ -18558,25 +20294,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 0,
         "a": 4,
-        "pts": 4
+        "pts": 4,
+        "team": "Chicago Rockets"
       },
       {
         "season": "2023-24",
         "g": 4,
         "a": 16,
-        "pts": 20
+        "pts": 20,
+        "team": "Albuquerque Pioneers"
       },
       {
         "season": "2024-25",
         "g": 6,
         "a": 13,
-        "pts": 19
+        "pts": 19,
+        "team": "Lincoln Lumberjacks"
       },
       {
         "season": "2025-26",
         "g": 2,
         "a": 13,
-        "pts": 15
+        "pts": 15,
+        "team": "Lincoln Lumberjacks"
       }
     ],
     "career": {
@@ -18600,19 +20340,22 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 5,
         "a": 11,
-        "pts": 16
+        "pts": 16,
+        "team": "Tennessee Wolverines"
       },
       {
         "season": "2024-25",
         "g": 8,
         "a": 16,
-        "pts": 24
+        "pts": 24,
+        "team": "Tennessee Wolverines"
       },
       {
         "season": "2025-26",
         "g": 1,
         "a": 8,
-        "pts": 9
+        "pts": 9,
+        "team": "Tennessee Wolverines"
       }
     ],
     "career": {
@@ -18636,19 +20379,22 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 8,
         "a": 12,
-        "pts": 20
+        "pts": 20,
+        "team": "Tennessee Wolverines"
       },
       {
         "season": "2024-25",
         "g": 13,
         "a": 21,
-        "pts": 34
+        "pts": 34,
+        "team": "Tennessee Wolverines"
       },
       {
         "season": "2025-26",
         "g": 14,
         "a": 20,
-        "pts": 34
+        "pts": 34,
+        "team": "Tennessee Wolverines"
       }
     ],
     "career": {
@@ -18678,13 +20424,15 @@ export const historicalPlayers = [
         "season": "2024-25",
         "g": 3,
         "a": 8,
-        "pts": 11
+        "pts": 11,
+        "team": "Jacksonville Blood Hounds"
       },
       {
         "season": "2025-26",
         "g": 3,
         "a": 16,
-        "pts": 19
+        "pts": 19,
+        "team": "Jacksonville Blood Hounds"
       }
     ],
     "career": {
@@ -18702,25 +20450,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 11,
         "a": 7,
-        "pts": 18
+        "pts": 18,
+        "team": "New Orleans Whalers"
       },
       {
         "season": "2023-24",
         "g": 9,
         "a": 26,
-        "pts": 35
+        "pts": 35,
+        "team": "New Orleans Whalers"
       },
       {
         "season": "2024-25",
         "g": 13,
         "a": 26,
-        "pts": 39
+        "pts": 39,
+        "team": "New Orleans Whalers"
       },
       {
         "season": "2025-26",
         "g": 9,
         "a": 15,
-        "pts": 24
+        "pts": 24,
+        "team": "Boise Grinders"
       }
     ],
     "career": {
@@ -18738,13 +20490,15 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 2,
         "a": 4,
-        "pts": 6
+        "pts": 6,
+        "team": "San Francisco Maniacs"
       },
       {
         "season": "2023-24",
         "g": 5,
         "a": 11,
-        "pts": 16
+        "pts": 16,
+        "team": "Washington Admirals"
       },
       {
         "season": "2024-25",
@@ -18780,7 +20534,8 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 15,
         "a": 14,
-        "pts": 29
+        "pts": 29,
+        "team": "Kansas City Metrostars"
       },
       {
         "season": "2024-25",
@@ -18810,25 +20565,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 1,
         "a": 2,
-        "pts": 3
+        "pts": 3,
+        "team": "Baltimore Oceanics"
       },
       {
         "season": "2023-24",
         "g": 15,
         "a": 14,
-        "pts": 29
+        "pts": 29,
+        "team": "Baltimore Oceanics"
       },
       {
         "season": "2024-25",
         "g": 9,
         "a": 11,
-        "pts": 20
+        "pts": 20,
+        "team": "Baltimore Oceanics"
       },
       {
         "season": "2025-26",
         "g": 7,
         "a": 20,
-        "pts": 27
+        "pts": 27,
+        "team": "Baltimore Oceanics"
       }
     ],
     "career": {
@@ -18846,25 +20605,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 18,
         "a": 20,
-        "pts": 38
+        "pts": 38,
+        "team": "Delaware Pilots"
       },
       {
         "season": "2023-24",
         "g": 27,
         "a": 54,
-        "pts": 81
+        "pts": 81,
+        "team": "Delaware Pilots"
       },
       {
         "season": "2024-25",
         "g": 27,
         "a": 50,
-        "pts": 77
+        "pts": 77,
+        "team": "Delaware Pilots"
       },
       {
         "season": "2025-26",
         "g": 34,
         "a": 32,
-        "pts": 66
+        "pts": 66,
+        "team": "Delaware Pilots"
       }
     ],
     "career": {
@@ -18882,25 +20645,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 3,
         "a": 2,
-        "pts": 5
+        "pts": 5,
+        "team": "Brooklyn Bulldogs"
       },
       {
         "season": "2023-24",
         "g": 10,
         "a": 9,
-        "pts": 19
+        "pts": 19,
+        "team": "Brooklyn Bulldogs"
       },
       {
         "season": "2024-25",
         "g": 14,
         "a": 31,
-        "pts": 45
+        "pts": 45,
+        "team": "Chicago Rockets"
       },
       {
         "season": "2025-26",
         "g": 32,
         "a": 39,
-        "pts": 71
+        "pts": 71,
+        "team": "Chicago Rockets"
       }
     ],
     "career": {
@@ -18930,13 +20697,15 @@ export const historicalPlayers = [
         "season": "2024-25",
         "g": 20,
         "a": 28,
-        "pts": 48
+        "pts": 48,
+        "team": "Portland Sea Lions"
       },
       {
         "season": "2025-26",
         "g": 28,
         "a": 23,
-        "pts": 51
+        "pts": 51,
+        "team": "Portland Sea Lions"
       }
     ],
     "career": {
@@ -18954,25 +20723,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 22,
         "a": 13,
-        "pts": 35
+        "pts": 35,
+        "team": "Arizona Heat"
       },
       {
         "season": "2023-24",
         "g": 19,
         "a": 31,
-        "pts": 50
+        "pts": 50,
+        "team": "Arizona Heat"
       },
       {
         "season": "2024-25",
         "g": 12,
         "a": 35,
-        "pts": 47
+        "pts": 47,
+        "team": "Arizona Heat"
       },
       {
         "season": "2025-26",
         "g": 24,
         "a": 17,
-        "pts": 41
+        "pts": 41,
+        "team": "Arizona Heat"
       }
     ],
     "career": {
@@ -18990,25 +20763,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 3,
         "a": 14,
-        "pts": 17
+        "pts": 17,
+        "team": "Atlanta Cobalts"
       },
       {
         "season": "2023-24",
         "g": 5,
         "a": 34,
-        "pts": 39
+        "pts": 39,
+        "team": "Atlanta Cobalts"
       },
       {
         "season": "2024-25",
         "g": 7,
         "a": 33,
-        "pts": 40
+        "pts": 40,
+        "team": "Atlanta Cobalts"
       },
       {
         "season": "2025-26",
         "g": 10,
         "a": 35,
-        "pts": 45
+        "pts": 45,
+        "team": "Atlanta Cobalts"
       }
     ],
     "career": {
@@ -19032,19 +20809,22 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 16,
         "a": 18,
-        "pts": 34
+        "pts": 34,
+        "team": "Boise Grinders"
       },
       {
         "season": "2024-25",
         "g": 18,
         "a": 22,
-        "pts": 40
+        "pts": 40,
+        "team": "Richmond Robbers"
       },
       {
         "season": "2025-26",
         "g": 29,
         "a": 30,
-        "pts": 59
+        "pts": 59,
+        "team": "Richmond Robbers"
       }
     ],
     "career": {
@@ -19062,25 +20842,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 6,
         "a": 22,
-        "pts": 28
+        "pts": 28,
+        "team": "San Antonio Bandits"
       },
       {
         "season": "2023-24",
         "g": 14,
         "a": 32,
-        "pts": 46
+        "pts": 46,
+        "team": "St. Louis Leopards"
       },
       {
         "season": "2024-25",
         "g": 9,
         "a": 26,
-        "pts": 35
+        "pts": 35,
+        "team": "St. Louis Leopards"
       },
       {
         "season": "2025-26",
         "g": 12,
         "a": 29,
-        "pts": 41
+        "pts": 41,
+        "team": "St. Louis Leopards"
       }
     ],
     "career": {
@@ -19104,19 +20888,22 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 12,
         "a": 26,
-        "pts": 38
+        "pts": 38,
+        "team": "Madison Supernovas"
       },
       {
         "season": "2024-25",
         "g": 8,
         "a": 26,
-        "pts": 34
+        "pts": 34,
+        "team": "Cincinnati Thunderbolts"
       },
       {
         "season": "2025-26",
         "g": 7,
         "a": 46,
-        "pts": 53
+        "pts": 53,
+        "team": "Cincinnati Thunderbolts"
       }
     ],
     "career": {
@@ -19134,25 +20921,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 5,
         "a": 24,
-        "pts": 29
+        "pts": 29,
+        "team": "Denver Mountain Lions"
       },
       {
         "season": "2023-24",
         "g": 8,
         "a": 23,
-        "pts": 31
+        "pts": 31,
+        "team": "Denver Mountain Lions"
       },
       {
         "season": "2024-25",
         "g": 10,
         "a": 23,
-        "pts": 33
+        "pts": 33,
+        "team": "Denver Mountain Lions"
       },
       {
         "season": "2025-26",
         "g": 6,
         "a": 23,
-        "pts": 29
+        "pts": 29,
+        "team": "Denver Mountain Lions"
       }
     ],
     "career": {
@@ -19170,25 +20961,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 4,
         "a": 3,
-        "pts": 7
+        "pts": 7,
+        "team": "Bristol Bombers"
       },
       {
         "season": "2023-24",
         "g": 23,
         "a": 12,
-        "pts": 35
+        "pts": 35,
+        "team": "Memphis Cannons"
       },
       {
         "season": "2024-25",
         "g": 16,
         "a": 18,
-        "pts": 34
+        "pts": 34,
+        "team": "Memphis Cannons"
       },
       {
         "season": "2025-26",
         "g": 19,
         "a": 33,
-        "pts": 52
+        "pts": 52,
+        "team": "Memphis Cannons"
       }
     ],
     "career": {
@@ -19206,25 +21001,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 14,
         "a": 20,
-        "pts": 34
+        "pts": 34,
+        "team": "Lincoln Lumberjacks"
       },
       {
         "season": "2023-24",
         "g": 13,
         "a": 31,
-        "pts": 44
+        "pts": 44,
+        "team": "Lincoln Lumberjacks"
       },
       {
         "season": "2024-25",
         "g": 14,
         "a": 34,
-        "pts": 48
+        "pts": 48,
+        "team": "Lincoln Lumberjacks"
       },
       {
         "season": "2025-26",
         "g": 9,
         "a": 18,
-        "pts": 27
+        "pts": 27,
+        "team": "Lincoln Lumberjacks"
       }
     ],
     "career": {
@@ -19242,25 +21041,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 2,
         "a": 2,
-        "pts": 4
+        "pts": 4,
+        "team": "Salt Lake City Scorpions"
       },
       {
         "season": "2023-24",
         "g": 14,
         "a": 28,
-        "pts": 42
+        "pts": 42,
+        "team": "Washington Admirals"
       },
       {
         "season": "2024-25",
         "g": 22,
         "a": 27,
-        "pts": 49
+        "pts": 49,
+        "team": "Washington Admirals"
       },
       {
         "season": "2025-26",
         "g": 14,
         "a": 18,
-        "pts": 32
+        "pts": 32,
+        "team": "Washington Admirals"
       }
     ],
     "career": {
@@ -19278,25 +21081,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 2,
         "a": 22,
-        "pts": 24
+        "pts": 24,
+        "team": "Seattle Dragons"
       },
       {
         "season": "2023-24",
         "g": 9,
         "a": 26,
-        "pts": 35
+        "pts": 35,
+        "team": "Seattle Dragons"
       },
       {
         "season": "2024-25",
         "g": 5,
         "a": 23,
-        "pts": 28
+        "pts": 28,
+        "team": "Seattle Dragons"
       },
       {
         "season": "2025-26",
         "g": 8,
         "a": 5,
-        "pts": 13
+        "pts": 13,
+        "team": "Seattle Dragons"
       }
     ],
     "career": {
@@ -19320,19 +21127,22 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 10,
         "a": 13,
-        "pts": 23
+        "pts": 23,
+        "team": "Houston Hammerheads"
       },
       {
         "season": "2024-25",
         "g": 5,
         "a": 9,
-        "pts": 14
+        "pts": 14,
+        "team": "Houston Hammerheads"
       },
       {
         "season": "2025-26",
         "g": 7,
         "a": 17,
-        "pts": 24
+        "pts": 24,
+        "team": "Houston Hammerheads"
       }
     ],
     "career": {
@@ -19362,13 +21172,15 @@ export const historicalPlayers = [
         "season": "2024-25",
         "g": 17,
         "a": 23,
-        "pts": 40
+        "pts": 40,
+        "team": "Cincinnati Thunderbolts"
       },
       {
         "season": "2025-26",
         "g": 7,
         "a": 10,
-        "pts": 17
+        "pts": 17,
+        "team": "Cincinnati Thunderbolts"
       }
     ],
     "career": {
@@ -19392,19 +21204,22 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 6,
         "a": 8,
-        "pts": 14
+        "pts": 14,
+        "team": "Montana Miners"
       },
       {
         "season": "2024-25",
         "g": 19,
         "a": 31,
-        "pts": 50
+        "pts": 50,
+        "team": "Montana Miners"
       },
       {
         "season": "2025-26",
         "g": 15,
         "a": 24,
-        "pts": 39
+        "pts": 39,
+        "team": "Montana Miners"
       }
     ],
     "career": {
@@ -19422,25 +21237,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 4,
         "a": 6,
-        "pts": 10
+        "pts": 10,
+        "team": "Houston Hammerheads"
       },
       {
         "season": "2023-24",
         "g": 4,
         "a": 11,
-        "pts": 15
+        "pts": 15,
+        "team": "Houston Hammerheads"
       },
       {
         "season": "2024-25",
         "g": 17,
         "a": 16,
-        "pts": 33
+        "pts": 33,
+        "team": "Houston Hammerheads"
       },
       {
         "season": "2025-26",
         "g": 12,
         "a": 18,
-        "pts": 30
+        "pts": 30,
+        "team": "Houston Hammerheads"
       }
     ],
     "career": {
@@ -19458,25 +21277,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 6,
         "a": 11,
-        "pts": 17
+        "pts": 17,
+        "team": "Bristol Bombers"
       },
       {
         "season": "2023-24",
         "g": 14,
         "a": 16,
-        "pts": 30
+        "pts": 30,
+        "team": "Memphis Cannons"
       },
       {
         "season": "2024-25",
         "g": 4,
         "a": 19,
-        "pts": 23
+        "pts": 23,
+        "team": "Memphis Cannons"
       },
       {
         "season": "2025-26",
         "g": 22,
         "a": 26,
-        "pts": 48
+        "pts": 48,
+        "team": "Memphis Cannons"
       }
     ],
     "career": {
@@ -19500,7 +21323,8 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 5,
         "a": 7,
-        "pts": 12
+        "pts": 12,
+        "team": "Atlanta Cobalts"
       },
       {
         "season": "2024-25",
@@ -19512,7 +21336,8 @@ export const historicalPlayers = [
         "season": "2025-26",
         "g": 6,
         "a": 7,
-        "pts": 13
+        "pts": 13,
+        "team": "Puerto Rico Toros"
       }
     ],
     "career": {
@@ -19530,19 +21355,22 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 12,
         "a": 21,
-        "pts": 33
+        "pts": 33,
+        "team": "San Antonio Bandits"
       },
       {
         "season": "2023-24",
         "g": 19,
         "a": 34,
-        "pts": 53
+        "pts": 53,
+        "team": "San Antonio Bandits"
       },
       {
         "season": "2024-25",
         "g": 13,
         "a": 26,
-        "pts": 39
+        "pts": 39,
+        "team": "San Antonio Bandits"
       },
       {
         "season": "2025-26",
@@ -19566,25 +21394,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 5,
         "a": 16,
-        "pts": 21
+        "pts": 21,
+        "team": "Lincoln Lumberjacks"
       },
       {
         "season": "2023-24",
         "g": 7,
         "a": 41,
-        "pts": 48
+        "pts": 48,
+        "team": "Lincoln Lumberjacks"
       },
       {
         "season": "2024-25",
         "g": 6,
         "a": 36,
-        "pts": 42
+        "pts": 42,
+        "team": "Lincoln Lumberjacks"
       },
       {
         "season": "2025-26",
         "g": 9,
         "a": 51,
-        "pts": 60
+        "pts": 60,
+        "team": "Lincoln Lumberjacks"
       }
     ],
     "career": {
@@ -19602,25 +21434,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 18,
         "a": 26,
-        "pts": 44
+        "pts": 44,
+        "team": "Baltimore Oceanics"
       },
       {
         "season": "2023-24",
         "g": 19,
         "a": 41,
-        "pts": 60
+        "pts": 60,
+        "team": "Baltimore Oceanics"
       },
       {
         "season": "2024-25",
         "g": 31,
         "a": 48,
-        "pts": 79
+        "pts": 79,
+        "team": "Baltimore Oceanics"
       },
       {
         "season": "2025-26",
         "g": 21,
         "a": 46,
-        "pts": 67
+        "pts": 67,
+        "team": "Baltimore Oceanics"
       }
     ],
     "career": {
@@ -19644,19 +21480,22 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 13,
         "a": 11,
-        "pts": 24
+        "pts": 24,
+        "team": "Seattle Dragons"
       },
       {
         "season": "2024-25",
         "g": 11,
         "a": 30,
-        "pts": 41
+        "pts": 41,
+        "team": "Seattle Dragons"
       },
       {
         "season": "2025-26",
         "g": 35,
         "a": 39,
-        "pts": 74
+        "pts": 74,
+        "team": "Seattle Dragons"
       }
     ],
     "career": {
@@ -19674,25 +21513,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 19,
         "a": 17,
-        "pts": 36
+        "pts": 36,
+        "team": "Alaska Icecaps"
       },
       {
         "season": "2023-24",
         "g": 29,
         "a": 28,
-        "pts": 57
+        "pts": 57,
+        "team": "Alaska Icecaps"
       },
       {
         "season": "2024-25",
         "g": 30,
         "a": 42,
-        "pts": 72
+        "pts": 72,
+        "team": "New Jersey Racers"
       },
       {
         "season": "2025-26",
         "g": 30,
         "a": 51,
-        "pts": 81
+        "pts": 81,
+        "team": "Florida Sunshine"
       }
     ],
     "career": {
@@ -19710,25 +21553,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 2,
         "a": 9,
-        "pts": 11
+        "pts": 11,
+        "team": "Las Vegas Vipers"
       },
       {
         "season": "2023-24",
         "g": 6,
         "a": 19,
-        "pts": 25
+        "pts": 25,
+        "team": "Las Vegas Vipers"
       },
       {
         "season": "2024-25",
         "g": 9,
         "a": 23,
-        "pts": 32
+        "pts": 32,
+        "team": "Las Vegas Vipers"
       },
       {
         "season": "2025-26",
         "g": 5,
         "a": 17,
-        "pts": 22
+        "pts": 22,
+        "team": "Las Vegas Vipers"
       }
     ],
     "career": {
@@ -19746,25 +21593,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 13,
         "a": 22,
-        "pts": 35
+        "pts": 35,
+        "team": "Cleveland Demons"
       },
       {
         "season": "2023-24",
         "g": 22,
         "a": 28,
-        "pts": 50
+        "pts": 50,
+        "team": "Cleveland Demons"
       },
       {
         "season": "2024-25",
         "g": 21,
         "a": 24,
-        "pts": 45
+        "pts": 45,
+        "team": "Cleveland Demons"
       },
       {
         "season": "2025-26",
         "g": 21,
         "a": 30,
-        "pts": 51
+        "pts": 51,
+        "team": "Cleveland Demons"
       }
     ],
     "career": {
@@ -19782,25 +21633,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 9,
         "a": 7,
-        "pts": 16
+        "pts": 16,
+        "team": "Tennessee Wolverines"
       },
       {
         "season": "2023-24",
         "g": 22,
         "a": 20,
-        "pts": 42
+        "pts": 42,
+        "team": "Lexington Chaos"
       },
       {
         "season": "2024-25",
         "g": 15,
         "a": 35,
-        "pts": 50
+        "pts": 50,
+        "team": "Jacksonville Blood Hounds"
       },
       {
         "season": "2025-26",
         "g": 18,
         "a": 21,
-        "pts": 39
+        "pts": 39,
+        "team": "Jacksonville Blood Hounds"
       }
     ],
     "career": {
@@ -19818,25 +21673,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 12,
         "a": 19,
-        "pts": 31
+        "pts": 31,
+        "team": "San Francisco Maniacs"
       },
       {
         "season": "2023-24",
         "g": 29,
         "a": 30,
-        "pts": 59
+        "pts": 59,
+        "team": "New Jersey Racers"
       },
       {
         "season": "2024-25",
         "g": 30,
         "a": 16,
-        "pts": 46
+        "pts": 46,
+        "team": "New Jersey Racers"
       },
       {
         "season": "2025-26",
         "g": 29,
         "a": 27,
-        "pts": 56
+        "pts": 56,
+        "team": "Puerto Rico Toros"
       }
     ],
     "career": {
@@ -19872,7 +21731,8 @@ export const historicalPlayers = [
         "season": "2025-26",
         "g": 5,
         "a": 9,
-        "pts": 14
+        "pts": 14,
+        "team": "South Dakota Spartans"
       }
     ],
     "career": {
@@ -19896,19 +21756,22 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 12,
         "a": 10,
-        "pts": 22
+        "pts": 22,
+        "team": "Las Vegas Vipers"
       },
       {
         "season": "2024-25",
         "g": 16,
         "a": 34,
-        "pts": 50
+        "pts": 50,
+        "team": "Las Vegas Vipers"
       },
       {
         "season": "2025-26",
         "g": 16,
         "a": 9,
-        "pts": 25
+        "pts": 25,
+        "team": "Las Vegas Vipers"
       }
     ],
     "career": {
@@ -19926,25 +21789,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 13,
         "a": 10,
-        "pts": 23
+        "pts": 23,
+        "team": "Tennessee Wolverines"
       },
       {
         "season": "2023-24",
         "g": 16,
         "a": 32,
-        "pts": 48
+        "pts": 48,
+        "team": "Tennessee Wolverines"
       },
       {
         "season": "2024-25",
         "g": 14,
         "a": 31,
-        "pts": 45
+        "pts": 45,
+        "team": "Tennessee Wolverines"
       },
       {
         "season": "2025-26",
         "g": 14,
         "a": 24,
-        "pts": 38
+        "pts": 38,
+        "team": "Tennessee Wolverines"
       }
     ],
     "career": {
@@ -19962,25 +21829,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 14,
         "a": 13,
-        "pts": 27
+        "pts": 27,
+        "team": "Oklahoma Twisters"
       },
       {
         "season": "2023-24",
         "g": 20,
         "a": 23,
-        "pts": 43
+        "pts": 43,
+        "team": "Oklahoma Twisters"
       },
       {
         "season": "2024-25",
         "g": 12,
         "a": 26,
-        "pts": 38
+        "pts": 38,
+        "team": "Oklahoma Twisters"
       },
       {
         "season": "2025-26",
         "g": 15,
         "a": 16,
-        "pts": 31
+        "pts": 31,
+        "team": "Oklahoma Twisters"
       }
     ],
     "career": {
@@ -20004,19 +21875,22 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 2,
         "a": 20,
-        "pts": 22
+        "pts": 22,
+        "team": "Detroit Motors"
       },
       {
         "season": "2024-25",
         "g": 5,
         "a": 12,
-        "pts": 17
+        "pts": 17,
+        "team": "Detroit Motors"
       },
       {
         "season": "2025-26",
         "g": 3,
         "a": 16,
-        "pts": 19
+        "pts": 19,
+        "team": "Detroit Motors"
       }
     ],
     "career": {
@@ -20052,7 +21926,8 @@ export const historicalPlayers = [
         "season": "2025-26",
         "g": 0,
         "a": 11,
-        "pts": 11
+        "pts": 11,
+        "team": "Memphis Cannons"
       }
     ],
     "career": {
@@ -20070,25 +21945,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 2,
         "a": 7,
-        "pts": 9
+        "pts": 9,
+        "team": "Atlanta Cobalts"
       },
       {
         "season": "2023-24",
         "g": 3,
         "a": 12,
-        "pts": 15
+        "pts": 15,
+        "team": "Charleston Tsunami"
       },
       {
         "season": "2024-25",
         "g": 6,
         "a": 20,
-        "pts": 26
+        "pts": 26,
+        "team": "Charleston Tsunami"
       },
       {
         "season": "2025-26",
         "g": 3,
         "a": 30,
-        "pts": 33
+        "pts": 33,
+        "team": "Charleston Tsunami"
       }
     ],
     "career": {
@@ -20112,7 +21991,8 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 7,
         "a": 7,
-        "pts": 14
+        "pts": 14,
+        "team": "Richmond Robbers"
       },
       {
         "season": "2024-25",
@@ -20160,7 +22040,8 @@ export const historicalPlayers = [
         "season": "2025-26",
         "g": 1,
         "a": 8,
-        "pts": 9
+        "pts": 9,
+        "team": "Detroit Motors"
       }
     ],
     "career": {
@@ -20190,13 +22071,15 @@ export const historicalPlayers = [
         "season": "2024-25",
         "g": 9,
         "a": 14,
-        "pts": 23
+        "pts": 23,
+        "team": "Seattle Dragons"
       },
       {
         "season": "2025-26",
         "g": 9,
         "a": 10,
-        "pts": 19
+        "pts": 19,
+        "team": "Seattle Dragons"
       }
     ],
     "career": {
@@ -20214,25 +22097,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 33,
         "a": 23,
-        "pts": 56
+        "pts": 56,
+        "team": "Houston Hammerheads"
       },
       {
         "season": "2023-24",
         "g": 43,
         "a": 39,
-        "pts": 82
+        "pts": 82,
+        "team": "Houston Hammerheads"
       },
       {
         "season": "2024-25",
         "g": 27,
         "a": 36,
-        "pts": 63
+        "pts": 63,
+        "team": "Houston Hammerheads"
       },
       {
         "season": "2025-26",
         "g": 48,
         "a": 37,
-        "pts": 85
+        "pts": 85,
+        "team": "Houston Hammerheads"
       }
     ],
     "career": {
@@ -20250,25 +22137,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 27,
         "a": 23,
-        "pts": 50
+        "pts": 50,
+        "team": "Las Vegas Vipers"
       },
       {
         "season": "2023-24",
         "g": 34,
         "a": 52,
-        "pts": 86
+        "pts": 86,
+        "team": "Las Vegas Vipers"
       },
       {
         "season": "2024-25",
         "g": 30,
         "a": 60,
-        "pts": 90
+        "pts": 90,
+        "team": "Las Vegas Vipers"
       },
       {
         "season": "2025-26",
         "g": 34,
         "a": 36,
-        "pts": 70
+        "pts": 70,
+        "team": "Las Vegas Vipers"
       }
     ],
     "career": {
@@ -20286,25 +22177,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 29,
         "a": 31,
-        "pts": 60
+        "pts": 60,
+        "team": "Madison Supernovas"
       },
       {
         "season": "2023-24",
         "g": 34,
         "a": 57,
-        "pts": 91
+        "pts": 91,
+        "team": "St. Louis Leopards"
       },
       {
         "season": "2024-25",
         "g": 16,
         "a": 44,
-        "pts": 60
+        "pts": 60,
+        "team": "St. Louis Leopards"
       },
       {
         "season": "2025-26",
         "g": 29,
         "a": 37,
-        "pts": 66
+        "pts": 66,
+        "team": "St. Louis Leopards"
       }
     ],
     "career": {
@@ -20322,25 +22217,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 6,
         "a": 29,
-        "pts": 35
+        "pts": 35,
+        "team": "Raleigh Wildcats"
       },
       {
         "season": "2023-24",
         "g": 11,
         "a": 29,
-        "pts": 40
+        "pts": 40,
+        "team": "New York Steamrollers"
       },
       {
         "season": "2024-25",
         "g": 11,
         "a": 35,
-        "pts": 46
+        "pts": 46,
+        "team": "New York Steamrollers"
       },
       {
         "season": "2025-26",
         "g": 12,
         "a": 33,
-        "pts": 45
+        "pts": 45,
+        "team": "New York Steamrollers"
       }
     ],
     "career": {
@@ -20358,25 +22257,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 1,
         "a": 24,
-        "pts": 25
+        "pts": 25,
+        "team": "Las Vegas Vipers"
       },
       {
         "season": "2023-24",
         "g": 7,
         "a": 31,
-        "pts": 38
+        "pts": 38,
+        "team": "Las Vegas Vipers"
       },
       {
         "season": "2024-25",
         "g": 14,
         "a": 28,
-        "pts": 42
+        "pts": 42,
+        "team": "Las Vegas Vipers"
       },
       {
         "season": "2025-26",
         "g": 16,
         "a": 31,
-        "pts": 47
+        "pts": 47,
+        "team": "Las Vegas Vipers"
       }
     ],
     "career": {
@@ -20394,25 +22297,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 3,
         "a": 21,
-        "pts": 24
+        "pts": 24,
+        "team": "Madison Supernovas"
       },
       {
         "season": "2023-24",
         "g": 7,
         "a": 25,
-        "pts": 32
+        "pts": 32,
+        "team": "Madison Supernovas"
       },
       {
         "season": "2024-25",
         "g": 4,
         "a": 14,
-        "pts": 18
+        "pts": 18,
+        "team": "Pennsylvania Destroyers"
       },
       {
         "season": "2025-26",
         "g": 10,
         "a": 47,
-        "pts": 57
+        "pts": 57,
+        "team": "Philadelphia Destroyers"
       }
     ],
     "career": {
@@ -20430,25 +22337,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 24,
         "a": 11,
-        "pts": 35
+        "pts": 35,
+        "team": "San Francisco Maniacs"
       },
       {
         "season": "2023-24",
         "g": 19,
         "a": 27,
-        "pts": 46
+        "pts": 46,
+        "team": "San Francisco Maniacs"
       },
       {
         "season": "2024-25",
         "g": 19,
         "a": 30,
-        "pts": 49
+        "pts": 49,
+        "team": "San Francisco Maniacs"
       },
       {
         "season": "2025-26",
         "g": 6,
         "a": 37,
-        "pts": 43
+        "pts": 43,
+        "team": "Atlanta Cobalts"
       }
     ],
     "career": {
@@ -20466,25 +22377,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 19,
         "a": 25,
-        "pts": 44
+        "pts": 44,
+        "team": "Florida Sunshine"
       },
       {
         "season": "2023-24",
         "g": 23,
         "a": 46,
-        "pts": 69
+        "pts": 69,
+        "team": "Florida Sunshine"
       },
       {
         "season": "2024-25",
         "g": 26,
         "a": 34,
-        "pts": 60
+        "pts": 60,
+        "team": "Florida Sunshine"
       },
       {
         "season": "2025-26",
         "g": 28,
         "a": 29,
-        "pts": 57
+        "pts": 57,
+        "team": "Florida Sunshine"
       }
     ],
     "career": {
@@ -20502,25 +22417,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 2,
         "a": 5,
-        "pts": 7
+        "pts": 7,
+        "team": "Tennessee Wolverines"
       },
       {
         "season": "2023-24",
         "g": 18,
         "a": 9,
-        "pts": 27
+        "pts": 27,
+        "team": "Tennessee Wolverines"
       },
       {
         "season": "2024-25",
         "g": 20,
         "a": 19,
-        "pts": 39
+        "pts": 39,
+        "team": "Tennessee Wolverines"
       },
       {
         "season": "2025-26",
         "g": 20,
         "a": 29,
-        "pts": 49
+        "pts": 49,
+        "team": "Tennessee Wolverines"
       }
     ],
     "career": {
@@ -20538,25 +22457,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 2,
         "a": 7,
-        "pts": 9
+        "pts": 9,
+        "team": "Cleveland Demons"
       },
       {
         "season": "2023-24",
         "g": 5,
         "a": 21,
-        "pts": 26
+        "pts": 26,
+        "team": "Cleveland Demons"
       },
       {
         "season": "2024-25",
         "g": 4,
         "a": 9,
-        "pts": 13
+        "pts": 13,
+        "team": "Cleveland Demons"
       },
       {
         "season": "2025-26",
         "g": 5,
         "a": 22,
-        "pts": 27
+        "pts": 27,
+        "team": "Cleveland Demons"
       }
     ],
     "career": {
@@ -20574,25 +22497,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 17,
         "a": 15,
-        "pts": 32
+        "pts": 32,
+        "team": "Las Vegas Vipers"
       },
       {
         "season": "2023-24",
         "g": 21,
         "a": 52,
-        "pts": 73
+        "pts": 73,
+        "team": "St. Louis Leopards"
       },
       {
         "season": "2024-25",
         "g": 23,
         "a": 34,
-        "pts": 57
+        "pts": 57,
+        "team": "St. Louis Leopards"
       },
       {
         "season": "2025-26",
         "g": 19,
         "a": 43,
-        "pts": 62
+        "pts": 62,
+        "team": "St. Louis Leopards"
       }
     ],
     "career": {
@@ -20628,7 +22555,8 @@ export const historicalPlayers = [
         "season": "2025-26",
         "g": 3,
         "a": 13,
-        "pts": 16
+        "pts": 16,
+        "team": "Puerto Rico Toros"
       }
     ],
     "career": {
@@ -20646,25 +22574,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 6,
         "a": 6,
-        "pts": 12
+        "pts": 12,
+        "team": "Salt Lake City Scorpions"
       },
       {
         "season": "2023-24",
         "g": 13,
         "a": 13,
-        "pts": 26
+        "pts": 26,
+        "team": "Salt Lake City Scorpions"
       },
       {
         "season": "2024-25",
         "g": 9,
         "a": 12,
-        "pts": 21
+        "pts": 21,
+        "team": "Salt Lake City Scorpions"
       },
       {
         "season": "2025-26",
         "g": 16,
         "a": 17,
-        "pts": 33
+        "pts": 33,
+        "team": "Las Vegas Vipers"
       }
     ],
     "career": {
@@ -20688,19 +22620,22 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 6,
         "a": 8,
-        "pts": 14
+        "pts": 14,
+        "team": "Memphis Cannons"
       },
       {
         "season": "2024-25",
         "g": 12,
         "a": 8,
-        "pts": 20
+        "pts": 20,
+        "team": "Memphis Cannons"
       },
       {
         "season": "2025-26",
         "g": 16,
         "a": 12,
-        "pts": 28
+        "pts": 28,
+        "team": "Memphis Cannons"
       }
     ],
     "career": {
@@ -20718,25 +22653,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 17,
         "a": 21,
-        "pts": 38
+        "pts": 38,
+        "team": "Alaska Icecaps"
       },
       {
         "season": "2023-24",
         "g": 16,
         "a": 33,
-        "pts": 49
+        "pts": 49,
+        "team": "Alaska Icecaps"
       },
       {
         "season": "2024-25",
         "g": 21,
         "a": 36,
-        "pts": 57
+        "pts": 57,
+        "team": "Lincoln Lumberjacks"
       },
       {
         "season": "2025-26",
         "g": 20,
         "a": 31,
-        "pts": 51
+        "pts": 51,
+        "team": "Lincoln Lumberjacks"
       }
     ],
     "career": {
@@ -20754,25 +22693,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 0,
         "a": 3,
-        "pts": 3
+        "pts": 3,
+        "team": "Arizona Heat"
       },
       {
         "season": "2023-24",
         "g": 6,
         "a": 14,
-        "pts": 20
+        "pts": 20,
+        "team": "North Dakota Bison"
       },
       {
         "season": "2024-25",
         "g": 7,
         "a": 16,
-        "pts": 23
+        "pts": 23,
+        "team": "North Dakota Bison"
       },
       {
         "season": "2025-26",
         "g": 3,
         "a": 23,
-        "pts": 26
+        "pts": 26,
+        "team": "North Dakota Bison"
       }
     ],
     "career": {
@@ -20796,19 +22739,22 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 12,
         "a": 27,
-        "pts": 39
+        "pts": 39,
+        "team": "Rhode Island Rays"
       },
       {
         "season": "2024-25",
         "g": 6,
         "a": 26,
-        "pts": 32
+        "pts": 32,
+        "team": "Rhode Island Rays"
       },
       {
         "season": "2025-26",
         "g": 0,
         "a": 8,
-        "pts": 8
+        "pts": 8,
+        "team": "Baltimore Oceanics"
       }
     ],
     "career": {
@@ -20826,25 +22772,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 9,
         "a": 10,
-        "pts": 19
+        "pts": 19,
+        "team": "Kansas City Metrostars"
       },
       {
         "season": "2023-24",
         "g": 11,
         "a": 27,
-        "pts": 38
+        "pts": 38,
+        "team": "Kansas City Metrostars"
       },
       {
         "season": "2024-25",
         "g": 16,
         "a": 22,
-        "pts": 38
+        "pts": 38,
+        "team": "Kansas City Metrostars"
       },
       {
         "season": "2025-26",
         "g": 20,
         "a": 25,
-        "pts": 45
+        "pts": 45,
+        "team": "Kansas City Metrostars"
       }
     ],
     "career": {
@@ -20862,25 +22812,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 3,
         "a": 1,
-        "pts": 4
+        "pts": 4,
+        "team": "New Orleans Whalers"
       },
       {
         "season": "2023-24",
         "g": 8,
         "a": 12,
-        "pts": 20
+        "pts": 20,
+        "team": "Iowa Rebels"
       },
       {
         "season": "2024-25",
         "g": 7,
         "a": 10,
-        "pts": 17
+        "pts": 17,
+        "team": "Iowa Rebels"
       },
       {
         "season": "2025-26",
         "g": 8,
         "a": 28,
-        "pts": 36
+        "pts": 36,
+        "team": "Iowa Rebels"
       }
     ],
     "career": {
@@ -20898,19 +22852,22 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 0,
         "a": 3,
-        "pts": 3
+        "pts": 3,
+        "team": "Baltimore Oceanics"
       },
       {
         "season": "2023-24",
         "g": 7,
         "a": 13,
-        "pts": 20
+        "pts": 20,
+        "team": "Minnesota Mallards"
       },
       {
         "season": "2024-25",
         "g": 6,
         "a": 10,
-        "pts": 16
+        "pts": 16,
+        "team": "Detroit Motors"
       },
       {
         "season": "2025-26",
@@ -20934,25 +22891,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 16,
         "a": 17,
-        "pts": 33
+        "pts": 33,
+        "team": "Kansas City Metrostars"
       },
       {
         "season": "2023-24",
         "g": 19,
         "a": 34,
-        "pts": 53
+        "pts": 53,
+        "team": "Kansas City Metrostars"
       },
       {
         "season": "2024-25",
         "g": 28,
         "a": 14,
-        "pts": 42
+        "pts": 42,
+        "team": "Kansas City Metrostars"
       },
       {
         "season": "2025-26",
         "g": 7,
         "a": 16,
-        "pts": 23
+        "pts": 23,
+        "team": "Kansas City Metrostars"
       }
     ],
     "career": {
@@ -20970,25 +22931,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 6,
         "a": 16,
-        "pts": 22
+        "pts": 22,
+        "team": "Oklahoma Twisters"
       },
       {
         "season": "2023-24",
         "g": 14,
         "a": 57,
-        "pts": 71
+        "pts": 71,
+        "team": "Oklahoma Twisters"
       },
       {
         "season": "2024-25",
         "g": 10,
         "a": 29,
-        "pts": 39
+        "pts": 39,
+        "team": "Oklahoma Twisters"
       },
       {
         "season": "2025-26",
         "g": 21,
         "a": 38,
-        "pts": 59
+        "pts": 59,
+        "team": "Oklahoma Twisters"
       }
     ],
     "career": {
@@ -21006,25 +22971,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 17,
         "a": 14,
-        "pts": 31
+        "pts": 31,
+        "team": "Oklahoma Twisters"
       },
       {
         "season": "2023-24",
         "g": 22,
         "a": 49,
-        "pts": 71
+        "pts": 71,
+        "team": "Lexington Chaos"
       },
       {
         "season": "2024-25",
         "g": 19,
         "a": 18,
-        "pts": 37
+        "pts": 37,
+        "team": "Chicago Rockets"
       },
       {
         "season": "2025-26",
         "g": 30,
         "a": 28,
-        "pts": 58
+        "pts": 58,
+        "team": "Chicago Rockets"
       }
     ],
     "career": {
@@ -21042,25 +23011,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 23,
         "a": 22,
-        "pts": 45
+        "pts": 45,
+        "team": "Raleigh Wildcats"
       },
       {
         "season": "2023-24",
         "g": 34,
         "a": 48,
-        "pts": 82
+        "pts": 82,
+        "team": "Raleigh Wildcats"
       },
       {
         "season": "2024-25",
         "g": 37,
         "a": 29,
-        "pts": 66
+        "pts": 66,
+        "team": "Raleigh Wildcats"
       },
       {
         "season": "2025-26",
         "g": 41,
         "a": 43,
-        "pts": 84
+        "pts": 84,
+        "team": "Raleigh Wildcats"
       }
     ],
     "career": {
@@ -21078,25 +23051,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 3,
         "a": 18,
-        "pts": 21
+        "pts": 21,
+        "team": "Montana Miners"
       },
       {
         "season": "2023-24",
         "g": 10,
         "a": 24,
-        "pts": 34
+        "pts": 34,
+        "team": "Montana Miners"
       },
       {
         "season": "2024-25",
         "g": 14,
         "a": 25,
-        "pts": 39
+        "pts": 39,
+        "team": "Montana Miners"
       },
       {
         "season": "2025-26",
         "g": 11,
         "a": 36,
-        "pts": 47
+        "pts": 47,
+        "team": "Montana Miners"
       }
     ],
     "career": {
@@ -21114,25 +23091,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 17,
         "a": 18,
-        "pts": 35
+        "pts": 35,
+        "team": "Cincinnati Thunderbolts"
       },
       {
         "season": "2023-24",
         "g": 18,
         "a": 32,
-        "pts": 50
+        "pts": 50,
+        "team": "Cincinnati Thunderbolts"
       },
       {
         "season": "2024-25",
         "g": 18,
         "a": 34,
-        "pts": 52
+        "pts": 52,
+        "team": "Cincinnati Thunderbolts"
       },
       {
         "season": "2025-26",
         "g": 23,
         "a": 32,
-        "pts": 55
+        "pts": 55,
+        "team": "Cincinnati Thunderbolts"
       }
     ],
     "career": {
@@ -21150,25 +23131,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 2,
         "a": 2,
-        "pts": 4
+        "pts": 4,
+        "team": "Pennsylvania Destroyers"
       },
       {
         "season": "2023-24",
         "g": 3,
         "a": 14,
-        "pts": 17
+        "pts": 17,
+        "team": "Pennsylvania Destroyers"
       },
       {
         "season": "2024-25",
         "g": 10,
         "a": 20,
-        "pts": 30
+        "pts": 30,
+        "team": "Pennsylvania Destroyers"
       },
       {
         "season": "2025-26",
         "g": 23,
         "a": 33,
-        "pts": 56
+        "pts": 56,
+        "team": "Philadelphia Destroyers"
       }
     ],
     "career": {
@@ -21186,25 +23171,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 14,
         "a": 17,
-        "pts": 31
+        "pts": 31,
+        "team": "Brooklyn Bulldogs"
       },
       {
         "season": "2023-24",
         "g": 20,
         "a": 47,
-        "pts": 67
+        "pts": 67,
+        "team": "Brooklyn Bulldogs"
       },
       {
         "season": "2024-25",
         "g": 12,
         "a": 31,
-        "pts": 43
+        "pts": 43,
+        "team": "Rhode Island Rays"
       },
       {
         "season": "2025-26",
         "g": 3,
         "a": 18,
-        "pts": 21
+        "pts": 21,
+        "team": "Lincoln Lumberjacks"
       }
     ],
     "career": {
@@ -21222,25 +23211,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 0,
         "a": 7,
-        "pts": 7
+        "pts": 7,
+        "team": "San Antonio Bandits"
       },
       {
         "season": "2023-24",
         "g": 9,
         "a": 5,
-        "pts": 14
+        "pts": 14,
+        "team": "Lexington Chaos"
       },
       {
         "season": "2024-25",
         "g": 6,
         "a": 13,
-        "pts": 19
+        "pts": 19,
+        "team": "Raleigh Wildcats"
       },
       {
         "season": "2025-26",
         "g": 10,
         "a": 22,
-        "pts": 32
+        "pts": 32,
+        "team": "Raleigh Wildcats"
       }
     ],
     "career": {
@@ -21258,25 +23251,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 1,
         "a": 12,
-        "pts": 13
+        "pts": 13,
+        "team": "Richmond Robbers"
       },
       {
         "season": "2023-24",
         "g": 19,
         "a": 26,
-        "pts": 45
+        "pts": 45,
+        "team": "Richmond Robbers"
       },
       {
         "season": "2024-25",
         "g": 5,
         "a": 17,
-        "pts": 22
+        "pts": 22,
+        "team": "Richmond Robbers"
       },
       {
         "season": "2025-26",
         "g": 8,
         "a": 26,
-        "pts": 34
+        "pts": 34,
+        "team": "Richmond Robbers"
       }
     ],
     "career": {
@@ -21294,25 +23291,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 4,
         "a": 15,
-        "pts": 19
+        "pts": 19,
+        "team": "Florida Sunshine"
       },
       {
         "season": "2023-24",
         "g": 16,
         "a": 27,
-        "pts": 43
+        "pts": 43,
+        "team": "Florida Sunshine"
       },
       {
         "season": "2024-25",
         "g": 19,
         "a": 24,
-        "pts": 43
+        "pts": 43,
+        "team": "San Antonio Bandits"
       },
       {
         "season": "2025-26",
         "g": 29,
         "a": 34,
-        "pts": 63
+        "pts": 63,
+        "team": "San Antonio Bandits"
       }
     ],
     "career": {
@@ -21330,25 +23331,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 3,
         "a": 9,
-        "pts": 12
+        "pts": 12,
+        "team": "Montana Miners"
       },
       {
         "season": "2023-24",
         "g": 7,
         "a": 11,
-        "pts": 18
+        "pts": 18,
+        "team": "Montana Miners"
       },
       {
         "season": "2024-25",
         "g": 9,
         "a": 19,
-        "pts": 28
+        "pts": 28,
+        "team": "Montana Miners"
       },
       {
         "season": "2025-26",
         "g": 6,
         "a": 22,
-        "pts": 28
+        "pts": 28,
+        "team": "Montana Miners"
       }
     ],
     "career": {
@@ -21366,25 +23371,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 1,
         "a": 10,
-        "pts": 11
+        "pts": 11,
+        "team": "Portland Sea Lions"
       },
       {
         "season": "2023-24",
         "g": 3,
         "a": 18,
-        "pts": 21
+        "pts": 21,
+        "team": "Portland Sea Lions"
       },
       {
         "season": "2024-25",
         "g": 3,
         "a": 22,
-        "pts": 25
+        "pts": 25,
+        "team": "Portland Sea Lions"
       },
       {
         "season": "2025-26",
         "g": 2,
         "a": 9,
-        "pts": 11
+        "pts": 11,
+        "team": "Portland Sea Lions"
       }
     ],
     "career": {
@@ -21408,19 +23417,22 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 5,
         "a": 9,
-        "pts": 14
+        "pts": 14,
+        "team": "Baltimore Oceanics"
       },
       {
         "season": "2024-25",
         "g": 7,
         "a": 7,
-        "pts": 14
+        "pts": 14,
+        "team": "Baltimore Oceanics"
       },
       {
         "season": "2025-26",
         "g": 1,
         "a": 5,
-        "pts": 6
+        "pts": 6,
+        "team": "Baltimore Oceanics"
       }
     ],
     "career": {
@@ -21456,7 +23468,8 @@ export const historicalPlayers = [
         "season": "2025-26",
         "g": 8,
         "a": 21,
-        "pts": 29
+        "pts": 29,
+        "team": "Madison Supernovas"
       }
     ],
     "career": {
@@ -21480,7 +23493,8 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 6,
         "a": 5,
-        "pts": 11
+        "pts": 11,
+        "team": "New York Steamrollers"
       },
       {
         "season": "2024-25",
@@ -21510,25 +23524,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 5,
         "a": 2,
-        "pts": 7
+        "pts": 7,
+        "team": "Detroit Motors"
       },
       {
         "season": "2023-24",
         "g": 13,
         "a": 12,
-        "pts": 25
+        "pts": 25,
+        "team": "Detroit Motors"
       },
       {
         "season": "2024-25",
         "g": 11,
         "a": 11,
-        "pts": 22
+        "pts": 22,
+        "team": "Detroit Motors"
       },
       {
         "season": "2025-26",
         "g": 9,
         "a": 19,
-        "pts": 28
+        "pts": 28,
+        "team": "Detroit Motors"
       }
     ],
     "career": {
@@ -21546,25 +23564,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 12,
         "a": 20,
-        "pts": 32
+        "pts": 32,
+        "team": "Lincoln Lumberjacks"
       },
       {
         "season": "2023-24",
         "g": 26,
         "a": 28,
-        "pts": 54
+        "pts": 54,
+        "team": "Lincoln Lumberjacks"
       },
       {
         "season": "2024-25",
         "g": 14,
         "a": 25,
-        "pts": 39
+        "pts": 39,
+        "team": "Lincoln Lumberjacks"
       },
       {
         "season": "2025-26",
         "g": 12,
         "a": 15,
-        "pts": 27
+        "pts": 27,
+        "team": "Lincoln Lumberjacks"
       }
     ],
     "career": {
@@ -21600,7 +23622,8 @@ export const historicalPlayers = [
         "season": "2025-26",
         "g": 0,
         "a": 9,
-        "pts": 9
+        "pts": 9,
+        "team": "Washington Admirals"
       }
     ],
     "career": {
@@ -21630,13 +23653,15 @@ export const historicalPlayers = [
         "season": "2024-25",
         "g": 9,
         "a": 10,
-        "pts": 19
+        "pts": 19,
+        "team": "Las Vegas Vipers"
       },
       {
         "season": "2025-26",
         "g": 4,
         "a": 12,
-        "pts": 16
+        "pts": 16,
+        "team": "Las Vegas Vipers"
       }
     ],
     "career": {
@@ -21660,19 +23685,22 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 17,
         "a": 32,
-        "pts": 49
+        "pts": 49,
+        "team": "Iowa Rebels"
       },
       {
         "season": "2024-25",
         "g": 16,
         "a": 13,
-        "pts": 29
+        "pts": 29,
+        "team": "Iowa Rebels"
       },
       {
         "season": "2025-26",
         "g": 16,
         "a": 32,
-        "pts": 48
+        "pts": 48,
+        "team": "Iowa Rebels"
       }
     ],
     "career": {
@@ -21702,13 +23730,15 @@ export const historicalPlayers = [
         "season": "2024-25",
         "g": 15,
         "a": 14,
-        "pts": 29
+        "pts": 29,
+        "team": "Pennsylvania Destroyers"
       },
       {
         "season": "2025-26",
         "g": 2,
         "a": 17,
-        "pts": 19
+        "pts": 19,
+        "team": "Philadelphia Destroyers"
       }
     ],
     "career": {
@@ -21726,25 +23756,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 25,
         "a": 22,
-        "pts": 47
+        "pts": 47,
+        "team": "Indianapolis Ghosts"
       },
       {
         "season": "2023-24",
         "g": 25,
         "a": 34,
-        "pts": 59
+        "pts": 59,
+        "team": "Indianapolis Ghosts"
       },
       {
         "season": "2024-25",
         "g": 33,
         "a": 33,
-        "pts": 66
+        "pts": 66,
+        "team": "Indianapolis Ghosts"
       },
       {
         "season": "2025-26",
         "g": 30,
         "a": 33,
-        "pts": 63
+        "pts": 63,
+        "team": "Indianapolis Ghosts"
       }
     ],
     "career": {
@@ -21762,25 +23796,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 13,
         "a": 21,
-        "pts": 34
+        "pts": 34,
+        "team": "Arizona Heat"
       },
       {
         "season": "2023-24",
         "g": 32,
         "a": 48,
-        "pts": 80
+        "pts": 80,
+        "team": "Arizona Heat"
       },
       {
         "season": "2024-25",
         "g": 24,
         "a": 33,
-        "pts": 57
+        "pts": 57,
+        "team": "Arizona Heat"
       },
       {
         "season": "2025-26",
         "g": 37,
         "a": 41,
-        "pts": 78
+        "pts": 78,
+        "team": "Arizona Heat"
       }
     ],
     "career": {
@@ -21798,25 +23836,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 9,
         "a": 19,
-        "pts": 28
+        "pts": 28,
+        "team": "Baltimore Oceanics"
       },
       {
         "season": "2023-24",
         "g": 6,
         "a": 31,
-        "pts": 37
+        "pts": 37,
+        "team": "Baltimore Oceanics"
       },
       {
         "season": "2024-25",
         "g": 11,
         "a": 36,
-        "pts": 47
+        "pts": 47,
+        "team": "Baltimore Oceanics"
       },
       {
         "season": "2025-26",
         "g": 19,
         "a": 48,
-        "pts": 67
+        "pts": 67,
+        "team": "Baltimore Oceanics"
       }
     ],
     "career": {
@@ -21834,25 +23876,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 15,
         "a": 22,
-        "pts": 37
+        "pts": 37,
+        "team": "Delaware Pilots"
       },
       {
         "season": "2023-24",
         "g": 15,
         "a": 19,
-        "pts": 34
+        "pts": 34,
+        "team": "Delaware Pilots"
       },
       {
         "season": "2024-25",
         "g": 18,
         "a": 45,
-        "pts": 63
+        "pts": 63,
+        "team": "Delaware Pilots"
       },
       {
         "season": "2025-26",
         "g": 28,
         "a": 32,
-        "pts": 60
+        "pts": 60,
+        "team": "Delaware Pilots"
       }
     ],
     "career": {
@@ -21876,19 +23922,22 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 4,
         "a": 20,
-        "pts": 24
+        "pts": 24,
+        "team": "South Dakota Spartans"
       },
       {
         "season": "2024-25",
         "g": 5,
         "a": 15,
-        "pts": 20
+        "pts": 20,
+        "team": "South Dakota Spartans"
       },
       {
         "season": "2025-26",
         "g": 6,
         "a": 27,
-        "pts": 33
+        "pts": 33,
+        "team": "South Dakota Spartans"
       }
     ],
     "career": {
@@ -21906,25 +23955,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 5,
         "a": 16,
-        "pts": 21
+        "pts": 21,
+        "team": "Raleigh Wildcats"
       },
       {
         "season": "2023-24",
         "g": 3,
         "a": 16,
-        "pts": 19
+        "pts": 19,
+        "team": "Raleigh Wildcats"
       },
       {
         "season": "2024-25",
         "g": 9,
         "a": 36,
-        "pts": 45
+        "pts": 45,
+        "team": "Raleigh Wildcats"
       },
       {
         "season": "2025-26",
         "g": 15,
         "a": 45,
-        "pts": 60
+        "pts": 60,
+        "team": "Raleigh Wildcats"
       }
     ],
     "career": {
@@ -21942,25 +23995,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 11,
         "a": 12,
-        "pts": 23
+        "pts": 23,
+        "team": "Detroit Motors"
       },
       {
         "season": "2023-24",
         "g": 13,
         "a": 26,
-        "pts": 39
+        "pts": 39,
+        "team": "Charleston Tsunami"
       },
       {
         "season": "2024-25",
         "g": 8,
         "a": 21,
-        "pts": 29
+        "pts": 29,
+        "team": "Charleston Tsunami"
       },
       {
         "season": "2025-26",
         "g": 21,
         "a": 23,
-        "pts": 44
+        "pts": 44,
+        "team": "Charleston Tsunami"
       }
     ],
     "career": {
@@ -21978,25 +24035,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 6,
         "a": 14,
-        "pts": 20
+        "pts": 20,
+        "team": "Pennsylvania Destroyers"
       },
       {
         "season": "2023-24",
         "g": 10,
         "a": 20,
-        "pts": 30
+        "pts": 30,
+        "team": "Pennsylvania Destroyers"
       },
       {
         "season": "2024-25",
         "g": 23,
         "a": 25,
-        "pts": 48
+        "pts": 48,
+        "team": "Pennsylvania Destroyers"
       },
       {
         "season": "2025-26",
         "g": 29,
         "a": 33,
-        "pts": 62
+        "pts": 62,
+        "team": "Philadelphia Destroyers"
       }
     ],
     "career": {
@@ -22014,25 +24075,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 12,
         "a": 13,
-        "pts": 25
+        "pts": 25,
+        "team": "Pennsylvania Destroyers"
       },
       {
         "season": "2023-24",
         "g": 16,
         "a": 32,
-        "pts": 48
+        "pts": 48,
+        "team": "Pennsylvania Destroyers"
       },
       {
         "season": "2024-25",
         "g": 13,
         "a": 16,
-        "pts": 29
+        "pts": 29,
+        "team": "Pennsylvania Destroyers"
       },
       {
         "season": "2025-26",
         "g": 14,
         "a": 39,
-        "pts": 53
+        "pts": 53,
+        "team": "Philadelphia Destroyers"
       }
     ],
     "career": {
@@ -22056,19 +24121,22 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 7,
         "a": 11,
-        "pts": 18
+        "pts": 18,
+        "team": "Chicago Rockets"
       },
       {
         "season": "2024-25",
         "g": 6,
         "a": 8,
-        "pts": 14
+        "pts": 14,
+        "team": "Chicago Rockets"
       },
       {
         "season": "2025-26",
         "g": 3,
         "a": 8,
-        "pts": 11
+        "pts": 11,
+        "team": "Chicago Rockets"
       }
     ],
     "career": {
@@ -22086,25 +24154,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 16,
         "a": 12,
-        "pts": 28
+        "pts": 28,
+        "team": "Chicago Rockets"
       },
       {
         "season": "2023-24",
         "g": 19,
         "a": 29,
-        "pts": 48
+        "pts": 48,
+        "team": "Chicago Rockets"
       },
       {
         "season": "2024-25",
         "g": 12,
         "a": 21,
-        "pts": 33
+        "pts": 33,
+        "team": "Chicago Rockets"
       },
       {
         "season": "2025-26",
         "g": 14,
         "a": 37,
-        "pts": 51
+        "pts": 51,
+        "team": "Chicago Rockets"
       }
     ],
     "career": {
@@ -22122,25 +24194,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 24,
         "a": 18,
-        "pts": 42
+        "pts": 42,
+        "team": "Las Vegas Vipers"
       },
       {
         "season": "2023-24",
         "g": 15,
         "a": 33,
-        "pts": 48
+        "pts": 48,
+        "team": "Las Vegas Vipers"
       },
       {
         "season": "2024-25",
         "g": 28,
         "a": 38,
-        "pts": 66
+        "pts": 66,
+        "team": "Honolulu Hawks"
       },
       {
         "season": "2025-26",
         "g": 20,
         "a": 37,
-        "pts": 57
+        "pts": 57,
+        "team": "Honolulu Hawks"
       }
     ],
     "career": {
@@ -22158,25 +24234,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 8,
         "a": 21,
-        "pts": 29
+        "pts": 29,
+        "team": "Richmond Robbers"
       },
       {
         "season": "2023-24",
         "g": 16,
         "a": 26,
-        "pts": 42
+        "pts": 42,
+        "team": "Richmond Robbers"
       },
       {
         "season": "2024-25",
         "g": 13,
         "a": 21,
-        "pts": 34
+        "pts": 34,
+        "team": "Richmond Robbers"
       },
       {
         "season": "2025-26",
         "g": 16,
         "a": 25,
-        "pts": 41
+        "pts": 41,
+        "team": "Richmond Robbers"
       }
     ],
     "career": {
@@ -22194,19 +24274,22 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 29,
         "a": 18,
-        "pts": 47
+        "pts": 47,
+        "team": "Madison Supernovas"
       },
       {
         "season": "2023-24",
         "g": 17,
         "a": 37,
-        "pts": 54
+        "pts": 54,
+        "team": "Madison Supernovas"
       },
       {
         "season": "2024-25",
         "g": 15,
         "a": 33,
-        "pts": 48
+        "pts": 48,
+        "team": "Washington Admirals"
       },
       {
         "season": "2025-26",
@@ -22236,19 +24319,22 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 7,
         "a": 3,
-        "pts": 10
+        "pts": 10,
+        "team": "Honolulu Hawks"
       },
       {
         "season": "2024-25",
         "g": 13,
         "a": 13,
-        "pts": 26
+        "pts": 26,
+        "team": "Honolulu Hawks"
       },
       {
         "season": "2025-26",
         "g": 9,
         "a": 15,
-        "pts": 24
+        "pts": 24,
+        "team": "Honolulu Hawks"
       }
     ],
     "career": {
@@ -22266,25 +24352,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 0,
         "a": 7,
-        "pts": 7
+        "pts": 7,
+        "team": "Florida Sunshine"
       },
       {
         "season": "2023-24",
         "g": 3,
         "a": 10,
-        "pts": 13
+        "pts": 13,
+        "team": "New Jersey Racers"
       },
       {
         "season": "2024-25",
         "g": 3,
         "a": 10,
-        "pts": 13
+        "pts": 13,
+        "team": "New Jersey Racers"
       },
       {
         "season": "2025-26",
         "g": 5,
         "a": 17,
-        "pts": 22
+        "pts": 22,
+        "team": "Boise Grinders"
       }
     ],
     "career": {
@@ -22302,25 +24392,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 1,
         "a": 9,
-        "pts": 10
+        "pts": 10,
+        "team": "Salt Lake City Scorpions"
       },
       {
         "season": "2023-24",
         "g": 10,
         "a": 28,
-        "pts": 38
+        "pts": 38,
+        "team": "Iowa Rebels"
       },
       {
         "season": "2024-25",
         "g": 3,
         "a": 9,
-        "pts": 12
+        "pts": 12,
+        "team": "Iowa Rebels"
       },
       {
         "season": "2025-26",
         "g": 5,
         "a": 6,
-        "pts": 11
+        "pts": 11,
+        "team": "Iowa Rebels"
       }
     ],
     "career": {
@@ -22338,25 +24432,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 4,
         "a": 15,
-        "pts": 19
+        "pts": 19,
+        "team": "Cincinnati Thunderbolts"
       },
       {
         "season": "2023-24",
         "g": 5,
         "a": 28,
-        "pts": 33
+        "pts": 33,
+        "team": "Rhode Island Rays"
       },
       {
         "season": "2024-25",
         "g": 8,
         "a": 13,
-        "pts": 21
+        "pts": 21,
+        "team": "Rhode Island Rays"
       },
       {
         "season": "2025-26",
         "g": 3,
         "a": 18,
-        "pts": 21
+        "pts": 21,
+        "team": "Puerto Rico Toros"
       }
     ],
     "career": {
@@ -22392,7 +24490,8 @@ export const historicalPlayers = [
         "season": "2025-26",
         "g": 3,
         "a": 5,
-        "pts": 8
+        "pts": 8,
+        "team": "Long Island Blizzards"
       }
     ],
     "career": {
@@ -22416,7 +24515,8 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 7,
         "a": 7,
-        "pts": 14
+        "pts": 14,
+        "team": "Albuquerque Pioneers"
       },
       {
         "season": "2024-25",
@@ -22428,7 +24528,8 @@ export const historicalPlayers = [
         "season": "2025-26",
         "g": 9,
         "a": 9,
-        "pts": 18
+        "pts": 18,
+        "team": "Florida Sunshine"
       }
     ],
     "career": {
@@ -22464,7 +24565,8 @@ export const historicalPlayers = [
         "season": "2025-26",
         "g": 3,
         "a": 4,
-        "pts": 7
+        "pts": 7,
+        "team": "Mississippi Blue Jays"
       }
     ],
     "career": {
@@ -22500,7 +24602,8 @@ export const historicalPlayers = [
         "season": "2025-26",
         "g": 8,
         "a": 9,
-        "pts": 17
+        "pts": 17,
+        "team": "Mississippi Blue Jays"
       }
     ],
     "career": {
@@ -22524,13 +24627,15 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 14,
         "a": 10,
-        "pts": 24
+        "pts": 24,
+        "team": "Indianapolis Ghosts"
       },
       {
         "season": "2024-25",
         "g": 13,
         "a": 11,
-        "pts": 24
+        "pts": 24,
+        "team": "Indianapolis Ghosts"
       },
       {
         "season": "2025-26",
@@ -22560,13 +24665,15 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 9,
         "a": 22,
-        "pts": 31
+        "pts": 31,
+        "team": "Baltimore Oceanics"
       },
       {
         "season": "2024-25",
         "g": 6,
         "a": 7,
-        "pts": 13
+        "pts": 13,
+        "team": "Baltimore Oceanics"
       },
       {
         "season": "2025-26",
@@ -22596,13 +24703,15 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 4,
         "a": 9,
-        "pts": 13
+        "pts": 13,
+        "team": "North Dakota Bison"
       },
       {
         "season": "2024-25",
         "g": 6,
         "a": 7,
-        "pts": 13
+        "pts": 13,
+        "team": "North Dakota Bison"
       },
       {
         "season": "2025-26",
@@ -22626,19 +24735,22 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 7,
         "a": 11,
-        "pts": 18
+        "pts": 18,
+        "team": "Seattle Dragons"
       },
       {
         "season": "2023-24",
         "g": 31,
         "a": 18,
-        "pts": 49
+        "pts": 49,
+        "team": "Seattle Dragons"
       },
       {
         "season": "2024-25",
         "g": 10,
         "a": 13,
-        "pts": 23
+        "pts": 23,
+        "team": "Seattle Dragons"
       },
       {
         "season": "2025-26",
@@ -22674,7 +24786,8 @@ export const historicalPlayers = [
         "season": "2024-25",
         "g": 4,
         "a": 14,
-        "pts": 18
+        "pts": 18,
+        "team": "Charleston Tsunami"
       },
       {
         "season": "2025-26",
@@ -22704,7 +24817,8 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 4,
         "a": 16,
-        "pts": 20
+        "pts": 20,
+        "team": "Salt Lake City Scorpions"
       },
       {
         "season": "2024-25",
@@ -22740,7 +24854,8 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 15,
         "a": 13,
-        "pts": 28
+        "pts": 28,
+        "team": "Iowa Rebels"
       },
       {
         "season": "2024-25",
@@ -22776,13 +24891,15 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 7,
         "a": 18,
-        "pts": 25
+        "pts": 25,
+        "team": "Lincoln Lumberjacks"
       },
       {
         "season": "2024-25",
         "g": 3,
         "a": 5,
-        "pts": 8
+        "pts": 8,
+        "team": "Lincoln Lumberjacks"
       },
       {
         "season": "2025-26",
@@ -22812,7 +24929,8 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 1,
         "a": 7,
-        "pts": 8
+        "pts": 8,
+        "team": "New York Steamrollers"
       },
       {
         "season": "2024-25",
@@ -22860,7 +24978,8 @@ export const historicalPlayers = [
         "season": "2025-26",
         "g": 5,
         "a": 7,
-        "pts": 12
+        "pts": 12,
+        "team": "Mississippi Blue Jays"
       }
     ],
     "career": {
@@ -22878,31 +24997,72 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 8,
         "a": 10,
-        "pts": 18
+        "pts": 18,
+        "team": "San Francisco Maniacs"
       },
       {
         "season": "2023-24",
         "g": 20,
         "a": 14,
-        "pts": 34
+        "pts": 34,
+        "team": "San Francisco Maniacs"
       },
       {
         "season": "2024-25",
         "g": 21,
         "a": 22,
-        "pts": 43
+        "pts": 43,
+        "team": "San Francisco Maniacs"
       },
       {
         "season": "2025-26",
         "g": 4,
         "a": 30,
-        "pts": 34
+        "pts": 34,
+        "team": "Portland Sea Lions"
       }
     ],
     "career": {
       "g": 53,
       "a": 76,
       "pts": 129
+    }
+  },
+  {
+    "id": "0777",
+    "name": "Xavier Bourgault",
+    "role": "Skater",
+    "seasons": [
+      {
+        "season": "2022-23",
+        "g": 0,
+        "a": 0,
+        "pts": 0
+      },
+      {
+        "season": "2023-24",
+        "g": 9,
+        "a": 5,
+        "pts": 14,
+        "team": "North Dakota Bison"
+      },
+      {
+        "season": "2024-25",
+        "g": 0,
+        "a": 0,
+        "pts": 0
+      },
+      {
+        "season": "2025-26",
+        "g": 0,
+        "a": 0,
+        "pts": 0
+      }
+    ],
+    "career": {
+      "g": 9,
+      "a": 5,
+      "pts": 14
     }
   },
   {
@@ -22914,25 +25074,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 3,
         "a": 12,
-        "pts": 15
+        "pts": 15,
+        "team": "New Orleans Whalers"
       },
       {
         "season": "2023-24",
         "g": 9,
         "a": 23,
-        "pts": 32
+        "pts": 32,
+        "team": "New Orleans Whalers"
       },
       {
         "season": "2024-25",
         "g": 5,
         "a": 20,
-        "pts": 25
+        "pts": 25,
+        "team": "New Orleans Whalers"
       },
       {
         "season": "2025-26",
         "g": 8,
         "a": 21,
-        "pts": 29
+        "pts": 29,
+        "team": "San Antonio Bandits"
       }
     ],
     "career": {
@@ -22950,19 +25114,22 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 3,
         "a": 3,
-        "pts": 6
+        "pts": 6,
+        "team": "Alaska Icecaps"
       },
       {
         "season": "2023-24",
         "g": 15,
         "a": 20,
-        "pts": 35
+        "pts": 35,
+        "team": "Honolulu Hawks"
       },
       {
         "season": "2024-25",
         "g": 7,
         "a": 10,
-        "pts": 17
+        "pts": 17,
+        "team": "Honolulu Hawks"
       },
       {
         "season": "2025-26",
@@ -22986,13 +25153,15 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 2,
         "a": 6,
-        "pts": 8
+        "pts": 8,
+        "team": "Montana Miners"
       },
       {
         "season": "2023-24",
         "g": 11,
         "a": 17,
-        "pts": 28
+        "pts": 28,
+        "team": "Montana Miners"
       },
       {
         "season": "2024-25",
@@ -23022,13 +25191,15 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 6,
         "a": 4,
-        "pts": 10
+        "pts": 10,
+        "team": "Richmond Robbers"
       },
       {
         "season": "2023-24",
         "g": 7,
         "a": 9,
-        "pts": 16
+        "pts": 16,
+        "team": "Richmond Robbers"
       },
       {
         "season": "2024-25",
@@ -23076,7 +25247,8 @@ export const historicalPlayers = [
         "season": "2025-26",
         "g": 2,
         "a": 20,
-        "pts": 22
+        "pts": 22,
+        "team": "Arizona Heat"
       }
     ],
     "career": {
@@ -23112,7 +25284,8 @@ export const historicalPlayers = [
         "season": "2025-26",
         "g": 0,
         "a": 8,
-        "pts": 8
+        "pts": 8,
+        "team": "Honolulu Hawks"
       }
     ],
     "career": {
@@ -23130,25 +25303,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 4,
         "a": 1,
-        "pts": 5
+        "pts": 5,
+        "team": "Jacksonville Blood Hounds"
       },
       {
         "season": "2023-24",
         "g": 12,
         "a": 18,
-        "pts": 30
+        "pts": 30,
+        "team": "Jacksonville Blood Hounds"
       },
       {
         "season": "2024-25",
         "g": 5,
         "a": 13,
-        "pts": 18
+        "pts": 18,
+        "team": "Jacksonville Blood Hounds"
       },
       {
         "season": "2025-26",
         "g": 9,
         "a": 8,
-        "pts": 17
+        "pts": 17,
+        "team": "Jacksonville Blood Hounds"
       }
     ],
     "career": {
@@ -23184,7 +25361,8 @@ export const historicalPlayers = [
         "season": "2025-26",
         "g": 10,
         "a": 11,
-        "pts": 21
+        "pts": 21,
+        "team": "Boise Grinders"
       }
     ],
     "career": {
@@ -23208,7 +25386,8 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 13,
         "a": 5,
-        "pts": 18
+        "pts": 18,
+        "team": "Washington Admirals"
       },
       {
         "season": "2024-25",
@@ -23220,7 +25399,8 @@ export const historicalPlayers = [
         "season": "2025-26",
         "g": 9,
         "a": 10,
-        "pts": 19
+        "pts": 19,
+        "team": "Honolulu Hawks"
       }
     ],
     "career": {
@@ -23238,19 +25418,22 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 2,
         "a": 3,
-        "pts": 5
+        "pts": 5,
+        "team": "Florida Sunshine"
       },
       {
         "season": "2023-24",
         "g": 8,
         "a": 25,
-        "pts": 33
+        "pts": 33,
+        "team": "Florida Sunshine"
       },
       {
         "season": "2024-25",
         "g": 8,
         "a": 10,
-        "pts": 18
+        "pts": 18,
+        "team": "Florida Sunshine"
       },
       {
         "season": "2025-26",
@@ -23274,19 +25457,22 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 1,
         "a": 12,
-        "pts": 13
+        "pts": 13,
+        "team": "Seattle Dragons"
       },
       {
         "season": "2023-24",
         "g": 4,
         "a": 13,
-        "pts": 17
+        "pts": 17,
+        "team": "Seattle Dragons"
       },
       {
         "season": "2024-25",
         "g": 4,
         "a": 13,
-        "pts": 17
+        "pts": 17,
+        "team": "Seattle Dragons"
       },
       {
         "season": "2025-26",
@@ -23310,13 +25496,15 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 3,
         "a": 5,
-        "pts": 8
+        "pts": 8,
+        "team": "Florida Sunshine"
       },
       {
         "season": "2023-24",
         "g": 5,
         "a": 12,
-        "pts": 17
+        "pts": 17,
+        "team": "Florida Sunshine"
       },
       {
         "season": "2024-25",
@@ -23328,7 +25516,8 @@ export const historicalPlayers = [
         "season": "2025-26",
         "g": 10,
         "a": 13,
-        "pts": 23
+        "pts": 23,
+        "team": "Cincinnati Thunderbolts"
       }
     ],
     "career": {
@@ -23346,7 +25535,8 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 4,
         "a": 7,
-        "pts": 11
+        "pts": 11,
+        "team": "Raleigh Wildcats"
       },
       {
         "season": "2023-24",
@@ -23382,25 +25572,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 1,
         "a": 7,
-        "pts": 8
+        "pts": 8,
+        "team": "Florida Sunshine"
       },
       {
         "season": "2023-24",
         "g": 8,
         "a": 8,
-        "pts": 16
+        "pts": 16,
+        "team": "Florida Sunshine"
       },
       {
         "season": "2024-25",
         "g": 1,
         "a": 10,
-        "pts": 11
+        "pts": 11,
+        "team": "Florida Sunshine"
       },
       {
         "season": "2025-26",
         "g": 2,
         "a": 13,
-        "pts": 15
+        "pts": 15,
+        "team": "Florida Sunshine"
       }
     ],
     "career": {
@@ -23430,13 +25624,15 @@ export const historicalPlayers = [
         "season": "2024-25",
         "g": 11,
         "a": 14,
-        "pts": 25
+        "pts": 25,
+        "team": "Florida Sunshine"
       },
       {
         "season": "2025-26",
         "g": 4,
         "a": 25,
-        "pts": 29
+        "pts": 29,
+        "team": "Florida Sunshine"
       }
     ],
     "career": {
@@ -23460,7 +25656,8 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 2,
         "a": 11,
-        "pts": 13
+        "pts": 13,
+        "team": "Pennsylvania Destroyers"
       },
       {
         "season": "2024-25",
@@ -23496,7 +25693,8 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 6,
         "a": 10,
-        "pts": 16
+        "pts": 16,
+        "team": "Brooklyn Bulldogs"
       },
       {
         "season": "2024-25",
@@ -23526,13 +25724,15 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 2,
         "a": 4,
-        "pts": 6
+        "pts": 6,
+        "team": "Seattle Dragons"
       },
       {
         "season": "2023-24",
         "g": 5,
         "a": 7,
-        "pts": 12
+        "pts": 12,
+        "team": "Glendale Comets"
       },
       {
         "season": "2024-25",
@@ -23562,13 +25762,15 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 11,
         "a": 10,
-        "pts": 21
+        "pts": 21,
+        "team": "Denver Mountain Lions"
       },
       {
         "season": "2023-24",
         "g": 14,
         "a": 14,
-        "pts": 28
+        "pts": 28,
+        "team": "Denver Mountain Lions"
       },
       {
         "season": "2024-25",
@@ -23616,7 +25818,8 @@ export const historicalPlayers = [
         "season": "2025-26",
         "g": 9,
         "a": 9,
-        "pts": 18
+        "pts": 18,
+        "team": "Puerto Rico Toros"
       }
     ],
     "career": {
@@ -23646,7 +25849,8 @@ export const historicalPlayers = [
         "season": "2024-25",
         "g": 9,
         "a": 6,
-        "pts": 15
+        "pts": 15,
+        "team": "New Orleans Whalers"
       },
       {
         "season": "2025-26",
@@ -23676,7 +25880,8 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 6,
         "a": 4,
-        "pts": 10
+        "pts": 10,
+        "team": "Alaska Icecaps"
       },
       {
         "season": "2024-25",
@@ -23706,19 +25911,22 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 1,
         "a": 13,
-        "pts": 14
+        "pts": 14,
+        "team": "Montana Miners"
       },
       {
         "season": "2023-24",
         "g": 6,
         "a": 17,
-        "pts": 23
+        "pts": 23,
+        "team": "Minnesota Mallards"
       },
       {
         "season": "2024-25",
         "g": 6,
         "a": 11,
-        "pts": 17
+        "pts": 17,
+        "team": "Pennsylvania Destroyers"
       },
       {
         "season": "2025-26",
@@ -23742,13 +25950,15 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 3,
         "a": 7,
-        "pts": 10
+        "pts": 10,
+        "team": "Seattle Dragons"
       },
       {
         "season": "2023-24",
         "g": 9,
         "a": 17,
-        "pts": 26
+        "pts": 26,
+        "team": "South Dakota Spartans"
       },
       {
         "season": "2024-25",
@@ -23790,13 +26000,15 @@ export const historicalPlayers = [
         "season": "2024-25",
         "g": 6,
         "a": 11,
-        "pts": 17
+        "pts": 17,
+        "team": "North Dakota Bison"
       },
       {
         "season": "2025-26",
         "g": 2,
         "a": 6,
-        "pts": 8
+        "pts": 8,
+        "team": "North Dakota Bison"
       }
     ],
     "career": {
@@ -23814,13 +26026,15 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 2,
         "a": 1,
-        "pts": 3
+        "pts": 3,
+        "team": "Oklahoma Twisters"
       },
       {
         "season": "2023-24",
         "g": 6,
         "a": 16,
-        "pts": 22
+        "pts": 22,
+        "team": "Oklahoma Twisters"
       },
       {
         "season": "2024-25",
@@ -23832,7 +26046,8 @@ export const historicalPlayers = [
         "season": "2025-26",
         "g": 4,
         "a": 16,
-        "pts": 20
+        "pts": 20,
+        "team": "Puerto Rico Toros"
       }
     ],
     "career": {
@@ -23856,7 +26071,8 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 2,
         "a": 7,
-        "pts": 9
+        "pts": 9,
+        "team": "Boise Grinders"
       },
       {
         "season": "2024-25",
@@ -23868,7 +26084,8 @@ export const historicalPlayers = [
         "season": "2025-26",
         "g": 2,
         "a": 4,
-        "pts": 6
+        "pts": 6,
+        "team": "Boise Grinders"
       }
     ],
     "career": {
@@ -23904,7 +26121,8 @@ export const historicalPlayers = [
         "season": "2025-26",
         "g": 6,
         "a": 6,
-        "pts": 12
+        "pts": 12,
+        "team": "Atlanta Cobalts"
       }
     ],
     "career": {
@@ -23934,7 +26152,8 @@ export const historicalPlayers = [
         "season": "2024-25",
         "g": 10,
         "a": 18,
-        "pts": 28
+        "pts": 28,
+        "team": "Long Island Blizzards"
       },
       {
         "season": "2025-26",
@@ -23970,7 +26189,8 @@ export const historicalPlayers = [
         "season": "2024-25",
         "g": 11,
         "a": 9,
-        "pts": 20
+        "pts": 20,
+        "team": "Florida Sunshine"
       },
       {
         "season": "2025-26",
@@ -23994,25 +26214,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 2,
         "a": 10,
-        "pts": 12
+        "pts": 12,
+        "team": "New Orleans Whalers"
       },
       {
         "season": "2023-24",
         "g": 5,
         "a": 20,
-        "pts": 25
+        "pts": 25,
+        "team": "Boise Grinders"
       },
       {
         "season": "2024-25",
         "g": 7,
         "a": 30,
-        "pts": 37
+        "pts": 37,
+        "team": "New York Steamrollers"
       },
       {
         "season": "2025-26",
         "g": 7,
         "a": 10,
-        "pts": 17
+        "pts": 17,
+        "team": "New York Steamrollers"
       }
     ],
     "career": {
@@ -24048,7 +26272,8 @@ export const historicalPlayers = [
         "season": "2025-26",
         "g": 1,
         "a": 5,
-        "pts": 6
+        "pts": 6,
+        "team": "Mississippi Blue Jays"
       }
     ],
     "career": {
@@ -24072,19 +26297,22 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 14,
         "a": 16,
-        "pts": 30
+        "pts": 30,
+        "team": "Iowa Rebels"
       },
       {
         "season": "2024-25",
         "g": 6,
         "a": 8,
-        "pts": 14
+        "pts": 14,
+        "team": "Iowa Rebels"
       },
       {
         "season": "2025-26",
         "g": 1,
         "a": 15,
-        "pts": 16
+        "pts": 16,
+        "team": "Iowa Rebels"
       }
     ],
     "career": {
@@ -24102,13 +26330,15 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 4,
         "a": 3,
-        "pts": 7
+        "pts": 7,
+        "team": "Alaska Icecaps"
       },
       {
         "season": "2023-24",
         "g": 4,
         "a": 15,
-        "pts": 19
+        "pts": 19,
+        "team": "Alaska Icecaps"
       },
       {
         "season": "2024-25",
@@ -24150,7 +26380,8 @@ export const historicalPlayers = [
         "season": "2024-25",
         "g": 9,
         "a": 5,
-        "pts": 14
+        "pts": 14,
+        "team": "New Orleans Whalers"
       },
       {
         "season": "2025-26",
@@ -24192,7 +26423,8 @@ export const historicalPlayers = [
         "season": "2025-26",
         "g": 5,
         "a": 15,
-        "pts": 20
+        "pts": 20,
+        "team": "Mississippi Blue Jays"
       }
     ],
     "career": {
@@ -24216,7 +26448,8 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 4,
         "a": 10,
-        "pts": 14
+        "pts": 14,
+        "team": "Brooklyn Bulldogs"
       },
       {
         "season": "2024-25",
@@ -24258,7 +26491,8 @@ export const historicalPlayers = [
         "season": "2024-25",
         "g": 6,
         "a": 6,
-        "pts": 12
+        "pts": 12,
+        "team": "New York Steamrollers"
       },
       {
         "season": "2025-26",
@@ -24282,25 +26516,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 6,
         "a": 8,
-        "pts": 14
+        "pts": 14,
+        "team": "Oklahoma Twisters"
       },
       {
         "season": "2023-24",
         "g": 15,
         "a": 24,
-        "pts": 39
+        "pts": 39,
+        "team": "Oklahoma Twisters"
       },
       {
         "season": "2024-25",
         "g": 15,
         "a": 32,
-        "pts": 47
+        "pts": 47,
+        "team": "Oklahoma Twisters"
       },
       {
         "season": "2025-26",
         "g": 14,
         "a": 26,
-        "pts": 40
+        "pts": 40,
+        "team": "Oklahoma Twisters"
       }
     ],
     "career": {
@@ -24318,25 +26556,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 0,
         "a": 7,
-        "pts": 7
+        "pts": 7,
+        "team": "Montana Miners"
       },
       {
         "season": "2023-24",
         "g": 4,
         "a": 16,
-        "pts": 20
+        "pts": 20,
+        "team": "Montana Miners"
       },
       {
         "season": "2024-25",
         "g": 4,
         "a": 7,
-        "pts": 11
+        "pts": 11,
+        "team": "Montana Miners"
       },
       {
         "season": "2025-26",
         "g": 1,
         "a": 5,
-        "pts": 6
+        "pts": 6,
+        "team": "Montana Miners"
       }
     ],
     "career": {
@@ -24354,13 +26596,15 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 10,
         "a": 6,
-        "pts": 16
+        "pts": 16,
+        "team": "New Orleans Whalers"
       },
       {
         "season": "2023-24",
         "g": 18,
         "a": 18,
-        "pts": 36
+        "pts": 36,
+        "team": "Boise Grinders"
       },
       {
         "season": "2024-25",
@@ -24396,7 +26640,8 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 4,
         "a": 12,
-        "pts": 16
+        "pts": 16,
+        "team": "Oklahoma Twisters"
       },
       {
         "season": "2024-25",
@@ -24432,7 +26677,8 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 10,
         "a": 15,
-        "pts": 25
+        "pts": 25,
+        "team": "Baltimore Oceanics"
       },
       {
         "season": "2024-25",
@@ -24468,7 +26714,8 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 9,
         "a": 10,
-        "pts": 19
+        "pts": 19,
+        "team": "Detroit Motors"
       },
       {
         "season": "2024-25",
@@ -24498,25 +26745,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 3,
         "a": 3,
-        "pts": 6
+        "pts": 6,
+        "team": "Delaware Pilots"
       },
       {
         "season": "2023-24",
         "g": 11,
         "a": 14,
-        "pts": 25
+        "pts": 25,
+        "team": "Delaware Pilots"
       },
       {
         "season": "2024-25",
         "g": 6,
         "a": 7,
-        "pts": 13
+        "pts": 13,
+        "team": "Delaware Pilots"
       },
       {
         "season": "2025-26",
         "g": 6,
         "a": 12,
-        "pts": 18
+        "pts": 18,
+        "team": "Delaware Pilots"
       }
     ],
     "career": {
@@ -24534,25 +26785,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 10,
         "a": 0,
-        "pts": 10
+        "pts": 10,
+        "team": "Arizona Heat"
       },
       {
         "season": "2023-24",
         "g": 9,
         "a": 26,
-        "pts": 35
+        "pts": 35,
+        "team": "Glendale Comets"
       },
       {
         "season": "2024-25",
         "g": 12,
         "a": 32,
-        "pts": 44
+        "pts": 44,
+        "team": "New York Steamrollers"
       },
       {
         "season": "2025-26",
         "g": 9,
         "a": 19,
-        "pts": 28
+        "pts": 28,
+        "team": "New York Steamrollers"
       }
     ],
     "career": {
@@ -24576,19 +26831,22 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 19,
         "a": 25,
-        "pts": 44
+        "pts": 44,
+        "team": "Oklahoma Twisters"
       },
       {
         "season": "2024-25",
         "g": 14,
         "a": 16,
-        "pts": 30
+        "pts": 30,
+        "team": "Oklahoma Twisters"
       },
       {
         "season": "2025-26",
         "g": 9,
         "a": 9,
-        "pts": 18
+        "pts": 18,
+        "team": "Oklahoma Twisters"
       }
     ],
     "career": {
@@ -24612,7 +26870,8 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 10,
         "a": 25,
-        "pts": 35
+        "pts": 35,
+        "team": "Montana Miners"
       },
       {
         "season": "2024-25",
@@ -24642,19 +26901,22 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 7,
         "a": 12,
-        "pts": 19
+        "pts": 19,
+        "team": "Portland Sea Lions"
       },
       {
         "season": "2023-24",
         "g": 13,
         "a": 16,
-        "pts": 29
+        "pts": 29,
+        "team": "Portland Sea Lions"
       },
       {
         "season": "2024-25",
         "g": 10,
         "a": 16,
-        "pts": 26
+        "pts": 26,
+        "team": "Portland Sea Lions"
       },
       {
         "season": "2025-26",
@@ -24684,7 +26946,8 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 3,
         "a": 3,
-        "pts": 6
+        "pts": 6,
+        "team": "Pennsylvania Destroyers"
       },
       {
         "season": "2024-25",
@@ -24720,7 +26983,8 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 5,
         "a": 7,
-        "pts": 12
+        "pts": 12,
+        "team": "New Jersey Racers"
       },
       {
         "season": "2024-25",
@@ -24756,7 +27020,8 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 4,
         "a": 3,
-        "pts": 7
+        "pts": 7,
+        "team": "Cleveland Demons"
       },
       {
         "season": "2024-25",
@@ -24792,7 +27057,8 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 12,
         "a": 10,
-        "pts": 22
+        "pts": 22,
+        "team": "Rhode Island Rays"
       },
       {
         "season": "2024-25",
@@ -24822,25 +27088,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 1,
         "a": 4,
-        "pts": 5
+        "pts": 5,
+        "team": "Jacksonville Blood Hounds"
       },
       {
         "season": "2023-24",
         "g": 6,
         "a": 19,
-        "pts": 25
+        "pts": 25,
+        "team": "St. Louis Leopards"
       },
       {
         "season": "2024-25",
         "g": 11,
         "a": 20,
-        "pts": 31
+        "pts": 31,
+        "team": "St. Louis Leopards"
       },
       {
         "season": "2025-26",
         "g": 8,
         "a": 23,
-        "pts": 31
+        "pts": 31,
+        "team": "St. Louis Leopards"
       }
     ],
     "career": {
@@ -24870,13 +27140,15 @@ export const historicalPlayers = [
         "season": "2024-25",
         "g": 12,
         "a": 9,
-        "pts": 21
+        "pts": 21,
+        "team": "Portland Sea Lions"
       },
       {
         "season": "2025-26",
         "g": 0,
         "a": 16,
-        "pts": 16
+        "pts": 16,
+        "team": "Portland Sea Lions"
       }
     ],
     "career": {
@@ -24906,7 +27178,8 @@ export const historicalPlayers = [
         "season": "2024-25",
         "g": 4,
         "a": 18,
-        "pts": 22
+        "pts": 22,
+        "team": "New Jersey Racers"
       },
       {
         "season": "2025-26",
@@ -24930,25 +27203,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 4,
         "a": 7,
-        "pts": 11
+        "pts": 11,
+        "team": "Tennessee Wolverines"
       },
       {
         "season": "2023-24",
         "g": 12,
         "a": 31,
-        "pts": 43
+        "pts": 43,
+        "team": "Tennessee Wolverines"
       },
       {
         "season": "2024-25",
         "g": 16,
         "a": 20,
-        "pts": 36
+        "pts": 36,
+        "team": "Tennessee Wolverines"
       },
       {
         "season": "2025-26",
         "g": 11,
         "a": 16,
-        "pts": 27
+        "pts": 27,
+        "team": "Tennessee Wolverines"
       }
     ],
     "career": {
@@ -24972,19 +27249,22 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 2,
         "a": 9,
-        "pts": 11
+        "pts": 11,
+        "team": "Portland Sea Lions"
       },
       {
         "season": "2024-25",
         "g": 2,
         "a": 15,
-        "pts": 17
+        "pts": 17,
+        "team": "Portland Sea Lions"
       },
       {
         "season": "2025-26",
         "g": 5,
         "a": 11,
-        "pts": 16
+        "pts": 16,
+        "team": "Portland Sea Lions"
       }
     ],
     "career": {
@@ -25020,7 +27300,8 @@ export const historicalPlayers = [
         "season": "2025-26",
         "g": 8,
         "a": 13,
-        "pts": 21
+        "pts": 21,
+        "team": "Rapid City Gladiators"
       }
     ],
     "career": {
@@ -25044,7 +27325,8 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 2,
         "a": 10,
-        "pts": 12
+        "pts": 12,
+        "team": "Albuquerque Pioneers"
       },
       {
         "season": "2024-25",
@@ -25080,7 +27362,8 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 10,
         "a": 8,
-        "pts": 18
+        "pts": 18,
+        "team": "San Antonio Bandits"
       },
       {
         "season": "2024-25",
@@ -25110,25 +27393,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 1,
         "a": 7,
-        "pts": 8
+        "pts": 8,
+        "team": "New Orleans Whalers"
       },
       {
         "season": "2023-24",
         "g": 6,
         "a": 13,
-        "pts": 19
+        "pts": 19,
+        "team": "New Orleans Whalers"
       },
       {
         "season": "2024-25",
         "g": 7,
         "a": 12,
-        "pts": 19
+        "pts": 19,
+        "team": "New Orleans Whalers"
       },
       {
         "season": "2025-26",
         "g": 8,
         "a": 14,
-        "pts": 22
+        "pts": 22,
+        "team": "Indianapolis Ghosts"
       }
     ],
     "career": {
@@ -25146,25 +27433,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 3,
         "a": 2,
-        "pts": 5
+        "pts": 5,
+        "team": "Lincoln Lumberjacks"
       },
       {
         "season": "2023-24",
         "g": 11,
         "a": 9,
-        "pts": 20
+        "pts": 20,
+        "team": "South Dakota Spartans"
       },
       {
         "season": "2024-25",
         "g": 16,
         "a": 8,
-        "pts": 24
+        "pts": 24,
+        "team": "South Dakota Spartans"
       },
       {
         "season": "2025-26",
         "g": 6,
         "a": 8,
-        "pts": 14
+        "pts": 14,
+        "team": "South Dakota Spartans"
       }
     ],
     "career": {
@@ -25188,13 +27479,15 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 7,
         "a": 17,
-        "pts": 24
+        "pts": 24,
+        "team": "Glendale Comets"
       },
       {
         "season": "2024-25",
         "g": 3,
         "a": 18,
-        "pts": 21
+        "pts": 21,
+        "team": "Tennessee Wolverines"
       },
       {
         "season": "2025-26",
@@ -25224,13 +27517,14 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 10,
         "a": 6,
-        "pts": 16
+        "pts": 16,
+        "team": "Raleigh Wildcats"
       },
       {
         "season": "2024-25",
-        "g": 19,
-        "a": 20,
-        "pts": 39
+        "g": 0,
+        "a": 0,
+        "pts": 0
       },
       {
         "season": "2025-26",
@@ -25240,9 +27534,9 @@ export const historicalPlayers = [
       }
     ],
     "career": {
-      "g": 29,
-      "a": 26,
-      "pts": 55
+      "g": 10,
+      "a": 6,
+      "pts": 16
     }
   },
   {
@@ -25266,13 +27560,15 @@ export const historicalPlayers = [
         "season": "2024-25",
         "g": 12,
         "a": 23,
-        "pts": 35
+        "pts": 35,
+        "team": "Portland Sea Lions"
       },
       {
         "season": "2025-26",
         "g": 8,
         "a": 16,
-        "pts": 24
+        "pts": 24,
+        "team": "Portland Sea Lions"
       }
     ],
     "career": {
@@ -25296,13 +27592,15 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 7,
         "a": 14,
-        "pts": 21
+        "pts": 21,
+        "team": "Kansas City Metrostars"
       },
       {
         "season": "2024-25",
         "g": 9,
         "a": 8,
-        "pts": 17
+        "pts": 17,
+        "team": "Kansas City Metrostars"
       },
       {
         "season": "2025-26",
@@ -25332,7 +27630,8 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 16,
         "a": 12,
-        "pts": 28
+        "pts": 28,
+        "team": "Minnesota Mallards"
       },
       {
         "season": "2024-25",
@@ -25362,19 +27661,22 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 0,
         "a": 3,
-        "pts": 3
+        "pts": 3,
+        "team": "Jacksonville Blood Hounds"
       },
       {
         "season": "2023-24",
         "g": 6,
         "a": 14,
-        "pts": 20
+        "pts": 20,
+        "team": "Albuquerque Pioneers"
       },
       {
         "season": "2024-25",
         "g": 4,
         "a": 11,
-        "pts": 15
+        "pts": 15,
+        "team": "New York Steamrollers"
       },
       {
         "season": "2025-26",
@@ -25416,7 +27718,8 @@ export const historicalPlayers = [
         "season": "2025-26",
         "g": 4,
         "a": 5,
-        "pts": 9
+        "pts": 9,
+        "team": "Madison Supernovas"
       }
     ],
     "career": {
@@ -25440,7 +27743,8 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 2,
         "a": 14,
-        "pts": 16
+        "pts": 16,
+        "team": "North Dakota Bison"
       },
       {
         "season": "2024-25",
@@ -25476,7 +27780,8 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 2,
         "a": 5,
-        "pts": 7
+        "pts": 7,
+        "team": "Washington Admirals"
       },
       {
         "season": "2024-25",
@@ -25488,7 +27793,8 @@ export const historicalPlayers = [
         "season": "2025-26",
         "g": 2,
         "a": 9,
-        "pts": 11
+        "pts": 11,
+        "team": "Washington Admirals"
       }
     ],
     "career": {
@@ -25506,19 +27812,22 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 3,
         "a": 2,
-        "pts": 5
+        "pts": 5,
+        "team": "Indianapolis Ghosts"
       },
       {
         "season": "2023-24",
         "g": 10,
         "a": 16,
-        "pts": 26
+        "pts": 26,
+        "team": "Indianapolis Ghosts"
       },
       {
         "season": "2024-25",
         "g": 11,
         "a": 13,
-        "pts": 24
+        "pts": 24,
+        "team": "Indianapolis Ghosts"
       },
       {
         "season": "2025-26",
@@ -25548,7 +27857,8 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 3,
         "a": 12,
-        "pts": 15
+        "pts": 15,
+        "team": "Delaware Pilots"
       },
       {
         "season": "2024-25",
@@ -25584,7 +27894,8 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 8,
         "a": 12,
-        "pts": 20
+        "pts": 20,
+        "team": "Washington Admirals"
       },
       {
         "season": "2024-25",
@@ -25614,13 +27925,15 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 3,
         "a": 1,
-        "pts": 4
+        "pts": 4,
+        "team": "Cincinnati Thunderbolts"
       },
       {
         "season": "2023-24",
         "g": 13,
         "a": 11,
-        "pts": 24
+        "pts": 24,
+        "team": "Cincinnati Thunderbolts"
       },
       {
         "season": "2024-25",
@@ -25662,13 +27975,15 @@ export const historicalPlayers = [
         "season": "2024-25",
         "g": 10,
         "a": 32,
-        "pts": 42
+        "pts": 42,
+        "team": "Tennessee Wolverines"
       },
       {
         "season": "2025-26",
         "g": 11,
         "a": 13,
-        "pts": 24
+        "pts": 24,
+        "team": "Tennessee Wolverines"
       }
     ],
     "career": {
@@ -25692,7 +28007,8 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 1,
         "a": 11,
-        "pts": 12
+        "pts": 12,
+        "team": "Glendale Comets"
       },
       {
         "season": "2024-25",
@@ -25722,13 +28038,15 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 2,
         "a": 6,
-        "pts": 8
+        "pts": 8,
+        "team": "Houston Hammerheads"
       },
       {
         "season": "2023-24",
         "g": 13,
         "a": 10,
-        "pts": 23
+        "pts": 23,
+        "team": "Long Island Blizzards"
       },
       {
         "season": "2024-25",
@@ -25776,7 +28094,8 @@ export const historicalPlayers = [
         "season": "2025-26",
         "g": 8,
         "a": 6,
-        "pts": 14
+        "pts": 14,
+        "team": "Mississippi Blue Jays"
       }
     ],
     "career": {
@@ -25794,19 +28113,22 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 0,
         "a": 10,
-        "pts": 10
+        "pts": 10,
+        "team": "Richmond Robbers"
       },
       {
         "season": "2023-24",
         "g": 5,
         "a": 14,
-        "pts": 19
+        "pts": 19,
+        "team": "Richmond Robbers"
       },
       {
         "season": "2024-25",
         "g": 8,
         "a": 13,
-        "pts": 21
+        "pts": 21,
+        "team": "Richmond Robbers"
       },
       {
         "season": "2025-26",
@@ -25836,7 +28158,8 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 10,
         "a": 18,
-        "pts": 28
+        "pts": 28,
+        "team": "South Dakota Spartans"
       },
       {
         "season": "2024-25",
@@ -25848,7 +28171,8 @@ export const historicalPlayers = [
         "season": "2025-26",
         "g": 5,
         "a": 21,
-        "pts": 26
+        "pts": 26,
+        "team": "Mississippi Blue Jays"
       }
     ],
     "career": {
@@ -25866,13 +28190,15 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 2,
         "a": 5,
-        "pts": 7
+        "pts": 7,
+        "team": "Montana Miners"
       },
       {
         "season": "2023-24",
         "g": 8,
         "a": 5,
-        "pts": 13
+        "pts": 13,
+        "team": "Montana Miners"
       },
       {
         "season": "2024-25",
@@ -25908,7 +28234,8 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 5,
         "a": 7,
-        "pts": 12
+        "pts": 12,
+        "team": "Cincinnati Thunderbolts"
       },
       {
         "season": "2024-25",
@@ -25938,19 +28265,22 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 2,
         "a": 4,
-        "pts": 6
+        "pts": 6,
+        "team": "San Antonio Bandits"
       },
       {
         "season": "2023-24",
         "g": 4,
         "a": 19,
-        "pts": 23
+        "pts": 23,
+        "team": "San Antonio Bandits"
       },
       {
         "season": "2024-25",
         "g": 5,
         "a": 20,
-        "pts": 25
+        "pts": 25,
+        "team": "San Antonio Bandits"
       },
       {
         "season": "2025-26",
@@ -25974,7 +28304,8 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 2,
         "a": 7,
-        "pts": 9
+        "pts": 9,
+        "team": "Richmond Robbers"
       },
       {
         "season": "2023-24",
@@ -26010,13 +28341,15 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 3,
         "a": 3,
-        "pts": 6
+        "pts": 6,
+        "team": "Delaware Pilots"
       },
       {
         "season": "2023-24",
         "g": 10,
         "a": 9,
-        "pts": 19
+        "pts": 19,
+        "team": "New Jersey Racers"
       },
       {
         "season": "2024-25",
@@ -26046,19 +28379,22 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 4,
         "a": 9,
-        "pts": 13
+        "pts": 13,
+        "team": "Madison Supernovas"
       },
       {
         "season": "2023-24",
         "g": 12,
         "a": 14,
-        "pts": 26
+        "pts": 26,
+        "team": "Madison Supernovas"
       },
       {
         "season": "2024-25",
         "g": 6,
         "a": 11,
-        "pts": 17
+        "pts": 17,
+        "team": "Richmond Robbers"
       },
       {
         "season": "2025-26",
@@ -26082,13 +28418,15 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 3,
         "a": 3,
-        "pts": 6
+        "pts": 6,
+        "team": "Denver Mountain Lions"
       },
       {
         "season": "2023-24",
         "g": 10,
         "a": 30,
-        "pts": 40
+        "pts": 40,
+        "team": "Rhode Island Rays"
       },
       {
         "season": "2024-25",
@@ -26124,7 +28462,8 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 3,
         "a": 0,
-        "pts": 3
+        "pts": 3,
+        "team": "New Orleans Whalers"
       },
       {
         "season": "2024-25",
@@ -26166,13 +28505,15 @@ export const historicalPlayers = [
         "season": "2024-25",
         "g": 5,
         "a": 9,
-        "pts": 14
+        "pts": 14,
+        "team": "Montana Miners"
       },
       {
         "season": "2025-26",
         "g": 12,
         "a": 13,
-        "pts": 25
+        "pts": 25,
+        "team": "Montana Miners"
       }
     ],
     "career": {
@@ -26196,7 +28537,8 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 1,
         "a": 2,
-        "pts": 3
+        "pts": 3,
+        "team": "Houston Hammerheads"
       },
       {
         "season": "2024-25",
@@ -26238,13 +28580,15 @@ export const historicalPlayers = [
         "season": "2024-25",
         "g": 10,
         "a": 10,
-        "pts": 20
+        "pts": 20,
+        "team": "San Francisco Maniacs"
       },
       {
         "season": "2025-26",
         "g": 4,
         "a": 12,
-        "pts": 16
+        "pts": 16,
+        "team": "New York Steamrollers"
       }
     ],
     "career": {
@@ -26262,13 +28606,15 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 11,
         "a": 10,
-        "pts": 21
+        "pts": 21,
+        "team": "Richmond Robbers"
       },
       {
         "season": "2023-24",
         "g": 9,
         "a": 13,
-        "pts": 22
+        "pts": 22,
+        "team": "Richmond Robbers"
       },
       {
         "season": "2024-25",
@@ -26310,7 +28656,8 @@ export const historicalPlayers = [
         "season": "2024-25",
         "g": 13,
         "a": 18,
-        "pts": 31
+        "pts": 31,
+        "team": "Houston Hammerheads"
       },
       {
         "season": "2025-26",
@@ -26340,7 +28687,8 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 6,
         "a": 4,
-        "pts": 10
+        "pts": 10,
+        "team": "Florida Sunshine"
       },
       {
         "season": "2024-25",
@@ -26370,19 +28718,22 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 25,
         "a": 21,
-        "pts": 46
+        "pts": 46,
+        "team": "Atlanta Cobalts"
       },
       {
         "season": "2023-24",
         "g": 23,
         "a": 34,
-        "pts": 57
+        "pts": 57,
+        "team": "Rhode Island Rays"
       },
       {
         "season": "2024-25",
         "g": 19,
         "a": 33,
-        "pts": 52
+        "pts": 52,
+        "team": "Rhode Island Rays"
       },
       {
         "season": "2025-26",
@@ -26406,19 +28757,22 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 8,
         "a": 8,
-        "pts": 16
+        "pts": 16,
+        "team": "Houston Hammerheads"
       },
       {
         "season": "2023-24",
         "g": 22,
         "a": 26,
-        "pts": 48
+        "pts": 48,
+        "team": "Houston Hammerheads"
       },
       {
         "season": "2024-25",
         "g": 7,
         "a": 13,
-        "pts": 20
+        "pts": 20,
+        "team": "Houston Hammerheads"
       },
       {
         "season": "2025-26",
@@ -26460,7 +28814,8 @@ export const historicalPlayers = [
         "season": "2025-26",
         "g": 0,
         "a": 12,
-        "pts": 12
+        "pts": 12,
+        "team": "Cleveland Demons"
       }
     ],
     "career": {
@@ -26478,19 +28833,22 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 12,
         "a": 10,
-        "pts": 22
+        "pts": 22,
+        "team": "Delaware Pilots"
       },
       {
         "season": "2023-24",
         "g": 17,
         "a": 29,
-        "pts": 46
+        "pts": 46,
+        "team": "Delaware Pilots"
       },
       {
         "season": "2024-25",
         "g": 9,
         "a": 19,
-        "pts": 28
+        "pts": 28,
+        "team": "Delaware Pilots"
       },
       {
         "season": "2025-26",
@@ -26520,7 +28878,8 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 6,
         "a": 15,
-        "pts": 21
+        "pts": 21,
+        "team": "Richmond Robbers"
       },
       {
         "season": "2024-25",
@@ -26556,7 +28915,8 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 6,
         "a": 4,
-        "pts": 10
+        "pts": 10,
+        "team": "Albuquerque Pioneers"
       },
       {
         "season": "2024-25",
@@ -26598,7 +28958,8 @@ export const historicalPlayers = [
         "season": "2024-25",
         "g": 7,
         "a": 11,
-        "pts": 18
+        "pts": 18,
+        "team": "Florida Sunshine"
       },
       {
         "season": "2025-26",
@@ -26622,19 +28983,22 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 4,
         "a": 3,
-        "pts": 7
+        "pts": 7,
+        "team": "Montana Miners"
       },
       {
         "season": "2023-24",
         "g": 14,
         "a": 9,
-        "pts": 23
+        "pts": 23,
+        "team": "Montana Miners"
       },
       {
         "season": "2024-25",
         "g": 17,
         "a": 20,
-        "pts": 37
+        "pts": 37,
+        "team": "Montana Miners"
       },
       {
         "season": "2025-26",
@@ -26676,7 +29040,8 @@ export const historicalPlayers = [
         "season": "2025-26",
         "g": 7,
         "a": 14,
-        "pts": 21
+        "pts": 21,
+        "team": "Indianapolis Ghosts"
       }
     ],
     "career": {
@@ -26712,7 +29077,8 @@ export const historicalPlayers = [
         "season": "2025-26",
         "g": 2,
         "a": 12,
-        "pts": 14
+        "pts": 14,
+        "team": "Arizona Heat"
       }
     ],
     "career": {
@@ -26734,15 +29100,17 @@ export const historicalPlayers = [
       },
       {
         "season": "2023-24",
-        "g": 0,
-        "a": 0,
-        "pts": 0
+        "g": 11,
+        "a": 11,
+        "pts": 22,
+        "team": "Lincoln Lumberjacks"
       },
       {
         "season": "2024-25",
         "g": 10,
         "a": 19,
-        "pts": 29
+        "pts": 29,
+        "team": "Lincoln Lumberjacks"
       },
       {
         "season": "2025-26",
@@ -26752,9 +29120,9 @@ export const historicalPlayers = [
       }
     ],
     "career": {
-      "g": 10,
-      "a": 19,
-      "pts": 29
+      "g": 21,
+      "a": 30,
+      "pts": 51
     }
   },
   {
@@ -26766,19 +29134,22 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 2,
         "a": 19,
-        "pts": 21
+        "pts": 21,
+        "team": "Alaska Icecaps"
       },
       {
         "season": "2023-24",
         "g": 4,
         "a": 14,
-        "pts": 18
+        "pts": 18,
+        "team": "Alaska Icecaps"
       },
       {
         "season": "2024-25",
         "g": 13,
         "a": 15,
-        "pts": 28
+        "pts": 28,
+        "team": "Rhode Island Rays"
       },
       {
         "season": "2025-26",
@@ -26808,7 +29179,8 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 4,
         "a": 7,
-        "pts": 11
+        "pts": 11,
+        "team": "Lincoln Lumberjacks"
       },
       {
         "season": "2024-25",
@@ -26838,19 +29210,22 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 3,
         "a": 1,
-        "pts": 4
+        "pts": 4,
+        "team": "Indianapolis Ghosts"
       },
       {
         "season": "2023-24",
         "g": 8,
         "a": 16,
-        "pts": 24
+        "pts": 24,
+        "team": "Indianapolis Ghosts"
       },
       {
         "season": "2024-25",
         "g": 5,
         "a": 9,
-        "pts": 14
+        "pts": 14,
+        "team": "Indianapolis Ghosts"
       },
       {
         "season": "2025-26",
@@ -26892,7 +29267,8 @@ export const historicalPlayers = [
         "season": "2025-26",
         "g": 3,
         "a": 8,
-        "pts": 11
+        "pts": 11,
+        "team": "Rapid City Gladiators"
       }
     ],
     "career": {
@@ -26928,7 +29304,8 @@ export const historicalPlayers = [
         "season": "2025-26",
         "g": 4,
         "a": 10,
-        "pts": 14
+        "pts": 14,
+        "team": "Jacksonville Blood Hounds"
       }
     ],
     "career": {
@@ -26952,19 +29329,22 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 16,
         "a": 16,
-        "pts": 32
+        "pts": 32,
+        "team": "Arizona Heat"
       },
       {
         "season": "2024-25",
         "g": 12,
         "a": 19,
-        "pts": 31
+        "pts": 31,
+        "team": "Arizona Heat"
       },
       {
         "season": "2025-26",
         "g": 8,
         "a": 16,
-        "pts": 24
+        "pts": 24,
+        "team": "Arizona Heat"
       }
     ],
     "career": {
@@ -27000,7 +29380,8 @@ export const historicalPlayers = [
         "season": "2025-26",
         "g": 7,
         "a": 12,
-        "pts": 19
+        "pts": 19,
+        "team": "Delaware Pilots"
       }
     ],
     "career": {
@@ -27024,13 +29405,15 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 2,
         "a": 14,
-        "pts": 16
+        "pts": 16,
+        "team": "San Francisco Maniacs"
       },
       {
         "season": "2024-25",
         "g": 8,
         "a": 19,
-        "pts": 27
+        "pts": 27,
+        "team": "San Francisco Maniacs"
       },
       {
         "season": "2025-26",
@@ -27054,19 +29437,22 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 13,
         "a": 22,
-        "pts": 35
+        "pts": 35,
+        "team": "Baltimore Oceanics"
       },
       {
         "season": "2023-24",
         "g": 11,
         "a": 19,
-        "pts": 30
+        "pts": 30,
+        "team": "Baltimore Oceanics"
       },
       {
         "season": "2024-25",
         "g": 8,
         "a": 11,
-        "pts": 19
+        "pts": 19,
+        "team": "Baltimore Oceanics"
       },
       {
         "season": "2025-26",
@@ -27096,19 +29482,22 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 9,
         "a": 21,
-        "pts": 30
+        "pts": 30,
+        "team": "Atlanta Cobalts"
       },
       {
         "season": "2024-25",
         "g": 3,
         "a": 13,
-        "pts": 16
+        "pts": 16,
+        "team": "Atlanta Cobalts"
       },
       {
         "season": "2025-26",
         "g": 1,
         "a": 7,
-        "pts": 8
+        "pts": 8,
+        "team": "Atlanta Cobalts"
       }
     ],
     "career": {
@@ -27144,7 +29533,8 @@ export const historicalPlayers = [
         "season": "2025-26",
         "g": 2,
         "a": 11,
-        "pts": 13
+        "pts": 13,
+        "team": "Mississippi Blue Jays"
       }
     ],
     "career": {
@@ -27168,7 +29558,8 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 9,
         "a": 21,
-        "pts": 30
+        "pts": 30,
+        "team": "Brooklyn Bulldogs"
       },
       {
         "season": "2024-25",
@@ -27204,7 +29595,8 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 4,
         "a": 13,
-        "pts": 17
+        "pts": 17,
+        "team": "Tennessee Wolverines"
       },
       {
         "season": "2024-25",
@@ -27252,7 +29644,8 @@ export const historicalPlayers = [
         "season": "2025-26",
         "g": 5,
         "a": 13,
-        "pts": 18
+        "pts": 18,
+        "team": "Madison Supernovas"
       }
     ],
     "career": {
@@ -27276,13 +29669,15 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 8,
         "a": 17,
-        "pts": 25
+        "pts": 25,
+        "team": "St. Louis Leopards"
       },
       {
         "season": "2024-25",
-        "g": 4,
-        "a": 15,
-        "pts": 19
+        "g": 10,
+        "a": 9,
+        "pts": 19,
+        "team": "St. Louis Leopards"
       },
       {
         "season": "2025-26",
@@ -27292,8 +29687,8 @@ export const historicalPlayers = [
       }
     ],
     "career": {
-      "g": 12,
-      "a": 32,
+      "g": 18,
+      "a": 26,
       "pts": 44
     }
   },
@@ -27312,7 +29707,8 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 9,
         "a": 11,
-        "pts": 20
+        "pts": 20,
+        "team": "South Dakota Spartans"
       },
       {
         "season": "2024-25",
@@ -27342,25 +29738,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 4,
         "a": 11,
-        "pts": 15
+        "pts": 15,
+        "team": "Denver Mountain Lions"
       },
       {
         "season": "2023-24",
         "g": 11,
         "a": 19,
-        "pts": 30
+        "pts": 30,
+        "team": "New Jersey Racers"
       },
       {
         "season": "2024-25",
         "g": 6,
         "a": 14,
-        "pts": 20
+        "pts": 20,
+        "team": "New Jersey Racers"
       },
       {
         "season": "2025-26",
         "g": 8,
         "a": 19,
-        "pts": 27
+        "pts": 27,
+        "team": "Jacksonville Blood Hounds"
       }
     ],
     "career": {
@@ -27384,7 +29784,8 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 4,
         "a": 20,
-        "pts": 24
+        "pts": 24,
+        "team": "Long Island Blizzards"
       },
       {
         "season": "2024-25",
@@ -27396,7 +29797,8 @@ export const historicalPlayers = [
         "season": "2025-26",
         "g": 0,
         "a": 4,
-        "pts": 4
+        "pts": 4,
+        "team": "Mississippi Blue Jays"
       }
     ],
     "career": {
@@ -27432,7 +29834,8 @@ export const historicalPlayers = [
         "season": "2025-26",
         "g": 1,
         "a": 15,
-        "pts": 16
+        "pts": 16,
+        "team": "Kansas City Metrostars"
       }
     ],
     "career": {
@@ -27450,25 +29853,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 2,
         "a": 5,
-        "pts": 7
+        "pts": 7,
+        "team": "Pennsylvania Destroyers"
       },
       {
         "season": "2023-24",
         "g": 8,
         "a": 15,
-        "pts": 23
+        "pts": 23,
+        "team": "Pennsylvania Destroyers"
       },
       {
         "season": "2024-25",
         "g": 1,
         "a": 13,
-        "pts": 14
+        "pts": 14,
+        "team": "Pennsylvania Destroyers"
       },
       {
         "season": "2025-26",
         "g": 1,
         "a": 11,
-        "pts": 12
+        "pts": 12,
+        "team": "Philadelphia Destroyers"
       }
     ],
     "career": {
@@ -27498,13 +29905,15 @@ export const historicalPlayers = [
         "season": "2024-25",
         "g": 12,
         "a": 21,
-        "pts": 33
+        "pts": 33,
+        "team": "Tennessee Wolverines"
       },
       {
         "season": "2025-26",
         "g": 11,
         "a": 10,
-        "pts": 21
+        "pts": 21,
+        "team": "Tennessee Wolverines"
       }
     ],
     "career": {
@@ -27522,25 +29931,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 18,
         "a": 23,
-        "pts": 41
+        "pts": 41,
+        "team": "Florida Sunshine"
       },
       {
         "season": "2023-24",
         "g": 17,
         "a": 26,
-        "pts": 43
+        "pts": 43,
+        "team": "Florida Sunshine"
       },
       {
         "season": "2024-25",
         "g": 15,
         "a": 22,
-        "pts": 37
+        "pts": 37,
+        "team": "Florida Sunshine"
       },
       {
         "season": "2025-26",
         "g": 12,
         "a": 26,
-        "pts": 38
+        "pts": 38,
+        "team": "Florida Sunshine"
       }
     ],
     "career": {
@@ -27558,13 +29971,15 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 7,
         "a": 28,
-        "pts": 35
+        "pts": 35,
+        "team": "Salt Lake City Scorpions"
       },
       {
         "season": "2023-24",
         "g": 15,
         "a": 41,
-        "pts": 56
+        "pts": 56,
+        "team": "Salt Lake City Scorpions"
       },
       {
         "season": "2024-25",
@@ -27600,19 +30015,22 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 13,
         "a": 12,
-        "pts": 25
+        "pts": 25,
+        "team": "Baltimore Oceanics"
       },
       {
         "season": "2024-25",
         "g": 22,
         "a": 12,
-        "pts": 34
+        "pts": 34,
+        "team": "Baltimore Oceanics"
       },
       {
         "season": "2025-26",
         "g": 3,
         "a": 28,
-        "pts": 31
+        "pts": 31,
+        "team": "Baltimore Oceanics"
       }
     ],
     "career": {
@@ -27630,19 +30048,22 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 1,
         "a": 5,
-        "pts": 6
+        "pts": 6,
+        "team": "Portland Sea Lions"
       },
       {
         "season": "2023-24",
         "g": 4,
         "a": 24,
-        "pts": 28
+        "pts": 28,
+        "team": "South Dakota Spartans"
       },
       {
         "season": "2024-25",
         "g": 5,
         "a": 10,
-        "pts": 15
+        "pts": 15,
+        "team": "South Dakota Spartans"
       },
       {
         "season": "2025-26",
@@ -27666,13 +30087,15 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 4,
         "a": 5,
-        "pts": 9
+        "pts": 9,
+        "team": "Raleigh Wildcats"
       },
       {
         "season": "2023-24",
         "g": 8,
         "a": 10,
-        "pts": 18
+        "pts": 18,
+        "team": "New Jersey Racers"
       },
       {
         "season": "2024-25",
@@ -27702,25 +30125,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 12,
         "a": 7,
-        "pts": 19
+        "pts": 19,
+        "team": "Indianapolis Ghosts"
       },
       {
         "season": "2023-24",
         "g": 16,
         "a": 23,
-        "pts": 39
+        "pts": 39,
+        "team": "Indianapolis Ghosts"
       },
       {
         "season": "2024-25",
         "g": 17,
         "a": 20,
-        "pts": 37
+        "pts": 37,
+        "team": "Indianapolis Ghosts"
       },
       {
         "season": "2025-26",
         "g": 10,
         "a": 13,
-        "pts": 23
+        "pts": 23,
+        "team": "Indianapolis Ghosts"
       }
     ],
     "career": {
@@ -27744,7 +30171,8 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 13,
         "a": 20,
-        "pts": 33
+        "pts": 33,
+        "team": "South Dakota Spartans"
       },
       {
         "season": "2024-25",
@@ -27780,7 +30208,8 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 7,
         "a": 15,
-        "pts": 22
+        "pts": 22,
+        "team": "Seattle Dragons"
       },
       {
         "season": "2024-25",
@@ -27810,25 +30239,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 2,
         "a": 14,
-        "pts": 16
+        "pts": 16,
+        "team": "Houston Hammerheads"
       },
       {
         "season": "2023-24",
         "g": 8,
         "a": 27,
-        "pts": 35
+        "pts": 35,
+        "team": "Houston Hammerheads"
       },
       {
         "season": "2024-25",
         "g": 4,
         "a": 15,
-        "pts": 19
+        "pts": 19,
+        "team": "Houston Hammerheads"
       },
       {
         "season": "2025-26",
         "g": 6,
         "a": 12,
-        "pts": 18
+        "pts": 18,
+        "team": "Houston Hammerheads"
       }
     ],
     "career": {
@@ -27846,25 +30279,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 1,
         "a": 5,
-        "pts": 6
+        "pts": 6,
+        "team": "Alaska Icecaps"
       },
       {
         "season": "2023-24",
         "g": 2,
         "a": 14,
-        "pts": 16
+        "pts": 16,
+        "team": "Alaska Icecaps"
       },
       {
         "season": "2024-25",
         "g": 4,
         "a": 11,
-        "pts": 15
+        "pts": 15,
+        "team": "Oklahoma Twisters"
       },
       {
         "season": "2025-26",
         "g": 3,
         "a": 14,
-        "pts": 17
+        "pts": 17,
+        "team": "Oklahoma Twisters"
       }
     ],
     "career": {
@@ -27888,7 +30325,8 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 14,
         "a": 6,
-        "pts": 20
+        "pts": 20,
+        "team": "Salt Lake City Scorpions"
       },
       {
         "season": "2024-25",
@@ -27918,13 +30356,15 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 2,
         "a": 4,
-        "pts": 6
+        "pts": 6,
+        "team": "San Antonio Bandits"
       },
       {
         "season": "2023-24",
         "g": 15,
         "a": 24,
-        "pts": 39
+        "pts": 39,
+        "team": "San Antonio Bandits"
       },
       {
         "season": "2024-25",
@@ -27960,7 +30400,8 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 2,
         "a": 13,
-        "pts": 15
+        "pts": 15,
+        "team": "Richmond Robbers"
       },
       {
         "season": "2024-25",
@@ -28002,13 +30443,15 @@ export const historicalPlayers = [
         "season": "2024-25",
         "g": 7,
         "a": 13,
-        "pts": 20
+        "pts": 20,
+        "team": "Washington Admirals"
       },
       {
         "season": "2025-26",
         "g": 8,
         "a": 11,
-        "pts": 19
+        "pts": 19,
+        "team": "Washington Admirals"
       }
     ],
     "career": {
@@ -28032,7 +30475,8 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 3,
         "a": 13,
-        "pts": 16
+        "pts": 16,
+        "team": "New York Steamrollers"
       },
       {
         "season": "2024-25",
@@ -28068,7 +30512,8 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 10,
         "a": 27,
-        "pts": 37
+        "pts": 37,
+        "team": "Oklahoma Twisters"
       },
       {
         "season": "2024-25",
@@ -28098,13 +30543,15 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 4,
         "a": 10,
-        "pts": 14
+        "pts": 14,
+        "team": "Richmond Robbers"
       },
       {
         "season": "2023-24",
         "g": 4,
         "a": 8,
-        "pts": 12
+        "pts": 12,
+        "team": "Minnesota Mallards"
       },
       {
         "season": "2024-25",
@@ -28140,7 +30587,8 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 12,
         "a": 9,
-        "pts": 21
+        "pts": 21,
+        "team": "Jacksonville Blood Hounds"
       },
       {
         "season": "2024-25",
@@ -28170,25 +30618,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 28,
         "a": 25,
-        "pts": 53
+        "pts": 53,
+        "team": "Seattle Dragons"
       },
       {
         "season": "2023-24",
         "g": 19,
         "a": 32,
-        "pts": 51
+        "pts": 51,
+        "team": "Seattle Dragons"
       },
       {
         "season": "2024-25",
         "g": 14,
         "a": 14,
-        "pts": 28
+        "pts": 28,
+        "team": "Seattle Dragons"
       },
       {
         "season": "2025-26",
         "g": 9,
         "a": 18,
-        "pts": 27
+        "pts": 27,
+        "team": "Seattle Dragons"
       }
     ],
     "career": {
@@ -28206,25 +30658,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 10,
         "a": 9,
-        "pts": 19
+        "pts": 19,
+        "team": "Chicago Rockets"
       },
       {
         "season": "2023-24",
         "g": 7,
         "a": 17,
-        "pts": 24
+        "pts": 24,
+        "team": "Chicago Rockets"
       },
       {
         "season": "2024-25",
         "g": 6,
         "a": 14,
-        "pts": 20
+        "pts": 20,
+        "team": "Chicago Rockets"
       },
       {
         "season": "2025-26",
         "g": 8,
         "a": 12,
-        "pts": 20
+        "pts": 20,
+        "team": "Chicago Rockets"
       }
     ],
     "career": {
@@ -28248,7 +30704,8 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 4,
         "a": 10,
-        "pts": 14
+        "pts": 14,
+        "team": "Cincinnati Thunderbolts"
       },
       {
         "season": "2024-25",
@@ -28278,19 +30735,22 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 2,
         "a": 5,
-        "pts": 7
+        "pts": 7,
+        "team": "Lincoln Lumberjacks"
       },
       {
         "season": "2023-24",
         "g": 3,
         "a": 12,
-        "pts": 15
+        "pts": 15,
+        "team": "Lincoln Lumberjacks"
       },
       {
         "season": "2024-25",
         "g": 3,
         "a": 19,
-        "pts": 22
+        "pts": 22,
+        "team": "Lincoln Lumberjacks"
       },
       {
         "season": "2025-26",
@@ -28314,25 +30774,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 2,
         "a": 11,
-        "pts": 13
+        "pts": 13,
+        "team": "Cleveland Demons"
       },
       {
         "season": "2023-24",
         "g": 8,
         "a": 10,
-        "pts": 18
+        "pts": 18,
+        "team": "Cleveland Demons"
       },
       {
         "season": "2024-25",
         "g": 3,
         "a": 9,
-        "pts": 12
+        "pts": 12,
+        "team": "Cleveland Demons"
       },
       {
         "season": "2025-26",
         "g": 7,
         "a": 5,
-        "pts": 12
+        "pts": 12,
+        "team": "Cleveland Demons"
       }
     ],
     "career": {
@@ -28356,13 +30820,15 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 11,
         "a": 11,
-        "pts": 22
+        "pts": 22,
+        "team": "Memphis Cannons"
       },
       {
         "season": "2024-25",
         "g": 11,
         "a": 10,
-        "pts": 21
+        "pts": 21,
+        "team": "Memphis Cannons"
       },
       {
         "season": "2025-26",
@@ -28386,25 +30852,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 17,
         "a": 19,
-        "pts": 36
+        "pts": 36,
+        "team": "Florida Sunshine"
       },
       {
         "season": "2023-24",
         "g": 15,
         "a": 46,
-        "pts": 61
+        "pts": 61,
+        "team": "Florida Sunshine"
       },
       {
         "season": "2024-25",
         "g": 28,
         "a": 15,
-        "pts": 43
+        "pts": 43,
+        "team": "Florida Sunshine"
       },
       {
         "season": "2025-26",
         "g": 4,
         "a": 8,
-        "pts": 12
+        "pts": 12,
+        "team": "Florida Sunshine"
       }
     ],
     "career": {
@@ -28440,7 +30910,8 @@ export const historicalPlayers = [
         "season": "2025-26",
         "g": 2,
         "a": 18,
-        "pts": 20
+        "pts": 20,
+        "team": "Lincoln Lumberjacks"
       }
     ],
     "career": {
@@ -28458,19 +30929,22 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 2,
         "a": 4,
-        "pts": 6
+        "pts": 6,
+        "team": "Atlanta Cobalts"
       },
       {
         "season": "2023-24",
         "g": 10,
         "a": 22,
-        "pts": 32
+        "pts": 32,
+        "team": "New York Steamrollers"
       },
       {
         "season": "2024-25",
         "g": 14,
         "a": 17,
-        "pts": 31
+        "pts": 31,
+        "team": "New York Steamrollers"
       },
       {
         "season": "2025-26",
@@ -28494,13 +30968,15 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 5,
         "a": 5,
-        "pts": 10
+        "pts": 10,
+        "team": "Las Vegas Vipers"
       },
       {
         "season": "2023-24",
         "g": 9,
         "a": 10,
-        "pts": 19
+        "pts": 19,
+        "team": "Las Vegas Vipers"
       },
       {
         "season": "2024-25",
@@ -28530,25 +31006,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 3,
         "a": 3,
-        "pts": 6
+        "pts": 6,
+        "team": "Brooklyn Bulldogs"
       },
       {
         "season": "2023-24",
         "g": 15,
         "a": 11,
-        "pts": 26
+        "pts": 26,
+        "team": "Brooklyn Bulldogs"
       },
       {
         "season": "2024-25",
         "g": 8,
         "a": 8,
-        "pts": 16
+        "pts": 16,
+        "team": "Montana Miners"
       },
       {
         "season": "2025-26",
         "g": 6,
         "a": 18,
-        "pts": 24
+        "pts": 24,
+        "team": "Montana Miners"
       }
     ],
     "career": {
@@ -28566,13 +31046,15 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 2,
         "a": 4,
-        "pts": 6
+        "pts": 6,
+        "team": "Oklahoma Twisters"
       },
       {
         "season": "2023-24",
         "g": 17,
         "a": 9,
-        "pts": 26
+        "pts": 26,
+        "team": "Rhode Island Rays"
       },
       {
         "season": "2024-25",
@@ -28608,7 +31090,8 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 2,
         "a": 11,
-        "pts": 13
+        "pts": 13,
+        "team": "Indianapolis Ghosts"
       },
       {
         "season": "2024-25",
@@ -28644,19 +31127,22 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 4,
         "a": 13,
-        "pts": 17
+        "pts": 17,
+        "team": "Minnesota Mallards"
       },
       {
         "season": "2024-25",
         "g": 6,
         "a": 11,
-        "pts": 17
+        "pts": 17,
+        "team": "Oklahoma Twisters"
       },
       {
         "season": "2025-26",
         "g": 5,
         "a": 7,
-        "pts": 12
+        "pts": 12,
+        "team": "Oklahoma Twisters"
       }
     ],
     "career": {
@@ -28674,13 +31160,15 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 4,
         "a": 2,
-        "pts": 6
+        "pts": 6,
+        "team": "Seattle Dragons"
       },
       {
         "season": "2023-24",
         "g": 9,
         "a": 15,
-        "pts": 24
+        "pts": 24,
+        "team": "Seattle Dragons"
       },
       {
         "season": "2024-25",
@@ -28710,7 +31198,8 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 0,
         "a": 8,
-        "pts": 8
+        "pts": 8,
+        "team": "Raleigh Wildcats"
       },
       {
         "season": "2023-24",
@@ -28746,13 +31235,15 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 0,
         "a": 6,
-        "pts": 6
+        "pts": 6,
+        "team": "Tennessee Wolverines"
       },
       {
         "season": "2023-24",
         "g": 5,
         "a": 14,
-        "pts": 19
+        "pts": 19,
+        "team": "Tennessee Wolverines"
       },
       {
         "season": "2024-25",
@@ -28788,13 +31279,15 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 3,
         "a": 11,
-        "pts": 14
+        "pts": 14,
+        "team": "Atlanta Cobalts"
       },
       {
         "season": "2024-25",
         "g": 9,
         "a": 6,
-        "pts": 15
+        "pts": 15,
+        "team": "Atlanta Cobalts"
       },
       {
         "season": "2025-26",
@@ -28824,7 +31317,8 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 10,
         "a": 6,
-        "pts": 16
+        "pts": 16,
+        "team": "San Antonio Bandits"
       },
       {
         "season": "2024-25",
@@ -28860,13 +31354,15 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 6,
         "a": 12,
-        "pts": 18
+        "pts": 18,
+        "team": "Salt Lake City Scorpions"
       },
       {
         "season": "2024-25",
         "g": 9,
         "a": 20,
-        "pts": 29
+        "pts": 29,
+        "team": "Salt Lake City Scorpions"
       },
       {
         "season": "2025-26",
@@ -28896,7 +31392,8 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 1,
         "a": 12,
-        "pts": 13
+        "pts": 13,
+        "team": "Las Vegas Vipers"
       },
       {
         "season": "2024-25",
@@ -28932,7 +31429,8 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 5,
         "a": 17,
-        "pts": 22
+        "pts": 22,
+        "team": "Las Vegas Vipers"
       },
       {
         "season": "2024-25",
@@ -28962,19 +31460,22 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 6,
         "a": 16,
-        "pts": 22
+        "pts": 22,
+        "team": "Pennsylvania Destroyers"
       },
       {
         "season": "2023-24",
         "g": 15,
         "a": 20,
-        "pts": 35
+        "pts": 35,
+        "team": "Long Island Blizzards"
       },
       {
         "season": "2024-25",
         "g": 9,
         "a": 17,
-        "pts": 26
+        "pts": 26,
+        "team": "Long Island Blizzards"
       },
       {
         "season": "2025-26",
@@ -28998,13 +31499,15 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 4,
         "a": 1,
-        "pts": 5
+        "pts": 5,
+        "team": "Raleigh Wildcats"
       },
       {
         "season": "2023-24",
         "g": 5,
         "a": 9,
-        "pts": 14
+        "pts": 14,
+        "team": "Raleigh Wildcats"
       },
       {
         "season": "2024-25",
@@ -29016,7 +31519,8 @@ export const historicalPlayers = [
         "season": "2025-26",
         "g": 2,
         "a": 9,
-        "pts": 11
+        "pts": 11,
+        "team": "Puerto Rico Toros"
       }
     ],
     "career": {
@@ -29034,19 +31538,22 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 0,
         "a": 4,
-        "pts": 4
+        "pts": 4,
+        "team": "Lincoln Lumberjacks"
       },
       {
         "season": "2023-24",
         "g": 10,
         "a": 5,
-        "pts": 15
+        "pts": 15,
+        "team": "Lincoln Lumberjacks"
       },
       {
         "season": "2024-25",
         "g": 8,
         "a": 7,
-        "pts": 15
+        "pts": 15,
+        "team": "Lincoln Lumberjacks"
       },
       {
         "season": "2025-26",
@@ -29082,7 +31589,8 @@ export const historicalPlayers = [
         "season": "2024-25",
         "g": 4,
         "a": 26,
-        "pts": 30
+        "pts": 30,
+        "team": "Rhode Island Rays"
       },
       {
         "season": "2025-26",
@@ -29106,13 +31614,15 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 2,
         "a": 1,
-        "pts": 3
+        "pts": 3,
+        "team": "Pennsylvania Destroyers"
       },
       {
         "season": "2023-24",
         "g": 12,
         "a": 9,
-        "pts": 21
+        "pts": 21,
+        "team": "Pennsylvania Destroyers"
       },
       {
         "season": "2024-25",
@@ -29148,7 +31658,8 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 7,
         "a": 11,
-        "pts": 18
+        "pts": 18,
+        "team": "Lexington Chaos"
       },
       {
         "season": "2024-25",
@@ -29178,19 +31689,22 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 0,
         "a": 9,
-        "pts": 9
+        "pts": 9,
+        "team": "San Francisco Maniacs"
       },
       {
         "season": "2023-24",
         "g": 4,
         "a": 9,
-        "pts": 13
+        "pts": 13,
+        "team": "San Francisco Maniacs"
       },
       {
         "season": "2024-25",
         "g": 3,
         "a": 11,
-        "pts": 14
+        "pts": 14,
+        "team": "San Francisco Maniacs"
       },
       {
         "season": "2025-26",
@@ -29232,7 +31746,8 @@ export const historicalPlayers = [
         "season": "2025-26",
         "g": 1,
         "a": 15,
-        "pts": 16
+        "pts": 16,
+        "team": "Puerto Rico Toros"
       }
     ],
     "career": {
@@ -29250,13 +31765,15 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 15,
         "a": 3,
-        "pts": 18
+        "pts": 18,
+        "team": "Lincoln Lumberjacks"
       },
       {
         "season": "2023-24",
         "g": 11,
         "a": 10,
-        "pts": 21
+        "pts": 21,
+        "team": "Lincoln Lumberjacks"
       },
       {
         "season": "2024-25",
@@ -29292,13 +31809,15 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 4,
         "a": 18,
-        "pts": 22
+        "pts": 22,
+        "team": "New Jersey Racers"
       },
       {
         "season": "2024-25",
         "g": 3,
         "a": 12,
-        "pts": 15
+        "pts": 15,
+        "team": "New Jersey Racers"
       },
       {
         "season": "2025-26",
@@ -29328,7 +31847,8 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 13,
         "a": 14,
-        "pts": 27
+        "pts": 27,
+        "team": "New Orleans Whalers"
       },
       {
         "season": "2024-25",
@@ -29358,19 +31878,22 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 19,
         "a": 19,
-        "pts": 38
+        "pts": 38,
+        "team": "Atlanta Cobalts"
       },
       {
         "season": "2023-24",
         "g": 16,
         "a": 23,
-        "pts": 39
+        "pts": 39,
+        "team": "Atlanta Cobalts"
       },
       {
         "season": "2024-25",
         "g": 15,
         "a": 24,
-        "pts": 39
+        "pts": 39,
+        "team": "Atlanta Cobalts"
       },
       {
         "season": "2025-26",
@@ -29394,13 +31917,15 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 1,
         "a": 4,
-        "pts": 5
+        "pts": 5,
+        "team": "New Orleans Whalers"
       },
       {
         "season": "2023-24",
         "g": 7,
         "a": 9,
-        "pts": 16
+        "pts": 16,
+        "team": "New Orleans Whalers"
       },
       {
         "season": "2024-25",
@@ -29436,7 +31961,8 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 4,
         "a": 4,
-        "pts": 8
+        "pts": 8,
+        "team": "Tennessee Wolverines"
       },
       {
         "season": "2024-25",
@@ -29466,13 +31992,15 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 2,
         "a": 1,
-        "pts": 3
+        "pts": 3,
+        "team": "Pennsylvania Destroyers"
       },
       {
         "season": "2023-24",
         "g": 10,
         "a": 12,
-        "pts": 22
+        "pts": 22,
+        "team": "Charleston Tsunami"
       },
       {
         "season": "2024-25",
@@ -29502,25 +32030,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 18,
         "a": 18,
-        "pts": 36
+        "pts": 36,
+        "team": "Chicago Rockets"
       },
       {
         "season": "2023-24",
         "g": 11,
         "a": 32,
-        "pts": 43
+        "pts": 43,
+        "team": "Chicago Rockets"
       },
       {
         "season": "2024-25",
         "g": 18,
         "a": 15,
-        "pts": 33
+        "pts": 33,
+        "team": "Chicago Rockets"
       },
       {
         "season": "2025-26",
         "g": 12,
         "a": 37,
-        "pts": 49
+        "pts": 49,
+        "team": "Chicago Rockets"
       }
     ],
     "career": {
@@ -29538,25 +32070,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 18,
         "a": 28,
-        "pts": 46
+        "pts": 46,
+        "team": "Las Vegas Vipers"
       },
       {
         "season": "2023-24",
         "g": 21,
         "a": 32,
-        "pts": 53
+        "pts": 53,
+        "team": "Las Vegas Vipers"
       },
       {
         "season": "2024-25",
         "g": 29,
         "a": 26,
-        "pts": 55
+        "pts": 55,
+        "team": "Las Vegas Vipers"
       },
       {
         "season": "2025-26",
         "g": 6,
         "a": 16,
-        "pts": 22
+        "pts": 22,
+        "team": "Las Vegas Vipers"
       }
     ],
     "career": {
@@ -29580,19 +32116,22 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 16,
         "a": 12,
-        "pts": 28
+        "pts": 28,
+        "team": "Madison Supernovas"
       },
       {
         "season": "2024-25",
         "g": 9,
         "a": 17,
-        "pts": 26
+        "pts": 26,
+        "team": "Memphis Cannons"
       },
       {
         "season": "2025-26",
         "g": 7,
         "a": 19,
-        "pts": 26
+        "pts": 26,
+        "team": "Memphis Cannons"
       }
     ],
     "career": {
@@ -29616,19 +32155,22 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 10,
         "a": 11,
-        "pts": 21
+        "pts": 21,
+        "team": "Delaware Pilots"
       },
       {
         "season": "2024-25",
         "g": 10,
         "a": 7,
-        "pts": 17
+        "pts": 17,
+        "team": "Delaware Pilots"
       },
       {
         "season": "2025-26",
         "g": 6,
         "a": 11,
-        "pts": 17
+        "pts": 17,
+        "team": "Delaware Pilots"
       }
     ],
     "career": {
@@ -29646,13 +32188,15 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 16,
         "a": 13,
-        "pts": 29
+        "pts": 29,
+        "team": "San Antonio Bandits"
       },
       {
         "season": "2023-24",
         "g": 15,
         "a": 30,
-        "pts": 45
+        "pts": 45,
+        "team": "Boise Grinders"
       },
       {
         "season": "2024-25",
@@ -29688,7 +32232,8 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 18,
         "a": 32,
-        "pts": 50
+        "pts": 50,
+        "team": "Glendale Comets"
       },
       {
         "season": "2024-25",
@@ -29730,7 +32275,8 @@ export const historicalPlayers = [
         "season": "2024-25",
         "g": 7,
         "a": 14,
-        "pts": 21
+        "pts": 21,
+        "team": "Arizona Heat"
       },
       {
         "season": "2025-26",
@@ -29760,19 +32306,22 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 17,
         "a": 16,
-        "pts": 33
+        "pts": 33,
+        "team": "Madison Supernovas"
       },
       {
         "season": "2024-25",
         "g": 12,
         "a": 13,
-        "pts": 25
+        "pts": 25,
+        "team": "South Dakota Spartans"
       },
       {
         "season": "2025-26",
         "g": 9,
         "a": 9,
-        "pts": 18
+        "pts": 18,
+        "team": "South Dakota Spartans"
       }
     ],
     "career": {
@@ -29796,7 +32345,8 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 3,
         "a": 4,
-        "pts": 7
+        "pts": 7,
+        "team": "New Orleans Whalers"
       },
       {
         "season": "2024-25",
@@ -29826,19 +32376,22 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 11,
         "a": 12,
-        "pts": 23
+        "pts": 23,
+        "team": "Kansas City Metrostars"
       },
       {
         "season": "2023-24",
         "g": 20,
         "a": 21,
-        "pts": 41
+        "pts": 41,
+        "team": "Kansas City Metrostars"
       },
       {
         "season": "2024-25",
         "g": 9,
         "a": 18,
-        "pts": 27
+        "pts": 27,
+        "team": "Kansas City Metrostars"
       },
       {
         "season": "2025-26",
@@ -29868,13 +32421,15 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 22,
         "a": 14,
-        "pts": 36
+        "pts": 36,
+        "team": "New Jersey Racers"
       },
       {
         "season": "2024-25",
         "g": 19,
         "a": 10,
-        "pts": 29
+        "pts": 29,
+        "team": "New Jersey Racers"
       },
       {
         "season": "2025-26",
@@ -29898,25 +32453,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 17,
         "a": 22,
-        "pts": 39
+        "pts": 39,
+        "team": "Chicago Rockets"
       },
       {
         "season": "2023-24",
         "g": 15,
         "a": 26,
-        "pts": 41
+        "pts": 41,
+        "team": "Chicago Rockets"
       },
       {
         "season": "2024-25",
         "g": 16,
         "a": 21,
-        "pts": 37
+        "pts": 37,
+        "team": "Chicago Rockets"
       },
       {
         "season": "2025-26",
         "g": 11,
         "a": 50,
-        "pts": 61
+        "pts": 61,
+        "team": "Chicago Rockets"
       }
     ],
     "career": {
@@ -29934,13 +32493,15 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 5,
         "a": 4,
-        "pts": 9
+        "pts": 9,
+        "team": "Portland Sea Lions"
       },
       {
         "season": "2023-24",
         "g": 13,
         "a": 9,
-        "pts": 22
+        "pts": 22,
+        "team": "Portland Sea Lions"
       },
       {
         "season": "2024-25",
@@ -29952,7 +32513,8 @@ export const historicalPlayers = [
         "season": "2025-26",
         "g": 6,
         "a": 17,
-        "pts": 23
+        "pts": 23,
+        "team": "Madison Supernovas"
       }
     ],
     "career": {
@@ -29976,13 +32538,15 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 13,
         "a": 25,
-        "pts": 38
+        "pts": 38,
+        "team": "Albuquerque Pioneers"
       },
       {
         "season": "2024-25",
         "g": 9,
         "a": 13,
-        "pts": 22
+        "pts": 22,
+        "team": "North Dakota Bison"
       },
       {
         "season": "2025-26",
@@ -30006,13 +32570,15 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 3,
         "a": 3,
-        "pts": 6
+        "pts": 6,
+        "team": "Portland Sea Lions"
       },
       {
         "season": "2023-24",
         "g": 18,
         "a": 18,
-        "pts": 36
+        "pts": 36,
+        "team": "North Dakota Bison"
       },
       {
         "season": "2024-25",
@@ -30048,13 +32614,15 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 2,
         "a": 19,
-        "pts": 21
+        "pts": 21,
+        "team": "Washington Admirals"
       },
       {
         "season": "2024-25",
         "g": 4,
         "a": 14,
-        "pts": 18
+        "pts": 18,
+        "team": "Washington Admirals"
       },
       {
         "season": "2025-26",
@@ -30078,13 +32646,15 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 7,
         "a": 5,
-        "pts": 12
+        "pts": 12,
+        "team": "San Antonio Bandits"
       },
       {
         "season": "2023-24",
         "g": 16,
         "a": 13,
-        "pts": 29
+        "pts": 29,
+        "team": "Long Island Blizzards"
       },
       {
         "season": "2024-25",
@@ -30096,7 +32666,8 @@ export const historicalPlayers = [
         "season": "2025-26",
         "g": 0,
         "a": 10,
-        "pts": 10
+        "pts": 10,
+        "team": "St. Louis Leopards"
       }
     ],
     "career": {
@@ -30114,13 +32685,15 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 13,
         "a": 5,
-        "pts": 18
+        "pts": 18,
+        "team": "Florida Sunshine"
       },
       {
         "season": "2023-24",
         "g": 8,
         "a": 22,
-        "pts": 30
+        "pts": 30,
+        "team": "Florida Sunshine"
       },
       {
         "season": "2024-25",
@@ -30150,13 +32723,15 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 8,
         "a": 11,
-        "pts": 19
+        "pts": 19,
+        "team": "San Antonio Bandits"
       },
       {
         "season": "2023-24",
         "g": 13,
         "a": 21,
-        "pts": 34
+        "pts": 34,
+        "team": "North Dakota Bison"
       },
       {
         "season": "2024-25",
@@ -30186,25 +32761,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 4,
         "a": 9,
-        "pts": 13
+        "pts": 13,
+        "team": "Bristol Bombers"
       },
       {
         "season": "2023-24",
         "g": 4,
         "a": 16,
-        "pts": 20
+        "pts": 20,
+        "team": "Memphis Cannons"
       },
       {
         "season": "2024-25",
         "g": 4,
         "a": 13,
-        "pts": 17
+        "pts": 17,
+        "team": "Memphis Cannons"
       },
       {
         "season": "2025-26",
         "g": 3,
         "a": 11,
-        "pts": 14
+        "pts": 14,
+        "team": "Memphis Cannons"
       }
     ],
     "career": {
@@ -30222,13 +32801,15 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 3,
         "a": 4,
-        "pts": 7
+        "pts": 7,
+        "team": "Raleigh Wildcats"
       },
       {
         "season": "2023-24",
         "g": 7,
         "a": 24,
-        "pts": 31
+        "pts": 31,
+        "team": "Raleigh Wildcats"
       },
       {
         "season": "2024-25",
@@ -30240,7 +32821,8 @@ export const historicalPlayers = [
         "season": "2025-26",
         "g": 7,
         "a": 10,
-        "pts": 17
+        "pts": 17,
+        "team": "Rapid City Gladiators"
       }
     ],
     "career": {
@@ -30276,7 +32858,8 @@ export const historicalPlayers = [
         "season": "2025-26",
         "g": 2,
         "a": 7,
-        "pts": 9
+        "pts": 9,
+        "team": "Tennessee Wolverines"
       }
     ],
     "career": {
@@ -30306,7 +32889,8 @@ export const historicalPlayers = [
         "season": "2024-25",
         "g": 12,
         "a": 15,
-        "pts": 27
+        "pts": 27,
+        "team": "Cincinnati Thunderbolts"
       },
       {
         "season": "2025-26",
@@ -30342,7 +32926,8 @@ export const historicalPlayers = [
         "season": "2024-25",
         "g": 7,
         "a": 21,
-        "pts": 28
+        "pts": 28,
+        "team": "Cleveland Demons"
       },
       {
         "season": "2025-26",
@@ -30372,7 +32957,8 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 5,
         "a": 11,
-        "pts": 16
+        "pts": 16,
+        "team": "Lexington Chaos"
       },
       {
         "season": "2024-25",
@@ -30408,7 +32994,8 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 20,
         "a": 24,
-        "pts": 44
+        "pts": 44,
+        "team": "Houston Hammerheads"
       },
       {
         "season": "2024-25",
@@ -30444,7 +33031,8 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 4,
         "a": 16,
-        "pts": 20
+        "pts": 20,
+        "team": "Las Vegas Vipers"
       },
       {
         "season": "2024-25",
@@ -30474,25 +33062,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 3,
         "a": 5,
-        "pts": 8
+        "pts": 8,
+        "team": "San Francisco Maniacs"
       },
       {
         "season": "2023-24",
         "g": 13,
         "a": 20,
-        "pts": 33
+        "pts": 33,
+        "team": "San Francisco Maniacs"
       },
       {
         "season": "2024-25",
         "g": 12,
         "a": 5,
-        "pts": 17
+        "pts": 17,
+        "team": "San Francisco Maniacs"
       },
       {
         "season": "2025-26",
         "g": 12,
         "a": 12,
-        "pts": 24
+        "pts": 24,
+        "team": "Portland Sea Lions"
       }
     ],
     "career": {
@@ -30516,19 +33108,22 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 20,
         "a": 20,
-        "pts": 40
+        "pts": 40,
+        "team": "Baltimore Oceanics"
       },
       {
         "season": "2024-25",
         "g": 7,
         "a": 30,
-        "pts": 37
+        "pts": 37,
+        "team": "Baltimore Oceanics"
       },
       {
         "season": "2025-26",
         "g": 5,
         "a": 11,
-        "pts": 16
+        "pts": 16,
+        "team": "Baltimore Oceanics"
       }
     ],
     "career": {
@@ -30552,7 +33147,8 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 6,
         "a": 20,
-        "pts": 26
+        "pts": 26,
+        "team": "Oklahoma Twisters"
       },
       {
         "season": "2024-25",
@@ -30582,13 +33178,15 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 18,
         "a": 11,
-        "pts": 29
+        "pts": 29,
+        "team": "Tennessee Wolverines"
       },
       {
         "season": "2023-24",
         "g": 14,
         "a": 27,
-        "pts": 41
+        "pts": 41,
+        "team": "Washington Admirals"
       },
       {
         "season": "2024-25",
@@ -30624,13 +33222,15 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 15,
         "a": 27,
-        "pts": 42
+        "pts": 42,
+        "team": "Florida Sunshine"
       },
       {
         "season": "2024-25",
         "g": 9,
         "a": 21,
-        "pts": 30
+        "pts": 30,
+        "team": "Florida Sunshine"
       },
       {
         "season": "2025-26",
@@ -30654,13 +33254,15 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 5,
         "a": 10,
-        "pts": 15
+        "pts": 15,
+        "team": "Indianapolis Ghosts"
       },
       {
         "season": "2023-24",
         "g": 10,
         "a": 17,
-        "pts": 27
+        "pts": 27,
+        "team": "New York Steamrollers"
       },
       {
         "season": "2024-25",
@@ -30702,13 +33304,15 @@ export const historicalPlayers = [
         "season": "2024-25",
         "g": 4,
         "a": 13,
-        "pts": 17
+        "pts": 17,
+        "team": "Seattle Dragons"
       },
       {
         "season": "2025-26",
         "g": 1,
         "a": 5,
-        "pts": 6
+        "pts": 6,
+        "team": "Seattle Dragons"
       }
     ],
     "career": {
@@ -30732,19 +33336,22 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 22,
         "a": 37,
-        "pts": 59
+        "pts": 59,
+        "team": "Raleigh Wildcats"
       },
       {
         "season": "2024-25",
         "g": 22,
         "a": 30,
-        "pts": 52
+        "pts": 52,
+        "team": "Raleigh Wildcats"
       },
       {
         "season": "2025-26",
         "g": 21,
         "a": 24,
-        "pts": 45
+        "pts": 45,
+        "team": "Raleigh Wildcats"
       }
     ],
     "career": {
@@ -30768,19 +33375,22 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 5,
         "a": 5,
-        "pts": 10
+        "pts": 10,
+        "team": "Kansas City Metrostars"
       },
       {
         "season": "2024-25",
         "g": 8,
         "a": 10,
-        "pts": 18
+        "pts": 18,
+        "team": "Kansas City Metrostars"
       },
       {
         "season": "2025-26",
         "g": 9,
         "a": 23,
-        "pts": 32
+        "pts": 32,
+        "team": "Kansas City Metrostars"
       }
     ],
     "career": {
@@ -30798,25 +33408,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 1,
         "a": 15,
-        "pts": 16
+        "pts": 16,
+        "team": "Indianapolis Ghosts"
       },
       {
         "season": "2023-24",
         "g": 5,
         "a": 10,
-        "pts": 15
+        "pts": 15,
+        "team": "Indianapolis Ghosts"
       },
       {
         "season": "2024-25",
         "g": 2,
         "a": 17,
-        "pts": 19
+        "pts": 19,
+        "team": "Indianapolis Ghosts"
       },
       {
         "season": "2025-26",
         "g": 8,
         "a": 22,
-        "pts": 30
+        "pts": 30,
+        "team": "Indianapolis Ghosts"
       }
     ],
     "career": {
@@ -30840,19 +33454,22 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 14,
         "a": 24,
-        "pts": 38
+        "pts": 38,
+        "team": "Portland Sea Lions"
       },
       {
         "season": "2024-25",
         "g": 10,
         "a": 18,
-        "pts": 28
+        "pts": 28,
+        "team": "Portland Sea Lions"
       },
       {
         "season": "2025-26",
         "g": 5,
         "a": 19,
-        "pts": 24
+        "pts": 24,
+        "team": "Portland Sea Lions"
       }
     ],
     "career": {
@@ -30876,19 +33493,22 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 21,
         "a": 29,
-        "pts": 50
+        "pts": 50,
+        "team": "Long Island Blizzards"
       },
       {
         "season": "2024-25",
         "g": 14,
         "a": 7,
-        "pts": 21
+        "pts": 21,
+        "team": "Long Island Blizzards"
       },
       {
         "season": "2025-26",
         "g": 7,
         "a": 21,
-        "pts": 28
+        "pts": 28,
+        "team": "Long Island Blizzards"
       }
     ],
     "career": {
@@ -30906,25 +33526,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 4,
         "a": 17,
-        "pts": 21
+        "pts": 21,
+        "team": "Salt Lake City Scorpions"
       },
       {
         "season": "2023-24",
         "g": 7,
         "a": 26,
-        "pts": 33
+        "pts": 33,
+        "team": "Glendale Comets"
       },
       {
         "season": "2024-25",
         "g": 6,
         "a": 11,
-        "pts": 17
+        "pts": 17,
+        "team": "New Orleans Whalers"
       },
       {
         "season": "2025-26",
         "g": 8,
         "a": 19,
-        "pts": 27
+        "pts": 27,
+        "team": "Mississippi Blue Jays"
       }
     ],
     "career": {
@@ -30942,25 +33566,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 2,
         "a": 18,
-        "pts": 20
+        "pts": 20,
+        "team": "Baltimore Oceanics"
       },
       {
         "season": "2023-24",
         "g": 11,
         "a": 37,
-        "pts": 48
+        "pts": 48,
+        "team": "Baltimore Oceanics"
       },
       {
         "season": "2024-25",
         "g": 5,
         "a": 14,
-        "pts": 19
+        "pts": 19,
+        "team": "Baltimore Oceanics"
       },
       {
         "season": "2025-26",
         "g": 3,
         "a": 13,
-        "pts": 16
+        "pts": 16,
+        "team": "Baltimore Oceanics"
       }
     ],
     "career": {
@@ -30984,19 +33612,22 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 7,
         "a": 20,
-        "pts": 27
+        "pts": 27,
+        "team": "New York Steamrollers"
       },
       {
         "season": "2024-25",
         "g": 5,
         "a": 11,
-        "pts": 16
+        "pts": 16,
+        "team": "New York Steamrollers"
       },
       {
         "season": "2025-26",
         "g": 4,
         "a": 16,
-        "pts": 20
+        "pts": 20,
+        "team": "New York Steamrollers"
       }
     ],
     "career": {
@@ -31020,19 +33651,22 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 5,
         "a": 6,
-        "pts": 11
+        "pts": 11,
+        "team": "San Francisco Maniacs"
       },
       {
         "season": "2024-25",
         "g": 5,
         "a": 8,
-        "pts": 13
+        "pts": 13,
+        "team": "San Francisco Maniacs"
       },
       {
         "season": "2025-26",
         "g": 1,
         "a": 8,
-        "pts": 9
+        "pts": 9,
+        "team": "Richmond Robbers"
       }
     ],
     "career": {
@@ -31056,19 +33690,22 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 14,
         "a": 18,
-        "pts": 32
+        "pts": 32,
+        "team": "Richmond Robbers"
       },
       {
         "season": "2024-25",
         "g": 10,
         "a": 9,
-        "pts": 19
+        "pts": 19,
+        "team": "Richmond Robbers"
       },
       {
         "season": "2025-26",
         "g": 10,
         "a": 12,
-        "pts": 22
+        "pts": 22,
+        "team": "Richmond Robbers"
       }
     ],
     "career": {
@@ -31086,25 +33723,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 4,
         "a": 17,
-        "pts": 21
+        "pts": 21,
+        "team": "Cincinnati Thunderbolts"
       },
       {
         "season": "2023-24",
         "g": 7,
         "a": 29,
-        "pts": 36
+        "pts": 36,
+        "team": "Cincinnati Thunderbolts"
       },
       {
         "season": "2024-25",
         "g": 8,
         "a": 15,
-        "pts": 23
+        "pts": 23,
+        "team": "Cincinnati Thunderbolts"
       },
       {
         "season": "2025-26",
         "g": 2,
         "a": 8,
-        "pts": 10
+        "pts": 10,
+        "team": "Cincinnati Thunderbolts"
       }
     ],
     "career": {
@@ -31128,19 +33769,22 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 15,
         "a": 23,
-        "pts": 38
+        "pts": 38,
+        "team": "Pennsylvania Destroyers"
       },
       {
         "season": "2024-25",
         "g": 7,
         "a": 14,
-        "pts": 21
+        "pts": 21,
+        "team": "Pennsylvania Destroyers"
       },
       {
         "season": "2025-26",
         "g": 8,
         "a": 23,
-        "pts": 31
+        "pts": 31,
+        "team": "Philadelphia Destroyers"
       }
     ],
     "career": {
@@ -31158,25 +33802,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 25,
         "a": 17,
-        "pts": 42
+        "pts": 42,
+        "team": "Richmond Robbers"
       },
       {
         "season": "2023-24",
         "g": 20,
         "a": 28,
-        "pts": 48
+        "pts": 48,
+        "team": "Richmond Robbers"
       },
       {
         "season": "2024-25",
         "g": 7,
         "a": 12,
-        "pts": 19
+        "pts": 19,
+        "team": "Richmond Robbers"
       },
       {
         "season": "2025-26",
         "g": 5,
         "a": 14,
-        "pts": 19
+        "pts": 19,
+        "team": "Richmond Robbers"
       }
     ],
     "career": {
@@ -31200,7 +33848,8 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 9,
         "a": 17,
-        "pts": 26
+        "pts": 26,
+        "team": "Washington Admirals"
       },
       {
         "season": "2024-25",
@@ -31236,7 +33885,8 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 3,
         "a": 7,
-        "pts": 10
+        "pts": 10,
+        "team": "Baltimore Oceanics"
       },
       {
         "season": "2024-25",
@@ -31266,25 +33916,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 2,
         "a": 9,
-        "pts": 11
+        "pts": 11,
+        "team": "Kansas City Metrostars"
       },
       {
         "season": "2023-24",
         "g": 2,
         "a": 15,
-        "pts": 17
+        "pts": 17,
+        "team": "Kansas City Metrostars"
       },
       {
         "season": "2024-25",
         "g": 5,
         "a": 13,
-        "pts": 18
+        "pts": 18,
+        "team": "Kansas City Metrostars"
       },
       {
         "season": "2025-26",
         "g": 2,
         "a": 9,
-        "pts": 11
+        "pts": 11,
+        "team": "Kansas City Metrostars"
       }
     ],
     "career": {
@@ -31308,7 +33962,8 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 11,
         "a": 10,
-        "pts": 21
+        "pts": 21,
+        "team": "Cincinnati Thunderbolts"
       },
       {
         "season": "2024-25",
@@ -31344,7 +33999,8 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 10,
         "a": 12,
-        "pts": 22
+        "pts": 22,
+        "team": "Richmond Robbers"
       },
       {
         "season": "2024-25",
@@ -31356,7 +34012,8 @@ export const historicalPlayers = [
         "season": "2025-26",
         "g": 0,
         "a": 12,
-        "pts": 12
+        "pts": 12,
+        "team": "Madison Supernovas"
       }
     ],
     "career": {
@@ -31380,7 +34037,8 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 7,
         "a": 2,
-        "pts": 9
+        "pts": 9,
+        "team": "Long Island Blizzards"
       },
       {
         "season": "2024-25",
@@ -31416,19 +34074,22 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 17,
         "a": 26,
-        "pts": 43
+        "pts": 43,
+        "team": "New York Steamrollers"
       },
       {
         "season": "2024-25",
         "g": 14,
         "a": 10,
-        "pts": 24
+        "pts": 24,
+        "team": "New York Steamrollers"
       },
       {
         "season": "2025-26",
         "g": 5,
         "a": 6,
-        "pts": 11
+        "pts": 11,
+        "team": "New York Steamrollers"
       }
     ],
     "career": {
@@ -31452,7 +34113,8 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 13,
         "a": 17,
-        "pts": 30
+        "pts": 30,
+        "team": "New Jersey Racers"
       },
       {
         "season": "2024-25",
@@ -31482,13 +34144,15 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 1,
         "a": 3,
-        "pts": 4
+        "pts": 4,
+        "team": "Oklahoma Twisters"
       },
       {
         "season": "2023-24",
         "g": 9,
         "a": 8,
-        "pts": 17
+        "pts": 17,
+        "team": "Oklahoma Twisters"
       },
       {
         "season": "2024-25",
@@ -31524,19 +34188,22 @@ export const historicalPlayers = [
         "season": "2023-24",
         "sa": 37,
         "sv": 29,
-        "svPct": 0.784
+        "svPct": 0.784,
+        "team": "Honolulu Hawks"
       },
       {
         "season": "2024-25",
         "sa": 36,
         "sv": 32,
-        "svPct": 0.889
+        "svPct": 0.889,
+        "team": "Honolulu Hawks"
       },
       {
         "season": "2025-26",
         "sa": 760,
         "sv": 686,
-        "svPct": 0.903
+        "svPct": 0.903,
+        "team": "Honolulu Hawks"
       }
     ],
     "career": {
@@ -31554,25 +34221,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "sa": 0,
         "sv": 0,
-        "svPct": 0.0
+        "svPct": 0.0,
+        "team": "Tennessee Wolverines"
       },
       {
         "season": "2023-24",
         "sa": 82,
         "sv": 74,
-        "svPct": 0.902
+        "svPct": 0.902,
+        "team": "Tennessee Wolverines"
       },
       {
         "season": "2024-25",
         "sa": 96,
         "sv": 85,
-        "svPct": 0.885
+        "svPct": 0.885,
+        "team": "Tennessee Wolverines"
       },
       {
         "season": "2025-26",
         "sa": 677,
         "sv": 609,
-        "svPct": 0.9
+        "svPct": 0.9,
+        "team": "Tennessee Wolverines"
       }
     ],
     "career": {
@@ -31590,25 +34261,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "sa": 16,
         "sv": 15,
-        "svPct": 0.938
+        "svPct": 0.938,
+        "team": "Brooklyn Bulldogs"
       },
       {
         "season": "2023-24",
         "sa": 2444,
         "sv": 2196,
-        "svPct": 0.899
+        "svPct": 0.899,
+        "team": "Lexington Chaos"
       },
       {
         "season": "2024-25",
         "sa": 58,
         "sv": 50,
-        "svPct": 0.862
+        "svPct": 0.862,
+        "team": "Charleston Tsunami"
       },
       {
         "season": "2025-26",
         "sa": 1131,
         "sv": 1037,
-        "svPct": 0.917
+        "svPct": 0.917,
+        "team": "Charleston Tsunami"
       }
     ],
     "career": {
@@ -31626,25 +34301,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "sa": 1488,
         "sv": 1321,
-        "svPct": 0.888
+        "svPct": 0.888,
+        "team": "San Antonio Bandits"
       },
       {
         "season": "2023-24",
         "sa": 2568,
         "sv": 2335,
-        "svPct": 0.909
+        "svPct": 0.909,
+        "team": "San Antonio Bandits"
       },
       {
         "season": "2024-25",
         "sa": 2632,
         "sv": 2413,
-        "svPct": 0.917
+        "svPct": 0.917,
+        "team": "San Antonio Bandits"
       },
       {
         "season": "2025-26",
         "sa": 1751,
         "sv": 1595,
-        "svPct": 0.911
+        "svPct": 0.911,
+        "team": "San Antonio Bandits"
       }
     ],
     "career": {
@@ -31662,25 +34341,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "sa": 0,
         "sv": 0,
-        "svPct": 0.0
+        "svPct": 0.0,
+        "team": "Cleveland Demons"
       },
       {
         "season": "2023-24",
         "sa": 2485,
         "sv": 2277,
-        "svPct": 0.916
+        "svPct": 0.916,
+        "team": "St. Louis Leopards"
       },
       {
         "season": "2024-25",
         "sa": 0,
         "sv": 0,
-        "svPct": 0.0
+        "svPct": 0.0,
+        "team": "St. Louis Leopards"
       },
       {
         "season": "2025-26",
         "sa": 1357,
         "sv": 1225,
-        "svPct": 0.903
+        "svPct": 0.903,
+        "team": "St. Louis Leopards"
       }
     ],
     "career": {
@@ -31710,13 +34393,15 @@ export const historicalPlayers = [
         "season": "2024-25",
         "sa": 139,
         "sv": 127,
-        "svPct": 0.914
+        "svPct": 0.914,
+        "team": "Rhode Island Rays"
       },
       {
         "season": "2025-26",
         "sa": 1740,
         "sv": 1555,
-        "svPct": 0.894
+        "svPct": 0.894,
+        "team": "Puerto Rico Toros"
       }
     ],
     "career": {
@@ -31734,25 +34419,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "sa": 0,
         "sv": 0,
-        "svPct": 0.0
+        "svPct": 0.0,
+        "team": "Montana Miners"
       },
       {
         "season": "2023-24",
         "sa": 62,
         "sv": 57,
-        "svPct": 0.919
+        "svPct": 0.919,
+        "team": "Montana Miners"
       },
       {
         "season": "2024-25",
         "sa": 2554,
         "sv": 2319,
-        "svPct": 0.908
+        "svPct": 0.908,
+        "team": "Montana Miners"
       },
       {
         "season": "2025-26",
         "sa": 1761,
         "sv": 1598,
-        "svPct": 0.907
+        "svPct": 0.907,
+        "team": "Montana Miners"
       }
     ],
     "career": {
@@ -31782,13 +34471,15 @@ export const historicalPlayers = [
         "season": "2024-25",
         "sa": 84,
         "sv": 75,
-        "svPct": 0.893
+        "svPct": 0.893,
+        "team": "Delaware Pilots"
       },
       {
         "season": "2025-26",
         "sa": 1585,
         "sv": 1449,
-        "svPct": 0.914
+        "svPct": 0.914,
+        "team": "Delaware Pilots"
       }
     ],
     "career": {
@@ -31806,25 +34497,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "sa": 1579,
         "sv": 1442,
-        "svPct": 0.913
+        "svPct": 0.913,
+        "team": "Tennessee Wolverines"
       },
       {
         "season": "2023-24",
         "sa": 2625,
         "sv": 2406,
-        "svPct": 0.917
+        "svPct": 0.917,
+        "team": "Tennessee Wolverines"
       },
       {
         "season": "2024-25",
         "sa": 2743,
         "sv": 2515,
-        "svPct": 0.917
+        "svPct": 0.917,
+        "team": "Tennessee Wolverines"
       },
       {
         "season": "2025-26",
         "sa": 1909,
         "sv": 1736,
-        "svPct": 0.909
+        "svPct": 0.909,
+        "team": "Tennessee Wolverines"
       }
     ],
     "career": {
@@ -31854,13 +34549,15 @@ export const historicalPlayers = [
         "season": "2024-25",
         "sa": 2700,
         "sv": 2461,
-        "svPct": 0.911
+        "svPct": 0.911,
+        "team": "North Dakota Bison"
       },
       {
         "season": "2025-26",
         "sa": 1480,
         "sv": 1351,
-        "svPct": 0.913
+        "svPct": 0.913,
+        "team": "North Dakota Bison"
       }
     ],
     "career": {
@@ -31878,25 +34575,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "sa": 1530,
         "sv": 1380,
-        "svPct": 0.902
+        "svPct": 0.902,
+        "team": "Denver Mountain Lions"
       },
       {
         "season": "2023-24",
         "sa": 2521,
         "sv": 2299,
-        "svPct": 0.912
+        "svPct": 0.912,
+        "team": "Charleston Tsunami"
       },
       {
         "season": "2024-25",
         "sa": 2515,
         "sv": 2282,
-        "svPct": 0.907
+        "svPct": 0.907,
+        "team": "Charleston Tsunami"
       },
       {
         "season": "2025-26",
         "sa": 1383,
         "sv": 1218,
-        "svPct": 0.881
+        "svPct": 0.881,
+        "team": "Charleston Tsunami"
       }
     ],
     "career": {
@@ -31920,7 +34621,8 @@ export const historicalPlayers = [
         "season": "2023-24",
         "sa": 73,
         "sv": 68,
-        "svPct": 0.932
+        "svPct": 0.932,
+        "team": "Boise Grinders"
       },
       {
         "season": "2024-25",
@@ -31932,7 +34634,8 @@ export const historicalPlayers = [
         "season": "2025-26",
         "sa": 1618,
         "sv": 1487,
-        "svPct": 0.919
+        "svPct": 0.919,
+        "team": "Boise Grinders"
       }
     ],
     "career": {
@@ -31950,25 +34653,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "sa": 1624,
         "sv": 1465,
-        "svPct": 0.902
+        "svPct": 0.902,
+        "team": "Lincoln Lumberjacks"
       },
       {
         "season": "2023-24",
         "sa": 2555,
         "sv": 2339,
-        "svPct": 0.915
+        "svPct": 0.915,
+        "team": "Honolulu Hawks"
       },
       {
         "season": "2024-25",
         "sa": 2633,
         "sv": 2374,
-        "svPct": 0.902
+        "svPct": 0.902,
+        "team": "Honolulu Hawks"
       },
       {
         "season": "2025-26",
         "sa": 1721,
         "sv": 1551,
-        "svPct": 0.901
+        "svPct": 0.901,
+        "team": "Honolulu Hawks"
       }
     ],
     "career": {
@@ -31986,25 +34693,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "sa": 0,
         "sv": 0,
-        "svPct": 0.0
+        "svPct": 0.0,
+        "team": "Cincinnati Thunderbolts"
       },
       {
         "season": "2023-24",
         "sa": 101,
         "sv": 90,
-        "svPct": 0.891
+        "svPct": 0.891,
+        "team": "Cincinnati Thunderbolts"
       },
       {
         "season": "2024-25",
         "sa": 48,
         "sv": 42,
-        "svPct": 0.875
+        "svPct": 0.875,
+        "team": "Cincinnati Thunderbolts"
       },
       {
         "season": "2025-26",
         "sa": 893,
         "sv": 814,
-        "svPct": 0.912
+        "svPct": 0.912,
+        "team": "Cincinnati Thunderbolts"
       }
     ],
     "career": {
@@ -32040,7 +34751,8 @@ export const historicalPlayers = [
         "season": "2025-26",
         "sa": 923,
         "sv": 822,
-        "svPct": 0.891
+        "svPct": 0.891,
+        "team": "Boise Grinders"
       }
     ],
     "career": {
@@ -32058,25 +34770,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "sa": 1494,
         "sv": 1329,
-        "svPct": 0.89
+        "svPct": 0.89,
+        "team": "Cincinnati Thunderbolts"
       },
       {
         "season": "2023-24",
         "sa": 2412,
         "sv": 2191,
-        "svPct": 0.908
+        "svPct": 0.908,
+        "team": "Cincinnati Thunderbolts"
       },
       {
         "season": "2024-25",
         "sa": 2634,
         "sv": 2435,
-        "svPct": 0.924
+        "svPct": 0.924,
+        "team": "Cincinnati Thunderbolts"
       },
       {
         "season": "2025-26",
         "sa": 1705,
         "sv": 1542,
-        "svPct": 0.904
+        "svPct": 0.904,
+        "team": "Cincinnati Thunderbolts"
       }
     ],
     "career": {
@@ -32094,25 +34810,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "sa": 1518,
         "sv": 1345,
-        "svPct": 0.886
+        "svPct": 0.886,
+        "team": "Houston Hammerheads"
       },
       {
         "season": "2023-24",
         "sa": 2693,
         "sv": 2461,
-        "svPct": 0.914
+        "svPct": 0.914,
+        "team": "Rhode Island Rays"
       },
       {
         "season": "2024-25",
         "sa": 2733,
         "sv": 2496,
-        "svPct": 0.913
+        "svPct": 0.913,
+        "team": "Rhode Island Rays"
       },
       {
         "season": "2025-26",
         "sa": 1729,
         "sv": 1585,
-        "svPct": 0.917
+        "svPct": 0.917,
+        "team": "Rapid City Gladiators"
       }
     ],
     "career": {
@@ -32130,25 +34850,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "sa": 0,
         "sv": 0,
-        "svPct": 0.0
+        "svPct": 0.0,
+        "team": "San Francisco Maniacs"
       },
       {
         "season": "2023-24",
         "sa": 92,
         "sv": 83,
-        "svPct": 0.902
+        "svPct": 0.902,
+        "team": "San Francisco Maniacs"
       },
       {
         "season": "2024-25",
         "sa": 2579,
         "sv": 2350,
-        "svPct": 0.911
+        "svPct": 0.911,
+        "team": "San Francisco Maniacs"
       },
       {
         "season": "2025-26",
         "sa": 1965,
         "sv": 1795,
-        "svPct": 0.913
+        "svPct": 0.913,
+        "team": "Detroit Motors"
       }
     ],
     "career": {
@@ -32166,25 +34890,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "sa": 1499,
         "sv": 1346,
-        "svPct": 0.898
+        "svPct": 0.898,
+        "team": "Seattle Dragons"
       },
       {
         "season": "2023-24",
         "sa": 2559,
         "sv": 2339,
-        "svPct": 0.914
+        "svPct": 0.914,
+        "team": "Seattle Dragons"
       },
       {
         "season": "2024-25",
         "sa": 2590,
         "sv": 2343,
-        "svPct": 0.905
+        "svPct": 0.905,
+        "team": "Seattle Dragons"
       },
       {
         "season": "2025-26",
         "sa": 1844,
         "sv": 1688,
-        "svPct": 0.915
+        "svPct": 0.915,
+        "team": "Seattle Dragons"
       }
     ],
     "career": {
@@ -32208,19 +34936,22 @@ export const historicalPlayers = [
         "season": "2023-24",
         "sa": 2504,
         "sv": 2265,
-        "svPct": 0.905
+        "svPct": 0.905,
+        "team": "Minnesota Mallards"
       },
       {
         "season": "2024-25",
         "sa": 124,
         "sv": 116,
-        "svPct": 0.935
+        "svPct": 0.935,
+        "team": "Arizona Heat"
       },
       {
         "season": "2025-26",
         "sa": 953,
         "sv": 876,
-        "svPct": 0.919
+        "svPct": 0.919,
+        "team": "Arizona Heat"
       }
     ],
     "career": {
@@ -32238,25 +34969,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "sa": 0,
         "sv": 0,
-        "svPct": 0.0
+        "svPct": 0.0,
+        "team": "Florida Sunshine"
       },
       {
         "season": "2023-24",
         "sa": 114,
         "sv": 99,
-        "svPct": 0.868
+        "svPct": 0.868,
+        "team": "Florida Sunshine"
       },
       {
         "season": "2024-25",
         "sa": 2624,
         "sv": 2413,
-        "svPct": 0.92
+        "svPct": 0.92,
+        "team": "Lincoln Lumberjacks"
       },
       {
         "season": "2025-26",
         "sa": 874,
         "sv": 803,
-        "svPct": 0.919
+        "svPct": 0.919,
+        "team": "Lincoln Lumberjacks"
       }
     ],
     "career": {
@@ -32280,19 +35015,22 @@ export const historicalPlayers = [
         "season": "2023-24",
         "sa": 96,
         "sv": 89,
-        "svPct": 0.927
+        "svPct": 0.927,
+        "team": "St. Louis Leopards"
       },
       {
         "season": "2024-25",
         "sa": 2648,
         "sv": 2447,
-        "svPct": 0.924
+        "svPct": 0.924,
+        "team": "St. Louis Leopards"
       },
       {
         "season": "2025-26",
         "sa": 1127,
         "sv": 1013,
-        "svPct": 0.899
+        "svPct": 0.899,
+        "team": "St. Louis Leopards"
       }
     ],
     "career": {
@@ -32310,25 +35048,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "sa": 1527,
         "sv": 1366,
-        "svPct": 0.895
+        "svPct": 0.895,
+        "team": "Raleigh Wildcats"
       },
       {
         "season": "2023-24",
         "sa": 2572,
         "sv": 2351,
-        "svPct": 0.914
+        "svPct": 0.914,
+        "team": "Boise Grinders"
       },
       {
         "season": "2024-25",
         "sa": 2485,
         "sv": 2255,
-        "svPct": 0.907
+        "svPct": 0.907,
+        "team": "Memphis Cannons"
       },
       {
         "season": "2025-26",
         "sa": 1695,
         "sv": 1540,
-        "svPct": 0.909
+        "svPct": 0.909,
+        "team": "Memphis Cannons"
       }
     ],
     "career": {
@@ -32352,13 +35094,15 @@ export const historicalPlayers = [
         "season": "2023-24",
         "sa": 21,
         "sv": 20,
-        "svPct": 0.952
+        "svPct": 0.952,
+        "team": "Detroit Motors"
       },
       {
         "season": "2024-25",
         "sa": 110,
         "sv": 98,
-        "svPct": 0.891
+        "svPct": 0.891,
+        "team": "Detroit Motors"
       },
       {
         "season": "2025-26",
@@ -32382,25 +35126,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "sa": 1558,
         "sv": 1417,
-        "svPct": 0.909
+        "svPct": 0.909,
+        "team": "Kansas City Metrostars"
       },
       {
         "season": "2023-24",
         "sa": 2508,
         "sv": 2286,
-        "svPct": 0.911
+        "svPct": 0.911,
+        "team": "Kansas City Metrostars"
       },
       {
         "season": "2024-25",
         "sa": 2533,
         "sv": 2294,
-        "svPct": 0.906
+        "svPct": 0.906,
+        "team": "Kansas City Metrostars"
       },
       {
         "season": "2025-26",
         "sa": 1625,
         "sv": 1476,
-        "svPct": 0.908
+        "svPct": 0.908,
+        "team": "Kansas City Metrostars"
       }
     ],
     "career": {
@@ -32424,19 +35172,22 @@ export const historicalPlayers = [
         "season": "2023-24",
         "sa": 11,
         "sv": 11,
-        "svPct": 1.0
+        "svPct": 1.0,
+        "team": "Oklahoma Twisters"
       },
       {
         "season": "2024-25",
         "sa": 27,
         "sv": 24,
-        "svPct": 0.889
+        "svPct": 0.889,
+        "team": "Oklahoma Twisters"
       },
       {
         "season": "2025-26",
         "sa": 795,
         "sv": 714,
-        "svPct": 0.898
+        "svPct": 0.898,
+        "team": "Oklahoma Twisters"
       }
     ],
     "career": {
@@ -32460,19 +35211,22 @@ export const historicalPlayers = [
         "season": "2023-24",
         "sa": 124,
         "sv": 114,
-        "svPct": 0.919
+        "svPct": 0.919,
+        "team": "New Jersey Racers"
       },
       {
         "season": "2024-25",
         "sa": 11,
         "sv": 11,
-        "svPct": 1.0
+        "svPct": 1.0,
+        "team": "New Jersey Racers"
       },
       {
         "season": "2025-26",
         "sa": 1513,
         "sv": 1391,
-        "svPct": 0.919
+        "svPct": 0.919,
+        "team": "South Dakota Spartans"
       }
     ],
     "career": {
@@ -32502,13 +35256,15 @@ export const historicalPlayers = [
         "season": "2024-25",
         "sa": 121,
         "sv": 105,
-        "svPct": 0.868
+        "svPct": 0.868,
+        "team": "New Orleans Whalers"
       },
       {
         "season": "2025-26",
         "sa": 1715,
         "sv": 1524,
-        "svPct": 0.889
+        "svPct": 0.889,
+        "team": "Lincoln Lumberjacks"
       }
     ],
     "career": {
@@ -32526,25 +35282,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "sa": 3,
         "sv": 3,
-        "svPct": 1.0
+        "svPct": 1.0,
+        "team": "Chicago Rockets"
       },
       {
         "season": "2023-24",
         "sa": 93,
         "sv": 84,
-        "svPct": 0.903
+        "svPct": 0.903,
+        "team": "Chicago Rockets"
       },
       {
         "season": "2024-25",
         "sa": 47,
         "sv": 43,
-        "svPct": 0.915
+        "svPct": 0.915,
+        "team": "Chicago Rockets"
       },
       {
         "season": "2025-26",
         "sa": 804,
         "sv": 729,
-        "svPct": 0.907
+        "svPct": 0.907,
+        "team": "Chicago Rockets"
       }
     ],
     "career": {
@@ -32562,25 +35322,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "sa": 1453,
         "sv": 1305,
-        "svPct": 0.898
+        "svPct": 0.898,
+        "team": "Arizona Heat"
       },
       {
         "season": "2023-24",
         "sa": 2464,
         "sv": 2264,
-        "svPct": 0.919
+        "svPct": 0.919,
+        "team": "Arizona Heat"
       },
       {
         "season": "2024-25",
         "sa": 2459,
         "sv": 2242,
-        "svPct": 0.912
+        "svPct": 0.912,
+        "team": "Arizona Heat"
       },
       {
         "season": "2025-26",
         "sa": 1604,
         "sv": 1450,
-        "svPct": 0.904
+        "svPct": 0.904,
+        "team": "Arizona Heat"
       }
     ],
     "career": {
@@ -32610,13 +35374,15 @@ export const historicalPlayers = [
         "season": "2024-25",
         "sa": 71,
         "sv": 65,
-        "svPct": 0.915
+        "svPct": 0.915,
+        "team": "Las Vegas Vipers"
       },
       {
         "season": "2025-26",
         "sa": 1003,
         "sv": 913,
-        "svPct": 0.91
+        "svPct": 0.91,
+        "team": "Las Vegas Vipers"
       }
     ],
     "career": {
@@ -32634,25 +35400,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "sa": 1663,
         "sv": 1508,
-        "svPct": 0.907
+        "svPct": 0.907,
+        "team": "Florida Sunshine"
       },
       {
         "season": "2023-24",
         "sa": 2514,
         "sv": 2302,
-        "svPct": 0.916
+        "svPct": 0.916,
+        "team": "Florida Sunshine"
       },
       {
         "season": "2024-25",
         "sa": 2663,
         "sv": 2419,
-        "svPct": 0.908
+        "svPct": 0.908,
+        "team": "Florida Sunshine"
       },
       {
         "season": "2025-26",
         "sa": 1670,
         "sv": 1517,
-        "svPct": 0.908
+        "svPct": 0.908,
+        "team": "Florida Sunshine"
       }
     ],
     "career": {
@@ -32670,25 +35440,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "sa": 0,
         "sv": 0,
-        "svPct": 0.0
+        "svPct": 0.0,
+        "team": "Arizona Heat"
       },
       {
         "season": "2023-24",
         "sa": 2517,
         "sv": 2297,
-        "svPct": 0.913
+        "svPct": 0.913,
+        "team": "Albuquerque Pioneers"
       },
       {
         "season": "2024-25",
         "sa": 103,
         "sv": 92,
-        "svPct": 0.893
+        "svPct": 0.893,
+        "team": "Memphis Cannons"
       },
       {
         "season": "2025-26",
         "sa": 923,
         "sv": 843,
-        "svPct": 0.913
+        "svPct": 0.913,
+        "team": "Memphis Cannons"
       }
     ],
     "career": {
@@ -32706,25 +35480,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "sa": 1493,
         "sv": 1312,
-        "svPct": 0.879
+        "svPct": 0.879,
+        "team": "Pennsylvania Destroyers"
       },
       {
         "season": "2023-24",
         "sa": 2561,
         "sv": 2315,
-        "svPct": 0.904
+        "svPct": 0.904,
+        "team": "Pennsylvania Destroyers"
       },
       {
         "season": "2024-25",
         "sa": 2426,
         "sv": 2216,
-        "svPct": 0.913
+        "svPct": 0.913,
+        "team": "Pennsylvania Destroyers"
       },
       {
         "season": "2025-26",
         "sa": 1276,
         "sv": 1184,
-        "svPct": 0.928
+        "svPct": 0.928,
+        "team": "Philadelphia Destroyers"
       }
     ],
     "career": {
@@ -32742,25 +35520,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "sa": 1533,
         "sv": 1377,
-        "svPct": 0.898
+        "svPct": 0.898,
+        "team": "Jacksonville Blood Hounds"
       },
       {
         "season": "2023-24",
         "sa": 2487,
         "sv": 2256,
-        "svPct": 0.907
+        "svPct": 0.907,
+        "team": "Jacksonville Blood Hounds"
       },
       {
         "season": "2024-25",
         "sa": 2643,
         "sv": 2398,
-        "svPct": 0.907
+        "svPct": 0.907,
+        "team": "Jacksonville Blood Hounds"
       },
       {
         "season": "2025-26",
         "sa": 1806,
         "sv": 1614,
-        "svPct": 0.894
+        "svPct": 0.894,
+        "team": "Jacksonville Blood Hounds"
       }
     ],
     "career": {
@@ -32778,25 +35560,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "sa": 10,
         "sv": 8,
-        "svPct": 0.8
+        "svPct": 0.8,
+        "team": "Houston Hammerheads"
       },
       {
         "season": "2023-24",
         "sa": 2487,
         "sv": 2265,
-        "svPct": 0.911
+        "svPct": 0.911,
+        "team": "Houston Hammerheads"
       },
       {
         "season": "2024-25",
         "sa": 2533,
         "sv": 2307,
-        "svPct": 0.911
+        "svPct": 0.911,
+        "team": "Houston Hammerheads"
       },
       {
         "season": "2025-26",
         "sa": 743,
         "sv": 666,
-        "svPct": 0.896
+        "svPct": 0.896,
+        "team": "Houston Hammerheads"
       }
     ],
     "career": {
@@ -32814,25 +35600,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "sa": 1501,
         "sv": 1326,
-        "svPct": 0.883
+        "svPct": 0.883,
+        "team": "New Orleans Whalers"
       },
       {
         "season": "2023-24",
         "sa": 2530,
         "sv": 2305,
-        "svPct": 0.911
+        "svPct": 0.911,
+        "team": "New Orleans Whalers"
       },
       {
         "season": "2024-25",
         "sa": 2491,
         "sv": 2240,
-        "svPct": 0.899
+        "svPct": 0.899,
+        "team": "New Orleans Whalers"
       },
       {
         "season": "2025-26",
         "sa": 1550,
         "sv": 1422,
-        "svPct": 0.917
+        "svPct": 0.917,
+        "team": "Las Vegas Vipers"
       }
     ],
     "career": {
@@ -32856,19 +35646,22 @@ export const historicalPlayers = [
         "season": "2023-24",
         "sa": 2410,
         "sv": 2176,
-        "svPct": 0.903
+        "svPct": 0.903,
+        "team": "San Francisco Maniacs"
       },
       {
         "season": "2024-25",
         "sa": 84,
         "sv": 75,
-        "svPct": 0.893
+        "svPct": 0.893,
+        "team": "San Francisco Maniacs"
       },
       {
         "season": "2025-26",
         "sa": 1636,
         "sv": 1470,
-        "svPct": 0.899
+        "svPct": 0.899,
+        "team": "New York Steamrollers"
       }
     ],
     "career": {
@@ -32886,25 +35679,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "sa": 1482,
         "sv": 1329,
-        "svPct": 0.897
+        "svPct": 0.897,
+        "team": "Indianapolis Ghosts"
       },
       {
         "season": "2023-24",
         "sa": 2547,
         "sv": 2339,
-        "svPct": 0.918
+        "svPct": 0.918,
+        "team": "Indianapolis Ghosts"
       },
       {
         "season": "2024-25",
         "sa": 2703,
         "sv": 2460,
-        "svPct": 0.91
+        "svPct": 0.91,
+        "team": "Indianapolis Ghosts"
       },
       {
         "season": "2025-26",
         "sa": 1590,
         "sv": 1442,
-        "svPct": 0.907
+        "svPct": 0.907,
+        "team": "Indianapolis Ghosts"
       }
     ],
     "career": {
@@ -32922,25 +35719,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "sa": 19,
         "sv": 18,
-        "svPct": 0.947
+        "svPct": 0.947,
+        "team": "Pennsylvania Destroyers"
       },
       {
         "season": "2023-24",
         "sa": 2545,
         "sv": 2336,
-        "svPct": 0.918
+        "svPct": 0.918,
+        "team": "North Dakota Bison"
       },
       {
         "season": "2024-25",
         "sa": 23,
         "sv": 22,
-        "svPct": 0.957
+        "svPct": 0.957,
+        "team": "North Dakota Bison"
       },
       {
         "season": "2025-26",
         "sa": 1037,
         "sv": 920,
-        "svPct": 0.887
+        "svPct": 0.887,
+        "team": "North Dakota Bison"
       }
     ],
     "career": {
@@ -32958,7 +35759,8 @@ export const historicalPlayers = [
         "season": "2022-23",
         "sa": 2,
         "sv": 2,
-        "svPct": 1.0
+        "svPct": 1.0,
+        "team": "San Antonio Bandits"
       },
       {
         "season": "2023-24",
@@ -32970,13 +35772,15 @@ export const historicalPlayers = [
         "season": "2024-25",
         "sa": 59,
         "sv": 54,
-        "svPct": 0.915
+        "svPct": 0.915,
+        "team": "Florida Sunshine"
       },
       {
         "season": "2025-26",
         "sa": 939,
         "sv": 844,
-        "svPct": 0.899
+        "svPct": 0.899,
+        "team": "Florida Sunshine"
       }
     ],
     "career": {
@@ -33006,13 +35810,15 @@ export const historicalPlayers = [
         "season": "2024-25",
         "sa": 54,
         "sv": 50,
-        "svPct": 0.926
+        "svPct": 0.926,
+        "team": "Seattle Dragons"
       },
       {
         "season": "2025-26",
         "sa": 718,
         "sv": 661,
-        "svPct": 0.921
+        "svPct": 0.921,
+        "team": "Seattle Dragons"
       }
     ],
     "career": {
@@ -33042,13 +35848,15 @@ export const historicalPlayers = [
         "season": "2024-25",
         "sa": 93,
         "sv": 86,
-        "svPct": 0.925
+        "svPct": 0.925,
+        "team": "Denver Mountain Lions"
       },
       {
         "season": "2025-26",
         "sa": 1077,
         "sv": 964,
-        "svPct": 0.895
+        "svPct": 0.895,
+        "team": "Denver Mountain Lions"
       }
     ],
     "career": {
@@ -33078,13 +35886,15 @@ export const historicalPlayers = [
         "season": "2024-25",
         "sa": 2512,
         "sv": 2289,
-        "svPct": 0.911
+        "svPct": 0.911,
+        "team": "Raleigh Wildcats"
       },
       {
         "season": "2025-26",
         "sa": 1613,
         "sv": 1450,
-        "svPct": 0.899
+        "svPct": 0.899,
+        "team": "Raleigh Wildcats"
       }
     ],
     "career": {
@@ -33114,13 +35924,15 @@ export const historicalPlayers = [
         "season": "2024-25",
         "sa": 2441,
         "sv": 2218,
-        "svPct": 0.909
+        "svPct": 0.909,
+        "team": "Detroit Motors"
       },
       {
         "season": "2025-26",
         "sa": 603,
         "sv": 544,
-        "svPct": 0.902
+        "svPct": 0.902,
+        "team": "Detroit Motors"
       }
     ],
     "career": {
@@ -33138,25 +35950,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "sa": 1623,
         "sv": 1471,
-        "svPct": 0.906
+        "svPct": 0.906,
+        "team": "Montana Miners"
       },
       {
         "season": "2023-24",
         "sa": 2592,
         "sv": 2380,
-        "svPct": 0.918
+        "svPct": 0.918,
+        "team": "Montana Miners"
       },
       {
         "season": "2024-25",
         "sa": 102,
         "sv": 97,
-        "svPct": 0.951
+        "svPct": 0.951,
+        "team": "Montana Miners"
       },
       {
         "season": "2025-26",
         "sa": 751,
         "sv": 688,
-        "svPct": 0.916
+        "svPct": 0.916,
+        "team": "Montana Miners"
       }
     ],
     "career": {
@@ -33174,13 +35990,15 @@ export const historicalPlayers = [
         "season": "2022-23",
         "sa": 1565,
         "sv": 1424,
-        "svPct": 0.91
+        "svPct": 0.91,
+        "team": "Delaware Pilots"
       },
       {
         "season": "2023-24",
         "sa": 92,
         "sv": 83,
-        "svPct": 0.902
+        "svPct": 0.902,
+        "team": "Washington Admirals"
       },
       {
         "season": "2024-25",
@@ -33216,19 +36034,22 @@ export const historicalPlayers = [
         "season": "2023-24",
         "sa": 106,
         "sv": 96,
-        "svPct": 0.906
+        "svPct": 0.906,
+        "team": "Lexington Chaos"
       },
       {
         "season": "2024-25",
         "sa": 22,
         "sv": 19,
-        "svPct": 0.864
+        "svPct": 0.864,
+        "team": "Pennsylvania Destroyers"
       },
       {
         "season": "2025-26",
         "sa": 1220,
         "sv": 1113,
-        "svPct": 0.912
+        "svPct": 0.912,
+        "team": "Philadelphia Destroyers"
       }
     ],
     "career": {
@@ -33246,25 +36067,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "sa": 1513,
         "sv": 1374,
-        "svPct": 0.908
+        "svPct": 0.908,
+        "team": "Las Vegas Vipers"
       },
       {
         "season": "2023-24",
         "sa": 2514,
         "sv": 2269,
-        "svPct": 0.903
+        "svPct": 0.903,
+        "team": "Las Vegas Vipers"
       },
       {
         "season": "2024-25",
         "sa": 2525,
         "sv": 2279,
-        "svPct": 0.903
+        "svPct": 0.903,
+        "team": "Las Vegas Vipers"
       },
       {
         "season": "2025-26",
         "sa": 903,
         "sv": 811,
-        "svPct": 0.898
+        "svPct": 0.898,
+        "team": "Rapid City Gladiators"
       }
     ],
     "career": {
@@ -33282,7 +36107,8 @@ export const historicalPlayers = [
         "season": "2022-23",
         "sa": 0,
         "sv": 0,
-        "svPct": 0.0
+        "svPct": 0.0,
+        "team": "Oklahoma Twisters"
       },
       {
         "season": "2023-24",
@@ -33300,7 +36126,8 @@ export const historicalPlayers = [
         "season": "2025-26",
         "sa": 907,
         "sv": 795,
-        "svPct": 0.877
+        "svPct": 0.877,
+        "team": "Madison Supernovas"
       }
     ],
     "career": {
@@ -33318,25 +36145,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "sa": 4,
         "sv": 2,
-        "svPct": 0.5
+        "svPct": 0.5,
+        "team": "Baltimore Oceanics"
       },
       {
         "season": "2023-24",
         "sa": 2454,
         "sv": 2240,
-        "svPct": 0.913
+        "svPct": 0.913,
+        "team": "Baltimore Oceanics"
       },
       {
         "season": "2024-25",
         "sa": 2504,
         "sv": 2304,
-        "svPct": 0.92
+        "svPct": 0.92,
+        "team": "Baltimore Oceanics"
       },
       {
         "season": "2025-26",
         "sa": 1696,
         "sv": 1545,
-        "svPct": 0.911
+        "svPct": 0.911,
+        "team": "Baltimore Oceanics"
       }
     ],
     "career": {
@@ -33366,13 +36197,15 @@ export const historicalPlayers = [
         "season": "2024-25",
         "sa": 62,
         "sv": 57,
-        "svPct": 0.919
+        "svPct": 0.919,
+        "team": "Long Island Blizzards"
       },
       {
         "season": "2025-26",
         "sa": 769,
         "sv": 698,
-        "svPct": 0.908
+        "svPct": 0.908,
+        "team": "Long Island Blizzards"
       }
     ],
     "career": {
@@ -33390,25 +36223,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "sa": 1488,
         "sv": 1323,
-        "svPct": 0.889
+        "svPct": 0.889,
+        "team": "Atlanta Cobalts"
       },
       {
         "season": "2023-24",
         "sa": 2481,
         "sv": 2278,
-        "svPct": 0.918
+        "svPct": 0.918,
+        "team": "Atlanta Cobalts"
       },
       {
         "season": "2024-25",
         "sa": 2738,
         "sv": 2529,
-        "svPct": 0.924
+        "svPct": 0.924,
+        "team": "Atlanta Cobalts"
       },
       {
         "season": "2025-26",
         "sa": 1578,
         "sv": 1454,
-        "svPct": 0.921
+        "svPct": 0.921,
+        "team": "Atlanta Cobalts"
       }
     ],
     "career": {
@@ -33438,13 +36275,15 @@ export const historicalPlayers = [
         "season": "2024-25",
         "sa": 76,
         "sv": 66,
-        "svPct": 0.868
+        "svPct": 0.868,
+        "team": "Jacksonville Blood Hounds"
       },
       {
         "season": "2025-26",
         "sa": 775,
         "sv": 705,
-        "svPct": 0.91
+        "svPct": 0.91,
+        "team": "Jacksonville Blood Hounds"
       }
     ],
     "career": {
@@ -33468,19 +36307,22 @@ export const historicalPlayers = [
         "season": "2023-24",
         "sa": 2531,
         "sv": 2313,
-        "svPct": 0.914
+        "svPct": 0.914,
+        "team": "Washington Admirals"
       },
       {
         "season": "2024-25",
         "sa": 2642,
         "sv": 2419,
-        "svPct": 0.916
+        "svPct": 0.916,
+        "team": "Washington Admirals"
       },
       {
         "season": "2025-26",
         "sa": 1446,
         "sv": 1313,
-        "svPct": 0.908
+        "svPct": 0.908,
+        "team": "Washington Admirals"
       }
     ],
     "career": {
@@ -33498,25 +36340,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "sa": 15,
         "sv": 13,
-        "svPct": 0.867
+        "svPct": 0.867,
+        "team": "Denver Mountain Lions"
       },
       {
         "season": "2023-24",
         "sa": 2539,
         "sv": 2306,
-        "svPct": 0.908
+        "svPct": 0.908,
+        "team": "Denver Mountain Lions"
       },
       {
         "season": "2024-25",
         "sa": 2432,
         "sv": 2224,
-        "svPct": 0.914
+        "svPct": 0.914,
+        "team": "Denver Mountain Lions"
       },
       {
         "season": "2025-26",
         "sa": 1486,
         "sv": 1352,
-        "svPct": 0.91
+        "svPct": 0.91,
+        "team": "Denver Mountain Lions"
       }
     ],
     "career": {
@@ -33540,19 +36386,22 @@ export const historicalPlayers = [
         "season": "2023-24",
         "sa": 28,
         "sv": 26,
-        "svPct": 0.929
+        "svPct": 0.929,
+        "team": "San Antonio Bandits"
       },
       {
         "season": "2024-25",
         "sa": 0,
         "sv": 0,
-        "svPct": 0.0
+        "svPct": 0.0,
+        "team": "San Antonio Bandits"
       },
       {
         "season": "2025-26",
         "sa": 747,
         "sv": 686,
-        "svPct": 0.918
+        "svPct": 0.918,
+        "team": "San Antonio Bandits"
       }
     ],
     "career": {
@@ -33570,25 +36419,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "sa": 7,
         "sv": 7,
-        "svPct": 1.0
+        "svPct": 1.0,
+        "team": "Portland Sea Lions"
       },
       {
         "season": "2023-24",
         "sa": 2494,
         "sv": 2288,
-        "svPct": 0.917
+        "svPct": 0.917,
+        "team": "Portland Sea Lions"
       },
       {
         "season": "2024-25",
         "sa": 57,
         "sv": 52,
-        "svPct": 0.912
+        "svPct": 0.912,
+        "team": "Portland Sea Lions"
       },
       {
         "season": "2025-26",
         "sa": 798,
         "sv": 720,
-        "svPct": 0.902
+        "svPct": 0.902,
+        "team": "Portland Sea Lions"
       }
     ],
     "career": {
@@ -33606,25 +36459,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "sa": 1530,
         "sv": 1391,
-        "svPct": 0.909
+        "svPct": 0.909,
+        "team": "Richmond Robbers"
       },
       {
         "season": "2023-24",
         "sa": 2437,
         "sv": 2230,
-        "svPct": 0.915
+        "svPct": 0.915,
+        "team": "Long Island Blizzards"
       },
       {
         "season": "2024-25",
         "sa": 2606,
         "sv": 2367,
-        "svPct": 0.908
+        "svPct": 0.908,
+        "team": "Long Island Blizzards"
       },
       {
         "season": "2025-26",
         "sa": 1728,
         "sv": 1551,
-        "svPct": 0.898
+        "svPct": 0.898,
+        "team": "Long Island Blizzards"
       }
     ],
     "career": {
@@ -33642,25 +36499,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "sa": 3,
         "sv": 2,
-        "svPct": 0.667
+        "svPct": 0.667,
+        "team": "Atlanta Cobalts"
       },
       {
         "season": "2023-24",
         "sa": 19,
         "sv": 17,
-        "svPct": 0.895
+        "svPct": 0.895,
+        "team": "Atlanta Cobalts"
       },
       {
         "season": "2024-25",
         "sa": 54,
         "sv": 47,
-        "svPct": 0.87
+        "svPct": 0.87,
+        "team": "Atlanta Cobalts"
       },
       {
         "season": "2025-26",
         "sa": 935,
         "sv": 855,
-        "svPct": 0.914
+        "svPct": 0.914,
+        "team": "Atlanta Cobalts"
       }
     ],
     "career": {
@@ -33678,25 +36539,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "sa": 0,
         "sv": 0,
-        "svPct": 0.0
+        "svPct": 0.0,
+        "team": "Delaware Pilots"
       },
       {
         "season": "2023-24",
         "sa": 2543,
         "sv": 2307,
-        "svPct": 0.907
+        "svPct": 0.907,
+        "team": "Delaware Pilots"
       },
       {
         "season": "2024-25",
         "sa": 2552,
         "sv": 2318,
-        "svPct": 0.908
+        "svPct": 0.908,
+        "team": "Delaware Pilots"
       },
       {
         "season": "2025-26",
         "sa": 946,
         "sv": 845,
-        "svPct": 0.893
+        "svPct": 0.893,
+        "team": "Delaware Pilots"
       }
     ],
     "career": {
@@ -33714,25 +36579,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "sa": 1598,
         "sv": 1435,
-        "svPct": 0.898
+        "svPct": 0.898,
+        "team": "Chicago Rockets"
       },
       {
         "season": "2023-24",
         "sa": 2457,
         "sv": 2244,
-        "svPct": 0.913
+        "svPct": 0.913,
+        "team": "New Jersey Racers"
       },
       {
         "season": "2024-25",
         "sa": 2702,
         "sv": 2450,
-        "svPct": 0.907
+        "svPct": 0.907,
+        "team": "New Jersey Racers"
       },
       {
         "season": "2025-26",
         "sa": 1546,
         "sv": 1391,
-        "svPct": 0.9
+        "svPct": 0.9,
+        "team": "Mississippi Blue Jays"
       }
     ],
     "career": {
@@ -33762,13 +36631,15 @@ export const historicalPlayers = [
         "season": "2024-25",
         "sa": 43,
         "sv": 39,
-        "svPct": 0.907
+        "svPct": 0.907,
+        "team": "Richmond Robbers"
       },
       {
         "season": "2025-26",
         "sa": 1604,
         "sv": 1434,
-        "svPct": 0.894
+        "svPct": 0.894,
+        "team": "Richmond Robbers"
       }
     ],
     "career": {
@@ -33792,19 +36663,22 @@ export const historicalPlayers = [
         "season": "2023-24",
         "sa": 2510,
         "sv": 2280,
-        "svPct": 0.908
+        "svPct": 0.908,
+        "team": "Chicago Rockets"
       },
       {
         "season": "2024-25",
         "sa": 2428,
         "sv": 2237,
-        "svPct": 0.921
+        "svPct": 0.921,
+        "team": "Chicago Rockets"
       },
       {
         "season": "2025-26",
         "sa": 1753,
         "sv": 1602,
-        "svPct": 0.914
+        "svPct": 0.914,
+        "team": "Chicago Rockets"
       }
     ],
     "career": {
@@ -33822,25 +36696,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "sa": 7,
         "sv": 4,
-        "svPct": 0.571
+        "svPct": 0.571,
+        "team": "Detroit Motors"
       },
       {
         "season": "2023-24",
         "sa": 39,
         "sv": 35,
-        "svPct": 0.897
+        "svPct": 0.897,
+        "team": "Minnesota Mallards"
       },
       {
         "season": "2024-25",
         "sa": 2549,
         "sv": 2320,
-        "svPct": 0.91
+        "svPct": 0.91,
+        "team": "Portland Sea Lions"
       },
       {
         "season": "2025-26",
         "sa": 1733,
         "sv": 1562,
-        "svPct": 0.901
+        "svPct": 0.901,
+        "team": "Portland Sea Lions"
       }
     ],
     "career": {
@@ -33858,25 +36736,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "sa": 1594,
         "sv": 1463,
-        "svPct": 0.918
+        "svPct": 0.918,
+        "team": "Alaska Icecaps"
       },
       {
         "season": "2023-24",
         "sa": 2578,
         "sv": 2331,
-        "svPct": 0.904
+        "svPct": 0.904,
+        "team": "Alaska Icecaps"
       },
       {
         "season": "2024-25",
         "sa": 2532,
         "sv": 2323,
-        "svPct": 0.917
+        "svPct": 0.917,
+        "team": "Cleveland Demons"
       },
       {
         "season": "2025-26",
         "sa": 1510,
         "sv": 1379,
-        "svPct": 0.913
+        "svPct": 0.913,
+        "team": "Cleveland Demons"
       }
     ],
     "career": {
@@ -33894,13 +36776,15 @@ export const historicalPlayers = [
         "season": "2022-23",
         "sa": 11,
         "sv": 10,
-        "svPct": 0.909
+        "svPct": 0.909,
+        "team": "Seattle Dragons"
       },
       {
         "season": "2023-24",
         "sa": 33,
         "sv": 31,
-        "svPct": 0.939
+        "svPct": 0.939,
+        "team": "Seattle Dragons"
       },
       {
         "season": "2024-25",
@@ -33912,7 +36796,8 @@ export const historicalPlayers = [
         "season": "2025-26",
         "sa": 1665,
         "sv": 1504,
-        "svPct": 0.903
+        "svPct": 0.903,
+        "team": "Madison Supernovas"
       }
     ],
     "career": {
@@ -33930,13 +36815,15 @@ export const historicalPlayers = [
         "season": "2022-23",
         "sa": 0,
         "sv": 0,
-        "svPct": 0.0
+        "svPct": 0.0,
+        "team": "Las Vegas Vipers"
       },
       {
         "season": "2023-24",
         "sa": 46,
         "sv": 39,
-        "svPct": 0.848
+        "svPct": 0.848,
+        "team": "New York Steamrollers"
       },
       {
         "season": "2024-25",
@@ -33984,7 +36871,8 @@ export const historicalPlayers = [
         "season": "2025-26",
         "sa": 942,
         "sv": 837,
-        "svPct": 0.889
+        "svPct": 0.889,
+        "team": "Mississippi Blue Jays"
       }
     ],
     "career": {
@@ -34008,7 +36896,8 @@ export const historicalPlayers = [
         "season": "2023-24",
         "sa": 63,
         "sv": 56,
-        "svPct": 0.889
+        "svPct": 0.889,
+        "team": "Iowa Rebels"
       },
       {
         "season": "2024-25",
@@ -34038,19 +36927,22 @@ export const historicalPlayers = [
         "season": "2022-23",
         "sa": 0,
         "sv": 0,
-        "svPct": 0.0
+        "svPct": 0.0,
+        "team": "Lincoln Lumberjacks"
       },
       {
         "season": "2023-24",
         "sa": 2516,
         "sv": 2286,
-        "svPct": 0.909
+        "svPct": 0.909,
+        "team": "Lincoln Lumberjacks"
       },
       {
         "season": "2024-25",
         "sa": 81,
         "sv": 74,
-        "svPct": 0.914
+        "svPct": 0.914,
+        "team": "Lincoln Lumberjacks"
       },
       {
         "season": "2025-26",
@@ -34086,13 +36978,15 @@ export const historicalPlayers = [
         "season": "2024-25",
         "sa": 123,
         "sv": 112,
-        "svPct": 0.911
+        "svPct": 0.911,
+        "team": "New York Steamrollers"
       },
       {
         "season": "2025-26",
         "sa": 917,
         "sv": 833,
-        "svPct": 0.908
+        "svPct": 0.908,
+        "team": "New York Steamrollers"
       }
     ],
     "career": {
@@ -34110,13 +37004,15 @@ export const historicalPlayers = [
         "season": "2022-23",
         "sa": 1592,
         "sv": 1406,
-        "svPct": 0.883
+        "svPct": 0.883,
+        "team": "Bristol Bombers"
       },
       {
         "season": "2023-24",
         "sa": 2516,
         "sv": 2298,
-        "svPct": 0.913
+        "svPct": 0.913,
+        "team": "Memphis Cannons"
       },
       {
         "season": "2024-25",
@@ -34146,25 +37042,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "sa": 10,
         "sv": 7,
-        "svPct": 0.7
+        "svPct": 0.7,
+        "team": "Raleigh Wildcats"
       },
       {
         "season": "2023-24",
         "sa": 2456,
         "sv": 2276,
-        "svPct": 0.927
+        "svPct": 0.927,
+        "team": "Raleigh Wildcats"
       },
       {
         "season": "2024-25",
         "sa": 28,
         "sv": 24,
-        "svPct": 0.857
+        "svPct": 0.857,
+        "team": "Raleigh Wildcats"
       },
       {
         "season": "2025-26",
         "sa": 942,
         "sv": 846,
-        "svPct": 0.898
+        "svPct": 0.898,
+        "team": "Raleigh Wildcats"
       }
     ],
     "career": {
@@ -34182,13 +37082,15 @@ export const historicalPlayers = [
         "season": "2022-23",
         "sa": 3,
         "sv": 3,
-        "svPct": 1.0
+        "svPct": 1.0,
+        "team": "Alaska Icecaps"
       },
       {
         "season": "2023-24",
         "sa": 2586,
         "sv": 2375,
-        "svPct": 0.918
+        "svPct": 0.918,
+        "team": "South Dakota Spartans"
       },
       {
         "season": "2024-25",
@@ -34224,7 +37126,8 @@ export const historicalPlayers = [
         "season": "2023-24",
         "sa": 76,
         "sv": 69,
-        "svPct": 0.908
+        "svPct": 0.908,
+        "team": "South Dakota Spartans"
       },
       {
         "season": "2024-25",
@@ -34266,13 +37169,15 @@ export const historicalPlayers = [
         "season": "2024-25",
         "sa": 68,
         "sv": 65,
-        "svPct": 0.956
+        "svPct": 0.956,
+        "team": "Washington Admirals"
       },
       {
         "season": "2025-26",
         "sa": 1027,
         "sv": 930,
-        "svPct": 0.906
+        "svPct": 0.906,
+        "team": "Washington Admirals"
       }
     ],
     "career": {
@@ -34290,25 +37195,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "sa": 0,
         "sv": 0,
-        "svPct": 0.0
+        "svPct": 0.0,
+        "team": "Kansas City Metrostars"
       },
       {
         "season": "2023-24",
         "sa": 31,
         "sv": 26,
-        "svPct": 0.839
+        "svPct": 0.839,
+        "team": "Kansas City Metrostars"
       },
       {
         "season": "2024-25",
         "sa": 89,
         "sv": 84,
-        "svPct": 0.944
+        "svPct": 0.944,
+        "team": "Kansas City Metrostars"
       },
       {
         "season": "2025-26",
         "sa": 905,
         "sv": 793,
-        "svPct": 0.876
+        "svPct": 0.876,
+        "team": "Kansas City Metrostars"
       }
     ],
     "career": {
@@ -34326,7 +37235,8 @@ export const historicalPlayers = [
         "season": "2022-23",
         "sa": 26,
         "sv": 26,
-        "svPct": 1.0
+        "svPct": 1.0,
+        "team": "Bristol Bombers"
       },
       {
         "season": "2023-24",
@@ -34338,7 +37248,8 @@ export const historicalPlayers = [
         "season": "2024-25",
         "sa": 168,
         "sv": 145,
-        "svPct": 0.863
+        "svPct": 0.863,
+        "team": "Iowa Rebels"
       },
       {
         "season": "2025-26",
@@ -34368,7 +37279,8 @@ export const historicalPlayers = [
         "season": "2023-24",
         "sa": 33,
         "sv": 27,
-        "svPct": 0.818
+        "svPct": 0.818,
+        "team": "Memphis Cannons"
       },
       {
         "season": "2024-25",
@@ -34380,7 +37292,8 @@ export const historicalPlayers = [
         "season": "2025-26",
         "sa": 775,
         "sv": 704,
-        "svPct": 0.908
+        "svPct": 0.908,
+        "team": "Puerto Rico Toros"
       }
     ],
     "career": {
@@ -34404,7 +37317,8 @@ export const historicalPlayers = [
         "season": "2023-24",
         "sa": 66,
         "sv": 59,
-        "svPct": 0.894
+        "svPct": 0.894,
+        "team": "Charleston Tsunami"
       },
       {
         "season": "2024-25",
@@ -34440,7 +37354,8 @@ export const historicalPlayers = [
         "season": "2023-24",
         "sa": 2656,
         "sv": 2443,
-        "svPct": 0.92
+        "svPct": 0.92,
+        "team": "New York Steamrollers"
       },
       {
         "season": "2024-25",
@@ -34476,7 +37391,8 @@ export const historicalPlayers = [
         "season": "2023-24",
         "sa": 76,
         "sv": 73,
-        "svPct": 0.961
+        "svPct": 0.961,
+        "team": "Pennsylvania Destroyers"
       },
       {
         "season": "2024-25",
@@ -34506,25 +37422,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "sa": 11,
         "sv": 10,
-        "svPct": 0.909
+        "svPct": 0.909,
+        "team": "Richmond Robbers"
       },
       {
         "season": "2023-24",
         "sa": 2587,
         "sv": 2359,
-        "svPct": 0.912
+        "svPct": 0.912,
+        "team": "Richmond Robbers"
       },
       {
         "season": "2024-25",
         "sa": 2516,
         "sv": 2277,
-        "svPct": 0.905
+        "svPct": 0.905,
+        "team": "Richmond Robbers"
       },
       {
         "season": "2025-26",
         "sa": 902,
         "sv": 804,
-        "svPct": 0.891
+        "svPct": 0.891,
+        "team": "Richmond Robbers"
       }
     ],
     "career": {
@@ -34542,25 +37462,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "sa": 14,
         "sv": 13,
-        "svPct": 0.929
+        "svPct": 0.929,
+        "team": "Indianapolis Ghosts"
       },
       {
         "season": "2023-24",
         "sa": 54,
         "sv": 50,
-        "svPct": 0.926
+        "svPct": 0.926,
+        "team": "Indianapolis Ghosts"
       },
       {
         "season": "2024-25",
         "sa": 53,
         "sv": 47,
-        "svPct": 0.887
+        "svPct": 0.887,
+        "team": "Indianapolis Ghosts"
       },
       {
         "season": "2025-26",
         "sa": 892,
         "sv": 805,
-        "svPct": 0.902
+        "svPct": 0.902,
+        "team": "Indianapolis Ghosts"
       }
     ],
     "career": {
@@ -34578,25 +37502,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "sa": 9,
         "sv": 7,
-        "svPct": 0.778
+        "svPct": 0.778,
+        "team": "Salt Lake City Scorpions"
       },
       {
         "season": "2023-24",
         "sa": 40,
         "sv": 39,
-        "svPct": 0.975
+        "svPct": 0.975,
+        "team": "Salt Lake City Scorpions"
       },
       {
         "season": "2024-25",
         "sa": 91,
         "sv": 78,
-        "svPct": 0.857
+        "svPct": 0.857,
+        "team": "Salt Lake City Scorpions"
       },
       {
         "season": "2025-26",
         "sa": 889,
         "sv": 789,
-        "svPct": 0.888
+        "svPct": 0.888,
+        "team": "Baltimore Oceanics"
       }
     ],
     "career": {
@@ -34614,13 +37542,15 @@ export const historicalPlayers = [
         "season": "2022-23",
         "sa": 1558,
         "sv": 1406,
-        "svPct": 0.902
+        "svPct": 0.902,
+        "team": "Detroit Motors"
       },
       {
         "season": "2023-24",
         "sa": 2495,
         "sv": 2290,
-        "svPct": 0.918
+        "svPct": 0.918,
+        "team": "Detroit Motors"
       },
       {
         "season": "2024-25",
@@ -34632,7 +37562,8 @@ export const historicalPlayers = [
         "season": "2025-26",
         "sa": 1024,
         "sv": 924,
-        "svPct": 0.902
+        "svPct": 0.902,
+        "team": "Iowa Rebels"
       }
     ],
     "career": {
@@ -34650,25 +37581,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 32,
         "a": 22,
-        "pts": 54
+        "pts": 54,
+        "team": "Baltimore Oceanics"
       },
       {
         "season": "2023-24",
         "g": 39,
         "a": 42,
-        "pts": 81
+        "pts": 81,
+        "team": "New York Steamrollers"
       },
       {
         "season": "2024-25",
         "g": 35,
         "a": 33,
-        "pts": 68
+        "pts": 68,
+        "team": "New York Steamrollers"
       },
       {
         "season": "2025-26",
         "g": 11,
         "a": 24,
-        "pts": 35
+        "pts": 35,
+        "team": "New York Steamrollers"
       }
     ],
     "career": {
@@ -34686,25 +37621,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 24,
         "a": 25,
-        "pts": 49
+        "pts": 49,
+        "team": "Jacksonville Blood Hounds"
       },
       {
         "season": "2023-24",
         "g": 37,
         "a": 40,
-        "pts": 77
+        "pts": 77,
+        "team": "Jacksonville Blood Hounds"
       },
       {
         "season": "2024-25",
         "g": 22,
         "a": 31,
-        "pts": 53
+        "pts": 53,
+        "team": "Jacksonville Blood Hounds"
       },
       {
         "season": "2025-26",
         "g": 9,
         "a": 12,
-        "pts": 21
+        "pts": 21,
+        "team": "Jacksonville Blood Hounds"
       }
     ],
     "career": {
@@ -34722,19 +37661,22 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 25,
         "a": 23,
-        "pts": 48
+        "pts": 48,
+        "team": "Chicago Rockets"
       },
       {
         "season": "2023-24",
         "g": 22,
         "a": 56,
-        "pts": 78
+        "pts": 78,
+        "team": "Chicago Rockets"
       },
       {
         "season": "2024-25",
         "g": 30,
         "a": 34,
-        "pts": 64
+        "pts": 64,
+        "team": "Chicago Rockets"
       },
       {
         "season": "2025-26",
@@ -34758,19 +37700,22 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 13,
         "a": 28,
-        "pts": 41
+        "pts": 41,
+        "team": "Raleigh Wildcats"
       },
       {
         "season": "2023-24",
         "g": 27,
         "a": 52,
-        "pts": 79
+        "pts": 79,
+        "team": "Lexington Chaos"
       },
       {
         "season": "2024-25",
         "g": 25,
         "a": 38,
-        "pts": 63
+        "pts": 63,
+        "team": "Richmond Robbers"
       },
       {
         "season": "2025-26",
@@ -34794,25 +37739,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 11,
         "a": 16,
-        "pts": 27
+        "pts": 27,
+        "team": "Montana Miners"
       },
       {
         "season": "2023-24",
         "g": 19,
         "a": 45,
-        "pts": 64
+        "pts": 64,
+        "team": "Montana Miners"
       },
       {
         "season": "2024-25",
         "g": 22,
         "a": 32,
-        "pts": 54
+        "pts": 54,
+        "team": "Montana Miners"
       },
       {
         "season": "2025-26",
         "g": 10,
         "a": 21,
-        "pts": 31
+        "pts": 31,
+        "team": "Montana Miners"
       }
     ],
     "career": {
@@ -34830,19 +37779,22 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 21,
         "a": 33,
-        "pts": 54
+        "pts": 54,
+        "team": "Salt Lake City Scorpions"
       },
       {
         "season": "2023-24",
         "g": 28,
         "a": 36,
-        "pts": 64
+        "pts": 64,
+        "team": "Salt Lake City Scorpions"
       },
       {
         "season": "2024-25",
         "g": 20,
         "a": 24,
-        "pts": 44
+        "pts": 44,
+        "team": "Salt Lake City Scorpions"
       },
       {
         "season": "2025-26",
@@ -34866,25 +37818,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 15,
         "a": 29,
-        "pts": 44
+        "pts": 44,
+        "team": "Atlanta Cobalts"
       },
       {
         "season": "2023-24",
         "g": 23,
         "a": 35,
-        "pts": 58
+        "pts": 58,
+        "team": "Atlanta Cobalts"
       },
       {
         "season": "2024-25",
         "g": 11,
         "a": 20,
-        "pts": 31
+        "pts": 31,
+        "team": "Atlanta Cobalts"
       },
       {
         "season": "2025-26",
         "g": 10,
         "a": 12,
-        "pts": 22
+        "pts": 22,
+        "team": "Atlanta Cobalts"
       }
     ],
     "career": {
@@ -34902,19 +37858,22 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 15,
         "a": 14,
-        "pts": 29
+        "pts": 29,
+        "team": "Raleigh Wildcats"
       },
       {
         "season": "2023-24",
         "g": 17,
         "a": 39,
-        "pts": 56
+        "pts": 56,
+        "team": "Raleigh Wildcats"
       },
       {
         "season": "2024-25",
         "g": 23,
         "a": 40,
-        "pts": 63
+        "pts": 63,
+        "team": "Raleigh Wildcats"
       },
       {
         "season": "2025-26",
@@ -34938,25 +37897,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 25,
         "a": 13,
-        "pts": 38
+        "pts": 38,
+        "team": "Salt Lake City Scorpions"
       },
       {
         "season": "2023-24",
         "g": 19,
         "a": 41,
-        "pts": 60
+        "pts": 60,
+        "team": "Salt Lake City Scorpions"
       },
       {
         "season": "2024-25",
         "g": 12,
         "a": 21,
-        "pts": 33
+        "pts": 33,
+        "team": "Salt Lake City Scorpions"
       },
       {
         "season": "2025-26",
         "g": 2,
         "a": 11,
-        "pts": 13
+        "pts": 13,
+        "team": "Montana Miners"
       }
     ],
     "career": {
@@ -34974,25 +37937,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 11,
         "a": 15,
-        "pts": 26
+        "pts": 26,
+        "team": "Detroit Motors"
       },
       {
         "season": "2023-24",
         "g": 21,
         "a": 18,
-        "pts": 39
+        "pts": 39,
+        "team": "Detroit Motors"
       },
       {
         "season": "2024-25",
         "g": 12,
         "a": 23,
-        "pts": 35
+        "pts": 35,
+        "team": "Detroit Motors"
       },
       {
         "season": "2025-26",
         "g": 11,
         "a": 27,
-        "pts": 38
+        "pts": 38,
+        "team": "Detroit Motors"
       }
     ],
     "career": {
@@ -35010,25 +37977,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 10,
         "a": 15,
-        "pts": 25
+        "pts": 25,
+        "team": "Montana Miners"
       },
       {
         "season": "2023-24",
         "g": 10,
         "a": 25,
-        "pts": 35
+        "pts": 35,
+        "team": "Montana Miners"
       },
       {
         "season": "2024-25",
         "g": 17,
         "a": 36,
-        "pts": 53
+        "pts": 53,
+        "team": "Montana Miners"
       },
       {
         "season": "2025-26",
         "g": 10,
         "a": 15,
-        "pts": 25
+        "pts": 25,
+        "team": "Montana Miners"
       }
     ],
     "career": {
@@ -35046,25 +38017,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 10,
         "a": 15,
-        "pts": 25
+        "pts": 25,
+        "team": "Portland Sea Lions"
       },
       {
         "season": "2023-24",
         "g": 19,
         "a": 32,
-        "pts": 51
+        "pts": 51,
+        "team": "Portland Sea Lions"
       },
       {
         "season": "2024-25",
         "g": 15,
         "a": 14,
-        "pts": 29
+        "pts": 29,
+        "team": "Portland Sea Lions"
       },
       {
         "season": "2025-26",
         "g": 9,
         "a": 21,
-        "pts": 30
+        "pts": 30,
+        "team": "Portland Sea Lions"
       }
     ],
     "career": {
@@ -35082,13 +38057,15 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 28,
         "a": 31,
-        "pts": 59
+        "pts": 59,
+        "team": "Houston Hammerheads"
       },
       {
         "season": "2023-24",
         "g": 36,
         "a": 36,
-        "pts": 72
+        "pts": 72,
+        "team": "Houston Hammerheads"
       },
       {
         "season": "2024-25",
@@ -35124,19 +38101,22 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 25,
         "a": 25,
-        "pts": 50
+        "pts": 50,
+        "team": "Washington Admirals"
       },
       {
         "season": "2024-25",
         "g": 17,
         "a": 23,
-        "pts": 40
+        "pts": 40,
+        "team": "Washington Admirals"
       },
       {
         "season": "2025-26",
         "g": 18,
         "a": 22,
-        "pts": 40
+        "pts": 40,
+        "team": "Washington Admirals"
       }
     ],
     "career": {
@@ -35154,25 +38134,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 18,
         "a": 13,
-        "pts": 31
+        "pts": 31,
+        "team": "Raleigh Wildcats"
       },
       {
         "season": "2023-24",
         "g": 12,
         "a": 14,
-        "pts": 26
+        "pts": 26,
+        "team": "Raleigh Wildcats"
       },
       {
         "season": "2024-25",
         "g": 23,
         "a": 28,
-        "pts": 51
+        "pts": 51,
+        "team": "Raleigh Wildcats"
       },
       {
         "season": "2025-26",
         "g": 4,
         "a": 14,
-        "pts": 18
+        "pts": 18,
+        "team": "Raleigh Wildcats"
       }
     ],
     "career": {
@@ -35190,25 +38174,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 6,
         "a": 27,
-        "pts": 33
+        "pts": 33,
+        "team": "Detroit Motors"
       },
       {
         "season": "2023-24",
         "g": 4,
         "a": 51,
-        "pts": 55
+        "pts": 55,
+        "team": "Detroit Motors"
       },
       {
         "season": "2024-25",
         "g": 3,
         "a": 22,
-        "pts": 25
+        "pts": 25,
+        "team": "Detroit Motors"
       },
       {
         "season": "2025-26",
         "g": 3,
         "a": 10,
-        "pts": 13
+        "pts": 13,
+        "team": "Detroit Motors"
       }
     ],
     "career": {
@@ -35232,19 +38220,22 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 19,
         "a": 37,
-        "pts": 56
+        "pts": 56,
+        "team": "New York Steamrollers"
       },
       {
         "season": "2024-25",
         "g": 18,
         "a": 23,
-        "pts": 41
+        "pts": 41,
+        "team": "New York Steamrollers"
       },
       {
         "season": "2025-26",
         "g": 7,
         "a": 8,
-        "pts": 15
+        "pts": 15,
+        "team": "New York Steamrollers"
       }
     ],
     "career": {
@@ -35262,13 +38253,15 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 13,
         "a": 10,
-        "pts": 23
+        "pts": 23,
+        "team": "Jacksonville Blood Hounds"
       },
       {
         "season": "2023-24",
         "g": 27,
         "a": 59,
-        "pts": 86
+        "pts": 86,
+        "team": "Jacksonville Blood Hounds"
       },
       {
         "season": "2024-25",
@@ -35298,19 +38291,22 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 20,
         "a": 10,
-        "pts": 30
+        "pts": 30,
+        "team": "Delaware Pilots"
       },
       {
         "season": "2023-24",
         "g": 23,
         "a": 31,
-        "pts": 54
+        "pts": 54,
+        "team": "Delaware Pilots"
       },
       {
         "season": "2024-25",
         "g": 8,
         "a": 16,
-        "pts": 24
+        "pts": 24,
+        "team": "Delaware Pilots"
       },
       {
         "season": "2025-26",
@@ -35340,19 +38336,22 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 17,
         "a": 23,
-        "pts": 40
+        "pts": 40,
+        "team": "Glendale Comets"
       },
       {
         "season": "2024-25",
         "g": 32,
         "a": 22,
-        "pts": 54
+        "pts": 54,
+        "team": "Jacksonville Blood Hounds"
       },
       {
         "season": "2025-26",
         "g": 2,
         "a": 11,
-        "pts": 13
+        "pts": 13,
+        "team": "Jacksonville Blood Hounds"
       }
     ],
     "career": {
@@ -35370,25 +38369,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 1,
         "a": 18,
-        "pts": 19
+        "pts": 19,
+        "team": "Jacksonville Blood Hounds"
       },
       {
         "season": "2023-24",
         "g": 9,
         "a": 25,
-        "pts": 34
+        "pts": 34,
+        "team": "Jacksonville Blood Hounds"
       },
       {
         "season": "2024-25",
         "g": 8,
         "a": 23,
-        "pts": 31
+        "pts": 31,
+        "team": "Jacksonville Blood Hounds"
       },
       {
         "season": "2025-26",
         "g": 4,
         "a": 17,
-        "pts": 21
+        "pts": 21,
+        "team": "Jacksonville Blood Hounds"
       }
     ],
     "career": {
@@ -35406,25 +38409,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 5,
         "a": 18,
-        "pts": 23
+        "pts": 23,
+        "team": "Kansas City Metrostars"
       },
       {
         "season": "2023-24",
         "g": 2,
         "a": 30,
-        "pts": 32
+        "pts": 32,
+        "team": "North Dakota Bison"
       },
       {
         "season": "2024-25",
         "g": 7,
         "a": 16,
-        "pts": 23
+        "pts": 23,
+        "team": "North Dakota Bison"
       },
       {
         "season": "2025-26",
         "g": 3,
         "a": 23,
-        "pts": 26
+        "pts": 26,
+        "team": "North Dakota Bison"
       }
     ],
     "career": {
@@ -35442,19 +38449,22 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 7,
         "a": 26,
-        "pts": 33
+        "pts": 33,
+        "team": "Bristol Bombers"
       },
       {
         "season": "2023-24",
         "g": 14,
         "a": 23,
-        "pts": 37
+        "pts": 37,
+        "team": "Minnesota Mallards"
       },
       {
         "season": "2024-25",
         "g": 10,
         "a": 21,
-        "pts": 31
+        "pts": 31,
+        "team": "Washington Admirals"
       },
       {
         "season": "2025-26",
@@ -35484,13 +38494,15 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 18,
         "a": 27,
-        "pts": 45
+        "pts": 45,
+        "team": "South Dakota Spartans"
       },
       {
         "season": "2024-25",
         "g": 22,
         "a": 33,
-        "pts": 55
+        "pts": 55,
+        "team": "South Dakota Spartans"
       },
       {
         "season": "2025-26",
@@ -35514,19 +38526,22 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 21,
         "a": 17,
-        "pts": 38
+        "pts": 38,
+        "team": "Arizona Heat"
       },
       {
         "season": "2023-24",
         "g": 12,
         "a": 30,
-        "pts": 42
+        "pts": 42,
+        "team": "Arizona Heat"
       },
       {
         "season": "2024-25",
         "g": 2,
         "a": 16,
-        "pts": 18
+        "pts": 18,
+        "team": "Arizona Heat"
       },
       {
         "season": "2025-26",
@@ -35550,25 +38565,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 3,
         "a": 19,
-        "pts": 22
+        "pts": 22,
+        "team": "Indianapolis Ghosts"
       },
       {
         "season": "2023-24",
         "g": 9,
         "a": 27,
-        "pts": 36
+        "pts": 36,
+        "team": "Honolulu Hawks"
       },
       {
         "season": "2024-25",
         "g": 11,
         "a": 13,
-        "pts": 24
+        "pts": 24,
+        "team": "Honolulu Hawks"
       },
       {
         "season": "2025-26",
         "g": 4,
         "a": 5,
-        "pts": 9
+        "pts": 9,
+        "team": "Honolulu Hawks"
       }
     ],
     "career": {
@@ -35586,25 +38605,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 4,
         "a": 4,
-        "pts": 8
+        "pts": 8,
+        "team": "Alaska Icecaps"
       },
       {
         "season": "2023-24",
         "g": 13,
         "a": 9,
-        "pts": 22
+        "pts": 22,
+        "team": "Alaska Icecaps"
       },
       {
         "season": "2024-25",
         "g": 15,
         "a": 24,
-        "pts": 39
+        "pts": 39,
+        "team": "Kansas City Metrostars"
       },
       {
         "season": "2025-26",
         "g": 14,
         "a": 7,
-        "pts": 21
+        "pts": 21,
+        "team": "Kansas City Metrostars"
       }
     ],
     "career": {
@@ -35628,19 +38651,22 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 15,
         "a": 25,
-        "pts": 40
+        "pts": 40,
+        "team": "Alaska Icecaps"
       },
       {
         "season": "2024-25",
         "g": 12,
         "a": 23,
-        "pts": 35
+        "pts": 35,
+        "team": "Detroit Motors"
       },
       {
         "season": "2025-26",
         "g": 0,
         "a": 13,
-        "pts": 13
+        "pts": 13,
+        "team": "Detroit Motors"
       }
     ],
     "career": {
@@ -35658,19 +38684,22 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 2,
         "a": 18,
-        "pts": 20
+        "pts": 20,
+        "team": "Oklahoma Twisters"
       },
       {
         "season": "2023-24",
         "g": 14,
         "a": 25,
-        "pts": 39
+        "pts": 39,
+        "team": "Oklahoma Twisters"
       },
       {
         "season": "2024-25",
         "g": 15,
         "a": 13,
-        "pts": 28
+        "pts": 28,
+        "team": "Oklahoma Twisters"
       },
       {
         "season": "2025-26",
@@ -35700,13 +38729,15 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 19,
         "a": 31,
-        "pts": 50
+        "pts": 50,
+        "team": "Portland Sea Lions"
       },
       {
         "season": "2024-25",
         "g": 17,
         "a": 18,
-        "pts": 35
+        "pts": 35,
+        "team": "Portland Sea Lions"
       },
       {
         "season": "2025-26",
@@ -35730,19 +38761,22 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 2,
         "a": 13,
-        "pts": 15
+        "pts": 15,
+        "team": "Detroit Motors"
       },
       {
         "season": "2023-24",
         "g": 6,
         "a": 20,
-        "pts": 26
+        "pts": 26,
+        "team": "Glendale Comets"
       },
       {
         "season": "2024-25",
         "g": 12,
         "a": 33,
-        "pts": 45
+        "pts": 45,
+        "team": "Detroit Motors"
       },
       {
         "season": "2025-26",
@@ -35766,25 +38800,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 4,
         "a": 0,
-        "pts": 4
+        "pts": 4,
+        "team": "Chicago Rockets"
       },
       {
         "season": "2023-24",
         "g": 17,
         "a": 14,
-        "pts": 31
+        "pts": 31,
+        "team": "Chicago Rockets"
       },
       {
         "season": "2024-25",
         "g": 15,
         "a": 13,
-        "pts": 28
+        "pts": 28,
+        "team": "Chicago Rockets"
       },
       {
         "season": "2025-26",
         "g": 9,
         "a": 14,
-        "pts": 23
+        "pts": 23,
+        "team": "Chicago Rockets"
       }
     ],
     "career": {
@@ -35802,19 +38840,22 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 6,
         "a": 10,
-        "pts": 16
+        "pts": 16,
+        "team": "San Francisco Maniacs"
       },
       {
         "season": "2023-24",
         "g": 15,
         "a": 21,
-        "pts": 36
+        "pts": 36,
+        "team": "Rhode Island Rays"
       },
       {
         "season": "2024-25",
         "g": 16,
         "a": 14,
-        "pts": 30
+        "pts": 30,
+        "team": "Rhode Island Rays"
       },
       {
         "season": "2025-26",
@@ -35844,13 +38885,15 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 21,
         "a": 29,
-        "pts": 50
+        "pts": 50,
+        "team": "Honolulu Hawks"
       },
       {
         "season": "2024-25",
         "g": 15,
         "a": 16,
-        "pts": 31
+        "pts": 31,
+        "team": "Honolulu Hawks"
       },
       {
         "season": "2025-26",
@@ -35874,13 +38917,15 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 11,
         "a": 18,
-        "pts": 29
+        "pts": 29,
+        "team": "Chicago Rockets"
       },
       {
         "season": "2023-24",
         "g": 26,
         "a": 25,
-        "pts": 51
+        "pts": 51,
+        "team": "Chicago Rockets"
       },
       {
         "season": "2024-25",
@@ -35910,13 +38955,15 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 10,
         "a": 18,
-        "pts": 28
+        "pts": 28,
+        "team": "Delaware Pilots"
       },
       {
         "season": "2023-24",
         "g": 23,
         "a": 28,
-        "pts": 51
+        "pts": 51,
+        "team": "Delaware Pilots"
       },
       {
         "season": "2024-25",
@@ -35952,13 +38999,15 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 21,
         "a": 28,
-        "pts": 49
+        "pts": 49,
+        "team": "Lincoln Lumberjacks"
       },
       {
         "season": "2024-25",
         "g": 18,
         "a": 8,
-        "pts": 26
+        "pts": 26,
+        "team": "Lincoln Lumberjacks"
       },
       {
         "season": "2025-26",
@@ -35988,13 +39037,15 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 18,
         "a": 26,
-        "pts": 44
+        "pts": 44,
+        "team": "Tennessee Wolverines"
       },
       {
         "season": "2024-25",
         "g": 12,
         "a": 15,
-        "pts": 27
+        "pts": 27,
+        "team": "Tennessee Wolverines"
       },
       {
         "season": "2025-26",
@@ -36018,19 +39069,22 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 1,
         "a": 8,
-        "pts": 9
+        "pts": 9,
+        "team": "Atlanta Cobalts"
       },
       {
         "season": "2023-24",
         "g": 12,
         "a": 14,
-        "pts": 26
+        "pts": 26,
+        "team": "Atlanta Cobalts"
       },
       {
         "season": "2024-25",
         "g": 13,
         "a": 22,
-        "pts": 35
+        "pts": 35,
+        "team": "Atlanta Cobalts"
       },
       {
         "season": "2025-26",
@@ -36060,13 +39114,15 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 15,
         "a": 25,
-        "pts": 40
+        "pts": 40,
+        "team": "Jacksonville Blood Hounds"
       },
       {
         "season": "2024-25",
         "g": 6,
         "a": 20,
-        "pts": 26
+        "pts": 26,
+        "team": "Jacksonville Blood Hounds"
       },
       {
         "season": "2025-26",
@@ -36096,19 +39152,22 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 5,
         "a": 18,
-        "pts": 23
+        "pts": 23,
+        "team": "Rhode Island Rays"
       },
       {
         "season": "2024-25",
         "g": 6,
         "a": 16,
-        "pts": 22
+        "pts": 22,
+        "team": "Rhode Island Rays"
       },
       {
         "season": "2025-26",
         "g": 7,
         "a": 14,
-        "pts": 21
+        "pts": 21,
+        "team": "Boise Grinders"
       }
     ],
     "career": {
@@ -36132,13 +39191,15 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 10,
         "a": 23,
-        "pts": 33
+        "pts": 33,
+        "team": "Lexington Chaos"
       },
       {
         "season": "2024-25",
         "g": 16,
         "a": 17,
-        "pts": 33
+        "pts": 33,
+        "team": "St. Louis Leopards"
       },
       {
         "season": "2025-26",
@@ -36168,13 +39229,15 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 18,
         "a": 16,
-        "pts": 34
+        "pts": 34,
+        "team": "Lexington Chaos"
       },
       {
         "season": "2024-25",
         "g": 10,
         "a": 19,
-        "pts": 29
+        "pts": 29,
+        "team": "Indianapolis Ghosts"
       },
       {
         "season": "2025-26",
@@ -36198,25 +39261,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 3,
         "a": 6,
-        "pts": 9
+        "pts": 9,
+        "team": "Bristol Bombers"
       },
       {
         "season": "2023-24",
         "g": 6,
         "a": 21,
-        "pts": 27
+        "pts": 27,
+        "team": "Memphis Cannons"
       },
       {
         "season": "2024-25",
         "g": 1,
         "a": 16,
-        "pts": 17
+        "pts": 17,
+        "team": "Memphis Cannons"
       },
       {
         "season": "2025-26",
         "g": 3,
         "a": 3,
-        "pts": 6
+        "pts": 6,
+        "team": "Memphis Cannons"
       }
     ],
     "career": {
@@ -36240,13 +39307,15 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 9,
         "a": 15,
-        "pts": 24
+        "pts": 24,
+        "team": "Boise Grinders"
       },
       {
         "season": "2024-25",
         "g": 17,
         "a": 17,
-        "pts": 34
+        "pts": 34,
+        "team": "Long Island Blizzards"
       },
       {
         "season": "2025-26",
@@ -36276,7 +39345,8 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 30,
         "a": 28,
-        "pts": 58
+        "pts": 58,
+        "team": "Richmond Robbers"
       },
       {
         "season": "2024-25",
@@ -36306,19 +39376,22 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 3,
         "a": 1,
-        "pts": 4
+        "pts": 4,
+        "team": "Delaware Pilots"
       },
       {
         "season": "2023-24",
         "g": 19,
         "a": 19,
-        "pts": 38
+        "pts": 38,
+        "team": "Delaware Pilots"
       },
       {
         "season": "2024-25",
         "g": 8,
         "a": 6,
-        "pts": 14
+        "pts": 14,
+        "team": "Delaware Pilots"
       },
       {
         "season": "2025-26",
@@ -36342,13 +39415,15 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 5,
         "a": 7,
-        "pts": 12
+        "pts": 12,
+        "team": "Tennessee Wolverines"
       },
       {
         "season": "2023-24",
         "g": 21,
         "a": 22,
-        "pts": 43
+        "pts": 43,
+        "team": "Tennessee Wolverines"
       },
       {
         "season": "2024-25",
@@ -36378,19 +39453,22 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 1,
         "a": 15,
-        "pts": 16
+        "pts": 16,
+        "team": "San Antonio Bandits"
       },
       {
         "season": "2023-24",
         "g": 4,
         "a": 21,
-        "pts": 25
+        "pts": 25,
+        "team": "San Antonio Bandits"
       },
       {
         "season": "2024-25",
         "g": 3,
         "a": 11,
-        "pts": 14
+        "pts": 14,
+        "team": "San Antonio Bandits"
       },
       {
         "season": "2025-26",
@@ -36414,13 +39492,15 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 14,
         "a": 9,
-        "pts": 23
+        "pts": 23,
+        "team": "Alaska Icecaps"
       },
       {
         "season": "2023-24",
         "g": 12,
         "a": 19,
-        "pts": 31
+        "pts": 31,
+        "team": "Alaska Icecaps"
       },
       {
         "season": "2024-25",
@@ -36456,13 +39536,15 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 6,
         "a": 26,
-        "pts": 32
+        "pts": 32,
+        "team": "Boise Grinders"
       },
       {
         "season": "2024-25",
         "g": 8,
         "a": 12,
-        "pts": 20
+        "pts": 20,
+        "team": "Tennessee Wolverines"
       },
       {
         "season": "2025-26",
@@ -36492,7 +39574,8 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 19,
         "a": 33,
-        "pts": 52
+        "pts": 52,
+        "team": "Cincinnati Thunderbolts"
       },
       {
         "season": "2024-25",
@@ -36528,13 +39611,15 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 9,
         "a": 20,
-        "pts": 29
+        "pts": 29,
+        "team": "Honolulu Hawks"
       },
       {
         "season": "2024-25",
         "g": 9,
         "a": 13,
-        "pts": 22
+        "pts": 22,
+        "team": "Honolulu Hawks"
       },
       {
         "season": "2025-26",
@@ -36558,7 +39643,8 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 23,
         "a": 27,
-        "pts": 50
+        "pts": 50,
+        "team": "Jacksonville Blood Hounds"
       },
       {
         "season": "2023-24",
@@ -36594,13 +39680,15 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 1,
         "a": 19,
-        "pts": 20
+        "pts": 20,
+        "team": "Detroit Motors"
       },
       {
         "season": "2023-24",
         "g": 9,
         "a": 21,
-        "pts": 30
+        "pts": 30,
+        "team": "Detroit Motors"
       },
       {
         "season": "2024-25",
@@ -36636,19 +39724,22 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 13,
         "a": 5,
-        "pts": 18
+        "pts": 18,
+        "team": "Oklahoma Twisters"
       },
       {
         "season": "2024-25",
         "g": 12,
         "a": 7,
-        "pts": 19
+        "pts": 19,
+        "team": "Oklahoma Twisters"
       },
       {
         "season": "2025-26",
         "g": 1,
         "a": 9,
-        "pts": 10
+        "pts": 10,
+        "team": "Oklahoma Twisters"
       }
     ],
     "career": {
@@ -36666,13 +39757,15 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 7,
         "a": 7,
-        "pts": 14
+        "pts": 14,
+        "team": "Detroit Motors"
       },
       {
         "season": "2023-24",
         "g": 14,
         "a": 18,
-        "pts": 32
+        "pts": 32,
+        "team": "Detroit Motors"
       },
       {
         "season": "2024-25",
@@ -36708,13 +39801,15 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 9,
         "a": 21,
-        "pts": 30
+        "pts": 30,
+        "team": "Brooklyn Bulldogs"
       },
       {
         "season": "2024-25",
         "g": 4,
         "a": 12,
-        "pts": 16
+        "pts": 16,
+        "team": "Salt Lake City Scorpions"
       },
       {
         "season": "2025-26",
@@ -36738,13 +39833,15 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 2,
         "a": 7,
-        "pts": 9
+        "pts": 9,
+        "team": "Detroit Motors"
       },
       {
         "season": "2023-24",
         "g": 12,
         "a": 24,
-        "pts": 36
+        "pts": 36,
+        "team": "Washington Admirals"
       },
       {
         "season": "2024-25",
@@ -36774,13 +39871,15 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 5,
         "a": 4,
-        "pts": 9
+        "pts": 9,
+        "team": "Las Vegas Vipers"
       },
       {
         "season": "2023-24",
         "g": 17,
         "a": 19,
-        "pts": 36
+        "pts": 36,
+        "team": "Honolulu Hawks"
       },
       {
         "season": "2024-25",
@@ -36816,7 +39915,8 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 8,
         "a": 37,
-        "pts": 45
+        "pts": 45,
+        "team": "Madison Supernovas"
       },
       {
         "season": "2024-25",
@@ -36852,7 +39952,8 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 19,
         "a": 25,
-        "pts": 44
+        "pts": 44,
+        "team": "South Dakota Spartans"
       },
       {
         "season": "2024-25",
@@ -36882,13 +39983,15 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 0,
         "a": 2,
-        "pts": 2
+        "pts": 2,
+        "team": "Cincinnati Thunderbolts"
       },
       {
         "season": "2023-24",
         "g": 23,
         "a": 14,
-        "pts": 37
+        "pts": 37,
+        "team": "Cincinnati Thunderbolts"
       },
       {
         "season": "2024-25",
@@ -36924,7 +40027,8 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 22,
         "a": 16,
-        "pts": 38
+        "pts": 38,
+        "team": "New York Steamrollers"
       },
       {
         "season": "2024-25",
@@ -36960,7 +40064,8 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 16,
         "a": 22,
-        "pts": 38
+        "pts": 38,
+        "team": "San Francisco Maniacs"
       },
       {
         "season": "2024-25",
@@ -36990,13 +40095,15 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 1,
         "a": 10,
-        "pts": 11
+        "pts": 11,
+        "team": "Brooklyn Bulldogs"
       },
       {
         "season": "2023-24",
         "g": 4,
         "a": 22,
-        "pts": 26
+        "pts": 26,
+        "team": "Brooklyn Bulldogs"
       },
       {
         "season": "2024-25",
@@ -37032,7 +40139,8 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 6,
         "a": 31,
-        "pts": 37
+        "pts": 37,
+        "team": "Salt Lake City Scorpions"
       },
       {
         "season": "2024-25",
@@ -37062,13 +40170,15 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 9,
         "a": 8,
-        "pts": 17
+        "pts": 17,
+        "team": "Raleigh Wildcats"
       },
       {
         "season": "2023-24",
         "g": 7,
         "a": 12,
-        "pts": 19
+        "pts": 19,
+        "team": "Raleigh Wildcats"
       },
       {
         "season": "2024-25",
@@ -37098,13 +40208,15 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 3,
         "a": 12,
-        "pts": 15
+        "pts": 15,
+        "team": "Atlanta Cobalts"
       },
       {
         "season": "2023-24",
         "g": 3,
         "a": 18,
-        "pts": 21
+        "pts": 21,
+        "team": "Charleston Tsunami"
       },
       {
         "season": "2024-25",
@@ -37134,13 +40246,15 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 12,
         "a": 6,
-        "pts": 18
+        "pts": 18,
+        "team": "Portland Sea Lions"
       },
       {
         "season": "2023-24",
         "g": 10,
         "a": 8,
-        "pts": 18
+        "pts": 18,
+        "team": "Portland Sea Lions"
       },
       {
         "season": "2024-25",
@@ -37170,13 +40284,15 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 0,
         "a": 3,
-        "pts": 3
+        "pts": 3,
+        "team": "Tennessee Wolverines"
       },
       {
         "season": "2023-24",
         "g": 11,
         "a": 21,
-        "pts": 32
+        "pts": 32,
+        "team": "Rhode Island Rays"
       },
       {
         "season": "2024-25",
@@ -37212,13 +40328,15 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 3,
         "a": 19,
-        "pts": 22
+        "pts": 22,
+        "team": "Honolulu Hawks"
       },
       {
         "season": "2024-25",
         "g": 1,
         "a": 12,
-        "pts": 13
+        "pts": 13,
+        "team": "Honolulu Hawks"
       },
       {
         "season": "2025-26",
@@ -37248,7 +40366,8 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 7,
         "a": 27,
-        "pts": 34
+        "pts": 34,
+        "team": "Cincinnati Thunderbolts"
       },
       {
         "season": "2024-25",
@@ -37284,7 +40403,8 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 18,
         "a": 16,
-        "pts": 34
+        "pts": 34,
+        "team": "Florida Sunshine"
       },
       {
         "season": "2024-25",
@@ -37320,7 +40440,8 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 15,
         "a": 19,
-        "pts": 34
+        "pts": 34,
+        "team": "Atlanta Cobalts"
       },
       {
         "season": "2024-25",
@@ -37350,13 +40471,15 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 2,
         "a": 6,
-        "pts": 8
+        "pts": 8,
+        "team": "Kansas City Metrostars"
       },
       {
         "season": "2023-24",
         "g": 9,
         "a": 4,
-        "pts": 13
+        "pts": 13,
+        "team": "Glendale Comets"
       },
       {
         "season": "2024-25",
@@ -37368,7 +40491,8 @@ export const historicalPlayers = [
         "season": "2025-26",
         "g": 5,
         "a": 7,
-        "pts": 12
+        "pts": 12,
+        "team": "Mississippi Blue Jays"
       }
     ],
     "career": {
@@ -37386,13 +40510,15 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 7,
         "a": 11,
-        "pts": 18
+        "pts": 18,
+        "team": "Jacksonville Blood Hounds"
       },
       {
         "season": "2023-24",
         "g": 6,
         "a": 9,
-        "pts": 15
+        "pts": 15,
+        "team": "Jacksonville Blood Hounds"
       },
       {
         "season": "2024-25",
@@ -37422,13 +40548,15 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 4,
         "a": 6,
-        "pts": 10
+        "pts": 10,
+        "team": "Florida Sunshine"
       },
       {
         "season": "2023-24",
         "g": 10,
         "a": 12,
-        "pts": 22
+        "pts": 22,
+        "team": "Honolulu Hawks"
       },
       {
         "season": "2024-25",
@@ -37458,13 +40586,15 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 3,
         "a": 5,
-        "pts": 8
+        "pts": 8,
+        "team": "Denver Mountain Lions"
       },
       {
         "season": "2023-24",
         "g": 10,
         "a": 14,
-        "pts": 24
+        "pts": 24,
+        "team": "Denver Mountain Lions"
       },
       {
         "season": "2024-25",
@@ -37494,13 +40624,15 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 12,
         "a": 7,
-        "pts": 19
+        "pts": 19,
+        "team": "Pennsylvania Destroyers"
       },
       {
         "season": "2023-24",
         "g": 5,
         "a": 8,
-        "pts": 13
+        "pts": 13,
+        "team": "Pennsylvania Destroyers"
       },
       {
         "season": "2024-25",
@@ -37536,13 +40668,15 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 2,
         "a": 15,
-        "pts": 17
+        "pts": 17,
+        "team": "Jacksonville Blood Hounds"
       },
       {
         "season": "2024-25",
         "g": 4,
         "a": 10,
-        "pts": 14
+        "pts": 14,
+        "team": "Jacksonville Blood Hounds"
       },
       {
         "season": "2025-26",
@@ -37572,13 +40706,15 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 4,
         "a": 14,
-        "pts": 18
+        "pts": 18,
+        "team": "Detroit Motors"
       },
       {
         "season": "2024-25",
         "g": 3,
         "a": 9,
-        "pts": 12
+        "pts": 12,
+        "team": "Detroit Motors"
       },
       {
         "season": "2025-26",
@@ -37620,7 +40756,8 @@ export const historicalPlayers = [
         "season": "2025-26",
         "g": 9,
         "a": 21,
-        "pts": 30
+        "pts": 30,
+        "team": "Boise Grinders"
       }
     ],
     "career": {
@@ -37638,13 +40775,15 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 1,
         "a": 11,
-        "pts": 12
+        "pts": 12,
+        "team": "Oklahoma Twisters"
       },
       {
         "season": "2023-24",
         "g": 6,
         "a": 12,
-        "pts": 18
+        "pts": 18,
+        "team": "Oklahoma Twisters"
       },
       {
         "season": "2024-25",
@@ -37674,13 +40813,15 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 4,
         "a": 3,
-        "pts": 7
+        "pts": 7,
+        "team": "Portland Sea Lions"
       },
       {
         "season": "2023-24",
         "g": 12,
         "a": 10,
-        "pts": 22
+        "pts": 22,
+        "team": "Portland Sea Lions"
       },
       {
         "season": "2024-25",
@@ -37716,7 +40857,8 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 11,
         "a": 18,
-        "pts": 29
+        "pts": 29,
+        "team": "Portland Sea Lions"
       },
       {
         "season": "2024-25",
@@ -37746,7 +40888,8 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 11,
         "a": 18,
-        "pts": 29
+        "pts": 29,
+        "team": "Brooklyn Bulldogs"
       },
       {
         "season": "2023-24",
@@ -37782,7 +40925,8 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 14,
         "a": 15,
-        "pts": 29
+        "pts": 29,
+        "team": "Lincoln Lumberjacks"
       },
       {
         "season": "2023-24",
@@ -37824,13 +40968,15 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 3,
         "a": 10,
-        "pts": 13
+        "pts": 13,
+        "team": "Denver Mountain Lions"
       },
       {
         "season": "2024-25",
         "g": 6,
         "a": 10,
-        "pts": 16
+        "pts": 16,
+        "team": "Denver Mountain Lions"
       },
       {
         "season": "2025-26",
@@ -37854,13 +41000,14 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 1,
         "a": 14,
-        "pts": 15
+        "pts": 15,
+        "team": "Detroit Motors"
       },
       {
         "season": "2023-24",
-        "g": 9,
-        "a": 5,
-        "pts": 14
+        "g": 0,
+        "a": 0,
+        "pts": 0
       },
       {
         "season": "2024-25",
@@ -37876,9 +41023,9 @@ export const historicalPlayers = [
       }
     ],
     "career": {
-      "g": 10,
-      "a": 19,
-      "pts": 29
+      "g": 1,
+      "a": 14,
+      "pts": 15
     }
   },
   {
@@ -37896,7 +41043,8 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 14,
         "a": 14,
-        "pts": 28
+        "pts": 28,
+        "team": "Minnesota Mallards"
       },
       {
         "season": "2024-25",
@@ -37926,13 +41074,15 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 2,
         "a": 3,
-        "pts": 5
+        "pts": 5,
+        "team": "Arizona Heat"
       },
       {
         "season": "2023-24",
         "g": 5,
         "a": 18,
-        "pts": 23
+        "pts": 23,
+        "team": "Arizona Heat"
       },
       {
         "season": "2024-25",
@@ -37974,7 +41124,8 @@ export const historicalPlayers = [
         "season": "2024-25",
         "g": 14,
         "a": 13,
-        "pts": 27
+        "pts": 27,
+        "team": "Cincinnati Thunderbolts"
       },
       {
         "season": "2025-26",
@@ -37998,13 +41149,15 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 1,
         "a": 7,
-        "pts": 8
+        "pts": 8,
+        "team": "Atlanta Cobalts"
       },
       {
         "season": "2023-24",
         "g": 8,
         "a": 11,
-        "pts": 19
+        "pts": 19,
+        "team": "Atlanta Cobalts"
       },
       {
         "season": "2024-25",
@@ -38034,7 +41187,8 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 11,
         "a": 16,
-        "pts": 27
+        "pts": 27,
+        "team": "Tennessee Wolverines"
       },
       {
         "season": "2023-24",
@@ -38076,7 +41230,8 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 14,
         "a": 12,
-        "pts": 26
+        "pts": 26,
+        "team": "Lincoln Lumberjacks"
       },
       {
         "season": "2024-25",
@@ -38112,7 +41267,8 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 11,
         "a": 15,
-        "pts": 26
+        "pts": 26,
+        "team": "Seattle Dragons"
       },
       {
         "season": "2024-25",
@@ -38142,7 +41298,8 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 7,
         "a": 19,
-        "pts": 26
+        "pts": 26,
+        "team": "Las Vegas Vipers"
       },
       {
         "season": "2023-24",
@@ -38184,7 +41341,8 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 11,
         "a": 15,
-        "pts": 26
+        "pts": 26,
+        "team": "New Jersey Racers"
       },
       {
         "season": "2024-25",
@@ -38220,7 +41378,8 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 10,
         "a": 16,
-        "pts": 26
+        "pts": 26,
+        "team": "San Antonio Bandits"
       },
       {
         "season": "2024-25",
@@ -38256,7 +41415,8 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 12,
         "a": 13,
-        "pts": 25
+        "pts": 25,
+        "team": "Cleveland Demons"
       },
       {
         "season": "2024-25",
@@ -38292,7 +41452,8 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 12,
         "a": 13,
-        "pts": 25
+        "pts": 25,
+        "team": "San Antonio Bandits"
       },
       {
         "season": "2024-25",
@@ -38328,7 +41489,8 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 10,
         "a": 14,
-        "pts": 24
+        "pts": 24,
+        "team": "Rhode Island Rays"
       },
       {
         "season": "2024-25",
@@ -38364,7 +41526,8 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 11,
         "a": 13,
-        "pts": 24
+        "pts": 24,
+        "team": "St. Louis Leopards"
       },
       {
         "season": "2024-25",
@@ -38400,7 +41563,8 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 9,
         "a": 15,
-        "pts": 24
+        "pts": 24,
+        "team": "Iowa Rebels"
       },
       {
         "season": "2024-25",
@@ -38436,7 +41600,8 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 4,
         "a": 19,
-        "pts": 23
+        "pts": 23,
+        "team": "Charleston Tsunami"
       },
       {
         "season": "2024-25",
@@ -38472,7 +41637,8 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 10,
         "a": 13,
-        "pts": 23
+        "pts": 23,
+        "team": "Baltimore Oceanics"
       },
       {
         "season": "2024-25",
@@ -38508,13 +41674,15 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 7,
         "a": 4,
-        "pts": 11
+        "pts": 11,
+        "team": "Delaware Pilots"
       },
       {
         "season": "2024-25",
         "g": 3,
         "a": 9,
-        "pts": 12
+        "pts": 12,
+        "team": "Delaware Pilots"
       },
       {
         "season": "2025-26",
@@ -38544,7 +41712,8 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 10,
         "a": 13,
-        "pts": 23
+        "pts": 23,
+        "team": "Chicago Rockets"
       },
       {
         "season": "2024-25",
@@ -38580,7 +41749,8 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 8,
         "a": 14,
-        "pts": 22
+        "pts": 22,
+        "team": "Arizona Heat"
       },
       {
         "season": "2024-25",
@@ -38616,7 +41786,8 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 8,
         "a": 14,
-        "pts": 22
+        "pts": 22,
+        "team": "Charleston Tsunami"
       },
       {
         "season": "2024-25",
@@ -38646,7 +41817,8 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 0,
         "a": 22,
-        "pts": 22
+        "pts": 22,
+        "team": "Houston Hammerheads"
       },
       {
         "season": "2023-24",
@@ -38688,7 +41860,8 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 9,
         "a": 11,
-        "pts": 20
+        "pts": 20,
+        "team": "New Jersey Racers"
       },
       {
         "season": "2024-25",
@@ -38724,7 +41897,8 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 9,
         "a": 11,
-        "pts": 20
+        "pts": 20,
+        "team": "Iowa Rebels"
       },
       {
         "season": "2024-25",
@@ -38754,13 +41928,15 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 1,
         "a": 0,
-        "pts": 1
+        "pts": 1,
+        "team": "Cleveland Demons"
       },
       {
         "season": "2023-24",
         "g": 9,
         "a": 9,
-        "pts": 18
+        "pts": 18,
+        "team": "Cleveland Demons"
       },
       {
         "season": "2024-25",
@@ -38796,7 +41972,8 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 11,
         "a": 8,
-        "pts": 19
+        "pts": 19,
+        "team": "Lexington Chaos"
       },
       {
         "season": "2024-25",
@@ -38826,13 +42003,15 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 1,
         "a": 2,
-        "pts": 3
+        "pts": 3,
+        "team": "Cleveland Demons"
       },
       {
         "season": "2023-24",
         "g": 8,
         "a": 8,
-        "pts": 16
+        "pts": 16,
+        "team": "North Dakota Bison"
       },
       {
         "season": "2024-25",
@@ -38862,13 +42041,15 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 0,
         "a": 6,
-        "pts": 6
+        "pts": 6,
+        "team": "Salt Lake City Scorpions"
       },
       {
         "season": "2023-24",
         "g": 5,
         "a": 7,
-        "pts": 12
+        "pts": 12,
+        "team": "Salt Lake City Scorpions"
       },
       {
         "season": "2024-25",
@@ -38904,7 +42085,8 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 14,
         "a": 4,
-        "pts": 18
+        "pts": 18,
+        "team": "Jacksonville Blood Hounds"
       },
       {
         "season": "2024-25",
@@ -38940,7 +42122,8 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 5,
         "a": 13,
-        "pts": 18
+        "pts": 18,
+        "team": "San Antonio Bandits"
       },
       {
         "season": "2024-25",
@@ -38976,7 +42159,8 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 5,
         "a": 13,
-        "pts": 18
+        "pts": 18,
+        "team": "Lexington Chaos"
       },
       {
         "season": "2024-25",
@@ -39018,7 +42202,8 @@ export const historicalPlayers = [
         "season": "2024-25",
         "g": 10,
         "a": 8,
-        "pts": 18
+        "pts": 18,
+        "team": "San Antonio Bandits"
       },
       {
         "season": "2025-26",
@@ -39048,7 +42233,8 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 10,
         "a": 7,
-        "pts": 17
+        "pts": 17,
+        "team": "Long Island Blizzards"
       },
       {
         "season": "2024-25",
@@ -39084,7 +42270,8 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 1,
         "a": 16,
-        "pts": 17
+        "pts": 17,
+        "team": "Arizona Heat"
       },
       {
         "season": "2024-25",
@@ -39120,7 +42307,8 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 3,
         "a": 14,
-        "pts": 17
+        "pts": 17,
+        "team": "Washington Admirals"
       },
       {
         "season": "2024-25",
@@ -39156,7 +42344,8 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 13,
         "a": 4,
-        "pts": 17
+        "pts": 17,
+        "team": "Chicago Rockets"
       },
       {
         "season": "2024-25",
@@ -39186,13 +42375,15 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 4,
         "a": 3,
-        "pts": 7
+        "pts": 7,
+        "team": "Kansas City Metrostars"
       },
       {
         "season": "2023-24",
         "g": 8,
         "a": 1,
-        "pts": 9
+        "pts": 9,
+        "team": "Kansas City Metrostars"
       },
       {
         "season": "2024-25",
@@ -39228,7 +42419,8 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 6,
         "a": 9,
-        "pts": 15
+        "pts": 15,
+        "team": "Indianapolis Ghosts"
       },
       {
         "season": "2024-25",
@@ -39258,7 +42450,8 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 2,
         "a": 13,
-        "pts": 15
+        "pts": 15,
+        "team": "Pennsylvania Destroyers"
       },
       {
         "season": "2023-24",
@@ -39300,7 +42493,8 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 6,
         "a": 9,
-        "pts": 15
+        "pts": 15,
+        "team": "San Francisco Maniacs"
       },
       {
         "season": "2024-25",
@@ -39336,7 +42530,8 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 7,
         "a": 7,
-        "pts": 14
+        "pts": 14,
+        "team": "Rhode Island Rays"
       },
       {
         "season": "2024-25",
@@ -39372,7 +42567,8 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 3,
         "a": 11,
-        "pts": 14
+        "pts": 14,
+        "team": "Jacksonville Blood Hounds"
       },
       {
         "season": "2024-25",
@@ -39408,7 +42604,8 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 7,
         "a": 5,
-        "pts": 12
+        "pts": 12,
+        "team": "Seattle Dragons"
       },
       {
         "season": "2024-25",
@@ -39444,7 +42641,8 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 3,
         "a": 8,
-        "pts": 11
+        "pts": 11,
+        "team": "Raleigh Wildcats"
       },
       {
         "season": "2024-25",
@@ -39480,7 +42678,8 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 8,
         "a": 3,
-        "pts": 11
+        "pts": 11,
+        "team": "Florida Sunshine"
       },
       {
         "season": "2024-25",
@@ -39516,7 +42715,8 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 5,
         "a": 6,
-        "pts": 11
+        "pts": 11,
+        "team": "Charleston Tsunami"
       },
       {
         "season": "2024-25",
@@ -39552,7 +42752,8 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 3,
         "a": 8,
-        "pts": 11
+        "pts": 11,
+        "team": "Memphis Cannons"
       },
       {
         "season": "2024-25",
@@ -39600,7 +42801,8 @@ export const historicalPlayers = [
         "season": "2025-26",
         "g": 3,
         "a": 8,
-        "pts": 11
+        "pts": 11,
+        "team": "Madison Supernovas"
       }
     ],
     "career": {
@@ -39618,13 +42820,15 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 1,
         "a": 2,
-        "pts": 3
+        "pts": 3,
+        "team": "Florida Sunshine"
       },
       {
         "season": "2023-24",
         "g": 2,
         "a": 4,
-        "pts": 6
+        "pts": 6,
+        "team": "Albuquerque Pioneers"
       },
       {
         "season": "2024-25",
@@ -39654,7 +42858,8 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 1,
         "a": 8,
-        "pts": 9
+        "pts": 9,
+        "team": "Houston Hammerheads"
       },
       {
         "season": "2023-24",
@@ -39696,7 +42901,8 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 6,
         "a": 3,
-        "pts": 9
+        "pts": 9,
+        "team": "Montana Miners"
       },
       {
         "season": "2024-25",
@@ -39726,7 +42932,8 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 6,
         "a": 3,
-        "pts": 9
+        "pts": 9,
+        "team": "San Antonio Bandits"
       },
       {
         "season": "2023-24",
@@ -39768,7 +42975,8 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 6,
         "a": 2,
-        "pts": 8
+        "pts": 8,
+        "team": "Chicago Rockets"
       },
       {
         "season": "2024-25",
@@ -39804,7 +43012,8 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 7,
         "a": 1,
-        "pts": 8
+        "pts": 8,
+        "team": "Boise Grinders"
       },
       {
         "season": "2024-25",
@@ -39840,7 +43049,8 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 6,
         "a": 2,
-        "pts": 8
+        "pts": 8,
+        "team": "San Francisco Maniacs"
       },
       {
         "season": "2024-25",
@@ -39870,7 +43080,8 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 1,
         "a": 7,
-        "pts": 8
+        "pts": 8,
+        "team": "Indianapolis Ghosts"
       },
       {
         "season": "2023-24",
@@ -39906,7 +43117,8 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 1,
         "a": 6,
-        "pts": 7
+        "pts": 7,
+        "team": "Baltimore Oceanics"
       },
       {
         "season": "2023-24",
@@ -39948,7 +43160,8 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 2,
         "a": 5,
-        "pts": 7
+        "pts": 7,
+        "team": "Alaska Icecaps"
       },
       {
         "season": "2024-25",
@@ -39978,7 +43191,8 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 0,
         "a": 7,
-        "pts": 7
+        "pts": 7,
+        "team": "Cincinnati Thunderbolts"
       },
       {
         "season": "2023-24",
@@ -40020,7 +43234,8 @@ export const historicalPlayers = [
         "season": "2023-24",
         "g": 6,
         "a": 1,
-        "pts": 7
+        "pts": 7,
+        "team": "Tennessee Wolverines"
       },
       {
         "season": "2024-25",
@@ -40050,7 +43265,8 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 0,
         "a": 5,
-        "pts": 5
+        "pts": 5,
+        "team": "Jacksonville Blood Hounds"
       },
       {
         "season": "2023-24",
@@ -40086,7 +43302,8 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 1,
         "a": 4,
-        "pts": 5
+        "pts": 5,
+        "team": "Detroit Motors"
       },
       {
         "season": "2023-24",
@@ -40122,7 +43339,8 @@ export const historicalPlayers = [
         "season": "2022-23",
         "g": 2,
         "a": 3,
-        "pts": 5
+        "pts": 5,
+        "team": "Madison Supernovas"
       },
       {
         "season": "2023-24",
@@ -40158,25 +43376,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "sa": 1562,
         "sv": 1391,
-        "svPct": 0.891
+        "svPct": 0.891,
+        "team": "Oklahoma Twisters"
       },
       {
         "season": "2023-24",
         "sa": 2697,
         "sv": 2449,
-        "svPct": 0.908
+        "svPct": 0.908,
+        "team": "Oklahoma Twisters"
       },
       {
         "season": "2024-25",
         "sa": 2679,
         "sv": 2453,
-        "svPct": 0.916
+        "svPct": 0.916,
+        "team": "Oklahoma Twisters"
       },
       {
         "season": "2025-26",
         "sa": 1777,
         "sv": 1620,
-        "svPct": 0.912
+        "svPct": 0.912,
+        "team": "Oklahoma Twisters"
       }
     ],
     "career": {
@@ -40194,25 +43416,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "sa": 1613,
         "sv": 1464,
-        "svPct": 0.908
+        "svPct": 0.908,
+        "team": "Salt Lake City Scorpions"
       },
       {
         "season": "2023-24",
         "sa": 2464,
         "sv": 2223,
-        "svPct": 0.902
+        "svPct": 0.902,
+        "team": "Salt Lake City Scorpions"
       },
       {
         "season": "2024-25",
         "sa": 2725,
         "sv": 2468,
-        "svPct": 0.906
+        "svPct": 0.906,
+        "team": "Salt Lake City Scorpions"
       },
       {
         "season": "2025-26",
         "sa": 1851,
         "sv": 1675,
-        "svPct": 0.905
+        "svPct": 0.905,
+        "team": "Houston Hammerheads"
       }
     ],
     "career": {
@@ -40230,19 +43456,22 @@ export const historicalPlayers = [
         "season": "2022-23",
         "sa": 1611,
         "sv": 1459,
-        "svPct": 0.906
+        "svPct": 0.906,
+        "team": "Madison Supernovas"
       },
       {
         "season": "2023-24",
         "sa": 2504,
         "sv": 2269,
-        "svPct": 0.906
+        "svPct": 0.906,
+        "team": "Madison Supernovas"
       },
       {
         "season": "2024-25",
         "sa": 2705,
         "sv": 2484,
-        "svPct": 0.918
+        "svPct": 0.918,
+        "team": "South Dakota Spartans"
       },
       {
         "season": "2025-26",
@@ -40272,19 +43501,22 @@ export const historicalPlayers = [
         "season": "2023-24",
         "sa": 2483,
         "sv": 2271,
-        "svPct": 0.915
+        "svPct": 0.915,
+        "team": "Iowa Rebels"
       },
       {
         "season": "2024-25",
         "sa": 2524,
         "sv": 2300,
-        "svPct": 0.911
+        "svPct": 0.911,
+        "team": "Iowa Rebels"
       },
       {
         "season": "2025-26",
         "sa": 1572,
         "sv": 1418,
-        "svPct": 0.902
+        "svPct": 0.902,
+        "team": "Iowa Rebels"
       }
     ],
     "career": {
@@ -40302,19 +43534,22 @@ export const historicalPlayers = [
         "season": "2022-23",
         "sa": 1444,
         "sv": 1271,
-        "svPct": 0.88
+        "svPct": 0.88,
+        "team": "Portland Sea Lions"
       },
       {
         "season": "2023-24",
         "sa": 2455,
         "sv": 2212,
-        "svPct": 0.901
+        "svPct": 0.901,
+        "team": "Glendale Comets"
       },
       {
         "season": "2024-25",
         "sa": 2549,
         "sv": 2328,
-        "svPct": 0.913
+        "svPct": 0.913,
+        "team": "New York Steamrollers"
       },
       {
         "season": "2025-26",
@@ -40338,25 +43573,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "sa": 1587,
         "sv": 1428,
-        "svPct": 0.9
+        "svPct": 0.9,
+        "team": "Brooklyn Bulldogs"
       },
       {
         "season": "2023-24",
         "sa": 2513,
         "sv": 2278,
-        "svPct": 0.906
+        "svPct": 0.906,
+        "team": "Brooklyn Bulldogs"
       },
       {
         "season": "2024-25",
         "sa": 66,
         "sv": 57,
-        "svPct": 0.864
+        "svPct": 0.864,
+        "team": "South Dakota Spartans"
       },
       {
         "season": "2025-26",
         "sa": 1094,
         "sv": 992,
-        "svPct": 0.907
+        "svPct": 0.907,
+        "team": "South Dakota Spartans"
       }
     ],
     "career": {
@@ -40374,25 +43613,29 @@ export const historicalPlayers = [
         "season": "2022-23",
         "sa": 1496,
         "sv": 1361,
-        "svPct": 0.91
+        "svPct": 0.91,
+        "team": "Cleveland Demons"
       },
       {
         "season": "2023-24",
         "sa": 2565,
         "sv": 2366,
-        "svPct": 0.922
+        "svPct": 0.922,
+        "team": "Cleveland Demons"
       },
       {
         "season": "2024-25",
         "sa": 72,
         "sv": 68,
-        "svPct": 0.944
+        "svPct": 0.944,
+        "team": "Cleveland Demons"
       },
       {
         "season": "2025-26",
         "sa": 982,
         "sv": 898,
-        "svPct": 0.914
+        "svPct": 0.914,
+        "team": "Cleveland Demons"
       }
     ],
     "career": {
@@ -40410,13 +43653,15 @@ export const historicalPlayers = [
         "season": "2022-23",
         "sa": 1626,
         "sv": 1472,
-        "svPct": 0.905
+        "svPct": 0.905,
+        "team": "Baltimore Oceanics"
       },
       {
         "season": "2023-24",
         "sa": 43,
         "sv": 42,
-        "svPct": 0.977
+        "svPct": 0.977,
+        "team": "Baltimore Oceanics"
       },
       {
         "season": "2024-25",
@@ -40446,7 +43691,8 @@ export const historicalPlayers = [
         "season": "2022-23",
         "sa": 1507,
         "sv": 1354,
-        "svPct": 0.898
+        "svPct": 0.898,
+        "team": "San Francisco Maniacs"
       },
       {
         "season": "2023-24",
@@ -40488,13 +43734,15 @@ export const historicalPlayers = [
         "season": "2023-24",
         "sa": 47,
         "sv": 45,
-        "svPct": 0.957
+        "svPct": 0.957,
+        "team": "Houston Hammerheads"
       },
       {
         "season": "2024-25",
         "sa": 103,
         "sv": 96,
-        "svPct": 0.932
+        "svPct": 0.932,
+        "team": "Houston Hammerheads"
       },
       {
         "season": "2025-26",
@@ -40524,7 +43772,8 @@ export const historicalPlayers = [
         "season": "2023-24",
         "sa": 112,
         "sv": 99,
-        "svPct": 0.884
+        "svPct": 0.884,
+        "team": "Glendale Comets"
       },
       {
         "season": "2024-25",
@@ -40560,7 +43809,8 @@ export const historicalPlayers = [
         "season": "2023-24",
         "sa": 106,
         "sv": 93,
-        "svPct": 0.877
+        "svPct": 0.877,
+        "team": "North Dakota Bison"
       },
       {
         "season": "2024-25",
@@ -40596,7 +43846,8 @@ export const historicalPlayers = [
         "season": "2023-24",
         "sa": 91,
         "sv": 84,
-        "svPct": 0.923
+        "svPct": 0.923,
+        "team": "Brooklyn Bulldogs"
       },
       {
         "season": "2024-25",
@@ -40632,7 +43883,8 @@ export const historicalPlayers = [
         "season": "2023-24",
         "sa": 84,
         "sv": 73,
-        "svPct": 0.869
+        "svPct": 0.869,
+        "team": "Alaska Icecaps"
       },
       {
         "season": "2024-25",
@@ -40668,13 +43920,15 @@ export const historicalPlayers = [
         "season": "2023-24",
         "sa": 37,
         "sv": 34,
-        "svPct": 0.919
+        "svPct": 0.919,
+        "team": "Albuquerque Pioneers"
       },
       {
         "season": "2024-25",
         "sa": 26,
         "sv": 26,
-        "svPct": 1.0
+        "svPct": 1.0,
+        "team": "Baltimore Oceanics"
       },
       {
         "season": "2025-26",
@@ -40704,7 +43958,8 @@ export const historicalPlayers = [
         "season": "2023-24",
         "sa": 64,
         "sv": 59,
-        "svPct": 0.922
+        "svPct": 0.922,
+        "team": "Denver Mountain Lions"
       },
       {
         "season": "2024-25",
@@ -40740,7 +43995,8 @@ export const historicalPlayers = [
         "season": "2023-24",
         "sa": 65,
         "sv": 56,
-        "svPct": 0.862
+        "svPct": 0.862,
+        "team": "Long Island Blizzards"
       },
       {
         "season": "2024-25",
@@ -40776,7 +44032,8 @@ export const historicalPlayers = [
         "season": "2023-24",
         "sa": 56,
         "sv": 53,
-        "svPct": 0.946
+        "svPct": 0.946,
+        "team": "Las Vegas Vipers"
       },
       {
         "season": "2024-25",
@@ -40812,7 +44069,8 @@ export const historicalPlayers = [
         "season": "2023-24",
         "sa": 53,
         "sv": 47,
-        "svPct": 0.887
+        "svPct": 0.887,
+        "team": "Richmond Robbers"
       },
       {
         "season": "2024-25",
@@ -40848,7 +44106,8 @@ export const historicalPlayers = [
         "season": "2023-24",
         "sa": 49,
         "sv": 46,
-        "svPct": 0.939
+        "svPct": 0.939,
+        "team": "Portland Sea Lions"
       },
       {
         "season": "2024-25",
@@ -40878,13 +44137,15 @@ export const historicalPlayers = [
         "season": "2022-23",
         "sa": 23,
         "sv": 20,
-        "svPct": 0.87
+        "svPct": 0.87,
+        "team": "Jacksonville Blood Hounds"
       },
       {
         "season": "2023-24",
         "sa": 26,
         "sv": 26,
-        "svPct": 1.0
+        "svPct": 1.0,
+        "team": "Jacksonville Blood Hounds"
       },
       {
         "season": "2024-25",
@@ -40914,13 +44175,15 @@ export const historicalPlayers = [
         "season": "2022-23",
         "sa": 16,
         "sv": 13,
-        "svPct": 0.813
+        "svPct": 0.813,
+        "team": "New Orleans Whalers"
       },
       {
         "season": "2023-24",
         "sa": 31,
         "sv": 29,
-        "svPct": 0.935
+        "svPct": 0.935,
+        "team": "New Orleans Whalers"
       },
       {
         "season": "2024-25",
@@ -40956,7 +44219,8 @@ export const historicalPlayers = [
         "season": "2023-24",
         "sa": 42,
         "sv": 37,
-        "svPct": 0.881
+        "svPct": 0.881,
+        "team": "Delaware Pilots"
       },
       {
         "season": "2024-25",
@@ -40986,13 +44250,15 @@ export const historicalPlayers = [
         "season": "2022-23",
         "sa": 6,
         "sv": 6,
-        "svPct": 1.0
+        "svPct": 1.0,
+        "team": "Madison Supernovas"
       },
       {
         "season": "2023-24",
         "sa": 29,
         "sv": 27,
-        "svPct": 0.931
+        "svPct": 0.931,
+        "team": "Madison Supernovas"
       },
       {
         "season": "2024-25",
@@ -41028,7 +44294,8 @@ export const historicalPlayers = [
         "season": "2023-24",
         "sa": 36,
         "sv": 32,
-        "svPct": 0.889
+        "svPct": 0.889,
+        "team": "Cleveland Demons"
       },
       {
         "season": "2024-25",
@@ -41064,7 +44331,8 @@ export const historicalPlayers = [
         "season": "2023-24",
         "sa": 24,
         "sv": 23,
-        "svPct": 0.958
+        "svPct": 0.958,
+        "team": "Lincoln Lumberjacks"
       },
       {
         "season": "2024-25",
@@ -41100,7 +44368,8 @@ export const historicalPlayers = [
         "season": "2023-24",
         "sa": 15,
         "sv": 13,
-        "svPct": 0.867
+        "svPct": 0.867,
+        "team": "Raleigh Wildcats"
       },
       {
         "season": "2024-25",
@@ -41136,7 +44405,8 @@ export const historicalPlayers = [
         "season": "2023-24",
         "sa": 15,
         "sv": 13,
-        "svPct": 0.867
+        "svPct": 0.867,
+        "team": "Rhode Island Rays"
       },
       {
         "season": "2024-25",
@@ -41172,7 +44442,8 @@ export const historicalPlayers = [
         "season": "2023-24",
         "sa": 11,
         "sv": 8,
-        "svPct": 0.727
+        "svPct": 0.727,
+        "team": "Arizona Heat"
       },
       {
         "season": "2024-25",
@@ -41191,6 +44462,43 @@ export const historicalPlayers = [
       "sa": 11,
       "sv": 8,
       "svPct": 0.727
+    }
+  },
+  {
+    "id": "2092",
+    "name": "Wayne Simmonds",
+    "role": "Skater",
+    "seasons": [
+      {
+        "season": "2022-23",
+        "g": 0,
+        "a": 0,
+        "pts": 0
+      },
+      {
+        "season": "2023-24",
+        "g": 10,
+        "a": 9,
+        "pts": 19,
+        "team": "Arizona Heat"
+      },
+      {
+        "season": "2024-25",
+        "g": 0,
+        "a": 0,
+        "pts": 0
+      },
+      {
+        "season": "2025-26",
+        "g": 0,
+        "a": 0,
+        "pts": 0
+      }
+    ],
+    "career": {
+      "g": 10,
+      "a": 9,
+      "pts": 19
     }
   }
 ];

@@ -1,0 +1,3201 @@
+AVHL ID,Season,Team
+0001,2022-23,Tennessee Wolverines
+0001,2023-24,Albuquerque Pioneers
+0001,2024-25,Charleston Tsunami
+0001,2025-26,Charleston Tsunami
+0002,2024-25,North Dakota Bison
+0002,2025-26,North Dakota Bison
+0003,2024-25,San Antonio Bandits
+0003,2025-26,San Antonio Bandits
+0004,2022-23,San Francisco Maniacs
+0004,2023-24,San Francisco Maniacs
+0004,2024-25,San Francisco Maniacs
+0004,2025-26,Puerto Rico Toros
+0005,2022-23,Alaska Icecaps
+0005,2023-24,Alaska Icecaps
+0005,2024-25,Baltimore Oceanics
+0005,2025-26,Baltimore Oceanics
+0006,2025-26,New York Steamrollers
+0007,2022-23,Richmond Robbers
+0007,2023-24,Iowa Rebels
+0007,2024-25,Iowa Rebels
+0007,2025-26,Iowa Rebels
+0008,2022-23,Bristol Bombers
+0008,2023-24,Boise Grinders
+0008,2024-25,North Dakota Bison
+0008,2025-26,North Dakota Bison
+0010,2022-23,Baltimore Oceanics
+0010,2023-24,New York Steamrollers
+0010,2024-25,New York Steamrollers
+0010,2025-26,New York Steamrollers
+0011,2023-24,Honolulu Hawks
+0011,2024-25,Honolulu Hawks
+0011,2025-26,Honolulu Hawks
+0012,2024-25,San Antonio Bandits
+0012,2025-26,San Antonio Bandits
+0014,2024-25,Richmond Robbers
+0014,2025-26,Richmond Robbers
+0015,2022-23,Jacksonville Blood Hounds
+0015,2023-24,North Dakota Bison
+0015,2024-25,North Dakota Bison
+0015,2025-26,North Dakota Bison
+0016,2022-23,Atlanta Cobalts
+0016,2023-24,Atlanta Cobalts
+0016,2024-25,Atlanta Cobalts
+0016,2025-26,Atlanta Cobalts
+0017,2023-24,Jacksonville Blood Hounds
+0017,2024-25,Jacksonville Blood Hounds
+0017,2025-26,Jacksonville Blood Hounds
+0018,2023-24,New York Steamrollers
+0019,2022-23,Madison Supernovas
+0019,2023-24,Madison Supernovas
+0019,2024-25,Las Vegas Vipers
+0023,2022-23,Pennsylvania Destroyers
+0023,2023-24,Pennsylvania Destroyers
+0023,2024-25,Pennsylvania Destroyers
+0023,2025-26,Philadelphia Destroyers
+0024,2022-23,New Orleans Whalers
+0024,2023-24,New Orleans Whalers
+0024,2024-25,New Orleans Whalers
+0024,2025-26,San Antonio Bandits
+0025,2022-23,Madison Supernovas
+0025,2023-24,St. Louis Leopards
+0025,2024-25,St. Louis Leopards
+0025,2025-26,St. Louis Leopards
+0026,2022-23,Brooklyn Bulldogs
+0026,2023-24,Brooklyn Bulldogs
+0026,2024-25,Long Island Blizzards
+0026,2025-26,Long Island Blizzards
+0027,2022-23,New Orleans Whalers
+0027,2023-24,New Orleans Whalers
+0027,2024-25,New Orleans Whalers
+0027,2025-26,Raleigh Wildcats
+0028,2022-23,Cleveland Demons
+0028,2023-24,New York Steamrollers
+0028,2024-25,New York Steamrollers
+0028,2025-26,New York Steamrollers
+0029,2022-23,Cincinnati Thunderbolts
+0029,2023-24,Albuquerque Pioneers
+0029,2024-25,Montana Miners
+0029,2025-26,Montana Miners
+0030,2024-25,Richmond Robbers
+0030,2025-26,Richmond Robbers
+0031,2022-23,Brooklyn Bulldogs
+0031,2023-24,Iowa Rebels
+0031,2024-25,Iowa Rebels
+0031,2025-26,Iowa Rebels
+0032,2022-23,Arizona Heat
+0032,2023-24,Arizona Heat
+0032,2024-25,Arizona Heat
+0032,2025-26,Arizona Heat
+0034,2025-26,South Dakota Spartans
+0035,2024-25,Richmond Robbers
+0035,2025-26,Richmond Robbers
+0036,2022-23,Madison Supernovas
+0036,2023-24,Madison Supernovas
+0036,2024-25,Washington Admirals
+0036,2025-26,Washington Admirals
+0037,2022-23,Lincoln Lumberjacks
+0037,2023-24,Charleston Tsunami
+0037,2024-25,Charleston Tsunami
+0037,2025-26,Charleston Tsunami
+0038,2024-25,Long Island Blizzards
+0038,2025-26,Long Island Blizzards
+0039,2023-24,Rhode Island Rays
+0039,2024-25,Rhode Island Rays
+0039,2025-26,Madison Supernovas
+0040,2023-24,South Dakota Spartans
+0040,2024-25,South Dakota Spartans
+0040,2025-26,South Dakota Spartans
+0041,2022-23,Cincinnati Thunderbolts
+0041,2023-24,Minnesota Mallards
+0041,2024-25,New York Steamrollers
+0041,2025-26,New York Steamrollers
+0042,2023-24,Houston Hammerheads
+0042,2024-25,Houston Hammerheads
+0042,2025-26,Houston Hammerheads
+0046,2022-23,Pennsylvania Destroyers
+0046,2023-24,Pennsylvania Destroyers
+0046,2024-25,Pennsylvania Destroyers
+0046,2025-26,Philadelphia Destroyers
+0047,2023-24,Pennsylvania Destroyers
+0047,2024-25,Pennsylvania Destroyers
+0047,2025-26,Philadelphia Destroyers
+0048,2022-23,Lincoln Lumberjacks
+0048,2023-24,Lincoln Lumberjacks
+0048,2024-25,Lincoln Lumberjacks
+0048,2025-26,Lincoln Lumberjacks
+0049,2022-23,Las Vegas Vipers
+0049,2023-24,Albuquerque Pioneers
+0049,2024-25,Chicago Rockets
+0049,2025-26,Chicago Rockets
+0050,2022-23,Kansas City Metrostars
+0050,2023-24,Kansas City Metrostars
+0050,2024-25,Kansas City Metrostars
+0050,2025-26,Kansas City Metrostars
+0051,2022-23,Chicago Rockets
+0051,2023-24,Chicago Rockets
+0051,2024-25,Chicago Rockets
+0051,2025-26,Chicago Rockets
+0052,2023-24,Honolulu Hawks
+0052,2024-25,Honolulu Hawks
+0052,2025-26,Honolulu Hawks
+0053,2022-23,New Orleans Whalers
+0053,2023-24,New Orleans Whalers
+0053,2024-25,New Orleans Whalers
+0053,2025-26,Delaware Pilots
+0054,2024-25,Iowa Rebels
+0054,2025-26,Iowa Rebels
+0055,2023-24,Montana Miners
+0055,2024-25,Montana Miners
+0055,2025-26,Montana Miners
+0056,2023-24,Indianapolis Ghosts
+0056,2024-25,Indianapolis Ghosts
+0056,2025-26,Indianapolis Ghosts
+0057,2024-25,Atlanta Cobalts
+0057,2025-26,Atlanta Cobalts
+0058,2022-23,Houston Hammerheads
+0058,2023-24,Lexington Chaos
+0058,2024-25,Atlanta Cobalts
+0058,2025-26,Atlanta Cobalts
+0059,2023-24,Atlanta Cobalts
+0059,2024-25,Atlanta Cobalts
+0059,2025-26,Atlanta Cobalts
+0060,2024-25,New Jersey Racers
+0060,2025-26,Boise Grinders
+0061,2023-24,Pennsylvania Destroyers
+0061,2025-26,Kansas City Metrostars
+0062,2022-23,Lincoln Lumberjacks
+0062,2023-24,Lincoln Lumberjacks
+0062,2024-25,Lincoln Lumberjacks
+0062,2025-26,Lincoln Lumberjacks
+0063,2025-26,Boise Grinders
+0064,2022-23,Cleveland Demons
+0064,2023-24,Cleveland Demons
+0064,2024-25,Cleveland Demons
+0064,2025-26,Cleveland Demons
+0066,2024-25,Long Island Blizzards
+0066,2025-26,Long Island Blizzards
+0067,2024-25,South Dakota Spartans
+0067,2025-26,South Dakota Spartans
+0068,2022-23,Salt Lake City Scorpions
+0068,2023-24,Honolulu Hawks
+0068,2024-25,Honolulu Hawks
+0068,2025-26,Honolulu Hawks
+0069,2022-23,Brooklyn Bulldogs
+0069,2023-24,St. Louis Leopards
+0069,2024-25,St. Louis Leopards
+0069,2025-26,St. Louis Leopards
+0072,2022-23,Richmond Robbers
+0072,2023-24,Richmond Robbers
+0072,2024-25,Richmond Robbers
+0072,2025-26,Richmond Robbers
+0073,2022-23,Seattle Dragons
+0073,2023-24,Glendale Comets
+0073,2024-25,Pennsylvania Destroyers
+0073,2025-26,Philadelphia Destroyers
+0074,2022-23,Kansas City Metrostars
+0074,2023-24,Kansas City Metrostars
+0074,2024-25,Kansas City Metrostars
+0074,2025-26,Kansas City Metrostars
+0075,2023-24,San Antonio Bandits
+0075,2024-25,San Antonio Bandits
+0075,2025-26,San Antonio Bandits
+0076,2024-25,Cleveland Demons
+0076,2025-26,Cleveland Demons
+0077,2023-24,Cincinnati Thunderbolts
+0077,2024-25,Cincinnati Thunderbolts
+0077,2025-26,Cincinnati Thunderbolts
+0078,2022-23,Seattle Dragons
+0078,2023-24,Minnesota Mallards
+0078,2024-25,Salt Lake City Scorpions
+0078,2025-26,Delaware Pilots
+0079,2022-23,Richmond Robbers
+0079,2023-24,Richmond Robbers
+0079,2024-25,Richmond Robbers
+0079,2025-26,Richmond Robbers
+0080,2022-23,Salt Lake City Scorpions
+0080,2023-24,Salt Lake City Scorpions
+0080,2024-25,Salt Lake City Scorpions
+0080,2025-26,Puerto Rico Toros
+0081,2022-23,Florida Sunshine
+0081,2023-24,Florida Sunshine
+0081,2024-25,Florida Sunshine
+0081,2025-26,Florida Sunshine
+0082,2022-23,Florida Sunshine
+0082,2023-24,Honolulu Hawks
+0082,2024-25,Honolulu Hawks
+0082,2025-26,Honolulu Hawks
+0083,2023-24,North Dakota Bison
+0083,2024-25,North Dakota Bison
+0083,2025-26,North Dakota Bison
+0084,2023-24,Kansas City Metrostars
+0084,2024-25,Kansas City Metrostars
+0084,2025-26,Kansas City Metrostars
+0085,2022-23,Cleveland Demons
+0085,2023-24,Washington Admirals
+0085,2024-25,Washington Admirals
+0085,2025-26,Washington Admirals
+0086,2024-25,Raleigh Wildcats
+0086,2025-26,Raleigh Wildcats
+0087,2023-24,Detroit Motors
+0089,2025-26,South Dakota Spartans
+0090,2023-24,New Orleans Whalers
+0090,2025-26,Rapid City Gladiators
+0091,2024-25,South Dakota Spartans
+0091,2025-26,South Dakota Spartans
+0092,2025-26,Seattle Dragons
+0094,2025-26,Puerto Rico Toros
+0099,2022-23,Madison Supernovas
+0099,2023-24,Madison Supernovas
+0099,2024-25,Baltimore Oceanics
+0099,2025-26,Baltimore Oceanics
+0100,2022-23,Jacksonville Blood Hounds
+0100,2023-24,Jacksonville Blood Hounds
+0100,2024-25,Jacksonville Blood Hounds
+0100,2025-26,Jacksonville Blood Hounds
+0101,2022-23,Portland Sea Lions
+0101,2023-24,Charleston Tsunami
+0101,2024-25,Charleston Tsunami
+0101,2025-26,Charleston Tsunami
+0102,2022-23,Tennessee Wolverines
+0102,2023-24,Washington Admirals
+0102,2024-25,Washington Admirals
+0102,2025-26,Washington Admirals
+0103,2022-23,Baltimore Oceanics
+0103,2023-24,Baltimore Oceanics
+0103,2024-25,Baltimore Oceanics
+0103,2025-26,Baltimore Oceanics
+0104,2022-23,Brooklyn Bulldogs
+0104,2023-24,Brooklyn Bulldogs
+0104,2024-25,North Dakota Bison
+0104,2025-26,North Dakota Bison
+0105,2022-23,Jacksonville Blood Hounds
+0105,2023-24,North Dakota Bison
+0105,2024-25,North Dakota Bison
+0105,2025-26,North Dakota Bison
+0106,2025-26,Boise Grinders
+0107,2024-25,Delaware Pilots
+0107,2025-26,Delaware Pilots
+0108,2022-23,Detroit Motors
+0108,2023-24,Detroit Motors
+0108,2024-25,Detroit Motors
+0108,2025-26,Detroit Motors
+0110,2022-23,Portland Sea Lions
+0110,2023-24,Iowa Rebels
+0110,2024-25,Iowa Rebels
+0110,2025-26,Iowa Rebels
+0111,2022-23,Las Vegas Vipers
+0111,2023-24,Las Vegas Vipers
+0111,2024-25,Las Vegas Vipers
+0111,2025-26,Las Vegas Vipers
+0112,2023-24,Iowa Rebels
+0112,2024-25,Iowa Rebels
+0112,2025-26,Iowa Rebels
+0113,2023-24,Indianapolis Ghosts
+0113,2024-25,Indianapolis Ghosts
+0113,2025-26,Indianapolis Ghosts
+0114,2023-24,Glendale Comets
+0114,2024-25,Raleigh Wildcats
+0114,2025-26,Raleigh Wildcats
+0115,2022-23,Cincinnati Thunderbolts
+0115,2023-24,Cincinnati Thunderbolts
+0115,2024-25,Cincinnati Thunderbolts
+0115,2025-26,Cincinnati Thunderbolts
+0116,2022-23,Pennsylvania Destroyers
+0116,2023-24,Pennsylvania Destroyers
+0116,2024-25,Pennsylvania Destroyers
+0116,2025-26,Philadelphia Destroyers
+0117,2022-23,Madison Supernovas
+0117,2023-24,Madison Supernovas
+0117,2024-25,Jacksonville Blood Hounds
+0117,2025-26,Jacksonville Blood Hounds
+0118,2023-24,Brooklyn Bulldogs
+0118,2025-26,Boise Grinders
+0119,2022-23,Richmond Robbers
+0119,2023-24,Richmond Robbers
+0119,2024-25,Richmond Robbers
+0121,2023-24,Washington Admirals
+0121,2024-25,Washington Admirals
+0121,2025-26,Washington Admirals
+0122,2024-25,Washington Admirals
+0122,2025-26,Washington Admirals
+0123,2024-25,Chicago Rockets
+0123,2025-26,Chicago Rockets
+0124,2022-23,Cincinnati Thunderbolts
+0124,2023-24,Cincinnati Thunderbolts
+0124,2024-25,Cincinnati Thunderbolts
+0124,2025-26,Cincinnati Thunderbolts
+0125,2022-23,San Francisco Maniacs
+0125,2023-24,New Jersey Racers
+0125,2024-25,New Jersey Racers
+0125,2025-26,Madison Supernovas
+0126,2022-23,New Orleans Whalers
+0126,2023-24,New Orleans Whalers
+0126,2024-25,New Orleans Whalers
+0126,2025-26,Washington Admirals
+0127,2022-23,Madison Supernovas
+0127,2023-24,Albuquerque Pioneers
+0127,2024-25,Oklahoma Twisters
+0127,2025-26,Oklahoma Twisters
+0128,2022-23,Delaware Pilots
+0128,2023-24,Delaware Pilots
+0128,2024-25,Delaware Pilots
+0128,2025-26,Delaware Pilots
+0129,2022-23,Denver Mountain Lions
+0129,2023-24,New Jersey Racers
+0129,2024-25,New Jersey Racers
+0129,2025-26,Houston Hammerheads
+0130,2025-26,Madison Supernovas
+0131,2022-23,Houston Hammerheads
+0131,2023-24,Minnesota Mallards
+0131,2024-25,Seattle Dragons
+0131,2025-26,Seattle Dragons
+0136,2023-24,Chicago Rockets
+0136,2024-25,Chicago Rockets
+0136,2025-26,Chicago Rockets
+0138,2025-26,Boise Grinders
+0140,2024-25,Las Vegas Vipers
+0140,2025-26,Las Vegas Vipers
+0144,2023-24,Honolulu Hawks
+0145,2022-23,Salt Lake City Scorpions
+0145,2023-24,Salt Lake City Scorpions
+0146,2022-23,Baltimore Oceanics
+0147,2022-23,San Antonio Bandits
+0147,2023-24,San Antonio Bandits
+0147,2024-25,San Antonio Bandits
+0147,2025-26,San Antonio Bandits
+0148,2022-23,Kansas City Metrostars
+0148,2023-24,Kansas City Metrostars
+0148,2024-25,Kansas City Metrostars
+0148,2025-26,Kansas City Metrostars
+0149,2022-23,Denver Mountain Lions
+0149,2023-24,Charleston Tsunami
+0149,2024-25,Charleston Tsunami
+0149,2025-26,Charleston Tsunami
+0150,2022-23,Seattle Dragons
+0150,2023-24,Seattle Dragons
+0150,2024-25,Seattle Dragons
+0150,2025-26,Seattle Dragons
+0151,2022-23,Kansas City Metrostars
+0151,2023-24,Kansas City Metrostars
+0151,2024-25,Kansas City Metrostars
+0151,2025-26,Kansas City Metrostars
+0152,2022-23,Alaska Icecaps
+0152,2023-24,Glendale Comets
+0152,2024-25,South Dakota Spartans
+0152,2025-26,South Dakota Spartans
+0153,2022-23,Salt Lake City Scorpions
+0153,2023-24,Salt Lake City Scorpions
+0153,2024-25,Salt Lake City Scorpions
+0153,2025-26,Charleston Tsunami
+0154,2023-24,New Jersey Racers
+0154,2024-25,New Jersey Racers
+0154,2025-26,Indianapolis Ghosts
+0155,2022-23,Cleveland Demons
+0155,2023-24,Iowa Rebels
+0155,2024-25,Iowa Rebels
+0155,2025-26,Iowa Rebels
+0156,2022-23,Raleigh Wildcats
+0156,2023-24,Raleigh Wildcats
+0156,2024-25,Raleigh Wildcats
+0156,2025-26,Raleigh Wildcats
+0157,2022-23,Houston Hammerheads
+0157,2023-24,Houston Hammerheads
+0157,2024-25,Houston Hammerheads
+0157,2025-26,Houston Hammerheads
+0158,2024-25,Tennessee Wolverines
+0158,2025-26,Tennessee Wolverines
+0159,2023-24,Glendale Comets
+0159,2025-26,Rapid City Gladiators
+0160,2022-23,Chicago Rockets
+0160,2023-24,South Dakota Spartans
+0160,2024-25,South Dakota Spartans
+0160,2025-26,South Dakota Spartans
+0161,2023-24,Tennessee Wolverines
+0161,2024-25,Tennessee Wolverines
+0161,2025-26,Tennessee Wolverines
+0162,2022-23,Raleigh Wildcats
+0162,2023-24,Raleigh Wildcats
+0162,2024-25,Raleigh Wildcats
+0162,2025-26,Raleigh Wildcats
+0163,2023-24,Rhode Island Rays
+0163,2024-25,Rhode Island Rays
+0163,2025-26,Baltimore Oceanics
+0164,2022-23,Baltimore Oceanics
+0164,2023-24,St. Louis Leopards
+0164,2024-25,St. Louis Leopards
+0164,2025-26,St. Louis Leopards
+0165,2023-24,Las Vegas Vipers
+0165,2024-25,Las Vegas Vipers
+0165,2025-26,Las Vegas Vipers
+0166,2023-24,Brooklyn Bulldogs
+0166,2025-26,Richmond Robbers
+0168,2022-23,Lincoln Lumberjacks
+0168,2023-24,Lincoln Lumberjacks
+0168,2024-25,Lincoln Lumberjacks
+0168,2025-26,Lincoln Lumberjacks
+0169,2024-25,Arizona Heat
+0169,2025-26,Arizona Heat
+0170,2022-23,Oklahoma Twisters
+0170,2023-24,Lexington Chaos
+0170,2024-25,Salt Lake City Scorpions
+0170,2025-26,Philadelphia Destroyers
+0171,2024-25,Pennsylvania Destroyers
+0171,2025-26,Philadelphia Destroyers
+0172,2022-23,Oklahoma Twisters
+0172,2023-24,Lexington Chaos
+0172,2024-25,Kansas City Metrostars
+0172,2025-26,Kansas City Metrostars
+0173,2022-23,Richmond Robbers
+0173,2023-24,St. Louis Leopards
+0173,2024-25,St. Louis Leopards
+0173,2025-26,St. Louis Leopards
+0174,2022-23,Madison Supernovas
+0174,2023-24,Madison Supernovas
+0174,2024-25,New Orleans Whalers
+0174,2025-26,Tennessee Wolverines
+0175,2024-25,Lincoln Lumberjacks
+0175,2025-26,Lincoln Lumberjacks
+0176,2023-24,Jacksonville Blood Hounds
+0176,2024-25,Jacksonville Blood Hounds
+0176,2025-26,Jacksonville Blood Hounds
+0177,2022-23,Las Vegas Vipers
+0177,2023-24,Boise Grinders
+0177,2024-25,Jacksonville Blood Hounds
+0177,2025-26,Jacksonville Blood Hounds
+0178,2025-26,Puerto Rico Toros
+0179,2023-24,Minnesota Mallards
+0179,2024-25,Salt Lake City Scorpions
+0179,2025-26,Madison Supernovas
+0180,2023-24,Glendale Comets
+0180,2025-26,Rapid City Gladiators
+0181,2022-23,Arizona Heat
+0181,2023-24,Arizona Heat
+0181,2024-25,Arizona Heat
+0181,2025-26,Arizona Heat
+0182,2022-23,Richmond Robbers
+0182,2023-24,Minnesota Mallards
+0182,2024-25,Florida Sunshine
+0182,2025-26,Florida Sunshine
+0183,2022-23,San Francisco Maniacs
+0183,2023-24,San Francisco Maniacs
+0183,2024-25,San Francisco Maniacs
+0183,2025-26,Detroit Motors
+0184,2022-23,Brooklyn Bulldogs
+0184,2023-24,Brooklyn Bulldogs
+0184,2024-25,New Jersey Racers
+0184,2025-26,Rapid City Gladiators
+0185,2022-23,Brooklyn Bulldogs
+0185,2023-24,Minnesota Mallards
+0185,2024-25,Portland Sea Lions
+0185,2025-26,Portland Sea Lions
+0186,2022-23,New Orleans Whalers
+0186,2023-24,New Orleans Whalers
+0186,2024-25,New Orleans Whalers
+0186,2025-26,Mississippi Blue Jays
+0187,2025-26,Boise Grinders
+0188,2023-24,Boise Grinders
+0188,2024-25,Cleveland Demons
+0188,2025-26,Cleveland Demons
+0189,2023-24,Albuquerque Pioneers
+0189,2024-25,Salt Lake City Scorpions
+0189,2025-26,Madison Supernovas
+0190,2023-24,Raleigh Wildcats
+0191,2022-23,Cincinnati Thunderbolts
+0191,2023-24,Cincinnati Thunderbolts
+0191,2024-25,Cincinnati Thunderbolts
+0191,2025-26,Cincinnati Thunderbolts
+0192,2022-23,Chicago Rockets
+0192,2023-24,Chicago Rockets
+0192,2024-25,Chicago Rockets
+0192,2025-26,Chicago Rockets
+0193,2022-23,Salt Lake City Scorpions
+0193,2023-24,Iowa Rebels
+0193,2024-25,Iowa Rebels
+0193,2025-26,Iowa Rebels
+0194,2023-24,Long Island Blizzards
+0194,2024-25,Long Island Blizzards
+0194,2025-26,Long Island Blizzards
+0195,2022-23,Richmond Robbers
+0195,2023-24,Richmond Robbers
+0195,2024-25,Richmond Robbers
+0195,2025-26,Richmond Robbers
+0196,2022-23,Oklahoma Twisters
+0196,2023-24,Long Island Blizzards
+0196,2024-25,Long Island Blizzards
+0196,2025-26,Long Island Blizzards
+0197,2022-23,Florida Sunshine
+0197,2023-24,Honolulu Hawks
+0197,2024-25,Honolulu Hawks
+0197,2025-26,Honolulu Hawks
+0198,2022-23,San Antonio Bandits
+0198,2023-24,San Antonio Bandits
+0198,2024-25,San Antonio Bandits
+0198,2025-26,San Antonio Bandits
+0199,2022-23,Detroit Motors
+0199,2023-24,Detroit Motors
+0199,2024-25,Detroit Motors
+0199,2025-26,Detroit Motors
+0200,2023-24,New Orleans Whalers
+0200,2024-25,New Orleans Whalers
+0200,2025-26,Florida Sunshine
+0201,2022-23,Indianapolis Ghosts
+0201,2023-24,Indianapolis Ghosts
+0201,2024-25,Indianapolis Ghosts
+0201,2025-26,Indianapolis Ghosts
+0202,2023-24,Charleston Tsunami
+0202,2024-25,Charleston Tsunami
+0202,2025-26,Charleston Tsunami
+0203,2022-23,Salt Lake City Scorpions
+0203,2023-24,Salt Lake City Scorpions
+0203,2024-25,Salt Lake City Scorpions
+0203,2025-26,Rapid City Gladiators
+0204,2022-23,Raleigh Wildcats
+0204,2023-24,Iowa Rebels
+0204,2024-25,Iowa Rebels
+0204,2025-26,Iowa Rebels
+0205,2024-25,Detroit Motors
+0205,2025-26,Detroit Motors
+0206,2022-23,Cleveland Demons
+0206,2023-24,Cleveland Demons
+0206,2024-25,Cleveland Demons
+0206,2025-26,Cleveland Demons
+0207,2022-23,San Francisco Maniacs
+0207,2023-24,Albuquerque Pioneers
+0207,2024-25,Charleston Tsunami
+0207,2025-26,Charleston Tsunami
+0208,2022-23,Denver Mountain Lions
+0208,2023-24,Denver Mountain Lions
+0208,2024-25,Denver Mountain Lions
+0208,2025-26,Denver Mountain Lions
+0211,2025-26,Rapid City Gladiators
+0212,2023-24,Honolulu Hawks
+0212,2024-25,Honolulu Hawks
+0212,2025-26,Honolulu Hawks
+0214,2022-23,Cleveland Demons
+0214,2023-24,Cleveland Demons
+0217,2022-23,Montana Miners
+0217,2023-24,Montana Miners
+0217,2024-25,Montana Miners
+0217,2025-26,Montana Miners
+0218,2022-23,Kansas City Metrostars
+0218,2023-24,South Dakota Spartans
+0218,2024-25,South Dakota Spartans
+0218,2025-26,South Dakota Spartans
+0219,2022-23,Indianapolis Ghosts
+0219,2023-24,Indianapolis Ghosts
+0219,2024-25,Indianapolis Ghosts
+0219,2025-26,Indianapolis Ghosts
+0220,2022-23,Florida Sunshine
+0220,2023-24,Florida Sunshine
+0220,2024-25,Florida Sunshine
+0220,2025-26,Florida Sunshine
+0221,2022-23,Detroit Motors
+0221,2023-24,Detroit Motors
+0221,2024-25,Detroit Motors
+0221,2025-26,Detroit Motors
+0222,2022-23,Brooklyn Bulldogs
+0222,2023-24,Lexington Chaos
+0222,2024-25,Baltimore Oceanics
+0222,2025-26,Baltimore Oceanics
+0223,2023-24,Minnesota Mallards
+0223,2024-25,Las Vegas Vipers
+0223,2025-26,Las Vegas Vipers
+0224,2022-23,Detroit Motors
+0224,2023-24,Detroit Motors
+0224,2024-25,Detroit Motors
+0224,2025-26,Detroit Motors
+0225,2025-26,Denver Mountain Lions
+0226,2022-23,Indianapolis Ghosts
+0226,2023-24,Indianapolis Ghosts
+0226,2024-25,Indianapolis Ghosts
+0226,2025-26,Indianapolis Ghosts
+0227,2022-23,Seattle Dragons
+0227,2023-24,Seattle Dragons
+0227,2024-25,Seattle Dragons
+0227,2025-26,Seattle Dragons
+0228,2022-23,Montana Miners
+0228,2023-24,Rhode Island Rays
+0228,2024-25,Rhode Island Rays
+0228,2025-26,Cincinnati Thunderbolts
+0229,2025-26,Lincoln Lumberjacks
+0230,2022-23,Denver Mountain Lions
+0230,2023-24,Lexington Chaos
+0230,2024-25,Rhode Island Rays
+0230,2025-26,Honolulu Hawks
+0232,2022-23,Baltimore Oceanics
+0232,2023-24,Baltimore Oceanics
+0232,2024-25,Baltimore Oceanics
+0232,2025-26,Baltimore Oceanics
+0233,2022-23,Montana Miners
+0233,2023-24,Montana Miners
+0233,2024-25,Montana Miners
+0233,2025-26,Montana Miners
+0234,2022-23,Tennessee Wolverines
+0234,2023-24,Tennessee Wolverines
+0234,2024-25,Tennessee Wolverines
+0234,2025-26,Tennessee Wolverines
+0236,2023-24,South Dakota Spartans
+0236,2024-25,South Dakota Spartans
+0239,2022-23,Brooklyn Bulldogs
+0239,2023-24,Honolulu Hawks
+0239,2024-25,Honolulu Hawks
+0239,2025-26,Honolulu Hawks
+0240,2022-23,Salt Lake City Scorpions
+0240,2023-24,Salt Lake City Scorpions
+0240,2024-25,Salt Lake City Scorpions
+0240,2025-26,Puerto Rico Toros
+0241,2022-23,Chicago Rockets
+0241,2023-24,Chicago Rockets
+0241,2024-25,Chicago Rockets
+0241,2025-26,Chicago Rockets
+0242,2022-23,Tennessee Wolverines
+0242,2023-24,Tennessee Wolverines
+0242,2024-25,Tennessee Wolverines
+0242,2025-26,Tennessee Wolverines
+0243,2022-23,San Antonio Bandits
+0243,2023-24,San Antonio Bandits
+0243,2024-25,San Antonio Bandits
+0243,2025-26,San Antonio Bandits
+0244,2022-23,Arizona Heat
+0244,2023-24,Arizona Heat
+0244,2024-25,Arizona Heat
+0244,2025-26,Arizona Heat
+0245,2023-24,Delaware Pilots
+0245,2024-25,Delaware Pilots
+0245,2025-26,Delaware Pilots
+0246,2022-23,Portland Sea Lions
+0246,2023-24,Portland Sea Lions
+0246,2024-25,Portland Sea Lions
+0246,2025-26,Portland Sea Lions
+0247,2022-23,Lincoln Lumberjacks
+0247,2023-24,Rhode Island Rays
+0247,2024-25,Rhode Island Rays
+0247,2025-26,New York Steamrollers
+0248,2022-23,Oklahoma Twisters
+0248,2023-24,Oklahoma Twisters
+0248,2024-25,Oklahoma Twisters
+0248,2025-26,Oklahoma Twisters
+0249,2023-24,Alaska Icecaps
+0249,2024-25,Iowa Rebels
+0249,2025-26,Iowa Rebels
+0250,2022-23,Portland Sea Lions
+0250,2023-24,Portland Sea Lions
+0250,2024-25,Portland Sea Lions
+0250,2025-26,Portland Sea Lions
+0251,2022-23,Kansas City Metrostars
+0251,2023-24,Kansas City Metrostars
+0251,2024-25,Kansas City Metrostars
+0251,2025-26,Kansas City Metrostars
+0254,2022-23,Houston Hammerheads
+0254,2023-24,Houston Hammerheads
+0254,2024-25,Houston Hammerheads
+0254,2025-26,Houston Hammerheads
+0255,2022-23,Indianapolis Ghosts
+0255,2023-24,Indianapolis Ghosts
+0255,2024-25,Indianapolis Ghosts
+0255,2025-26,Indianapolis Ghosts
+0256,2022-23,Jacksonville Blood Hounds
+0256,2023-24,Jacksonville Blood Hounds
+0256,2024-25,Jacksonville Blood Hounds
+0256,2025-26,Jacksonville Blood Hounds
+0257,2023-24,Albuquerque Pioneers
+0257,2024-25,Salt Lake City Scorpions
+0257,2025-26,Long Island Blizzards
+0258,2025-26,St. Louis Leopards
+0261,2022-23,Chicago Rockets
+0261,2023-24,Chicago Rockets
+0261,2024-25,Chicago Rockets
+0261,2025-26,Chicago Rockets
+0262,2022-23,Arizona Heat
+0262,2023-24,Arizona Heat
+0262,2024-25,Arizona Heat
+0262,2025-26,Arizona Heat
+0263,2022-23,Alaska Icecaps
+0263,2023-24,Alaska Icecaps
+0263,2024-25,Florida Sunshine
+0263,2025-26,Florida Sunshine
+0264,2022-23,Bristol Bombers
+0264,2023-24,Memphis Cannons
+0264,2024-25,Memphis Cannons
+0264,2025-26,Memphis Cannons
+0265,2022-23,Delaware Pilots
+0265,2023-24,Delaware Pilots
+0265,2024-25,Delaware Pilots
+0265,2025-26,Delaware Pilots
+0266,2022-23,Arizona Heat
+0266,2023-24,Arizona Heat
+0266,2024-25,Arizona Heat
+0266,2025-26,Arizona Heat
+0267,2022-23,Seattle Dragons
+0267,2023-24,New Jersey Racers
+0267,2024-25,New Jersey Racers
+0267,2025-26,Rapid City Gladiators
+0268,2022-23,San Antonio Bandits
+0268,2023-24,San Antonio Bandits
+0268,2024-25,San Antonio Bandits
+0268,2025-26,San Antonio Bandits
+0269,2022-23,Kansas City Metrostars
+0269,2023-24,Minnesota Mallards
+0269,2024-25,Atlanta Cobalts
+0269,2025-26,Atlanta Cobalts
+0270,2022-23,Seattle Dragons
+0270,2023-24,Seattle Dragons
+0270,2024-25,Seattle Dragons
+0270,2025-26,Seattle Dragons
+0271,2023-24,Baltimore Oceanics
+0271,2024-25,Baltimore Oceanics
+0271,2025-26,Baltimore Oceanics
+0272,2022-23,Atlanta Cobalts
+0272,2023-24,Albuquerque Pioneers
+0272,2024-25,Oklahoma Twisters
+0272,2025-26,Oklahoma Twisters
+0273,2025-26,North Dakota Bison
+0274,2022-23,Oklahoma Twisters
+0274,2023-24,South Dakota Spartans
+0274,2024-25,South Dakota Spartans
+0274,2025-26,South Dakota Spartans
+0275,2023-24,Montana Miners
+0275,2024-25,Montana Miners
+0275,2025-26,Montana Miners
+0276,2023-24,Atlanta Cobalts
+0276,2024-25,Atlanta Cobalts
+0276,2025-26,Atlanta Cobalts
+0277,2023-24,San Antonio Bandits
+0277,2024-25,San Antonio Bandits
+0277,2025-26,San Antonio Bandits
+0278,2025-26,Rapid City Gladiators
+0279,2022-23,Cincinnati Thunderbolts
+0279,2023-24,Cincinnati Thunderbolts
+0279,2024-25,Cincinnati Thunderbolts
+0279,2025-26,Cincinnati Thunderbolts
+0280,2023-24,Detroit Motors
+0281,2023-24,Denver Mountain Lions
+0281,2024-25,Denver Mountain Lions
+0281,2025-26,Denver Mountain Lions
+0282,2023-24,Jacksonville Blood Hounds
+0282,2024-25,Jacksonville Blood Hounds
+0282,2025-26,Jacksonville Blood Hounds
+0284,2022-23,Arizona Heat
+0284,2023-24,New York Steamrollers
+0284,2024-25,New York Steamrollers
+0287,2022-23,Lincoln Lumberjacks
+0287,2023-24,Lincoln Lumberjacks
+0287,2024-25,Lincoln Lumberjacks
+0287,2025-26,Lincoln Lumberjacks
+0288,2022-23,Bristol Bombers
+0288,2023-24,Memphis Cannons
+0288,2024-25,Memphis Cannons
+0288,2025-26,Memphis Cannons
+0289,2022-23,San Francisco Maniacs
+0289,2023-24,San Francisco Maniacs
+0289,2024-25,San Francisco Maniacs
+0289,2025-26,Madison Supernovas
+0290,2022-23,Madison Supernovas
+0290,2023-24,Madison Supernovas
+0290,2024-25,Rhode Island Rays
+0290,2025-26,Puerto Rico Toros
+0291,2022-23,San Francisco Maniacs
+0291,2023-24,San Francisco Maniacs
+0291,2024-25,San Francisco Maniacs
+0291,2025-26,Richmond Robbers
+0292,2022-23,Bristol Bombers
+0292,2023-24,Long Island Blizzards
+0292,2024-25,Long Island Blizzards
+0292,2025-26,Long Island Blizzards
+0293,2022-23,Montana Miners
+0293,2023-24,Boise Grinders
+0293,2024-25,Salt Lake City Scorpions
+0293,2025-26,Boise Grinders
+0294,2022-23,Lincoln Lumberjacks
+0294,2023-24,Lincoln Lumberjacks
+0294,2024-25,Lincoln Lumberjacks
+0294,2025-26,Lincoln Lumberjacks
+0295,2024-25,San Antonio Bandits
+0295,2025-26,San Antonio Bandits
+0296,2022-23,Bristol Bombers
+0296,2023-24,Memphis Cannons
+0296,2024-25,Memphis Cannons
+0296,2025-26,Memphis Cannons
+0297,2023-24,Kansas City Metrostars
+0297,2024-25,Kansas City Metrostars
+0297,2025-26,Kansas City Metrostars
+0298,2022-23,Tennessee Wolverines
+0298,2023-24,Tennessee Wolverines
+0298,2024-25,Tennessee Wolverines
+0298,2025-26,Tennessee Wolverines
+0299,2022-23,Houston Hammerheads
+0299,2023-24,Houston Hammerheads
+0299,2024-25,Houston Hammerheads
+0299,2025-26,Houston Hammerheads
+0300,2022-23,Arizona Heat
+0300,2023-24,North Dakota Bison
+0300,2024-25,North Dakota Bison
+0300,2025-26,North Dakota Bison
+0301,2022-23,Bristol Bombers
+0301,2023-24,Memphis Cannons
+0301,2024-25,South Dakota Spartans
+0301,2025-26,South Dakota Spartans
+0302,2022-23,Tennessee Wolverines
+0302,2023-24,Lexington Chaos
+0302,2024-25,New York Steamrollers
+0302,2025-26,Tennessee Wolverines
+0303,2022-23,Alaska Icecaps
+0303,2023-24,Alaska Icecaps
+0303,2024-25,Florida Sunshine
+0303,2025-26,Florida Sunshine
+0304,2022-23,Jacksonville Blood Hounds
+0304,2023-24,North Dakota Bison
+0304,2024-25,North Dakota Bison
+0304,2025-26,North Dakota Bison
+0309,2022-23,Richmond Robbers
+0309,2023-24,Richmond Robbers
+0309,2024-25,Richmond Robbers
+0309,2025-26,Richmond Robbers
+0310,2022-23,Baltimore Oceanics
+0310,2023-24,Baltimore Oceanics
+0310,2024-25,Baltimore Oceanics
+0310,2025-26,Baltimore Oceanics
+0311,2023-24,Houston Hammerheads
+0311,2024-25,Houston Hammerheads
+0311,2025-26,Houston Hammerheads
+0312,2024-25,Oklahoma Twisters
+0312,2025-26,Oklahoma Twisters
+0313,2022-23,Detroit Motors
+0313,2023-24,Boise Grinders
+0313,2024-25,Richmond Robbers
+0313,2025-26,Richmond Robbers
+0314,2022-23,Madison Supernovas
+0314,2023-24,Madison Supernovas
+0314,2024-25,Houston Hammerheads
+0314,2025-26,Houston Hammerheads
+0315,2022-23,Cincinnati Thunderbolts
+0315,2023-24,Cincinnati Thunderbolts
+0315,2024-25,Cincinnati Thunderbolts
+0315,2025-26,Cincinnati Thunderbolts
+0316,2022-23,Delaware Pilots
+0316,2023-24,Delaware Pilots
+0316,2024-25,Delaware Pilots
+0316,2025-26,Delaware Pilots
+0317,2023-24,St. Louis Leopards
+0317,2024-25,St. Louis Leopards
+0317,2025-26,St. Louis Leopards
+0318,2022-23,Chicago Rockets
+0318,2023-24,Charleston Tsunami
+0318,2024-25,Charleston Tsunami
+0318,2025-26,Charleston Tsunami
+0319,2022-23,Delaware Pilots
+0319,2023-24,Washington Admirals
+0319,2024-25,Washington Admirals
+0319,2025-26,Washington Admirals
+0320,2022-23,Oklahoma Twisters
+0320,2023-24,Oklahoma Twisters
+0320,2024-25,Oklahoma Twisters
+0320,2025-26,Oklahoma Twisters
+0321,2023-24,Delaware Pilots
+0321,2024-25,Delaware Pilots
+0321,2025-26,Delaware Pilots
+0322,2022-23,Delaware Pilots
+0322,2023-24,Glendale Comets
+0322,2024-25,Honolulu Hawks
+0322,2025-26,Honolulu Hawks
+0323,2022-23,Arizona Heat
+0323,2023-24,Arizona Heat
+0323,2024-25,Arizona Heat
+0323,2025-26,Arizona Heat
+0324,2023-24,Cincinnati Thunderbolts
+0324,2024-25,Cincinnati Thunderbolts
+0324,2025-26,Cincinnati Thunderbolts
+0325,2022-23,Atlanta Cobalts
+0325,2023-24,Atlanta Cobalts
+0325,2024-25,Atlanta Cobalts
+0325,2025-26,Atlanta Cobalts
+0327,2023-24,Arizona Heat
+0327,2024-25,Arizona Heat
+0327,2025-26,Arizona Heat
+0328,2023-24,Minnesota Mallards
+0328,2024-25,Rhode Island Rays
+0328,2025-26,Mississippi Blue Jays
+0329,2022-23,Arizona Heat
+0329,2023-24,Arizona Heat
+0329,2024-25,Arizona Heat
+0329,2025-26,Arizona Heat
+0330,2022-23,Denver Mountain Lions
+0330,2023-24,Denver Mountain Lions
+0330,2024-25,Denver Mountain Lions
+0330,2025-26,Denver Mountain Lions
+0332,2022-23,Detroit Motors
+0332,2023-24,Detroit Motors
+0332,2024-25,Detroit Motors
+0332,2025-26,Detroit Motors
+0333,2022-23,Las Vegas Vipers
+0333,2023-24,Las Vegas Vipers
+0333,2024-25,Las Vegas Vipers
+0333,2025-26,Las Vegas Vipers
+0334,2024-25,New Jersey Racers
+0334,2025-26,Detroit Motors
+0335,2022-23,Denver Mountain Lions
+0335,2023-24,Denver Mountain Lions
+0335,2024-25,Denver Mountain Lions
+0335,2025-26,Denver Mountain Lions
+0336,2025-26,Boise Grinders
+0337,2023-24,Memphis Cannons
+0337,2024-25,Memphis Cannons
+0337,2025-26,Memphis Cannons
+0338,2023-24,Iowa Rebels
+0338,2024-25,Iowa Rebels
+0338,2025-26,Iowa Rebels
+0339,2023-24,Denver Mountain Lions
+0339,2024-25,Denver Mountain Lions
+0339,2025-26,Denver Mountain Lions
+0340,2022-23,Brooklyn Bulldogs
+0340,2023-24,Brooklyn Bulldogs
+0340,2024-25,Detroit Motors
+0340,2025-26,Detroit Motors
+0341,2022-23,Jacksonville Blood Hounds
+0341,2023-24,Jacksonville Blood Hounds
+0341,2024-25,Jacksonville Blood Hounds
+0341,2025-26,Jacksonville Blood Hounds
+0342,2025-26,Rapid City Gladiators
+0343,2022-23,Atlanta Cobalts
+0343,2023-24,Atlanta Cobalts
+0343,2024-25,Atlanta Cobalts
+0343,2025-26,Atlanta Cobalts
+0344,2022-23,Montana Miners
+0344,2023-24,Boise Grinders
+0344,2024-25,Oklahoma Twisters
+0344,2025-26,Oklahoma Twisters
+0345,2022-23,Raleigh Wildcats
+0345,2023-24,Honolulu Hawks
+0345,2024-25,Honolulu Hawks
+0345,2025-26,Honolulu Hawks
+0346,2023-24,Seattle Dragons
+0346,2024-25,Seattle Dragons
+0346,2025-26,Seattle Dragons
+0347,2025-26,Puerto Rico Toros
+0348,2022-23,Denver Mountain Lions
+0348,2023-24,Denver Mountain Lions
+0348,2024-25,Denver Mountain Lions
+0348,2025-26,Denver Mountain Lions
+0349,2022-23,Seattle Dragons
+0349,2023-24,Minnesota Mallards
+0349,2024-25,Long Island Blizzards
+0349,2025-26,Long Island Blizzards
+0350,2025-26,Puerto Rico Toros
+0351,2022-23,Brooklyn Bulldogs
+0351,2023-24,Brooklyn Bulldogs
+0351,2024-25,Washington Admirals
+0351,2025-26,Washington Admirals
+0352,2022-23,Las Vegas Vipers
+0352,2023-24,Las Vegas Vipers
+0352,2024-25,Las Vegas Vipers
+0352,2025-26,Las Vegas Vipers
+0353,2023-24,North Dakota Bison
+0353,2024-25,North Dakota Bison
+0353,2025-26,North Dakota Bison
+0354,2022-23,Florida Sunshine
+0354,2023-24,Long Island Blizzards
+0354,2024-25,Long Island Blizzards
+0354,2025-26,Long Island Blizzards
+0355,2022-23,Montana Miners
+0355,2023-24,Glendale Comets
+0355,2024-25,Cleveland Demons
+0355,2025-26,Cleveland Demons
+0356,2022-23,Oklahoma Twisters
+0356,2023-24,Oklahoma Twisters
+0356,2024-25,Oklahoma Twisters
+0356,2025-26,Oklahoma Twisters
+0357,2022-23,Pennsylvania Destroyers
+0357,2023-24,Pennsylvania Destroyers
+0357,2024-25,Pennsylvania Destroyers
+0357,2025-26,Philadelphia Destroyers
+0358,2022-23,Delaware Pilots
+0358,2023-24,Delaware Pilots
+0358,2024-25,Delaware Pilots
+0358,2025-26,Delaware Pilots
+0359,2022-23,Portland Sea Lions
+0359,2023-24,Portland Sea Lions
+0359,2024-25,Portland Sea Lions
+0359,2025-26,Portland Sea Lions
+0360,2024-25,Honolulu Hawks
+0360,2025-26,Honolulu Hawks
+0361,2022-23,Kansas City Metrostars
+0361,2023-24,Kansas City Metrostars
+0361,2024-25,Kansas City Metrostars
+0361,2025-26,Kansas City Metrostars
+0362,2022-23,Cincinnati Thunderbolts
+0362,2023-24,Albuquerque Pioneers
+0362,2024-25,San Francisco Maniacs
+0362,2025-26,Delaware Pilots
+0363,2023-24,Portland Sea Lions
+0363,2024-25,Portland Sea Lions
+0363,2025-26,Portland Sea Lions
+0364,2022-23,Las Vegas Vipers
+0364,2024-25,Las Vegas Vipers
+0364,2025-26,Las Vegas Vipers
+0365,2025-26,Mississippi Blue Jays
+0366,2025-26,Rapid City Gladiators
+0368,2025-26,Mississippi Blue Jays
+0370,2022-23,Denver Mountain Lions
+0370,2023-24,Denver Mountain Lions
+0370,2024-25,Denver Mountain Lions
+0370,2025-26,Denver Mountain Lions
+0374,2022-23,Jacksonville Blood Hounds
+0374,2023-24,Jacksonville Blood Hounds
+0374,2024-25,Jacksonville Blood Hounds
+0374,2025-26,Jacksonville Blood Hounds
+0375,2022-23,Las Vegas Vipers
+0375,2023-24,Las Vegas Vipers
+0375,2024-25,Las Vegas Vipers
+0375,2025-26,Rapid City Gladiators
+0376,2022-23,Atlanta Cobalts
+0376,2023-24,Atlanta Cobalts
+0376,2024-25,Atlanta Cobalts
+0376,2025-26,Atlanta Cobalts
+0377,2022-23,Cleveland Demons
+0377,2023-24,Cleveland Demons
+0377,2024-25,Cleveland Demons
+0377,2025-26,Cleveland Demons
+0378,2023-24,Seattle Dragons
+0378,2024-25,Seattle Dragons
+0378,2025-26,Seattle Dragons
+0379,2022-23,Brooklyn Bulldogs
+0379,2023-24,Brooklyn Bulldogs
+0379,2024-25,Raleigh Wildcats
+0379,2025-26,Raleigh Wildcats
+0380,2024-25,Rhode Island Rays
+0380,2025-26,North Dakota Bison
+0381,2022-23,Pennsylvania Destroyers
+0381,2023-24,Pennsylvania Destroyers
+0381,2024-25,Pennsylvania Destroyers
+0381,2025-26,Philadelphia Destroyers
+0382,2022-23,Las Vegas Vipers
+0382,2023-24,Las Vegas Vipers
+0382,2024-25,Las Vegas Vipers
+0382,2025-26,Las Vegas Vipers
+0383,2024-25,Cincinnati Thunderbolts
+0383,2025-26,Cincinnati Thunderbolts
+0384,2022-23,Richmond Robbers
+0384,2023-24,New Jersey Racers
+0384,2024-25,New Jersey Racers
+0384,2025-26,Madison Supernovas
+0385,2023-24,Madison Supernovas
+0385,2025-26,Madison Supernovas
+0386,2023-24,New Orleans Whalers
+0386,2024-25,New Orleans Whalers
+0386,2025-26,New York Steamrollers
+0387,2022-23,Baltimore Oceanics
+0387,2023-24,Baltimore Oceanics
+0387,2024-25,Baltimore Oceanics
+0387,2025-26,Baltimore Oceanics
+0388,2022-23,Madison Supernovas
+0388,2023-24,New York Steamrollers
+0388,2024-25,New York Steamrollers
+0388,2025-26,New York Steamrollers
+0390,2023-24,St. Louis Leopards
+0390,2024-25,St. Louis Leopards
+0390,2025-26,St. Louis Leopards
+0391,2022-23,Indianapolis Ghosts
+0391,2023-24,Indianapolis Ghosts
+0391,2024-25,Indianapolis Ghosts
+0391,2025-26,Indianapolis Ghosts
+0392,2025-26,Indianapolis Ghosts
+0393,2022-23,New Orleans Whalers
+0393,2023-24,Long Island Blizzards
+0393,2024-25,Long Island Blizzards
+0393,2025-26,Long Island Blizzards
+0394,2023-24,Las Vegas Vipers
+0394,2024-25,Las Vegas Vipers
+0394,2025-26,Las Vegas Vipers
+0397,2022-23,Salt Lake City Scorpions
+0397,2023-24,Salt Lake City Scorpions
+0399,2022-23,Indianapolis Ghosts
+0399,2023-24,Charleston Tsunami
+0399,2024-25,Charleston Tsunami
+0399,2025-26,Charleston Tsunami
+0401,2022-23,Portland Sea Lions
+0401,2023-24,Portland Sea Lions
+0401,2024-25,Portland Sea Lions
+0401,2025-26,Portland Sea Lions
+0402,2022-23,Jacksonville Blood Hounds
+0402,2023-24,Charleston Tsunami
+0402,2024-25,Charleston Tsunami
+0402,2025-26,Charleston Tsunami
+0403,2022-23,Tennessee Wolverines
+0403,2023-24,Tennessee Wolverines
+0403,2024-25,Tennessee Wolverines
+0403,2025-26,Tennessee Wolverines
+0404,2022-23,Madison Supernovas
+0404,2023-24,Madison Supernovas
+0404,2024-25,Denver Mountain Lions
+0404,2025-26,Denver Mountain Lions
+0405,2022-23,Denver Mountain Lions
+0405,2023-24,Denver Mountain Lions
+0405,2024-25,Denver Mountain Lions
+0405,2025-26,Denver Mountain Lions
+0406,2022-23,Cleveland Demons
+0406,2023-24,Cleveland Demons
+0406,2024-25,Cleveland Demons
+0406,2025-26,Cleveland Demons
+0407,2022-23,San Francisco Maniacs
+0407,2023-24,Boise Grinders
+0407,2024-25,Indianapolis Ghosts
+0407,2025-26,Indianapolis Ghosts
+0408,2023-24,North Dakota Bison
+0408,2024-25,North Dakota Bison
+0408,2025-26,North Dakota Bison
+0409,2022-23,Baltimore Oceanics
+0409,2023-24,Honolulu Hawks
+0409,2024-25,Honolulu Hawks
+0409,2025-26,Honolulu Hawks
+0410,2025-26,Rapid City Gladiators
+0411,2022-23,Cincinnati Thunderbolts
+0411,2023-24,Cincinnati Thunderbolts
+0411,2024-25,Cincinnati Thunderbolts
+0411,2025-26,Cincinnati Thunderbolts
+0412,2022-23,Portland Sea Lions
+0412,2023-24,Long Island Blizzards
+0412,2024-25,Long Island Blizzards
+0412,2025-26,Long Island Blizzards
+0413,2022-23,Seattle Dragons
+0413,2023-24,Seattle Dragons
+0413,2024-25,Seattle Dragons
+0413,2025-26,Seattle Dragons
+0414,2022-23,Cleveland Demons
+0414,2023-24,Cleveland Demons
+0414,2024-25,Cleveland Demons
+0414,2025-26,Cleveland Demons
+0415,2022-23,Cleveland Demons
+0415,2023-24,Cleveland Demons
+0415,2024-25,Cleveland Demons
+0415,2025-26,Cleveland Demons
+0416,2022-23,Seattle Dragons
+0416,2023-24,Seattle Dragons
+0416,2024-25,Seattle Dragons
+0416,2025-26,Seattle Dragons
+0417,2025-26,Long Island Blizzards
+0418,2022-23,Indianapolis Ghosts
+0418,2023-24,Lexington Chaos
+0418,2024-25,San Francisco Maniacs
+0418,2025-26,Chicago Rockets
+0420,2022-23,San Antonio Bandits
+0420,2023-24,San Antonio Bandits
+0420,2024-25,San Antonio Bandits
+0420,2025-26,San Antonio Bandits
+0423,2022-23,Delaware Pilots
+0423,2023-24,Iowa Rebels
+0423,2024-25,Iowa Rebels
+0423,2025-26,Iowa Rebels
+0424,2022-23,Indianapolis Ghosts
+0424,2023-24,Charleston Tsunami
+0424,2024-25,Charleston Tsunami
+0424,2025-26,Charleston Tsunami
+0425,2022-23,Cleveland Demons
+0425,2023-24,North Dakota Bison
+0425,2024-25,North Dakota Bison
+0425,2025-26,North Dakota Bison
+0426,2022-23,Bristol Bombers
+0426,2023-24,Memphis Cannons
+0426,2024-25,Memphis Cannons
+0426,2025-26,Memphis Cannons
+0427,2023-24,Raleigh Wildcats
+0427,2024-25,Raleigh Wildcats
+0427,2025-26,Raleigh Wildcats
+0428,2022-23,Alaska Icecaps
+0428,2023-24,Iowa Rebels
+0428,2024-25,Iowa Rebels
+0428,2025-26,Iowa Rebels
+0429,2023-24,Minnesota Mallards
+0429,2024-25,Cincinnati Thunderbolts
+0429,2025-26,Cincinnati Thunderbolts
+0430,2022-23,Alaska Icecaps
+0430,2023-24,Alaska Icecaps
+0430,2024-25,Cleveland Demons
+0430,2025-26,Cleveland Demons
+0431,2023-24,Florida Sunshine
+0431,2024-25,Florida Sunshine
+0431,2025-26,Florida Sunshine
+0432,2023-24,Madison Supernovas
+0432,2024-25,Arizona Heat
+0432,2025-26,Arizona Heat
+0434,2024-25,Indianapolis Ghosts
+0434,2025-26,Indianapolis Ghosts
+0435,2024-25,Montana Miners
+0435,2025-26,Montana Miners
+0436,2025-26,Mississippi Blue Jays
+0437,2024-25,North Dakota Bison
+0437,2025-26,North Dakota Bison
+0439,2022-23,Delaware Pilots
+0439,2023-24,Rhode Island Rays
+0439,2024-25,Rhode Island Rays
+0439,2025-26,Indianapolis Ghosts
+0440,2025-26,Florida Sunshine
+0441,2023-24,Houston Hammerheads
+0443,2022-23,San Francisco Maniacs
+0443,2023-24,San Francisco Maniacs
+0443,2024-25,San Francisco Maniacs
+0446,2022-23,Brooklyn Bulldogs
+0446,2023-24,Brooklyn Bulldogs
+0446,2024-25,San Antonio Bandits
+0446,2025-26,San Antonio Bandits
+0447,2022-23,Detroit Motors
+0447,2023-24,Detroit Motors
+0447,2024-25,Detroit Motors
+0447,2025-26,Detroit Motors
+0448,2023-24,Cleveland Demons
+0448,2024-25,Cleveland Demons
+0448,2025-26,Cleveland Demons
+0449,2022-23,New Orleans Whalers
+0449,2023-24,New Orleans Whalers
+0449,2024-25,New Orleans Whalers
+0449,2025-26,Mississippi Blue Jays
+0450,2022-23,Bristol Bombers
+0450,2023-24,Memphis Cannons
+0450,2024-25,Memphis Cannons
+0450,2025-26,Memphis Cannons
+0451,2022-23,Baltimore Oceanics
+0451,2023-24,Baltimore Oceanics
+0451,2024-25,Baltimore Oceanics
+0451,2025-26,Baltimore Oceanics
+0452,2022-23,Florida Sunshine
+0452,2023-24,Florida Sunshine
+0452,2024-25,Florida Sunshine
+0452,2025-26,Florida Sunshine
+0453,2022-23,Lincoln Lumberjacks
+0453,2023-24,Lincoln Lumberjacks
+0453,2024-25,Lincoln Lumberjacks
+0453,2025-26,Lincoln Lumberjacks
+0454,2022-23,Oklahoma Twisters
+0454,2023-24,Oklahoma Twisters
+0454,2024-25,Oklahoma Twisters
+0454,2025-26,Oklahoma Twisters
+0455,2024-25,South Dakota Spartans
+0455,2025-26,South Dakota Spartans
+0456,2024-25,Denver Mountain Lions
+0456,2025-26,Denver Mountain Lions
+0457,2023-24,Florida Sunshine
+0457,2024-25,Lincoln Lumberjacks
+0457,2025-26,Lincoln Lumberjacks
+0458,2023-24,Montana Miners
+0458,2024-25,Montana Miners
+0458,2025-26,Montana Miners
+0459,2023-24,Cleveland Demons
+0459,2024-25,Cleveland Demons
+0459,2025-26,Cleveland Demons
+0460,2022-23,Bristol Bombers
+0460,2023-24,South Dakota Spartans
+0460,2024-25,Memphis Cannons
+0460,2025-26,Memphis Cannons
+0461,2022-23,Alaska Icecaps
+0461,2023-24,New Jersey Racers
+0461,2024-25,New Jersey Racers
+0461,2025-26,Honolulu Hawks
+0463,2022-23,Chicago Rockets
+0463,2023-24,Chicago Rockets
+0463,2024-25,Chicago Rockets
+0463,2025-26,Chicago Rockets
+0465,2023-24,Cleveland Demons
+0466,2023-24,Long Island Blizzards
+0468,2022-23,Salt Lake City Scorpions
+0468,2023-24,Iowa Rebels
+0468,2024-25,Iowa Rebels
+0468,2025-26,Iowa Rebels
+0469,2022-23,Cincinnati Thunderbolts
+0469,2023-24,Cincinnati Thunderbolts
+0469,2024-25,Cincinnati Thunderbolts
+0469,2025-26,Cincinnati Thunderbolts
+0470,2022-23,Pennsylvania Destroyers
+0470,2023-24,Long Island Blizzards
+0470,2024-25,Long Island Blizzards
+0470,2025-26,Long Island Blizzards
+0471,2025-26,Rapid City Gladiators
+0472,2022-23,Las Vegas Vipers
+0472,2023-24,Las Vegas Vipers
+0472,2024-25,Las Vegas Vipers
+0472,2025-26,Las Vegas Vipers
+0473,2022-23,Kansas City Metrostars
+0473,2023-24,Kansas City Metrostars
+0473,2024-25,Kansas City Metrostars
+0473,2025-26,Kansas City Metrostars
+0474,2022-23,Cincinnati Thunderbolts
+0474,2023-24,Glendale Comets
+0474,2024-25,Houston Hammerheads
+0474,2025-26,Houston Hammerheads
+0475,2022-23,San Francisco Maniacs
+0475,2023-24,San Francisco Maniacs
+0475,2024-25,San Francisco Maniacs
+0475,2025-26,San Antonio Bandits
+0476,2023-24,San Francisco Maniacs
+0476,2024-25,San Francisco Maniacs
+0476,2025-26,Lincoln Lumberjacks
+0477,2022-23,New Orleans Whalers
+0477,2023-24,St. Louis Leopards
+0477,2024-25,St. Louis Leopards
+0477,2025-26,St. Louis Leopards
+0478,2022-23,San Francisco Maniacs
+0478,2023-24,San Francisco Maniacs
+0478,2024-25,San Francisco Maniacs
+0478,2025-26,Puerto Rico Toros
+0479,2023-24,Salt Lake City Scorpions
+0479,2025-26,Oklahoma Twisters
+0480,2025-26,Rapid City Gladiators
+0481,2022-23,Atlanta Cobalts
+0481,2023-24,Atlanta Cobalts
+0481,2024-25,Atlanta Cobalts
+0481,2025-26,Atlanta Cobalts
+0482,2022-23,San Antonio Bandits
+0482,2023-24,San Antonio Bandits
+0482,2024-25,San Antonio Bandits
+0482,2025-26,San Antonio Bandits
+0483,2023-24,Long Island Blizzards
+0483,2024-25,Long Island Blizzards
+0483,2025-26,Long Island Blizzards
+0487,2022-23,Brooklyn Bulldogs
+0487,2023-24,Brooklyn Bulldogs
+0487,2024-25,Delaware Pilots
+0487,2025-26,Delaware Pilots
+0490,2022-23,Delaware Pilots
+0490,2023-24,Delaware Pilots
+0492,2022-23,Denver Mountain Lions
+0492,2023-24,Denver Mountain Lions
+0492,2024-25,Denver Mountain Lions
+0492,2025-26,Denver Mountain Lions
+0493,2022-23,Raleigh Wildcats
+0493,2023-24,Raleigh Wildcats
+0493,2024-25,Raleigh Wildcats
+0493,2025-26,Raleigh Wildcats
+0494,2022-23,Lincoln Lumberjacks
+0494,2023-24,Lincoln Lumberjacks
+0494,2024-25,Florida Sunshine
+0494,2025-26,Florida Sunshine
+0495,2022-23,Houston Hammerheads
+0495,2023-24,St. Louis Leopards
+0495,2024-25,St. Louis Leopards
+0495,2025-26,St. Louis Leopards
+0496,2022-23,Seattle Dragons
+0496,2023-24,Seattle Dragons
+0496,2024-25,Seattle Dragons
+0496,2025-26,Seattle Dragons
+0497,2022-23,Oklahoma Twisters
+0497,2023-24,Oklahoma Twisters
+0497,2024-25,Oklahoma Twisters
+0497,2025-26,Oklahoma Twisters
+0498,2022-23,New Orleans Whalers
+0498,2023-24,Long Island Blizzards
+0498,2024-25,Long Island Blizzards
+0498,2025-26,Long Island Blizzards
+0499,2022-23,Pennsylvania Destroyers
+0499,2023-24,Pennsylvania Destroyers
+0499,2024-25,Pennsylvania Destroyers
+0499,2025-26,Philadelphia Destroyers
+0500,2025-26,Boise Grinders
+0501,2024-25,Raleigh Wildcats
+0501,2025-26,Raleigh Wildcats
+0502,2023-24,Charleston Tsunami
+0502,2024-25,Charleston Tsunami
+0502,2025-26,Charleston Tsunami
+0505,2023-24,Raleigh Wildcats
+0505,2024-25,Raleigh Wildcats
+0505,2025-26,Raleigh Wildcats
+0506,2022-23,Chicago Rockets
+0506,2023-24,Long Island Blizzards
+0506,2024-25,Long Island Blizzards
+0506,2025-26,Long Island Blizzards
+0507,2023-24,Denver Mountain Lions
+0507,2024-25,Denver Mountain Lions
+0507,2025-26,Denver Mountain Lions
+0508,2023-24,Detroit Motors
+0508,2024-25,Detroit Motors
+0508,2025-26,Detroit Motors
+0510,2023-24,Oklahoma Twisters
+0510,2024-25,Oklahoma Twisters
+0510,2025-26,Oklahoma Twisters
+0511,2023-24,St. Louis Leopards
+0511,2024-25,St. Louis Leopards
+0511,2025-26,St. Louis Leopards
+0513,2022-23,Madison Supernovas
+0513,2023-24,New Jersey Racers
+0513,2024-25,New Jersey Racers
+0516,2025-26,Richmond Robbers
+0517,2025-26,New York Steamrollers
+0518,2022-23,Houston Hammerheads
+0518,2023-24,Houston Hammerheads
+0518,2024-25,Houston Hammerheads
+0518,2025-26,Houston Hammerheads
+0519,2022-23,Cleveland Demons
+0519,2023-24,Cleveland Demons
+0519,2024-25,Cleveland Demons
+0519,2025-26,Cleveland Demons
+0520,2022-23,Raleigh Wildcats
+0520,2023-24,Raleigh Wildcats
+0520,2024-25,Raleigh Wildcats
+0520,2025-26,Raleigh Wildcats
+0521,2022-23,Cincinnati Thunderbolts
+0521,2023-24,Washington Admirals
+0521,2024-25,Washington Admirals
+0521,2025-26,Washington Admirals
+0522,2022-23,Baltimore Oceanics
+0522,2023-24,St. Louis Leopards
+0522,2024-25,St. Louis Leopards
+0522,2025-26,St. Louis Leopards
+0523,2022-23,Florida Sunshine
+0523,2023-24,Florida Sunshine
+0523,2024-25,Florida Sunshine
+0523,2025-26,Florida Sunshine
+0525,2022-23,Indianapolis Ghosts
+0525,2023-24,Indianapolis Ghosts
+0525,2024-25,Indianapolis Ghosts
+0526,2023-24,Indianapolis Ghosts
+0526,2025-26,Madison Supernovas
+0527,2022-23,Madison Supernovas
+0527,2023-24,South Dakota Spartans
+0527,2024-25,South Dakota Spartans
+0527,2025-26,South Dakota Spartans
+0528,2023-24,Denver Mountain Lions
+0528,2024-25,Denver Mountain Lions
+0528,2025-26,Denver Mountain Lions
+0530,2025-26,Boise Grinders
+0531,2023-24,Raleigh Wildcats
+0531,2024-25,Raleigh Wildcats
+0531,2025-26,Raleigh Wildcats
+0532,2022-23,Houston Hammerheads
+0532,2023-24,Houston Hammerheads
+0532,2024-25,Houston Hammerheads
+0532,2025-26,Houston Hammerheads
+0535,2023-24,North Dakota Bison
+0537,2023-24,Alaska Icecaps
+0539,2022-23,Arizona Heat
+0539,2023-24,New York Steamrollers
+0539,2024-25,New York Steamrollers
+0539,2025-26,New York Steamrollers
+0540,2022-23,Alaska Icecaps
+0540,2023-24,Alaska Icecaps
+0540,2024-25,Iowa Rebels
+0540,2025-26,Iowa Rebels
+0541,2022-23,Montana Miners
+0541,2023-24,Glendale Comets
+0541,2024-25,Seattle Dragons
+0541,2025-26,Seattle Dragons
+0542,2022-23,Portland Sea Lions
+0542,2023-24,Portland Sea Lions
+0542,2024-25,Portland Sea Lions
+0542,2025-26,Portland Sea Lions
+0543,2023-24,St. Louis Leopards
+0543,2024-25,St. Louis Leopards
+0543,2025-26,St. Louis Leopards
+0544,2022-23,Alaska Icecaps
+0544,2023-24,New York Steamrollers
+0544,2024-25,New York Steamrollers
+0544,2025-26,New York Steamrollers
+0545,2022-23,Indianapolis Ghosts
+0545,2023-24,Indianapolis Ghosts
+0545,2024-25,Indianapolis Ghosts
+0545,2025-26,Indianapolis Ghosts
+0546,2023-24,Boise Grinders
+0546,2024-25,Houston Hammerheads
+0546,2025-26,Houston Hammerheads
+0547,2022-23,Montana Miners
+0547,2023-24,Montana Miners
+0547,2024-25,Montana Miners
+0547,2025-26,Montana Miners
+0548,2022-23,Atlanta Cobalts
+0548,2023-24,Atlanta Cobalts
+0548,2024-25,Atlanta Cobalts
+0548,2025-26,Atlanta Cobalts
+0549,2022-23,Kansas City Metrostars
+0549,2023-24,South Dakota Spartans
+0549,2024-25,South Dakota Spartans
+0549,2025-26,South Dakota Spartans
+0550,2022-23,Pennsylvania Destroyers
+0550,2025-26,Seattle Dragons
+0551,2022-23,Bristol Bombers
+0551,2023-24,Albuquerque Pioneers
+0551,2024-25,New Jersey Racers
+0551,2025-26,Las Vegas Vipers
+0552,2022-23,Detroit Motors
+0552,2023-24,Detroit Motors
+0552,2024-25,Detroit Motors
+0552,2025-26,Detroit Motors
+0553,2022-23,Denver Mountain Lions
+0553,2023-24,Denver Mountain Lions
+0553,2024-25,Denver Mountain Lions
+0553,2025-26,Denver Mountain Lions
+0554,2023-24,Washington Admirals
+0554,2024-25,Washington Admirals
+0554,2025-26,Washington Admirals
+0555,2024-25,Raleigh Wildcats
+0555,2025-26,Raleigh Wildcats
+0556,2023-24,Lexington Chaos
+0556,2024-25,Arizona Heat
+0556,2025-26,Arizona Heat
+0557,2022-23,Arizona Heat
+0557,2023-24,Arizona Heat
+0557,2024-25,Arizona Heat
+0557,2025-26,Arizona Heat
+0562,2022-23,New Orleans Whalers
+0562,2023-24,New Orleans Whalers
+0562,2024-25,New Orleans Whalers
+0562,2025-26,Boise Grinders
+0563,2022-23,Pennsylvania Destroyers
+0563,2023-24,Pennsylvania Destroyers
+0563,2024-25,Pennsylvania Destroyers
+0563,2025-26,Philadelphia Destroyers
+0564,2022-23,Houston Hammerheads
+0564,2023-24,Houston Hammerheads
+0564,2024-25,Houston Hammerheads
+0564,2025-26,Houston Hammerheads
+0565,2022-23,Denver Mountain Lions
+0565,2023-24,Denver Mountain Lions
+0565,2024-25,Denver Mountain Lions
+0565,2025-26,Denver Mountain Lions
+0566,2022-23,New Orleans Whalers
+0566,2023-24,New Orleans Whalers
+0566,2024-25,New Orleans Whalers
+0566,2025-26,Atlanta Cobalts
+0567,2023-24,Charleston Tsunami
+0567,2024-25,Charleston Tsunami
+0567,2025-26,Charleston Tsunami
+0568,2022-23,Tennessee Wolverines
+0568,2023-24,Tennessee Wolverines
+0568,2024-25,Tennessee Wolverines
+0568,2025-26,Tennessee Wolverines
+0569,2022-23,Lincoln Lumberjacks
+0569,2023-24,Rhode Island Rays
+0569,2025-26,Lincoln Lumberjacks
+0570,2022-23,Salt Lake City Scorpions
+0570,2023-24,Salt Lake City Scorpions
+0570,2024-25,Salt Lake City Scorpions
+0570,2025-26,Boise Grinders
+0571,2022-23,Richmond Robbers
+0571,2023-24,Richmond Robbers
+0571,2024-25,Richmond Robbers
+0571,2025-26,Richmond Robbers
+0572,2025-26,Mississippi Blue Jays
+0573,2022-23,Bristol Bombers
+0573,2023-24,Memphis Cannons
+0573,2024-25,Memphis Cannons
+0573,2025-26,Memphis Cannons
+0574,2024-25,Salt Lake City Scorpions
+0575,2023-24,Madison Supernovas
+0575,2024-25,Charleston Tsunami
+0575,2025-26,Charleston Tsunami
+0576,2023-24,Albuquerque Pioneers
+0576,2024-25,Cincinnati Thunderbolts
+0576,2025-26,Cincinnati Thunderbolts
+0577,2022-23,Kansas City Metrostars
+0577,2023-24,Washington Admirals
+0577,2024-25,Washington Admirals
+0577,2025-26,Washington Admirals
+0578,2023-24,Kansas City Metrostars
+0578,2024-25,Kansas City Metrostars
+0578,2025-26,Kansas City Metrostars
+0579,2025-26,Houston Hammerheads
+0582,2025-26,Rapid City Gladiators
+0585,2022-23,Tennessee Wolverines
+0585,2023-24,Tennessee Wolverines
+0585,2024-25,Tennessee Wolverines
+0585,2025-26,Tennessee Wolverines
+0586,2022-23,Montana Miners
+0586,2023-24,Montana Miners
+0586,2024-25,Montana Miners
+0586,2025-26,Montana Miners
+0587,2022-23,San Francisco Maniacs
+0587,2023-24,San Francisco Maniacs
+0587,2024-25,San Francisco Maniacs
+0587,2025-26,Puerto Rico Toros
+0588,2022-23,Bristol Bombers
+0588,2023-24,Memphis Cannons
+0588,2024-25,Memphis Cannons
+0588,2025-26,Memphis Cannons
+0589,2022-23,San Antonio Bandits
+0589,2023-24,Boise Grinders
+0589,2024-25,Charleston Tsunami
+0589,2025-26,Charleston Tsunami
+0590,2022-23,Cleveland Demons
+0590,2023-24,Cleveland Demons
+0590,2024-25,Cleveland Demons
+0590,2025-26,Cleveland Demons
+0591,2022-23,Houston Hammerheads
+0591,2023-24,Houston Hammerheads
+0591,2024-25,Houston Hammerheads
+0591,2025-26,Houston Hammerheads
+0592,2024-25,New Orleans Whalers
+0592,2025-26,Madison Supernovas
+0593,2022-23,Seattle Dragons
+0593,2023-24,Seattle Dragons
+0593,2024-25,Seattle Dragons
+0593,2025-26,Seattle Dragons
+0594,2022-23,Alaska Icecaps
+0594,2023-24,Alaska Icecaps
+0594,2024-25,Delaware Pilots
+0594,2025-26,Delaware Pilots
+0595,2022-23,Atlanta Cobalts
+0595,2023-24,Rhode Island Rays
+0595,2024-25,Rhode Island Rays
+0595,2025-26,Madison Supernovas
+0596,2022-23,Chicago Rockets
+0596,2023-24,South Dakota Spartans
+0596,2024-25,South Dakota Spartans
+0596,2025-26,South Dakota Spartans
+0597,2022-23,Arizona Heat
+0597,2023-24,Arizona Heat
+0597,2024-25,Arizona Heat
+0597,2025-26,Arizona Heat
+0598,2023-24,Memphis Cannons
+0598,2024-25,Memphis Cannons
+0598,2025-26,Memphis Cannons
+0599,2023-24,Salt Lake City Scorpions
+0599,2024-25,Salt Lake City Scorpions
+0599,2025-26,San Antonio Bandits
+0600,2025-26,Madison Supernovas
+0601,2023-24,Boise Grinders
+0602,2024-25,Washington Admirals
+0602,2025-26,Washington Admirals
+0605,2023-24,St. Louis Leopards
+0605,2024-25,St. Louis Leopards
+0605,2025-26,St. Louis Leopards
+0609,2022-23,Denver Mountain Lions
+0609,2023-24,Denver Mountain Lions
+0609,2024-25,Denver Mountain Lions
+0609,2025-26,Denver Mountain Lions
+0610,2022-23,Portland Sea Lions
+0610,2023-24,Portland Sea Lions
+0610,2024-25,Portland Sea Lions
+0610,2025-26,Portland Sea Lions
+0611,2024-25,Washington Admirals
+0611,2025-26,Washington Admirals
+0612,2022-23,Portland Sea Lions
+0612,2023-24,Portland Sea Lions
+0612,2024-25,Portland Sea Lions
+0612,2025-26,Portland Sea Lions
+0613,2022-23,San Antonio Bandits
+0613,2023-24,San Antonio Bandits
+0613,2024-25,San Antonio Bandits
+0613,2025-26,San Antonio Bandits
+0614,2022-23,Chicago Rockets
+0614,2023-24,Chicago Rockets
+0614,2024-25,Chicago Rockets
+0614,2025-26,Chicago Rockets
+0615,2022-23,Atlanta Cobalts
+0615,2023-24,Atlanta Cobalts
+0615,2024-25,Atlanta Cobalts
+0615,2025-26,Atlanta Cobalts
+0616,2022-23,Jacksonville Blood Hounds
+0616,2023-24,Jacksonville Blood Hounds
+0616,2024-25,Jacksonville Blood Hounds
+0616,2025-26,Jacksonville Blood Hounds
+0617,2022-23,Bristol Bombers
+0617,2023-24,Memphis Cannons
+0617,2024-25,Memphis Cannons
+0617,2025-26,Memphis Cannons
+0618,2023-24,Charleston Tsunami
+0618,2024-25,Charleston Tsunami
+0618,2025-26,Charleston Tsunami
+0619,2023-24,North Dakota Bison
+0619,2024-25,North Dakota Bison
+0619,2025-26,North Dakota Bison
+0620,2022-23,Delaware Pilots
+0620,2023-24,Delaware Pilots
+0620,2024-25,Delaware Pilots
+0620,2025-26,Delaware Pilots
+0621,2022-23,Chicago Rockets
+0621,2023-24,Albuquerque Pioneers
+0621,2024-25,Lincoln Lumberjacks
+0621,2025-26,Lincoln Lumberjacks
+0622,2023-24,Tennessee Wolverines
+0622,2024-25,Tennessee Wolverines
+0622,2025-26,Tennessee Wolverines
+0623,2023-24,Tennessee Wolverines
+0623,2024-25,Tennessee Wolverines
+0623,2025-26,Tennessee Wolverines
+0624,2024-25,Jacksonville Blood Hounds
+0624,2025-26,Jacksonville Blood Hounds
+0625,2022-23,New Orleans Whalers
+0625,2023-24,New Orleans Whalers
+0625,2024-25,New Orleans Whalers
+0625,2025-26,Boise Grinders
+0627,2022-23,San Francisco Maniacs
+0627,2023-24,Washington Admirals
+0628,2023-24,Kansas City Metrostars
+0629,2022-23,Baltimore Oceanics
+0629,2023-24,Baltimore Oceanics
+0629,2024-25,Baltimore Oceanics
+0629,2025-26,Baltimore Oceanics
+0631,2022-23,Delaware Pilots
+0631,2023-24,Delaware Pilots
+0631,2024-25,Delaware Pilots
+0631,2025-26,Delaware Pilots
+0632,2022-23,Brooklyn Bulldogs
+0632,2023-24,Brooklyn Bulldogs
+0632,2024-25,Chicago Rockets
+0632,2025-26,Chicago Rockets
+0633,2024-25,Portland Sea Lions
+0633,2025-26,Portland Sea Lions
+0634,2022-23,Arizona Heat
+0634,2023-24,Arizona Heat
+0634,2024-25,Arizona Heat
+0634,2025-26,Arizona Heat
+0635,2022-23,Atlanta Cobalts
+0635,2023-24,Atlanta Cobalts
+0635,2024-25,Atlanta Cobalts
+0635,2025-26,Atlanta Cobalts
+0636,2023-24,Boise Grinders
+0636,2024-25,Richmond Robbers
+0636,2025-26,Richmond Robbers
+0637,2022-23,San Antonio Bandits
+0637,2023-24,St. Louis Leopards
+0637,2024-25,St. Louis Leopards
+0637,2025-26,St. Louis Leopards
+0638,2023-24,Madison Supernovas
+0638,2024-25,Cincinnati Thunderbolts
+0638,2025-26,Cincinnati Thunderbolts
+0639,2022-23,Denver Mountain Lions
+0639,2023-24,Denver Mountain Lions
+0639,2024-25,Denver Mountain Lions
+0639,2025-26,Denver Mountain Lions
+0640,2022-23,Bristol Bombers
+0640,2023-24,Memphis Cannons
+0640,2024-25,Memphis Cannons
+0640,2025-26,Memphis Cannons
+0641,2022-23,Lincoln Lumberjacks
+0641,2023-24,Lincoln Lumberjacks
+0641,2024-25,Lincoln Lumberjacks
+0641,2025-26,Lincoln Lumberjacks
+0642,2022-23,Salt Lake City Scorpions
+0642,2023-24,Washington Admirals
+0642,2024-25,Washington Admirals
+0642,2025-26,Washington Admirals
+0643,2022-23,Seattle Dragons
+0643,2023-24,Seattle Dragons
+0643,2024-25,Seattle Dragons
+0643,2025-26,Seattle Dragons
+0644,2023-24,Houston Hammerheads
+0644,2024-25,Houston Hammerheads
+0644,2025-26,Houston Hammerheads
+0645,2024-25,Cincinnati Thunderbolts
+0645,2025-26,Cincinnati Thunderbolts
+0646,2023-24,Montana Miners
+0646,2024-25,Montana Miners
+0646,2025-26,Montana Miners
+0647,2022-23,Houston Hammerheads
+0647,2023-24,Houston Hammerheads
+0647,2024-25,Houston Hammerheads
+0647,2025-26,Houston Hammerheads
+0648,2022-23,Bristol Bombers
+0648,2023-24,Memphis Cannons
+0648,2024-25,Memphis Cannons
+0648,2025-26,Memphis Cannons
+0649,2023-24,Atlanta Cobalts
+0649,2025-26,Puerto Rico Toros
+0650,2022-23,San Antonio Bandits
+0650,2023-24,San Antonio Bandits
+0650,2024-25,San Antonio Bandits
+0652,2022-23,Lincoln Lumberjacks
+0652,2023-24,Lincoln Lumberjacks
+0652,2024-25,Lincoln Lumberjacks
+0652,2025-26,Lincoln Lumberjacks
+0653,2022-23,Baltimore Oceanics
+0653,2023-24,Baltimore Oceanics
+0653,2024-25,Baltimore Oceanics
+0653,2025-26,Baltimore Oceanics
+0654,2023-24,Seattle Dragons
+0654,2024-25,Seattle Dragons
+0654,2025-26,Seattle Dragons
+0655,2022-23,Alaska Icecaps
+0655,2023-24,Alaska Icecaps
+0655,2024-25,New Jersey Racers
+0655,2025-26,Florida Sunshine
+0656,2022-23,Las Vegas Vipers
+0656,2023-24,Las Vegas Vipers
+0656,2024-25,Las Vegas Vipers
+0656,2025-26,Las Vegas Vipers
+0657,2022-23,Cleveland Demons
+0657,2023-24,Cleveland Demons
+0657,2024-25,Cleveland Demons
+0657,2025-26,Cleveland Demons
+0658,2022-23,Tennessee Wolverines
+0658,2023-24,Lexington Chaos
+0658,2024-25,Jacksonville Blood Hounds
+0658,2025-26,Jacksonville Blood Hounds
+0659,2022-23,San Francisco Maniacs
+0659,2023-24,New Jersey Racers
+0659,2024-25,New Jersey Racers
+0659,2025-26,Puerto Rico Toros
+0660,2025-26,South Dakota Spartans
+0661,2023-24,Las Vegas Vipers
+0661,2024-25,Las Vegas Vipers
+0661,2025-26,Las Vegas Vipers
+0663,2022-23,Tennessee Wolverines
+0663,2023-24,Tennessee Wolverines
+0663,2024-25,Tennessee Wolverines
+0663,2025-26,Tennessee Wolverines
+0664,2022-23,Oklahoma Twisters
+0664,2023-24,Oklahoma Twisters
+0664,2024-25,Oklahoma Twisters
+0664,2025-26,Oklahoma Twisters
+0665,2023-24,Detroit Motors
+0665,2024-25,Detroit Motors
+0665,2025-26,Detroit Motors
+0667,2025-26,Memphis Cannons
+0668,2022-23,Atlanta Cobalts
+0668,2023-24,Charleston Tsunami
+0668,2024-25,Charleston Tsunami
+0668,2025-26,Charleston Tsunami
+0669,2023-24,Richmond Robbers
+0670,2025-26,Detroit Motors
+0671,2024-25,Seattle Dragons
+0671,2025-26,Seattle Dragons
+0675,2022-23,Houston Hammerheads
+0675,2023-24,Houston Hammerheads
+0675,2024-25,Houston Hammerheads
+0675,2025-26,Houston Hammerheads
+0676,2022-23,Las Vegas Vipers
+0676,2023-24,Las Vegas Vipers
+0676,2024-25,Las Vegas Vipers
+0676,2025-26,Las Vegas Vipers
+0677,2022-23,Madison Supernovas
+0677,2023-24,St. Louis Leopards
+0677,2024-25,St. Louis Leopards
+0677,2025-26,St. Louis Leopards
+0678,2022-23,Raleigh Wildcats
+0678,2023-24,New York Steamrollers
+0678,2024-25,New York Steamrollers
+0678,2025-26,New York Steamrollers
+0679,2022-23,Las Vegas Vipers
+0679,2023-24,Las Vegas Vipers
+0679,2024-25,Las Vegas Vipers
+0679,2025-26,Las Vegas Vipers
+0680,2022-23,Madison Supernovas
+0680,2023-24,Madison Supernovas
+0680,2024-25,Pennsylvania Destroyers
+0680,2025-26,Philadelphia Destroyers
+0681,2022-23,San Francisco Maniacs
+0681,2023-24,San Francisco Maniacs
+0681,2024-25,San Francisco Maniacs
+0681,2025-26,Atlanta Cobalts
+0682,2022-23,Florida Sunshine
+0682,2023-24,Florida Sunshine
+0682,2024-25,Florida Sunshine
+0682,2025-26,Florida Sunshine
+0683,2022-23,Tennessee Wolverines
+0683,2023-24,Tennessee Wolverines
+0683,2024-25,Tennessee Wolverines
+0683,2025-26,Tennessee Wolverines
+0684,2022-23,Cleveland Demons
+0684,2023-24,Cleveland Demons
+0684,2024-25,Cleveland Demons
+0684,2025-26,Cleveland Demons
+0685,2022-23,Las Vegas Vipers
+0685,2023-24,St. Louis Leopards
+0685,2024-25,St. Louis Leopards
+0685,2025-26,St. Louis Leopards
+0686,2025-26,Puerto Rico Toros
+0687,2022-23,Salt Lake City Scorpions
+0687,2023-24,Salt Lake City Scorpions
+0687,2024-25,Salt Lake City Scorpions
+0687,2025-26,Las Vegas Vipers
+0688,2023-24,Memphis Cannons
+0688,2024-25,Memphis Cannons
+0688,2025-26,Memphis Cannons
+0689,2022-23,Alaska Icecaps
+0689,2023-24,Alaska Icecaps
+0689,2024-25,Lincoln Lumberjacks
+0689,2025-26,Lincoln Lumberjacks
+0690,2022-23,Arizona Heat
+0690,2023-24,North Dakota Bison
+0690,2024-25,North Dakota Bison
+0690,2025-26,North Dakota Bison
+0691,2023-24,Rhode Island Rays
+0691,2024-25,Rhode Island Rays
+0691,2025-26,Baltimore Oceanics
+0692,2022-23,Kansas City Metrostars
+0692,2023-24,Kansas City Metrostars
+0692,2024-25,Kansas City Metrostars
+0692,2025-26,Kansas City Metrostars
+0694,2022-23,New Orleans Whalers
+0694,2023-24,Iowa Rebels
+0694,2024-25,Iowa Rebels
+0694,2025-26,Iowa Rebels
+0695,2022-23,Baltimore Oceanics
+0695,2023-24,Minnesota Mallards
+0695,2024-25,Detroit Motors
+0696,2022-23,Kansas City Metrostars
+0696,2023-24,Kansas City Metrostars
+0696,2024-25,Kansas City Metrostars
+0696,2025-26,Kansas City Metrostars
+0697,2022-23,Oklahoma Twisters
+0697,2023-24,Oklahoma Twisters
+0697,2024-25,Oklahoma Twisters
+0697,2025-26,Oklahoma Twisters
+0698,2022-23,Oklahoma Twisters
+0698,2023-24,Lexington Chaos
+0698,2024-25,Chicago Rockets
+0698,2025-26,Chicago Rockets
+0699,2022-23,Raleigh Wildcats
+0699,2023-24,Raleigh Wildcats
+0699,2024-25,Raleigh Wildcats
+0699,2025-26,Raleigh Wildcats
+0700,2022-23,Montana Miners
+0700,2023-24,Montana Miners
+0700,2024-25,Montana Miners
+0700,2025-26,Montana Miners
+0701,2022-23,Cincinnati Thunderbolts
+0701,2023-24,Cincinnati Thunderbolts
+0701,2024-25,Cincinnati Thunderbolts
+0701,2025-26,Cincinnati Thunderbolts
+0702,2022-23,Pennsylvania Destroyers
+0702,2023-24,Pennsylvania Destroyers
+0702,2024-25,Pennsylvania Destroyers
+0702,2025-26,Philadelphia Destroyers
+0703,2022-23,Brooklyn Bulldogs
+0703,2023-24,Brooklyn Bulldogs
+0703,2024-25,Rhode Island Rays
+0703,2025-26,Lincoln Lumberjacks
+0704,2022-23,San Antonio Bandits
+0704,2023-24,Lexington Chaos
+0704,2024-25,Raleigh Wildcats
+0704,2025-26,Raleigh Wildcats
+0705,2022-23,Richmond Robbers
+0705,2023-24,Richmond Robbers
+0705,2024-25,Richmond Robbers
+0705,2025-26,Richmond Robbers
+0706,2022-23,Florida Sunshine
+0706,2023-24,Florida Sunshine
+0706,2024-25,San Antonio Bandits
+0706,2025-26,San Antonio Bandits
+0707,2022-23,Montana Miners
+0707,2023-24,Montana Miners
+0707,2024-25,Montana Miners
+0707,2025-26,Montana Miners
+0708,2022-23,Portland Sea Lions
+0708,2023-24,Portland Sea Lions
+0708,2024-25,Portland Sea Lions
+0708,2025-26,Portland Sea Lions
+0709,2023-24,Baltimore Oceanics
+0709,2024-25,Baltimore Oceanics
+0709,2025-26,Baltimore Oceanics
+0710,2025-26,Madison Supernovas
+0711,2023-24,New York Steamrollers
+0712,2022-23,Detroit Motors
+0712,2023-24,Detroit Motors
+0712,2024-25,Detroit Motors
+0712,2025-26,Detroit Motors
+0714,2022-23,Lincoln Lumberjacks
+0714,2023-24,Lincoln Lumberjacks
+0714,2024-25,Lincoln Lumberjacks
+0714,2025-26,Lincoln Lumberjacks
+0715,2025-26,Washington Admirals
+0716,2024-25,Las Vegas Vipers
+0716,2025-26,Las Vegas Vipers
+0717,2023-24,Iowa Rebels
+0717,2024-25,Iowa Rebels
+0717,2025-26,Iowa Rebels
+0719,2024-25,Pennsylvania Destroyers
+0719,2025-26,Philadelphia Destroyers
+0721,2022-23,Indianapolis Ghosts
+0721,2023-24,Indianapolis Ghosts
+0721,2024-25,Indianapolis Ghosts
+0721,2025-26,Indianapolis Ghosts
+0722,2022-23,Arizona Heat
+0722,2023-24,Arizona Heat
+0722,2024-25,Arizona Heat
+0722,2025-26,Arizona Heat
+0723,2022-23,Baltimore Oceanics
+0723,2023-24,Baltimore Oceanics
+0723,2024-25,Baltimore Oceanics
+0723,2025-26,Baltimore Oceanics
+0724,2022-23,Delaware Pilots
+0724,2023-24,Delaware Pilots
+0724,2024-25,Delaware Pilots
+0724,2025-26,Delaware Pilots
+0725,2023-24,South Dakota Spartans
+0725,2024-25,South Dakota Spartans
+0725,2025-26,South Dakota Spartans
+0726,2022-23,Raleigh Wildcats
+0726,2023-24,Raleigh Wildcats
+0726,2024-25,Raleigh Wildcats
+0726,2025-26,Raleigh Wildcats
+0727,2022-23,Detroit Motors
+0727,2023-24,Charleston Tsunami
+0727,2024-25,Charleston Tsunami
+0727,2025-26,Charleston Tsunami
+0728,2022-23,Pennsylvania Destroyers
+0728,2023-24,Pennsylvania Destroyers
+0728,2024-25,Pennsylvania Destroyers
+0728,2025-26,Philadelphia Destroyers
+0729,2022-23,Pennsylvania Destroyers
+0729,2023-24,Pennsylvania Destroyers
+0729,2024-25,Pennsylvania Destroyers
+0729,2025-26,Philadelphia Destroyers
+0730,2023-24,Chicago Rockets
+0730,2024-25,Chicago Rockets
+0730,2025-26,Chicago Rockets
+0731,2022-23,Chicago Rockets
+0731,2023-24,Chicago Rockets
+0731,2024-25,Chicago Rockets
+0731,2025-26,Chicago Rockets
+0732,2022-23,Las Vegas Vipers
+0732,2023-24,Las Vegas Vipers
+0732,2024-25,Honolulu Hawks
+0732,2025-26,Honolulu Hawks
+0733,2022-23,Richmond Robbers
+0733,2023-24,Richmond Robbers
+0733,2024-25,Richmond Robbers
+0733,2025-26,Richmond Robbers
+0734,2022-23,Madison Supernovas
+0734,2023-24,Madison Supernovas
+0734,2024-25,Washington Admirals
+0735,2023-24,Honolulu Hawks
+0735,2024-25,Honolulu Hawks
+0735,2025-26,Honolulu Hawks
+0736,2022-23,Florida Sunshine
+0736,2023-24,New Jersey Racers
+0736,2024-25,New Jersey Racers
+0736,2025-26,Boise Grinders
+0737,2022-23,Salt Lake City Scorpions
+0737,2023-24,Iowa Rebels
+0737,2024-25,Iowa Rebels
+0737,2025-26,Iowa Rebels
+0738,2022-23,Cincinnati Thunderbolts
+0738,2023-24,Rhode Island Rays
+0738,2024-25,Rhode Island Rays
+0738,2025-26,Puerto Rico Toros
+0739,2025-26,Long Island Blizzards
+0740,2023-24,Albuquerque Pioneers
+0740,2025-26,Florida Sunshine
+0743,2025-26,Mississippi Blue Jays
+0744,2025-26,Mississippi Blue Jays
+0747,2023-24,Indianapolis Ghosts
+0747,2024-25,Indianapolis Ghosts
+0750,2023-24,Baltimore Oceanics
+0750,2024-25,Baltimore Oceanics
+0753,2023-24,North Dakota Bison
+0753,2024-25,North Dakota Bison
+0758,2022-23,Seattle Dragons
+0758,2023-24,Seattle Dragons
+0758,2024-25,Seattle Dragons
+0759,2024-25,Charleston Tsunami
+0760,2023-24,Salt Lake City Scorpions
+0766,2023-24,Iowa Rebels
+0767,2023-24,Lincoln Lumberjacks
+0767,2024-25,Lincoln Lumberjacks
+0773,2023-24,New York Steamrollers
+0774,2025-26,Mississippi Blue Jays
+0775,2022-23,San Francisco Maniacs
+0775,2023-24,San Francisco Maniacs
+0775,2024-25,San Francisco Maniacs
+0775,2025-26,Portland Sea Lions
+0777,2023-24,North Dakota Bison
+0785,2022-23,New Orleans Whalers
+0785,2023-24,New Orleans Whalers
+0785,2024-25,New Orleans Whalers
+0785,2025-26,San Antonio Bandits
+0787,2022-23,Alaska Icecaps
+0787,2023-24,Honolulu Hawks
+0787,2024-25,Honolulu Hawks
+0791,2022-23,Montana Miners
+0791,2023-24,Montana Miners
+0793,2022-23,Richmond Robbers
+0793,2023-24,Richmond Robbers
+0799,2025-26,Arizona Heat
+0800,2025-26,Honolulu Hawks
+0801,2022-23,Jacksonville Blood Hounds
+0801,2023-24,Jacksonville Blood Hounds
+0801,2024-25,Jacksonville Blood Hounds
+0801,2025-26,Jacksonville Blood Hounds
+0803,2025-26,Boise Grinders
+0814,2023-24,Washington Admirals
+0814,2025-26,Honolulu Hawks
+0815,2022-23,Florida Sunshine
+0815,2023-24,Florida Sunshine
+0815,2024-25,Florida Sunshine
+0816,2022-23,Seattle Dragons
+0816,2023-24,Seattle Dragons
+0816,2024-25,Seattle Dragons
+0819,2022-23,Florida Sunshine
+0819,2023-24,Florida Sunshine
+0819,2025-26,Cincinnati Thunderbolts
+0821,2022-23,Raleigh Wildcats
+0831,2022-23,Florida Sunshine
+0831,2023-24,Florida Sunshine
+0831,2024-25,Florida Sunshine
+0831,2025-26,Florida Sunshine
+0832,2024-25,Florida Sunshine
+0832,2025-26,Florida Sunshine
+0834,2023-24,Pennsylvania Destroyers
+0836,2023-24,Brooklyn Bulldogs
+0838,2022-23,Seattle Dragons
+0838,2023-24,Glendale Comets
+0846,2022-23,Denver Mountain Lions
+0846,2023-24,Denver Mountain Lions
+0847,2025-26,Puerto Rico Toros
+0848,2024-25,New Orleans Whalers
+0849,2023-24,Alaska Icecaps
+0855,2022-23,Montana Miners
+0855,2023-24,Minnesota Mallards
+0855,2024-25,Pennsylvania Destroyers
+0866,2022-23,Seattle Dragons
+0866,2023-24,South Dakota Spartans
+0872,2024-25,North Dakota Bison
+0872,2025-26,North Dakota Bison
+0873,2022-23,Oklahoma Twisters
+0873,2023-24,Oklahoma Twisters
+0873,2025-26,Puerto Rico Toros
+0874,2023-24,Boise Grinders
+0874,2025-26,Boise Grinders
+0875,2025-26,Atlanta Cobalts
+0878,2024-25,Long Island Blizzards
+0886,2024-25,Florida Sunshine
+0891,2022-23,New Orleans Whalers
+0891,2023-24,Boise Grinders
+0891,2024-25,New York Steamrollers
+0891,2025-26,New York Steamrollers
+0892,2025-26,Mississippi Blue Jays
+0895,2023-24,Iowa Rebels
+0895,2024-25,Iowa Rebels
+0895,2025-26,Iowa Rebels
+0896,2022-23,Alaska Icecaps
+0896,2023-24,Alaska Icecaps
+0899,2024-25,New Orleans Whalers
+0907,2025-26,Mississippi Blue Jays
+0911,2023-24,Brooklyn Bulldogs
+0912,2024-25,New York Steamrollers
+0916,2022-23,Oklahoma Twisters
+0916,2023-24,Oklahoma Twisters
+0916,2024-25,Oklahoma Twisters
+0916,2025-26,Oklahoma Twisters
+0917,2022-23,Montana Miners
+0917,2023-24,Montana Miners
+0917,2024-25,Montana Miners
+0917,2025-26,Montana Miners
+0918,2022-23,New Orleans Whalers
+0918,2023-24,Boise Grinders
+0919,2023-24,Oklahoma Twisters
+0920,2023-24,Baltimore Oceanics
+0923,2023-24,Detroit Motors
+0931,2022-23,Delaware Pilots
+0931,2023-24,Delaware Pilots
+0931,2024-25,Delaware Pilots
+0931,2025-26,Delaware Pilots
+0932,2022-23,Arizona Heat
+0932,2023-24,Glendale Comets
+0932,2024-25,New York Steamrollers
+0932,2025-26,New York Steamrollers
+0943,2023-24,Oklahoma Twisters
+0943,2024-25,Oklahoma Twisters
+0943,2025-26,Oklahoma Twisters
+0944,2023-24,Montana Miners
+0945,2022-23,Portland Sea Lions
+0945,2023-24,Portland Sea Lions
+0945,2024-25,Portland Sea Lions
+0947,2023-24,Pennsylvania Destroyers
+0949,2023-24,New Jersey Racers
+0952,2023-24,Cleveland Demons
+0955,2023-24,Rhode Island Rays
+0956,2022-23,Jacksonville Blood Hounds
+0956,2023-24,St. Louis Leopards
+0956,2024-25,St. Louis Leopards
+0956,2025-26,St. Louis Leopards
+0959,2024-25,Portland Sea Lions
+0959,2025-26,Portland Sea Lions
+0965,2024-25,New Jersey Racers
+0972,2022-23,Tennessee Wolverines
+0972,2023-24,Tennessee Wolverines
+0972,2024-25,Tennessee Wolverines
+0972,2025-26,Tennessee Wolverines
+0973,2023-24,Portland Sea Lions
+0973,2024-25,Portland Sea Lions
+0973,2025-26,Portland Sea Lions
+0974,2025-26,Rapid City Gladiators
+0975,2023-24,Albuquerque Pioneers
+0982,2023-24,San Antonio Bandits
+0984,2022-23,New Orleans Whalers
+0984,2023-24,New Orleans Whalers
+0984,2024-25,New Orleans Whalers
+0984,2025-26,Indianapolis Ghosts
+0989,2022-23,Lincoln Lumberjacks
+0989,2023-24,South Dakota Spartans
+0989,2024-25,South Dakota Spartans
+0989,2025-26,South Dakota Spartans
+0990,2023-24,Glendale Comets
+0990,2024-25,Tennessee Wolverines
+0991,2023-24,Raleigh Wildcats
+0992,2024-25,Portland Sea Lions
+0992,2025-26,Portland Sea Lions
+0993,2023-24,Kansas City Metrostars
+0993,2024-25,Kansas City Metrostars
+0994,2023-24,Minnesota Mallards
+0995,2022-23,Jacksonville Blood Hounds
+0995,2023-24,Albuquerque Pioneers
+0995,2024-25,New York Steamrollers
+1000,2025-26,Madison Supernovas
+1005,2023-24,North Dakota Bison
+1014,2023-24,Washington Admirals
+1014,2025-26,Washington Admirals
+1016,2022-23,Indianapolis Ghosts
+1016,2023-24,Indianapolis Ghosts
+1016,2024-25,Indianapolis Ghosts
+1017,2023-24,Delaware Pilots
+1019,2023-24,Washington Admirals
+1025,2022-23,Cincinnati Thunderbolts
+1025,2023-24,Cincinnati Thunderbolts
+1029,2024-25,Tennessee Wolverines
+1029,2025-26,Tennessee Wolverines
+1030,2023-24,Glendale Comets
+1031,2022-23,Houston Hammerheads
+1031,2023-24,Long Island Blizzards
+1032,2025-26,Mississippi Blue Jays
+1036,2022-23,Richmond Robbers
+1036,2023-24,Richmond Robbers
+1036,2024-25,Richmond Robbers
+1044,2023-24,South Dakota Spartans
+1044,2025-26,Mississippi Blue Jays
+1047,2022-23,Montana Miners
+1047,2023-24,Montana Miners
+1050,2023-24,Cincinnati Thunderbolts
+1053,2022-23,San Antonio Bandits
+1053,2023-24,San Antonio Bandits
+1053,2024-25,San Antonio Bandits
+1056,2022-23,Richmond Robbers
+1058,2022-23,Delaware Pilots
+1058,2023-24,New Jersey Racers
+1059,2022-23,Madison Supernovas
+1059,2023-24,Madison Supernovas
+1059,2024-25,Richmond Robbers
+1063,2022-23,Denver Mountain Lions
+1063,2023-24,Rhode Island Rays
+1065,2023-24,New Orleans Whalers
+1068,2024-25,Montana Miners
+1068,2025-26,Montana Miners
+1070,2023-24,Houston Hammerheads
+1071,2024-25,San Francisco Maniacs
+1071,2025-26,New York Steamrollers
+1073,2022-23,Richmond Robbers
+1073,2023-24,Richmond Robbers
+1074,2024-25,Houston Hammerheads
+1075,2023-24,Florida Sunshine
+1084,2022-23,Atlanta Cobalts
+1084,2023-24,Rhode Island Rays
+1084,2024-25,Rhode Island Rays
+1091,2022-23,Houston Hammerheads
+1091,2023-24,Houston Hammerheads
+1091,2024-25,Houston Hammerheads
+1096,2025-26,Cleveland Demons
+1097,2022-23,Delaware Pilots
+1097,2023-24,Delaware Pilots
+1097,2024-25,Delaware Pilots
+1098,2023-24,Richmond Robbers
+1099,2023-24,Albuquerque Pioneers
+1101,2024-25,Florida Sunshine
+1106,2022-23,Montana Miners
+1106,2023-24,Montana Miners
+1106,2024-25,Montana Miners
+1107,2025-26,Indianapolis Ghosts
+1108,2025-26,Arizona Heat
+1109,2023-24,Lincoln Lumberjacks
+1109,2024-25,Lincoln Lumberjacks
+1110,2022-23,Alaska Icecaps
+1110,2023-24,Alaska Icecaps
+1110,2024-25,Rhode Island Rays
+1120,2023-24,Lincoln Lumberjacks
+1121,2022-23,Indianapolis Ghosts
+1121,2023-24,Indianapolis Ghosts
+1121,2024-25,Indianapolis Ghosts
+1130,2025-26,Rapid City Gladiators
+1131,2025-26,Jacksonville Blood Hounds
+1132,2023-24,Arizona Heat
+1132,2024-25,Arizona Heat
+1132,2025-26,Arizona Heat
+1133,2025-26,Delaware Pilots
+1135,2023-24,San Francisco Maniacs
+1135,2024-25,San Francisco Maniacs
+1137,2022-23,Baltimore Oceanics
+1137,2023-24,Baltimore Oceanics
+1137,2024-25,Baltimore Oceanics
+1145,2023-24,Atlanta Cobalts
+1145,2024-25,Atlanta Cobalts
+1145,2025-26,Atlanta Cobalts
+1147,2025-26,Mississippi Blue Jays
+1149,2023-24,Brooklyn Bulldogs
+1153,2023-24,Tennessee Wolverines
+1161,2025-26,Madison Supernovas
+1164,2023-24,St. Louis Leopards
+1164,2024-25,St. Louis Leopards
+1172,2023-24,South Dakota Spartans
+1174,2022-23,Denver Mountain Lions
+1174,2023-24,New Jersey Racers
+1174,2024-25,New Jersey Racers
+1174,2025-26,Jacksonville Blood Hounds
+1175,2023-24,Long Island Blizzards
+1175,2025-26,Mississippi Blue Jays
+1176,2025-26,Kansas City Metrostars
+1177,2022-23,Pennsylvania Destroyers
+1177,2023-24,Pennsylvania Destroyers
+1177,2024-25,Pennsylvania Destroyers
+1177,2025-26,Philadelphia Destroyers
+1180,2024-25,Tennessee Wolverines
+1180,2025-26,Tennessee Wolverines
+1197,2022-23,Florida Sunshine
+1197,2023-24,Florida Sunshine
+1197,2024-25,Florida Sunshine
+1197,2025-26,Florida Sunshine
+1198,2022-23,Salt Lake City Scorpions
+1198,2023-24,Salt Lake City Scorpions
+1199,2023-24,Baltimore Oceanics
+1199,2024-25,Baltimore Oceanics
+1199,2025-26,Baltimore Oceanics
+1200,2022-23,Portland Sea Lions
+1200,2023-24,South Dakota Spartans
+1200,2024-25,South Dakota Spartans
+1201,2022-23,Raleigh Wildcats
+1201,2023-24,New Jersey Racers
+1203,2022-23,Indianapolis Ghosts
+1203,2023-24,Indianapolis Ghosts
+1203,2024-25,Indianapolis Ghosts
+1203,2025-26,Indianapolis Ghosts
+1204,2023-24,South Dakota Spartans
+1205,2023-24,Seattle Dragons
+1210,2022-23,Houston Hammerheads
+1210,2023-24,Houston Hammerheads
+1210,2024-25,Houston Hammerheads
+1210,2025-26,Houston Hammerheads
+1211,2022-23,Alaska Icecaps
+1211,2023-24,Alaska Icecaps
+1211,2024-25,Oklahoma Twisters
+1211,2025-26,Oklahoma Twisters
+1212,2023-24,Salt Lake City Scorpions
+1232,2022-23,San Antonio Bandits
+1232,2023-24,San Antonio Bandits
+1237,2023-24,Richmond Robbers
+1238,2024-25,Washington Admirals
+1238,2025-26,Washington Admirals
+1241,2023-24,New York Steamrollers
+1248,2023-24,Oklahoma Twisters
+1250,2022-23,Richmond Robbers
+1250,2023-24,Minnesota Mallards
+1260,2023-24,Jacksonville Blood Hounds
+1262,2022-23,Seattle Dragons
+1262,2023-24,Seattle Dragons
+1262,2024-25,Seattle Dragons
+1262,2025-26,Seattle Dragons
+1279,2022-23,Chicago Rockets
+1279,2023-24,Chicago Rockets
+1279,2024-25,Chicago Rockets
+1279,2025-26,Chicago Rockets
+1280,2023-24,Cincinnati Thunderbolts
+1281,2022-23,Lincoln Lumberjacks
+1281,2023-24,Lincoln Lumberjacks
+1281,2024-25,Lincoln Lumberjacks
+1287,2022-23,Cleveland Demons
+1287,2023-24,Cleveland Demons
+1287,2024-25,Cleveland Demons
+1287,2025-26,Cleveland Demons
+1289,2023-24,Memphis Cannons
+1289,2024-25,Memphis Cannons
+1297,2022-23,Florida Sunshine
+1297,2023-24,Florida Sunshine
+1297,2024-25,Florida Sunshine
+1297,2025-26,Florida Sunshine
+1299,2025-26,Lincoln Lumberjacks
+1308,2022-23,Atlanta Cobalts
+1308,2023-24,New York Steamrollers
+1308,2024-25,New York Steamrollers
+1319,2022-23,Las Vegas Vipers
+1319,2023-24,Las Vegas Vipers
+1322,2022-23,Brooklyn Bulldogs
+1322,2023-24,Brooklyn Bulldogs
+1322,2024-25,Montana Miners
+1322,2025-26,Montana Miners
+1323,2022-23,Oklahoma Twisters
+1323,2023-24,Rhode Island Rays
+1335,2023-24,Indianapolis Ghosts
+1349,2023-24,Minnesota Mallards
+1349,2024-25,Oklahoma Twisters
+1349,2025-26,Oklahoma Twisters
+1360,2022-23,Seattle Dragons
+1360,2023-24,Seattle Dragons
+1361,2022-23,Raleigh Wildcats
+1369,2022-23,Tennessee Wolverines
+1369,2023-24,Tennessee Wolverines
+1371,2023-24,Atlanta Cobalts
+1371,2024-25,Atlanta Cobalts
+1372,2023-24,San Antonio Bandits
+1376,2023-24,Salt Lake City Scorpions
+1376,2024-25,Salt Lake City Scorpions
+1391,2023-24,Las Vegas Vipers
+1406,2023-24,Las Vegas Vipers
+1424,2022-23,Pennsylvania Destroyers
+1424,2023-24,Long Island Blizzards
+1424,2024-25,Long Island Blizzards
+1434,2022-23,Raleigh Wildcats
+1434,2023-24,Raleigh Wildcats
+1434,2025-26,Puerto Rico Toros
+1438,2022-23,Lincoln Lumberjacks
+1438,2023-24,Lincoln Lumberjacks
+1438,2024-25,Lincoln Lumberjacks
+1440,2024-25,Rhode Island Rays
+1441,2022-23,Pennsylvania Destroyers
+1441,2023-24,Pennsylvania Destroyers
+1442,2023-24,Lexington Chaos
+1447,2022-23,San Francisco Maniacs
+1447,2023-24,San Francisco Maniacs
+1447,2024-25,San Francisco Maniacs
+1463,2025-26,Puerto Rico Toros
+1464,2022-23,Lincoln Lumberjacks
+1464,2023-24,Lincoln Lumberjacks
+1465,2023-24,New Jersey Racers
+1465,2024-25,New Jersey Racers
+1467,2023-24,New Orleans Whalers
+1472,2022-23,Atlanta Cobalts
+1472,2023-24,Atlanta Cobalts
+1472,2024-25,Atlanta Cobalts
+1476,2022-23,New Orleans Whalers
+1476,2023-24,New Orleans Whalers
+1477,2023-24,Tennessee Wolverines
+1498,2022-23,Pennsylvania Destroyers
+1498,2023-24,Charleston Tsunami
+1503,2022-23,Chicago Rockets
+1503,2023-24,Chicago Rockets
+1503,2024-25,Chicago Rockets
+1503,2025-26,Chicago Rockets
+1504,2022-23,Las Vegas Vipers
+1504,2023-24,Las Vegas Vipers
+1504,2024-25,Las Vegas Vipers
+1504,2025-26,Las Vegas Vipers
+1511,2023-24,Madison Supernovas
+1511,2024-25,Memphis Cannons
+1511,2025-26,Memphis Cannons
+1512,2023-24,Delaware Pilots
+1512,2024-25,Delaware Pilots
+1512,2025-26,Delaware Pilots
+1513,2022-23,San Antonio Bandits
+1513,2023-24,Boise Grinders
+1516,2023-24,Glendale Comets
+1520,2024-25,Arizona Heat
+1521,2023-24,Madison Supernovas
+1521,2024-25,South Dakota Spartans
+1521,2025-26,South Dakota Spartans
+1522,2023-24,New Orleans Whalers
+1526,2022-23,Kansas City Metrostars
+1526,2023-24,Kansas City Metrostars
+1526,2024-25,Kansas City Metrostars
+1530,2023-24,New Jersey Racers
+1530,2024-25,New Jersey Racers
+1531,2022-23,Chicago Rockets
+1531,2023-24,Chicago Rockets
+1531,2024-25,Chicago Rockets
+1531,2025-26,Chicago Rockets
+1532,2022-23,Portland Sea Lions
+1532,2023-24,Portland Sea Lions
+1532,2025-26,Madison Supernovas
+1534,2023-24,Albuquerque Pioneers
+1534,2024-25,North Dakota Bison
+1541,2022-23,Portland Sea Lions
+1541,2023-24,North Dakota Bison
+1542,2023-24,Washington Admirals
+1542,2024-25,Washington Admirals
+1546,2022-23,San Antonio Bandits
+1546,2023-24,Long Island Blizzards
+1546,2025-26,St. Louis Leopards
+1549,2022-23,Florida Sunshine
+1549,2023-24,Florida Sunshine
+1551,2022-23,San Antonio Bandits
+1551,2023-24,North Dakota Bison
+1556,2022-23,Bristol Bombers
+1556,2023-24,Memphis Cannons
+1556,2024-25,Memphis Cannons
+1556,2025-26,Memphis Cannons
+1557,2022-23,Raleigh Wildcats
+1557,2023-24,Raleigh Wildcats
+1557,2025-26,Rapid City Gladiators
+1558,2025-26,Tennessee Wolverines
+1559,2024-25,Cincinnati Thunderbolts
+1560,2024-25,Cleveland Demons
+1561,2023-24,Lexington Chaos
+1567,2023-24,Houston Hammerheads
+1569,2023-24,Las Vegas Vipers
+1572,2022-23,San Francisco Maniacs
+1572,2023-24,San Francisco Maniacs
+1572,2024-25,San Francisco Maniacs
+1572,2025-26,Portland Sea Lions
+1586,2023-24,Baltimore Oceanics
+1586,2024-25,Baltimore Oceanics
+1586,2025-26,Baltimore Oceanics
+1589,2023-24,Oklahoma Twisters
+1591,2022-23,Tennessee Wolverines
+1591,2023-24,Washington Admirals
+1592,2023-24,Florida Sunshine
+1592,2024-25,Florida Sunshine
+1593,2022-23,Indianapolis Ghosts
+1593,2023-24,New York Steamrollers
+1631,2024-25,Seattle Dragons
+1631,2025-26,Seattle Dragons
+1659,2023-24,Raleigh Wildcats
+1659,2024-25,Raleigh Wildcats
+1659,2025-26,Raleigh Wildcats
+1660,2023-24,Kansas City Metrostars
+1660,2024-25,Kansas City Metrostars
+1660,2025-26,Kansas City Metrostars
+1661,2022-23,Indianapolis Ghosts
+1661,2023-24,Indianapolis Ghosts
+1661,2024-25,Indianapolis Ghosts
+1661,2025-26,Indianapolis Ghosts
+1662,2023-24,Portland Sea Lions
+1662,2024-25,Portland Sea Lions
+1662,2025-26,Portland Sea Lions
+1663,2023-24,Long Island Blizzards
+1663,2024-25,Long Island Blizzards
+1663,2025-26,Long Island Blizzards
+1664,2022-23,Salt Lake City Scorpions
+1664,2023-24,Glendale Comets
+1664,2024-25,New Orleans Whalers
+1664,2025-26,Mississippi Blue Jays
+1665,2022-23,Baltimore Oceanics
+1665,2023-24,Baltimore Oceanics
+1665,2024-25,Baltimore Oceanics
+1665,2025-26,Baltimore Oceanics
+1666,2023-24,New York Steamrollers
+1666,2024-25,New York Steamrollers
+1666,2025-26,New York Steamrollers
+1667,2023-24,San Francisco Maniacs
+1667,2024-25,San Francisco Maniacs
+1667,2025-26,Richmond Robbers
+1668,2023-24,Richmond Robbers
+1668,2024-25,Richmond Robbers
+1668,2025-26,Richmond Robbers
+1669,2022-23,Cincinnati Thunderbolts
+1669,2023-24,Cincinnati Thunderbolts
+1669,2024-25,Cincinnati Thunderbolts
+1669,2025-26,Cincinnati Thunderbolts
+1670,2023-24,Pennsylvania Destroyers
+1670,2024-25,Pennsylvania Destroyers
+1670,2025-26,Philadelphia Destroyers
+1671,2022-23,Richmond Robbers
+1671,2023-24,Richmond Robbers
+1671,2024-25,Richmond Robbers
+1671,2025-26,Richmond Robbers
+1672,2023-24,Washington Admirals
+1673,2023-24,Baltimore Oceanics
+1674,2022-23,Kansas City Metrostars
+1674,2023-24,Kansas City Metrostars
+1674,2024-25,Kansas City Metrostars
+1674,2025-26,Kansas City Metrostars
+1677,2023-24,Cincinnati Thunderbolts
+1680,2023-24,Richmond Robbers
+1680,2025-26,Madison Supernovas
+1682,2023-24,Long Island Blizzards
+1684,2023-24,New York Steamrollers
+1684,2024-25,New York Steamrollers
+1684,2025-26,New York Steamrollers
+1685,2023-24,New Jersey Racers
+1690,2022-23,Oklahoma Twisters
+1690,2023-24,Oklahoma Twisters
+1696,2023-24,Honolulu Hawks
+1696,2024-25,Honolulu Hawks
+1696,2025-26,Honolulu Hawks
+1697,2022-23,Tennessee Wolverines
+1697,2023-24,Tennessee Wolverines
+1697,2024-25,Tennessee Wolverines
+1697,2025-26,Tennessee Wolverines
+1698,2022-23,Brooklyn Bulldogs
+1698,2023-24,Lexington Chaos
+1698,2024-25,Charleston Tsunami
+1698,2025-26,Charleston Tsunami
+1699,2022-23,San Antonio Bandits
+1699,2023-24,San Antonio Bandits
+1699,2024-25,San Antonio Bandits
+1699,2025-26,San Antonio Bandits
+1700,2022-23,Cleveland Demons
+1700,2023-24,St. Louis Leopards
+1700,2024-25,St. Louis Leopards
+1700,2025-26,St. Louis Leopards
+1701,2024-25,Rhode Island Rays
+1701,2025-26,Puerto Rico Toros
+1702,2022-23,Montana Miners
+1702,2023-24,Montana Miners
+1702,2024-25,Montana Miners
+1702,2025-26,Montana Miners
+1704,2024-25,Delaware Pilots
+1704,2025-26,Delaware Pilots
+1707,2022-23,Tennessee Wolverines
+1707,2023-24,Tennessee Wolverines
+1707,2024-25,Tennessee Wolverines
+1707,2025-26,Tennessee Wolverines
+1708,2024-25,North Dakota Bison
+1708,2025-26,North Dakota Bison
+1709,2022-23,Denver Mountain Lions
+1709,2023-24,Charleston Tsunami
+1709,2024-25,Charleston Tsunami
+1709,2025-26,Charleston Tsunami
+1710,2023-24,Boise Grinders
+1710,2025-26,Boise Grinders
+1711,2022-23,Lincoln Lumberjacks
+1711,2023-24,Honolulu Hawks
+1711,2024-25,Honolulu Hawks
+1711,2025-26,Honolulu Hawks
+1712,2022-23,Cincinnati Thunderbolts
+1712,2023-24,Cincinnati Thunderbolts
+1712,2024-25,Cincinnati Thunderbolts
+1712,2025-26,Cincinnati Thunderbolts
+1713,2025-26,Boise Grinders
+1714,2022-23,Cincinnati Thunderbolts
+1714,2023-24,Cincinnati Thunderbolts
+1714,2024-25,Cincinnati Thunderbolts
+1714,2025-26,Cincinnati Thunderbolts
+1715,2022-23,Houston Hammerheads
+1715,2023-24,Rhode Island Rays
+1715,2024-25,Rhode Island Rays
+1715,2025-26,Rapid City Gladiators
+1716,2022-23,San Francisco Maniacs
+1716,2023-24,San Francisco Maniacs
+1716,2024-25,San Francisco Maniacs
+1716,2025-26,Detroit Motors
+1717,2022-23,Seattle Dragons
+1717,2023-24,Seattle Dragons
+1717,2024-25,Seattle Dragons
+1717,2025-26,Seattle Dragons
+1718,2023-24,Minnesota Mallards
+1718,2024-25,Arizona Heat
+1718,2025-26,Arizona Heat
+1719,2022-23,Florida Sunshine
+1719,2023-24,Florida Sunshine
+1719,2024-25,Lincoln Lumberjacks
+1719,2025-26,Lincoln Lumberjacks
+1720,2023-24,St. Louis Leopards
+1720,2024-25,St. Louis Leopards
+1720,2025-26,St. Louis Leopards
+1721,2022-23,Raleigh Wildcats
+1721,2023-24,Boise Grinders
+1721,2024-25,Memphis Cannons
+1721,2025-26,Memphis Cannons
+1722,2023-24,Detroit Motors
+1722,2024-25,Detroit Motors
+1723,2022-23,Kansas City Metrostars
+1723,2023-24,Kansas City Metrostars
+1723,2024-25,Kansas City Metrostars
+1723,2025-26,Kansas City Metrostars
+1724,2023-24,Oklahoma Twisters
+1724,2024-25,Oklahoma Twisters
+1724,2025-26,Oklahoma Twisters
+1725,2023-24,New Jersey Racers
+1725,2024-25,New Jersey Racers
+1725,2025-26,South Dakota Spartans
+1726,2024-25,New Orleans Whalers
+1726,2025-26,Lincoln Lumberjacks
+1727,2022-23,Chicago Rockets
+1727,2023-24,Chicago Rockets
+1727,2024-25,Chicago Rockets
+1727,2025-26,Chicago Rockets
+1730,2022-23,Arizona Heat
+1730,2023-24,Arizona Heat
+1730,2024-25,Arizona Heat
+1730,2025-26,Arizona Heat
+1731,2024-25,Las Vegas Vipers
+1731,2025-26,Las Vegas Vipers
+1732,2022-23,Florida Sunshine
+1732,2023-24,Florida Sunshine
+1732,2024-25,Florida Sunshine
+1732,2025-26,Florida Sunshine
+1733,2022-23,Arizona Heat
+1733,2023-24,Albuquerque Pioneers
+1733,2024-25,Memphis Cannons
+1733,2025-26,Memphis Cannons
+1734,2022-23,Pennsylvania Destroyers
+1734,2023-24,Pennsylvania Destroyers
+1734,2024-25,Pennsylvania Destroyers
+1734,2025-26,Philadelphia Destroyers
+1735,2022-23,Jacksonville Blood Hounds
+1735,2023-24,Jacksonville Blood Hounds
+1735,2024-25,Jacksonville Blood Hounds
+1735,2025-26,Jacksonville Blood Hounds
+1736,2022-23,Houston Hammerheads
+1736,2023-24,Houston Hammerheads
+1736,2024-25,Houston Hammerheads
+1736,2025-26,Houston Hammerheads
+1737,2022-23,New Orleans Whalers
+1737,2023-24,New Orleans Whalers
+1737,2024-25,New Orleans Whalers
+1737,2025-26,Las Vegas Vipers
+1738,2023-24,San Francisco Maniacs
+1738,2024-25,San Francisco Maniacs
+1738,2025-26,New York Steamrollers
+1739,2022-23,Indianapolis Ghosts
+1739,2023-24,Indianapolis Ghosts
+1739,2024-25,Indianapolis Ghosts
+1739,2025-26,Indianapolis Ghosts
+1740,2022-23,Pennsylvania Destroyers
+1740,2023-24,North Dakota Bison
+1740,2024-25,North Dakota Bison
+1740,2025-26,North Dakota Bison
+1741,2022-23,San Antonio Bandits
+1741,2024-25,Florida Sunshine
+1741,2025-26,Florida Sunshine
+1742,2024-25,Seattle Dragons
+1742,2025-26,Seattle Dragons
+1743,2024-25,Denver Mountain Lions
+1743,2025-26,Denver Mountain Lions
+1744,2024-25,Raleigh Wildcats
+1744,2025-26,Raleigh Wildcats
+1745,2024-25,Detroit Motors
+1745,2025-26,Detroit Motors
+1746,2022-23,Montana Miners
+1746,2023-24,Montana Miners
+1746,2024-25,Montana Miners
+1746,2025-26,Montana Miners
+1747,2022-23,Delaware Pilots
+1747,2023-24,Washington Admirals
+1748,2023-24,Lexington Chaos
+1748,2024-25,Pennsylvania Destroyers
+1748,2025-26,Philadelphia Destroyers
+1749,2022-23,Las Vegas Vipers
+1749,2023-24,Las Vegas Vipers
+1749,2024-25,Las Vegas Vipers
+1749,2025-26,Rapid City Gladiators
+1750,2022-23,Oklahoma Twisters
+1750,2025-26,Madison Supernovas
+1751,2022-23,Baltimore Oceanics
+1751,2023-24,Baltimore Oceanics
+1751,2024-25,Baltimore Oceanics
+1751,2025-26,Baltimore Oceanics
+1752,2024-25,Long Island Blizzards
+1752,2025-26,Long Island Blizzards
+1753,2022-23,Atlanta Cobalts
+1753,2023-24,Atlanta Cobalts
+1753,2024-25,Atlanta Cobalts
+1753,2025-26,Atlanta Cobalts
+1754,2024-25,Jacksonville Blood Hounds
+1754,2025-26,Jacksonville Blood Hounds
+1755,2023-24,Washington Admirals
+1755,2024-25,Washington Admirals
+1755,2025-26,Washington Admirals
+1756,2022-23,Denver Mountain Lions
+1756,2023-24,Denver Mountain Lions
+1756,2024-25,Denver Mountain Lions
+1756,2025-26,Denver Mountain Lions
+1758,2023-24,San Antonio Bandits
+1758,2024-25,San Antonio Bandits
+1758,2025-26,San Antonio Bandits
+1759,2022-23,Portland Sea Lions
+1759,2023-24,Portland Sea Lions
+1759,2024-25,Portland Sea Lions
+1759,2025-26,Portland Sea Lions
+1760,2022-23,Richmond Robbers
+1760,2023-24,Long Island Blizzards
+1760,2024-25,Long Island Blizzards
+1760,2025-26,Long Island Blizzards
+1761,2022-23,Atlanta Cobalts
+1761,2023-24,Atlanta Cobalts
+1761,2024-25,Atlanta Cobalts
+1761,2025-26,Atlanta Cobalts
+1763,2022-23,Delaware Pilots
+1763,2023-24,Delaware Pilots
+1763,2024-25,Delaware Pilots
+1763,2025-26,Delaware Pilots
+1764,2022-23,Chicago Rockets
+1764,2023-24,New Jersey Racers
+1764,2024-25,New Jersey Racers
+1764,2025-26,Mississippi Blue Jays
+1765,2024-25,Richmond Robbers
+1765,2025-26,Richmond Robbers
+1766,2023-24,Chicago Rockets
+1766,2024-25,Chicago Rockets
+1766,2025-26,Chicago Rockets
+1767,2022-23,Detroit Motors
+1767,2023-24,Minnesota Mallards
+1767,2024-25,Portland Sea Lions
+1767,2025-26,Portland Sea Lions
+1768,2022-23,Alaska Icecaps
+1768,2023-24,Alaska Icecaps
+1768,2024-25,Cleveland Demons
+1768,2025-26,Cleveland Demons
+1769,2022-23,Seattle Dragons
+1769,2023-24,Seattle Dragons
+1769,2025-26,Madison Supernovas
+1771,2022-23,Las Vegas Vipers
+1771,2023-24,New York Steamrollers
+1773,2025-26,Mississippi Blue Jays
+1776,2023-24,Iowa Rebels
+1782,2022-23,Lincoln Lumberjacks
+1782,2023-24,Lincoln Lumberjacks
+1782,2024-25,Lincoln Lumberjacks
+1783,2024-25,New York Steamrollers
+1783,2025-26,New York Steamrollers
+1794,2022-23,Bristol Bombers
+1794,2023-24,Memphis Cannons
+1796,2022-23,Raleigh Wildcats
+1796,2023-24,Raleigh Wildcats
+1796,2024-25,Raleigh Wildcats
+1796,2025-26,Raleigh Wildcats
+1803,2022-23,Alaska Icecaps
+1803,2023-24,South Dakota Spartans
+1805,2023-24,South Dakota Spartans
+1806,2024-25,Washington Admirals
+1806,2025-26,Washington Admirals
+1810,2022-23,Kansas City Metrostars
+1810,2023-24,Kansas City Metrostars
+1810,2024-25,Kansas City Metrostars
+1810,2025-26,Kansas City Metrostars
+1821,2022-23,Bristol Bombers
+1821,2024-25,Iowa Rebels
+1822,2023-24,Memphis Cannons
+1822,2025-26,Puerto Rico Toros
+1828,2023-24,Charleston Tsunami
+1835,2023-24,New York Steamrollers
+1837,2023-24,Pennsylvania Destroyers
+1850,2022-23,Richmond Robbers
+1850,2023-24,Richmond Robbers
+1850,2024-25,Richmond Robbers
+1850,2025-26,Richmond Robbers
+1867,2022-23,Indianapolis Ghosts
+1867,2023-24,Indianapolis Ghosts
+1867,2024-25,Indianapolis Ghosts
+1867,2025-26,Indianapolis Ghosts
+1903,2022-23,Salt Lake City Scorpions
+1903,2023-24,Salt Lake City Scorpions
+1903,2024-25,Salt Lake City Scorpions
+1903,2025-26,Baltimore Oceanics
+1905,2022-23,Detroit Motors
+1905,2023-24,Detroit Motors
+1905,2025-26,Iowa Rebels
+1910,2022-23,Baltimore Oceanics
+1910,2023-24,New York Steamrollers
+1910,2024-25,New York Steamrollers
+1910,2025-26,New York Steamrollers
+1911,2022-23,Jacksonville Blood Hounds
+1911,2023-24,Jacksonville Blood Hounds
+1911,2024-25,Jacksonville Blood Hounds
+1911,2025-26,Jacksonville Blood Hounds
+1912,2022-23,Chicago Rockets
+1912,2023-24,Chicago Rockets
+1912,2024-25,Chicago Rockets
+1913,2022-23,Raleigh Wildcats
+1913,2023-24,Lexington Chaos
+1913,2024-25,Richmond Robbers
+1914,2022-23,Montana Miners
+1914,2023-24,Montana Miners
+1914,2024-25,Montana Miners
+1914,2025-26,Montana Miners
+1915,2022-23,Salt Lake City Scorpions
+1915,2023-24,Salt Lake City Scorpions
+1915,2024-25,Salt Lake City Scorpions
+1916,2022-23,Atlanta Cobalts
+1916,2023-24,Atlanta Cobalts
+1916,2024-25,Atlanta Cobalts
+1916,2025-26,Atlanta Cobalts
+1917,2022-23,Raleigh Wildcats
+1917,2023-24,Raleigh Wildcats
+1917,2024-25,Raleigh Wildcats
+1918,2022-23,Salt Lake City Scorpions
+1918,2023-24,Salt Lake City Scorpions
+1918,2024-25,Salt Lake City Scorpions
+1918,2025-26,Montana Miners
+1919,2022-23,Detroit Motors
+1919,2023-24,Detroit Motors
+1919,2024-25,Detroit Motors
+1919,2025-26,Detroit Motors
+1920,2022-23,Montana Miners
+1920,2023-24,Montana Miners
+1920,2024-25,Montana Miners
+1920,2025-26,Montana Miners
+1921,2022-23,Portland Sea Lions
+1921,2023-24,Portland Sea Lions
+1921,2024-25,Portland Sea Lions
+1921,2025-26,Portland Sea Lions
+1922,2022-23,Houston Hammerheads
+1922,2023-24,Houston Hammerheads
+1923,2023-24,Washington Admirals
+1923,2024-25,Washington Admirals
+1923,2025-26,Washington Admirals
+1924,2022-23,Raleigh Wildcats
+1924,2023-24,Raleigh Wildcats
+1924,2024-25,Raleigh Wildcats
+1924,2025-26,Raleigh Wildcats
+1925,2022-23,Detroit Motors
+1925,2023-24,Detroit Motors
+1925,2024-25,Detroit Motors
+1925,2025-26,Detroit Motors
+1926,2023-24,New York Steamrollers
+1926,2024-25,New York Steamrollers
+1926,2025-26,New York Steamrollers
+1927,2022-23,Jacksonville Blood Hounds
+1927,2023-24,Jacksonville Blood Hounds
+1928,2022-23,Delaware Pilots
+1928,2023-24,Delaware Pilots
+1928,2024-25,Delaware Pilots
+1929,2023-24,Glendale Comets
+1929,2024-25,Jacksonville Blood Hounds
+1929,2025-26,Jacksonville Blood Hounds
+1930,2022-23,Jacksonville Blood Hounds
+1930,2023-24,Jacksonville Blood Hounds
+1930,2024-25,Jacksonville Blood Hounds
+1930,2025-26,Jacksonville Blood Hounds
+1931,2022-23,Kansas City Metrostars
+1931,2023-24,North Dakota Bison
+1931,2024-25,North Dakota Bison
+1931,2025-26,North Dakota Bison
+1932,2022-23,Bristol Bombers
+1932,2023-24,Minnesota Mallards
+1932,2024-25,Washington Admirals
+1933,2023-24,South Dakota Spartans
+1933,2024-25,South Dakota Spartans
+1934,2022-23,Arizona Heat
+1934,2023-24,Arizona Heat
+1934,2024-25,Arizona Heat
+1935,2022-23,Indianapolis Ghosts
+1935,2023-24,Honolulu Hawks
+1935,2024-25,Honolulu Hawks
+1935,2025-26,Honolulu Hawks
+1936,2022-23,Alaska Icecaps
+1936,2023-24,Alaska Icecaps
+1936,2024-25,Kansas City Metrostars
+1936,2025-26,Kansas City Metrostars
+1937,2023-24,Alaska Icecaps
+1937,2024-25,Detroit Motors
+1937,2025-26,Detroit Motors
+1938,2022-23,Oklahoma Twisters
+1938,2023-24,Oklahoma Twisters
+1938,2024-25,Oklahoma Twisters
+1939,2023-24,Portland Sea Lions
+1939,2024-25,Portland Sea Lions
+1940,2022-23,Detroit Motors
+1940,2023-24,Glendale Comets
+1940,2024-25,Detroit Motors
+1941,2022-23,Chicago Rockets
+1941,2023-24,Chicago Rockets
+1941,2024-25,Chicago Rockets
+1941,2025-26,Chicago Rockets
+1942,2022-23,San Francisco Maniacs
+1942,2023-24,Rhode Island Rays
+1942,2024-25,Rhode Island Rays
+1943,2023-24,Honolulu Hawks
+1943,2024-25,Honolulu Hawks
+1944,2022-23,Chicago Rockets
+1944,2023-24,Chicago Rockets
+1945,2022-23,Delaware Pilots
+1945,2023-24,Delaware Pilots
+1946,2023-24,Lincoln Lumberjacks
+1946,2024-25,Lincoln Lumberjacks
+1947,2023-24,Tennessee Wolverines
+1947,2024-25,Tennessee Wolverines
+1948,2022-23,Atlanta Cobalts
+1948,2023-24,Atlanta Cobalts
+1948,2024-25,Atlanta Cobalts
+1949,2023-24,Jacksonville Blood Hounds
+1949,2024-25,Jacksonville Blood Hounds
+1950,2023-24,Rhode Island Rays
+1950,2024-25,Rhode Island Rays
+1950,2025-26,Boise Grinders
+1951,2023-24,Lexington Chaos
+1951,2024-25,St. Louis Leopards
+1952,2023-24,Lexington Chaos
+1952,2024-25,Indianapolis Ghosts
+1953,2022-23,Bristol Bombers
+1953,2023-24,Memphis Cannons
+1953,2024-25,Memphis Cannons
+1953,2025-26,Memphis Cannons
+1954,2023-24,Boise Grinders
+1954,2024-25,Long Island Blizzards
+1955,2023-24,Richmond Robbers
+1956,2022-23,Delaware Pilots
+1956,2023-24,Delaware Pilots
+1956,2024-25,Delaware Pilots
+1957,2022-23,Tennessee Wolverines
+1957,2023-24,Tennessee Wolverines
+1958,2022-23,San Antonio Bandits
+1958,2023-24,San Antonio Bandits
+1958,2024-25,San Antonio Bandits
+1959,2022-23,Alaska Icecaps
+1959,2023-24,Alaska Icecaps
+1960,2023-24,Boise Grinders
+1960,2024-25,Tennessee Wolverines
+1961,2023-24,Cincinnati Thunderbolts
+1962,2023-24,Honolulu Hawks
+1962,2024-25,Honolulu Hawks
+1963,2022-23,Jacksonville Blood Hounds
+1964,2022-23,Detroit Motors
+1964,2023-24,Detroit Motors
+1965,2023-24,Oklahoma Twisters
+1965,2024-25,Oklahoma Twisters
+1965,2025-26,Oklahoma Twisters
+1966,2022-23,Detroit Motors
+1966,2023-24,Detroit Motors
+1967,2023-24,Brooklyn Bulldogs
+1967,2024-25,Salt Lake City Scorpions
+1968,2022-23,Detroit Motors
+1968,2023-24,Washington Admirals
+1969,2022-23,Las Vegas Vipers
+1969,2023-24,Honolulu Hawks
+1970,2023-24,Madison Supernovas
+1971,2023-24,South Dakota Spartans
+1972,2022-23,Cincinnati Thunderbolts
+1972,2023-24,Cincinnati Thunderbolts
+1973,2023-24,New York Steamrollers
+1974,2023-24,San Francisco Maniacs
+1975,2022-23,Brooklyn Bulldogs
+1975,2023-24,Brooklyn Bulldogs
+1976,2023-24,Salt Lake City Scorpions
+1977,2022-23,Raleigh Wildcats
+1977,2023-24,Raleigh Wildcats
+1978,2022-23,Atlanta Cobalts
+1978,2023-24,Charleston Tsunami
+1979,2022-23,Portland Sea Lions
+1979,2023-24,Portland Sea Lions
+1980,2022-23,Tennessee Wolverines
+1980,2023-24,Rhode Island Rays
+1981,2023-24,Honolulu Hawks
+1981,2024-25,Honolulu Hawks
+1982,2023-24,Cincinnati Thunderbolts
+1983,2023-24,Florida Sunshine
+1984,2023-24,Atlanta Cobalts
+1985,2022-23,Kansas City Metrostars
+1985,2023-24,Glendale Comets
+1985,2025-26,Mississippi Blue Jays
+1986,2022-23,Jacksonville Blood Hounds
+1986,2023-24,Jacksonville Blood Hounds
+1987,2022-23,Florida Sunshine
+1987,2023-24,Honolulu Hawks
+1988,2022-23,Denver Mountain Lions
+1988,2023-24,Denver Mountain Lions
+1989,2022-23,Pennsylvania Destroyers
+1989,2023-24,Pennsylvania Destroyers
+1990,2023-24,Jacksonville Blood Hounds
+1990,2024-25,Jacksonville Blood Hounds
+1991,2023-24,Detroit Motors
+1991,2024-25,Detroit Motors
+1992,2025-26,Boise Grinders
+1993,2022-23,Oklahoma Twisters
+1993,2023-24,Oklahoma Twisters
+1994,2022-23,Portland Sea Lions
+1994,2023-24,Portland Sea Lions
+1995,2023-24,Portland Sea Lions
+1996,2022-23,Brooklyn Bulldogs
+1997,2022-23,Lincoln Lumberjacks
+1998,2023-24,Denver Mountain Lions
+1998,2024-25,Denver Mountain Lions
+1999,2022-23,Detroit Motors
+2000,2023-24,Minnesota Mallards
+2001,2022-23,Arizona Heat
+2001,2023-24,Arizona Heat
+2002,2024-25,Cincinnati Thunderbolts
+2003,2022-23,Atlanta Cobalts
+2003,2023-24,Atlanta Cobalts
+2004,2022-23,Tennessee Wolverines
+2005,2023-24,Lincoln Lumberjacks
+2006,2023-24,Seattle Dragons
+2007,2022-23,Las Vegas Vipers
+2008,2023-24,New Jersey Racers
+2009,2023-24,San Antonio Bandits
+2010,2023-24,Cleveland Demons
+2011,2023-24,San Antonio Bandits
+2012,2023-24,Rhode Island Rays
+2013,2023-24,St. Louis Leopards
+2014,2023-24,Iowa Rebels
+2015,2023-24,Charleston Tsunami
+2016,2023-24,Baltimore Oceanics
+2017,2023-24,Delaware Pilots
+2017,2024-25,Delaware Pilots
+2018,2023-24,Chicago Rockets
+2019,2023-24,Arizona Heat
+2020,2023-24,Charleston Tsunami
+2021,2022-23,Houston Hammerheads
+2022,2023-24,New Jersey Racers
+2023,2023-24,Iowa Rebels
+2024,2022-23,Cleveland Demons
+2024,2023-24,Cleveland Demons
+2025,2023-24,Lexington Chaos
+2026,2022-23,Cleveland Demons
+2026,2023-24,North Dakota Bison
+2027,2022-23,Salt Lake City Scorpions
+2027,2023-24,Salt Lake City Scorpions
+2028,2023-24,Jacksonville Blood Hounds
+2029,2023-24,San Antonio Bandits
+2030,2023-24,Lexington Chaos
+2031,2024-25,San Antonio Bandits
+2032,2023-24,Long Island Blizzards
+2033,2023-24,Arizona Heat
+2034,2023-24,Washington Admirals
+2035,2023-24,Chicago Rockets
+2036,2022-23,Kansas City Metrostars
+2036,2023-24,Kansas City Metrostars
+2037,2023-24,Indianapolis Ghosts
+2038,2022-23,Pennsylvania Destroyers
+2039,2023-24,San Francisco Maniacs
+2040,2023-24,Rhode Island Rays
+2041,2023-24,Jacksonville Blood Hounds
+2042,2023-24,Seattle Dragons
+2043,2023-24,Raleigh Wildcats
+2044,2023-24,Florida Sunshine
+2045,2023-24,Charleston Tsunami
+2046,2023-24,Memphis Cannons
+2047,2025-26,Madison Supernovas
+2048,2022-23,Florida Sunshine
+2048,2023-24,Albuquerque Pioneers
+2049,2022-23,Houston Hammerheads
+2050,2023-24,Montana Miners
+2051,2022-23,San Antonio Bandits
+2052,2023-24,Chicago Rockets
+2053,2023-24,Boise Grinders
+2054,2023-24,San Francisco Maniacs
+2055,2022-23,Indianapolis Ghosts
+2056,2022-23,Baltimore Oceanics
+2057,2023-24,Alaska Icecaps
+2058,2022-23,Cincinnati Thunderbolts
+2059,2023-24,Tennessee Wolverines
+2060,2022-23,Jacksonville Blood Hounds
+2061,2022-23,Detroit Motors
+2062,2022-23,Madison Supernovas
+2063,2022-23,Oklahoma Twisters
+2063,2023-24,Oklahoma Twisters
+2063,2024-25,Oklahoma Twisters
+2063,2025-26,Oklahoma Twisters
+2064,2022-23,Salt Lake City Scorpions
+2064,2023-24,Salt Lake City Scorpions
+2064,2024-25,Salt Lake City Scorpions
+2064,2025-26,Houston Hammerheads
+2065,2022-23,Madison Supernovas
+2065,2023-24,Madison Supernovas
+2065,2024-25,South Dakota Spartans
+2066,2023-24,Iowa Rebels
+2066,2024-25,Iowa Rebels
+2066,2025-26,Iowa Rebels
+2067,2022-23,Portland Sea Lions
+2067,2023-24,Glendale Comets
+2067,2024-25,New York Steamrollers
+2068,2022-23,Brooklyn Bulldogs
+2068,2023-24,Brooklyn Bulldogs
+2068,2024-25,South Dakota Spartans
+2068,2025-26,South Dakota Spartans
+2069,2022-23,Cleveland Demons
+2069,2023-24,Cleveland Demons
+2069,2024-25,Cleveland Demons
+2069,2025-26,Cleveland Demons
+2070,2022-23,Baltimore Oceanics
+2070,2023-24,Baltimore Oceanics
+2071,2022-23,San Francisco Maniacs
+2072,2023-24,Houston Hammerheads
+2072,2024-25,Houston Hammerheads
+2073,2023-24,Glendale Comets
+2074,2023-24,North Dakota Bison
+2075,2023-24,Brooklyn Bulldogs
+2076,2023-24,Alaska Icecaps
+2077,2023-24,Albuquerque Pioneers
+2077,2024-25,Baltimore Oceanics
+2078,2023-24,Denver Mountain Lions
+2079,2023-24,Long Island Blizzards
+2080,2023-24,Las Vegas Vipers
+2081,2023-24,Richmond Robbers
+2082,2023-24,Portland Sea Lions
+2083,2022-23,Jacksonville Blood Hounds
+2083,2023-24,Jacksonville Blood Hounds
+2084,2022-23,New Orleans Whalers
+2084,2023-24,New Orleans Whalers
+2085,2023-24,Delaware Pilots
+2086,2022-23,Madison Supernovas
+2086,2023-24,Madison Supernovas
+2087,2023-24,Cleveland Demons
+2088,2023-24,Lincoln Lumberjacks
+2089,2023-24,Raleigh Wildcats
+2090,2023-24,Rhode Island Rays
+2091,2023-24,Arizona Heat
+2092,2023-24,Arizona Heat

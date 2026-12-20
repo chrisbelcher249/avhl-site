@@ -8865,14 +8865,14 @@ export const players = [
     "proTeam": "Colorado Avalanche",
     "role": "Skater",
     "season": {
-      "g": 10,
-      "a": 22,
-      "pts": 32
+      "g": 14,
+      "a": 16,
+      "pts": 30
     },
     "career": {
-      "g": 31,
-      "a": 116,
-      "pts": 147
+      "g": 35,
+      "a": 110,
+      "pts": 145
     },
     "ratings": {
       "Deking": 85,
@@ -15938,9 +15938,9 @@ export const players = [
       "pts": 0
     },
     "career": {
-      "g": 0,
-      "a": 0,
-      "pts": 0
+      "g": 8,
+      "a": 6,
+      "pts": 14
     },
     "ratings": {
       "Deking": 77,
@@ -44267,9 +44267,9 @@ export const players = [
       "pts": 0
     },
     "career": {
-      "g": 0,
-      "a": 0,
-      "pts": 0
+      "g": 9,
+      "a": 5,
+      "pts": 14
     },
     "ratings": {
       "Deking": 82,
@@ -56465,9 +56465,9 @@ export const players = [
       "pts": 0
     },
     "career": {
-      "g": 29,
-      "a": 26,
-      "pts": 55
+      "g": 10,
+      "a": 6,
+      "pts": 16
     },
     "ratings": {
       "Deking": 80,
@@ -63191,9 +63191,9 @@ export const players = [
       "pts": 0
     },
     "career": {
-      "g": 10,
-      "a": 19,
-      "pts": 29
+      "g": 21,
+      "a": 30,
+      "pts": 51
     },
     "ratings": {
       "Deking": 82,
@@ -66326,8 +66326,8 @@ export const players = [
       "pts": 0
     },
     "career": {
-      "g": 12,
-      "a": 32,
+      "g": 18,
+      "a": 26,
       "pts": 44
     },
     "ratings": {

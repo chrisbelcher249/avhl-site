@@ -1,3 +1,4 @@
+import { historicalLogo } from "@/lib/historicalTeams";
 import Link from "next/link";
 import HistoricalPlayerStatsExplorer from "@/components/HistoricalPlayerStatsExplorer";
 import { getHistoricalPlayers } from "@/lib/playerHistory";
@@ -13,7 +14,7 @@ export const metadata = {
 export const dynamic = "force-dynamic";
 
 function liveArchive(historicalPlayers, seasonStats, currentPlayers) {
-  const archive = new Map(historicalPlayers.map((player) => [player.id, { ...player, seasons: [...player.seasons] }]));
+  const archive = new Map(historicalPlayers.map((player) => [player.id, { ...player, seasons: player.seasons.filter(row => row.team).map(row => ({ ...row, logo: historicalLogo(row) })) }]));
   const currentById = new Map(currentPlayers.map((player) => [player.id, player]));
 
   for (const skater of seasonStats.skaters) {
@@ -100,7 +101,7 @@ export default async function CareerStatisticsPage() {
           <p className="text-xs font-black uppercase tracking-[0.2em] text-[#A90117]">Player archive</p>
           <h2 className="mt-2 text-3xl font-black tracking-tight md:text-4xl">Season and career totals</h2>
           <p className="mt-3 text-sm font-semibold leading-6 text-[#000B36]/52 md:text-base">
-            Career totals include live 2026–27 results. Historical stat lines remain independent of past team assignments, while current player information appears on each player profile.
+            Career totals include live 2026–27 results. Choose a past season to see team names and current franchise logos.
           </p>
         </div>
         <HistoricalPlayerStatsExplorer players={players} />

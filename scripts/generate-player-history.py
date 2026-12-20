@@ -90,6 +90,23 @@ def read_goalies():
 
 
 records = sorted(read_skaters() + read_goalies(), key=lambda record: int(record["id"]))
+# Attach teams by permanent ID. A zero-shot backup still has a roster entry.
+by_id = {record["id"]: record for record in records}
+if len(by_id) != len(records):
+    raise ValueError("Duplicate historical AVHL ID")
+with (ROOT / "data/source/player-team-history.csv").open(encoding="utf-8-sig", newline="") as handle:
+    for entry in csv.DictReader(handle):
+        player = by_id[entry["AVHL ID"].zfill(4)]
+        line = next(row for row in player["seasons"] if row["season"] == entry["Season"])
+        if "team" in line or not entry["Team"].strip():
+            raise ValueError(f"Invalid team assignment: {entry}")
+        line["team"] = entry["Team"].strip()
+
+for record in records:
+    for line in record["seasons"]:
+        if (line.get("pts") or line.get("sa")) and not line.get("team"):
+            raise ValueError(f"Missing team: {record['id']} {line['season']}")
+
 summary = {
     "total": len(records),
     "skaters": sum(record["role"] == "Skater" for record in records),

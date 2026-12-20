@@ -1,5 +1,6 @@
 "use client";
 
+import SeasonTeam from "./SeasonTeam";
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 
@@ -28,12 +29,14 @@ export default function HistoricalPlayerStatsExplorer({ players }) {
     setSortBy("primary");
   }, [role, season, query]);
 
+  const historical = season !== "Career" && season !== "2026-27";
   const filtered = useMemo(() => {
     const needle = query.trim().toLowerCase();
     const rows = players
       .filter((player) => player.role === role)
-      .filter((player) => !needle || `${player.name} ${player.id}`.toLowerCase().includes(needle))
-      .map((player) => ({ ...player, stats: statLine(player, season) }));
+      .map((player) => ({ ...player, stats: statLine(player, season) }))
+      .filter(player => !historical || player.stats?.team)
+      .filter(player => !needle || [player.name, player.id, player.stats?.team].join(" ").toLowerCase().includes(needle));
 
     rows.sort((a, b) => {
       if (sortBy === "name") return a.name.localeCompare(b.name);
@@ -48,7 +51,7 @@ export default function HistoricalPlayerStatsExplorer({ players }) {
     });
 
     return rows;
-  }, [players, role, season, query, sortBy]);
+  }, [players, role, season, query, sortBy, historical]);
 
   const visible = filtered.slice(0, visibleCount);
   const goalie = role === "Goalie";
@@ -70,7 +73,7 @@ export default function HistoricalPlayerStatsExplorer({ players }) {
 
           <label className="min-w-0">
             <span className="text-[10px] font-black uppercase tracking-[0.16em] text-[#000B36]/40">Search</span>
-            <input value={query} onChange={(event) => setQuery(event.target.value)} type="search" placeholder="Player name or AVHL ID" className="mt-2 w-full rounded-xl border border-[#000B36]/12 bg-[#F6F8FC] px-4 py-3 text-sm font-bold outline-none transition focus:border-[#18BDFC] focus:bg-white" />
+            <input value={query} onChange={(event) => setQuery(event.target.value)} type="search" placeholder={historical ? "Player, ID or team" : "Player name or AVHL ID"} className="mt-2 w-full rounded-xl border border-[#000B36]/12 bg-[#F6F8FC] px-4 py-3 text-sm font-bold outline-none transition focus:border-[#18BDFC] focus:bg-white" />
           </label>
 
           <label>
@@ -93,7 +96,7 @@ export default function HistoricalPlayerStatsExplorer({ players }) {
 
         <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-[#000B36]/8 pt-5">
           <p className="text-sm font-black">{filtered.length.toLocaleString()} <span className="font-bold text-[#000B36]/40">{goalie ? "goalies" : "skaters"}</span></p>
-          <p className="text-xs font-bold text-[#000B36]/40">Historical season rows intentionally do not assign a team.</p>
+          <p className="text-xs font-bold text-[#000B36]/40">{historical ? "Search by team to see a season roster." : "Select a past season for team history."}</p>
         </div>
       </div>
 
@@ -103,6 +106,7 @@ export default function HistoricalPlayerStatsExplorer({ players }) {
             <thead className="bg-[#000B36] text-[10px] font-black uppercase tracking-[0.14em] text-white/65">
               <tr>
                 <th className="px-5 py-3.5">Player</th>
+                {historical ? <th className="px-5 py-3.5">Team</th> : null}
                 {goalie ? (
                   <>
                     <th className="px-5 py-3.5 text-center">SA</th>
@@ -127,6 +131,7 @@ export default function HistoricalPlayerStatsExplorer({ players }) {
                     </Link>
                     <p className="mt-0.5 text-[10px] font-black uppercase tracking-[0.12em] text-[#000B36]/32">AVHL ID {player.id}</p>
                   </td>
+                  {historical ? <td className="px-5 py-3"><SeasonTeam name={player.stats.team} logo={player.stats.logo} /></td> : null}
                   {goalie ? (
                     <>
                       <td className="px-5 py-3.5 text-center text-sm font-bold tabular-nums">{player.stats?.sa ?? 0}</td>
