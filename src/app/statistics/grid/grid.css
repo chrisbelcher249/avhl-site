@@ -1,0 +1,56 @@
+.avgrid{background:linear-gradient(175deg,#000b36 8%,#063361 34%,#edf3fa 34%);padding:26px 14px 48px;color:#000b36;font:600 15px/1.4 Arial,sans-serif;min-height:90vh}
+.avgrid *{box-sizing:border-box}
+.ag-wrap{max-width:740px;margin:auto}
+.avgrid button{cursor:pointer;color:inherit;font:inherit;border:0;background:none;padding:0}
+.avgrid button:focus-visible,.avgrid input:focus-visible{outline:3px solid #18bdfc;outline-offset:2px}
+.avgrid header,.ag-tabs,.ag-score,.ag-controls{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.avgrid header{color:white;margin-bottom:20px}
+.avgrid header a{font-size:11px;color:#8ceaff;letter-spacing:2px;text-decoration:none}
+.avgrid h1{font:italic 1000 clamp(36px,6vw,62px)/1 Arial,sans-serif;letter-spacing:-.055em;margin:6px 0 0}
+.avgrid em{color:#18bdfc}
+.avgrid #guide,.ag-tabs button,.avgrid #finish,.avgrid dialog button:not(#close,#matches button){border-radius:30px;padding:10px 17px;font-weight:800;font-size:14px}
+.avgrid #guide{border:1px solid #ffffff80}
+.ag-tabs{justify-content:start;color:white;margin-bottom:14px;font-size:14px}
+.ag-tabs button[aria-pressed=true]{background:#18bdfc;color:#000b36}
+.ag-tabs span{margin-left:auto}
+.ag-score{padding:15px 20px;background:#000b36;color:white;border-radius:18px 18px 0 0;border:1px solid #ffffff33}
+.ag-score b{color:#86eeff;font-size:18px;font-weight:900}
+.ag-score span{color:#bbc8df;font-size:13px}
+.ag-board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:#dfe7f1;gap:2px;border:2px solid #dfe7f1;overflow:hidden;border-radius:0 0 18px 18px;box-shadow:0 10px 28px #000b3612}
+.avgrid .ag-tile{background:#fff;display:flex;align-items:center;flex-direction:column;justify-content:center;padding:14px 4px;min-height:clamp(128px,20vw,168px);transition:background .15s}
+.avgrid .ag-tile:hover{background:#effbff;box-shadow:inset 0 0 0 2px #18bdfc}
+.ag-tile small{font-size:10px;letter-spacing:1.45px;font-weight:900;color:#a90117}
+.ag-tile div{display:flex;align-items:center;justify-content:center;gap:9px;margin:9px 0}
+.ag-tile img{width:clamp(34px,8vw,66px);height:clamp(36px,7vw,55px);object-fit:contain}
+.ag-tile i{color:#8190ad;font:bold 20px Arial}
+.ag-tile strong{font-size:18px;font-weight:900;line-height:1.1;overflow-wrap:anywhere;max-width:100%}
+.ag-tile span{font-size:14px;color:#455777;margin-top:4px}
+.avgrid .hit{background:#dcfaf6}
+.hit small{color:#00715c}
+.ag-controls{margin:16px 0;font-size:14px}
+.avgrid #finish,.avgrid dialog button:not(#close,#matches button){background:#000b36;color:white}
+.avgrid footer{font-size:13px;text-align:center;color:#52637c;line-height:1.65}
+.avgrid dialog{margin:auto;border:0;padding:28px;border-radius:22px;width:min(92vw,450px);max-height:85dvh;color:#000b36;background:white}
+.avgrid dialog::backdrop{background:#000b36ac}
+.avgrid #close{position:absolute;right:16px;top:14px;font-size:27px;width:34px}
+.avgrid h2{font-size:22px;line-height:1.18;font-weight:900;margin:0 22px 16px 0}
+.avgrid dialog p{margin:12px 0;color:#455777;line-height:1.55}
+.avgrid input,.avgrid textarea{display:block;font-size:16px;padding:12px;width:100%;border-radius:10px;border:1px solid #a9bad5;margin:15px 0}
+.avgrid #feedback{color:#a90117}
+.avgrid #matches{max-height:30dvh;overflow:auto;margin:12px 0}
+.avgrid #matches button{width:100%;text-align:left;padding:11px;border-bottom:1px solid #e6ebf3}
+.avgrid #matches button:hover,.avgrid #matches button:focus{background:#dbf5ff}
+.avgrid #matches button:disabled{opacity:.45}
+@media(max-width:560px){
+.avgrid{padding:20px 8px 36px;background:linear-gradient(#000b36 0,#063361 240px,#edf3fa 240px)}
+.avgrid header,.ag-tabs{margin:0 5px 14px}
+.ag-score{padding:12px}
+.avgrid .ag-tile{padding:12px 3px;justify-content:flex-start}
+.ag-tile div{gap:3px}
+.ag-tile i{font-size:13px}
+.ag-tile small{font-size:9px;letter-spacing:.5px}
+.ag-tile strong{font-size:14px}
+.ag-tile span{font-size:12px;line-height:1.18}
+.avgrid #guide,.ag-tabs button,.avgrid #finish{font-size:12px;padding:9px 11px}
+.ag-controls,.ag-tabs{font-size:12px}
+}
