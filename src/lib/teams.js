@@ -1,4 +1,4 @@
-import { teams as fallbackTeams } from "../../data/teams";
+import { teams as fallbackTeams } from "../../data/teams.js";
 
 export const TEAM_BRANDING_SHEET_ID = "1wi3Flw2LkO39wZH2MtaKGjfePbBsXoiLQDjfUYT0Ef4";
 
@@ -14,16 +14,16 @@ function sheetCsvCandidates() {
       url: `${base}/gviz/tq?tqx=out:csv&_=${bust}`,
     },
     {
-      name: "google-gviz-gid-0",
-      url: `${base}/gviz/tq?tqx=out:csv&gid=0&_=${bust}`,
+      name: "google-gviz-major",
+      url: `${base}/gviz/tq?tqx=out:csv&gid=1921853210&_=${bust}`,
     },
     {
       name: "google-export",
       url: `${base}/export?format=csv&_=${bust}`,
     },
     {
-      name: "google-export-gid-0",
-      url: `${base}/export?format=csv&gid=0&_=${bust}`,
+      name: "google-export-major",
+      url: `${base}/export?format=csv&gid=1921853210&_=${bust}`,
     },
   ];
 }
@@ -189,6 +189,11 @@ function mergeTeam(base, row) {
   return {
     ...base,
     name: fullName,
+    captainNames: "Team Captain" in row ? [
+      clean(row["Team Captain"]),
+      clean(row["Team Alternate Captain 1"]),
+      clean(row["Team Alternate Captain 2"]),
+    ] : null,
     city,
     nickname,
     playByPlayName: clean(row["Play by Play Team Name"]) || base.playByPlayName,
