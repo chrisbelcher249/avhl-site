@@ -189,7 +189,6 @@ export default function RosterSection({ roster, primary, teamSlug, injuredPlayer
                     {player.name}
                     {leaders.filter(p => p.id === player.id).map(p => <span key={p.id} className="ml-2"><Letter letter={p.letter} /></span>)}
                     {injuredPlayerIds.includes(String(player.id)) ? <span className="ml-2 rounded-full bg-[#A90117]/10 px-2 py-0.5 text-[10px] font-black uppercase tracking-wide text-[#A90117]">INJ</span> : null}
-                    <span className="ml-2 text-[10px] font-black uppercase tracking-wide text-[#A90117]">profile</span>
                   </Link>
                   <p className="mt-0.5 text-xs font-semibold text-[#000B36]/40">{player.proTeam || `AVHL ID ${player.id}`}</p>
                 </td>
