@@ -59,3 +59,19 @@ export async function readCapLedgerValues(targetSpreadsheetId) {
   if (!Array.isArray(data.values)) throw new Error("Cap ledger is empty");
   return data.values;
 }
+
+
+// Grid starts with 728 verified games. Read only appended stats, plus one
+// overlapping game per tab so the boundary is safe with or without a header.
+export async function readGridTail(baseGame) {
+  const ranges = [
+    [SEASON_TABS.teamStats, 2, "H"],
+    [SEASON_TABS.skaterStats, 36, "K"],
+    [SEASON_TABS.goalieStats, 4, "Q"],
+  ].map(([tab, rows, col]) =>
+    "ranges=" + encodeURIComponent(a1Tab(tab) + "!A" + ((baseGame - 1) * rows + 1) + ":" + col)
+  );
+  const result = await sheetsRequest("/values:batchGet?valueRenderOption=UNFORMATTED_VALUE&" + ranges.join("&"));
+  if (result.valueRanges?.length !== 3) throw Error("Missing grid source");
+  return result.valueRanges.map(range => range.values || []);
+}

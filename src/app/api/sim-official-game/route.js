@@ -1,3 +1,4 @@
+import { revalidateTag } from "next/cache";
 import { teams } from "../../../../data/teams";
 import { verifySimExportPassword } from "@/lib/credentials";
 import { buildOfficialSheetRows } from "@/lib/officialGame";
@@ -331,6 +332,10 @@ export async function POST(request) {
       }
       throw error;
     }
+
+    // The official write has committed. Never roll it back for a cache failure.
+    try { revalidateTag("grid-official-games", { expire: 0 }); }
+    catch (error) { console.warn("Grid refresh deferred", error); }
 
     // Persist only the exact temporary repairs that were actually used when this
     // game was created. A new injury from this game does not trigger an

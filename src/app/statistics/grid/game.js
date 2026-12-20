@@ -1,4 +1,4 @@
-// Frozen through Game 728. Rows: ID, name, position, franchises, G, A, SV, seasons, best season G.
+// Launch data plus saved-game updates. Rows: ID, name, position, franchises, G, A, SV, seasons, best season G.
 export function makeDeck({clubs,pool}) {
   const rules = [
     ["50+ career goals", p=>p[4]>=50], ["100+ career points",p=>p[4]+p[5]>=100],
@@ -62,11 +62,23 @@ export function makeDeck({clubs,pool}) {
 const norm=s=>s.toLowerCase().normalize("NFD").replace(/ø/g,"o").replace(/ł/g,"l").replace(/[^a-z0-9]/g,"");
 const day=()=>new Date().toLocaleDateString("sv-SE",{timeZone:"America/New_York"});
 const empty=()=>({picks:Array(9).fill(null),misses:0,hints:[],ended:false});
+export function withChanges(pool,snapshot){
+  const result=new Map(pool.map(p=>[p[0],p]));
+  for(const row of snapshot.rows)result.set(row[0],row);
+  return [...result.values()];
+}
+
 export function mount(root,data){
-  const {clubs,pool}=data, deal=makeDeck(data);
-  const byId=new Map(pool.map(p=>[p[0],p]));
-  const index=pool.map(p=>[norm(p[1]),p]);
-  const name=p=>p[1].replaceAll("&","&amp;").replaceAll("<","&lt;");
+  const {clubs,snapshots}=data;
+  const {daily:fixed,live,offline,date}=snapshots;
+  function mode(snapshot){
+    const pool=withChanges(data.pool,snapshot);
+    return {byId:new Map(pool.map(p=>[p[0],p])),index:pool.map(p=>[norm(p[1]),p]),deal:makeDeck({clubs,pool})};
+  }
+  const dailyMode=fixed?mode(fixed):null;
+  let practiceMode, byId, index, deal;
+  const escapeText=value=>String(value).replaceAll("&","&amp;").replaceAll("<","&lt;");
+  const name=p=>escapeText(p[1]);
   const logo=c=>`<img alt="${c}" title="${clubs[c][0]}" src="data:image/webp;base64,${data.logos[c]}">`;
   function explain(c){
     if(clubs[c])return `The player must have represented the ${clubs[c][0]} in at least one AVHL season. Their other seasons can be with any team.`;
@@ -80,12 +92,14 @@ export function mount(root,data){
     return `<button class="ag-clue ${side}" data-clue="${c}" aria-label="${clubs[c]?.[0]||c}" aria-description="${explain(c)}">${label}</button>`;
   }
   const key="avhl-grid-cross-728";
-  let date=day(), practice=false, daily=empty(), training, state, board;
+  let practice=!fixed, daily=empty(), training=practice?{...empty(),seed:String(Math.random())}:null, state, board;
   try{const saved=JSON.parse(localStorage.getItem(key));if(saved?.date===date)daily=saved.daily}catch{}
   const count=()=>state.picks.filter(Boolean).length;
   const score=()=>Math.max(0,100*count()-10*state.misses-25*state.hints.length);
   const $=sel=>root.querySelector(sel);
   function draw(){
+    if(practice)practiceMode??=mode(live);
+    ({byId,index,deal}=practice?practiceMode:dailyMode);
     state=practice?training:daily;
     board=deal(practice?training.seed:date);
     if(!practice)try{localStorage.setItem(key,JSON.stringify({date,daily}))}catch{}
@@ -93,7 +107,7 @@ export function mount(root,data){
     root.innerHTML=`<div class="ag-wrap">
       <header><div><a href="/statistics">← STATISTICS</a><h1>AVHL <em>GRID</em></h1></div>
       <button id="guide">How to play</button></header>
-      <div class="ag-tabs"><button id="daily" aria-pressed="${!practice}">Daily</button><button id="practice" aria-pressed="${practice}">Practice</button>
+      <div class="ag-tabs"><button id="daily" ${fixed?"":"disabled"} aria-pressed="${!practice}">Daily</button><button id="practice" aria-pressed="${practice}">Practice</button>
       <span>${practice?'<button id="new">New board ↻</button>':new Date(date+"T12:00Z").toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric",timeZone:"UTC"})}</span></div>
       <div class="ag-score" aria-live="polite"><strong>${done?(count()===9?"Lineup complete!":"Final score"):"​"+count()+" / 9 solved"}</strong><span>${state.misses} ${state.misses===1?"miss":"misses"}</span><b>${score()} PTS</b></div>
       <div class="ag-board">
@@ -109,7 +123,10 @@ export function mount(root,data){
         <div class="ag-tip" role="tooltip" hidden></div>
       </div>
       <div class="ag-controls"><span>${done?count()+" of 9 solved":"Hover or tap a clue for details."}</span><button id="finish">${done?"Share result":"Finish & review"}</button></div>
-      <footer>2022–23 through Game 728 of 2026–27 · Stats count across all clubs.<br>${done?"Select a tile to see every answer.":"Daily board resets at midnight Eastern."}</footer>
+      <footer>2022–23 through Game ${live.through} of 2026–27 · Stats count across all clubs.
+      ${!fixed?"<br>Daily is temporarily unavailable. Please reload to retry.":""}
+      ${offline?"<br>Latest stats unavailable. Showing saved data.":""}
+      ${!practice&&fixed.through!==live.through?"<br>Daily answers locked through Game "+fixed.through+". Practice uses the latest stats.":""}<br>${done?"Select a tile to see every answer.":"Daily board resets at midnight Eastern."}</footer>
       </div><dialog aria-labelledby="ag-title"></dialog>`;
     const tip=$(".ag-tip");
     const hide=()=>{tip.hidden=true};
@@ -129,10 +146,10 @@ export function mount(root,data){
       el.onkeydown=e=>{if(e.key==="Escape")hide()};
     });
     root.onpointerdown=e=>{if(!e.target.closest("[data-clue]"))hide()};
-    $("#daily").onclick=()=>{practice=false;draw()};
+    $("#daily").onclick=()=>{practice=false;if(day()>date)window.location.reload();else draw()};
     $("#practice").onclick=()=>{practice=true;training??={...empty(),seed:String(Math.random())};draw()};
     if(practice)$("#new").onclick=()=>{training=null;$("#practice").click()};
-    $("#guide").onclick=()=>modal("How to play",`<p>Pick a different player for each empty square. Match the team on the left with the clue above it. Hover, focus or tap a clue for details. Two logos mean the player represented both franchises. A single logo means they represented that club and met the stat anywhere in their AVHL career.</p><p>Each correct answer earns 100 points. Misses cost 10 and an optional hint costs 25. You can keep guessing. Finish to see every eligible player.</p><p>Franchises follow their current logos through name changes. Listed backup goalies count even with zero shots. The daily board saves in this browser when storage is available. Practice is separate.</p>`);
+    $("#guide").onclick=()=>modal("How to play",`<p>Pick a different player for each empty square. Match the team on the left with the clue above it. Hover, focus or tap a clue for details. Two logos mean the player represented both franchises. A single logo means they represented that club and met the stat anywhere in their AVHL career.</p><p>Each correct answer earns 100 points. Misses cost 10 and an optional hint costs 25. You can keep guessing. Finish to see every eligible player.</p><p>Franchises follow their current logos through name changes. Listed backup goalies count even with zero shots. The daily board saves in this browser when storage is available. Daily answers stay fixed all day. Practice uses the latest stats available when you load the page.</p>`);
     $("#finish").onclick=()=>{
       if(done){
         const result="AVHL Grid · "+(practice?"Practice":date)+"\n"+state.picks.map((p,i)=>(p?"🟦":"⬜")+((i+1)%3?"":"\n")).join("")+count()+"/9 · "+score()+" pts\nhttps://www.avhl.org/statistics/grid";
@@ -156,7 +173,7 @@ export function mount(root,data){
     const {a,b,stat,ids}=board[i], pick=byId.get(state.picks[i]);
     const title=clubs[a][0]+" + "+(b?clubs[b][0]:stat);
     if(done||pick){
-      modal(title,`<p>${pick?"Your pick · "+name(pick):"Unsolved"}</p>`+(done?ids.map(id=>byId.get(id)).map(p=>`<p>${name(p)} · ${p[2]}</p>`).join(""):""));
+      modal(title,`<p>${pick?"Your pick · "+name(pick):"Unsolved"}</p>`+(done?ids.map(id=>byId.get(id)).map(p=>`<p>${name(p)} · ${escapeText(p[2])}</p>`).join(""):""));
       return;
     }
     modal(title,`<p>${b?"The player must have represented both franchises.":explain(stat)}</p><p>${ids.length} possible answers</p>
@@ -191,7 +208,9 @@ export function mount(root,data){
       if(e.key==="Enter"&&list.children.length===1)list.querySelector("button")?.click();
     };
   }
-  function refresh(){if(day()!==date){date=day();daily=empty();if(!practice)draw()}}
+  function refresh(){
+    if(day()>date&&!practice)window.location.reload();
+  }
   draw();
   window.addEventListener("focus",refresh);
   root.addEventListener("pointerdown",refresh,true);

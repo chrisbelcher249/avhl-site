@@ -27,3 +27,33 @@ for(let d=0;d<1000;d++){
   }
 }
 console.log("1,000 daily grids verified");
+
+import {extendGrid, gridDay, parseGridTail} from "../src/lib/gridPool.js";
+import {withChanges} from "../src/app/statistics/grid/game.js";
+assert.equal(gridDay(new Date("2026-12-21T04:59:59Z")),"2026-12-20");
+assert.equal(gridDay(new Date("2026-12-21T05:00:00Z")),"2026-12-21");
+const launch=deal("2026-12-20");
+assert.deepEqual(launch.map(x=>x.ids.length),[2,2,3,6,7,25,4,3,28]);
+assert.deepEqual(launch.map(x=>x.a),["MIS","MIS","MIS","HON","HON","HON","CIN","CIN","CIN"]);
+const teams=[], skaters=[], goalies=[];
+for (const [n,team] of ["MIS","CHI"].entries()) {
+  const start=9000+n*100;
+  teams.push([729,"SIM",team,"","","",n,1-n]);
+  for(let i=0;i<18;i++) skaters.push([729,"SIM",team,"","",i===0&&n===0?721:start+i,"New skater","C",0,1,2]);
+  for(let i=0;i<2;i++) goalies.push([729,"SIM",team,"","",start+20+i,"New goalie",0,0,i===0?30:0]);
+}
+const copy=structuredClone(data);
+const snap=extendGrid(data,...parseGridTail([teams,[...skaters,skaters[0]],goalies]));
+assert.equal(snap.through,729);
+const updated=withChanges(data.pool,snap);
+assert.equal(updated.length,data.pool.length+39);
+const connor=updated.find(p=>p[0]==="0721");
+assert.deepEqual(connor.slice(4,8),[126,145,0,5]);
+assert.ok(connor[3].includes("MIS"));
+assert.equal(updated.find(p=>p[0]==="9020")[6],30);
+assert.equal(updated.find(p=>p[0]==="9021")[6],0);
+assert.throws(()=>extendGrid(data,...parseGridTail([teams,skaters,goalies.slice(1)])));
+assert.deepEqual(data,copy);
+assert.deepEqual(makeDeck(data)("2026-12-20"),launch);
+assert.equal(makeDeck({...data,pool:updated})("2026-12-21").length,9);
+console.log("Verified Game 729 fixture, debuts, trades, duplicate rows, backups and Dec 20 lock");
