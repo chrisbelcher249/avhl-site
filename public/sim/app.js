@@ -1761,6 +1761,9 @@
       const replayArchive = await encodeReplaySnapshot(buildOfficialReplaySnapshot(officialCheckedGameNumber));
       const result = await officialApi({ action: "save", password: officialPasswordValue, gameNumber: officialCheckedGameNumber, packet, replayArchive });
       officialVerifiedGameId = result.game.id;
+      try {
+        localStorage.setItem("avhl:official-final:2026-27", JSON.stringify({ id: Number(result.game.id), savedAt: Date.now() }));
+      } catch { /* Storage may be disabled. Other tabs also check the official schedule. */ }
       closeOfficialModal();
       elements.officialStatus.textContent = `Official · Game ${result.game.id} saved`;
       elements.officialStatus.classList.add("verified");

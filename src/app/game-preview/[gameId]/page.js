@@ -51,15 +51,15 @@ function Matchup({ sides, series }) {
   ];
   return (
     <section className={panel}>
-      <div className="flex items-center justify-between bg-[#000B36] px-5 py-4 font-black text-white">
-        <span>{sides[0].code}</span><h2>Head-to-head</h2><span>{sides[1].code}</span>
+      <div className="grid grid-cols-[1fr_auto_1fr] items-center bg-[#000B36] px-5 py-4 font-black text-white">
+        <span>{sides[0].code}</span><h2>Head-to-head</h2><span className="text-right">{sides[1].code}</span>
       </div>
       <dl className="divide-y divide-slate-100">
         {rows.map(([title, values]) => (
-          <div key={title} className="grid grid-cols-3 items-center gap-1 px-4 py-3 text-sm font-black tabular-nums even:bg-slate-50 sm:px-6">
+          <div key={title} className="grid grid-cols-3 items-center gap-1 px-3 py-3 text-xs font-black tabular-nums even:bg-slate-50 sm:px-5 sm:text-sm">
             <dt className="col-start-2 row-start-1 text-center text-xs font-bold text-slate-600">{title}</dt>
-            <dd className="col-start-1 row-start-1">{values[0]}</dd>
-            <dd className="col-start-3 row-start-1 text-right">{values[1]}</dd>
+            <dd className="col-start-1 row-start-1 break-words">{values[0]}</dd>
+            <dd className="col-start-3 row-start-1 break-words text-right">{values[1]}</dd>
           </div>
         ))}
       </dl>
@@ -70,23 +70,27 @@ function Matchup({ sides, series }) {
 
 function Series({ series, id }) {
   return (
-    <section className={panel+" p-5 sm:p-6"}>
-      <p className={label}>2026–27</p>
-      <h2 className="mt-1 text-2xl font-black">Season series</h2>
-      <ul className="mt-4 divide-y divide-slate-100">
+    <section className={panel+" flex flex-col"}>
+      <div className="grid grid-cols-[1fr_auto_1fr] items-center bg-[#000B36] px-5 py-4 font-black text-white">
+        <span className="text-xs text-cyan-200">2026–27</span>
+        <h2>Season series</h2>
+        <span className="text-right text-xs">{series.played}/{series.meetings.length} played</span>
+      </div>
+      <ul className="flex flex-1 flex-col divide-y divide-slate-100">
         {series.meetings.map(g=>{
           const final = gameHasResult(g);
           const text = teamBySlug[g.away].abbreviation+" @ "+teamBySlug[g.home].abbreviation;
           return (
-            <li key={g.id} className={`flex flex-wrap items-center justify-between gap-2 rounded-lg px-2 py-4 text-sm font-bold ${g.id===id?"bg-cyan-50":""}`}>
+            <li key={g.id} className={`grid flex-1 grid-cols-[1fr_auto_1fr] items-center gap-1 px-3 py-4 text-xs font-bold sm:px-5 sm:text-sm ${g.id===id?"bg-cyan-50":""}`}>
               <span className="text-xs text-slate-600">{formatShortScheduleDate(g.date)}</span>
-              <span>{text}</span>
-              {final ? <Link prefetch={false} className="font-black text-[#A90117] hover:underline" href={`/box-score/${g.id}`}>{g.awayScore}–{g.homeScore} {g.overtime ? g.finish : "Final"} →</Link> :
-                <span className="text-xs font-black">{g.id===id?"This game":"Scheduled"}</span>}
+              <span className="text-center font-black">{text}</span>
+              {final ? <Link prefetch={false} className="text-right font-black text-[#A90117] hover:underline" href={`/box-score/${g.id}`}>{g.awayScore}–{g.homeScore} {g.overtime ? g.finish : "Final"} →</Link> :
+                <span className="text-right text-xs font-black">{g.id===id?"This game":"Scheduled"}</span>}
             </li>
           );
         })}
       </ul>
+      <p className="border-t border-slate-100 px-5 py-4 text-xs font-semibold leading-5 text-slate-500">Away @ home · Scores follow the same order. Select a final score for the box score.</p>
     </section>
   );
 }
@@ -106,7 +110,7 @@ function Club({ side, opponent, injuryError }) {
   const firsts = side.targets.filter(m=>m.target===1);
   const firstPlayers = [...new Map(firsts.map(m=>[m.id,m])).values()];
   return (
-    <article className={panel}>
+    <article className={panel+" lg:row-span-8 lg:grid lg:grid-rows-subgrid lg:gap-y-0"}>
       <div className="flex items-center gap-3 bg-[#000B36] px-5 py-4 text-white">
         <Image alt="" src={side.team.assets.logo} width={40} height={40} className="h-10 w-10 rounded-lg bg-white object-contain p-1" />
         <h2 className="text-xl font-black">{side.team.name}</h2>
@@ -120,15 +124,15 @@ function Club({ side, opponent, injuryError }) {
       <List title="Active scoring streaks" items={side.hot}>{p=><>
         <Player {...p} /><span>{p.length} games · {p.stat}</span>
       </>}</List>
-      <List title={`Former ${opponent.team.nickname}`} items={side.past}>{p=><>
+      <List title={`Previously with ${opponent.code}`} items={side.past}>{p=><>
         <Player {...p} /><span className="text-slate-600">{p.seasons.join(" · ")}</span>
       </>}</List>
       <List title="Milestone watch" items={side.targets.filter(m=>m.target!==1)}>{m=><>
         {m.id ? <Player {...m} /> : <b>{side.code} franchise</b>}<span>{m.left} away from {m.target.toLocaleString("en-US")} {m.stat.toLowerCase()}</span>
       </>}</List>
-      {firstPlayers.length>0 && <List title="Career firsts in reach" items={firstPlayers}>{p=><>
+      <List title="Career firsts in reach" items={firstPlayers}>{p=><>
         <Player {...p} /><span>{firsts.filter(m=>m.id===p.id).map(m=>m.stat.slice(0,-1)).join(" · ")}</span>
-      </>}</List>}
+      </>}</List>
       <List title="Current injuries" items={side.injuries} empty={injuryError?"Injury report unavailable":"No active injuries"}>{p=><>
         <Player id={p.playerId} name={p.playerName} /><span>{p.injuryType} · {p.expectedReturnDate ? "Expected "+formatShortScheduleDate(p.expectedReturnDate) : "Return TBD"}</span>
       </>}</List>
@@ -149,22 +153,22 @@ export default async function GamePreview({ params }) {
   const series = headToHead(sides[0].team,sides[1].team,schedule,archive);
   return (
     <main className="min-h-screen bg-[#F4F7FB] pb-16 text-[#000B36]">
-      <PreviewRefresh />
-      <header className="bg-[#000B36] px-4 pb-16 pt-8 text-white">
+      <PreviewRefresh gameId={game.id} />
+      <header className="bg-[#000B36] px-4 pb-9 pt-7 text-white">
         <div className="mx-auto max-w-6xl">
           <Link href="/schedule" className="text-xs font-black uppercase tracking-widest text-cyan-200 hover:underline">← Schedule</Link>
           <h1 className="mt-5 text-center text-xl font-black sm:text-3xl">Game Preview · #{game.id}</h1>
           <p className="mt-2 text-center text-sm font-bold text-white/70">{formatScheduleDate(game.date)} · {home.team?.arena || sides[1].team.arena}</p>
-          <div className="mt-7 grid grid-cols-[1fr_auto_1fr] items-center gap-3">
-            <TeamHeader side={sides[0]} venue="Away" /><span className="text-2xl font-black text-cyan-200">@</span><TeamHeader side={sides[1]} venue="Home" />
+          <div className="mt-7 grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-start gap-3">
+            <TeamHeader side={sides[0]} venue="Away" /><span className="mt-12 text-2xl font-black text-cyan-200 sm:mt-16">@</span><TeamHeader side={sides[1]} venue="Home" />
           </div>
         </div>
       </header>
-      <div className="relative mx-auto -mt-7 max-w-6xl space-y-6 px-4">
+      <div className="mx-auto max-w-6xl space-y-6 px-4 pt-6">
         {(error || stats.error || roster.source!=="live" || injuries.error || injuries.scheduleError) && <p className="rounded-xl bg-amber-50 p-4 font-bold text-amber-900">Some live data is unavailable. The preview may be incomplete.</p>}
-        <div className="grid items-start gap-6 lg:grid-cols-2"><Matchup sides={sides} series={series}/><Series series={series} id={game.id}/></div>
+        <div className="grid gap-6 lg:grid-cols-2"><Matchup sides={sides} series={series}/><Series series={series} id={game.id}/></div>
         <p className="text-center text-sm font-semibold text-slate-600">Current rosters · Player totals include all clubs this season. Lines and starters are unconfirmed.</p>
-        <div className="grid items-start gap-6 lg:grid-cols-2">{sides.map((s,i)=><Club key={s.code} side={s} opponent={sides[1-i]} injuryError={injuries.error || injuries.scheduleError} />)}</div>
+        <div className="grid gap-6 lg:grid-cols-2">{sides.map((s,i)=><Club key={s.code} side={s} opponent={sides[1-i]} injuryError={injuries.error || injuries.scheduleError} />)}</div>
       </div>
     </main>
   );
