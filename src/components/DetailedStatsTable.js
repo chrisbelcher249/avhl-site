@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { compareLeaders, leaderLabel } from "@/lib/leaderSort";
 import { useMemo, useState } from "react";
 
 const percent = (value, digits = 1) => `${((Number(value) || 0) * 100).toFixed(digits)}%`;
@@ -73,12 +74,12 @@ function compareValues(a, b, column) {
   return String(av ?? "").localeCompare(String(bv ?? ""), undefined, { sensitivity: "base" });
 }
 
-export default function DetailedStatsTable({ type, rows }) {
+export default function DetailedStatsTable({ type, rows, initialSort }) {
   const goalie = type === "goalie";
   const columns = goalie ? GOALIE_COLUMNS : SKATER_COLUMNS;
   const [query, setQuery] = useState("");
   const [team, setTeam] = useState("ALL");
-  const [sort, setSort] = useState(goalie ? { key: "gp", direction: "desc" } : { key: "points", direction: "desc" });
+  const [sort, setSort] = useState({ key: initialSort || (goalie ? "gp" : "points"), direction: initialSort === "gaa" ? "asc" : "desc" });
 
   const teams = useMemo(() => [...new Set(rows.map((row) => row.team).filter(Boolean))].sort(), [rows]);
 
@@ -89,16 +90,17 @@ export default function DetailedStatsTable({ type, rows }) {
       .filter((row) => team === "ALL" || row.team === team)
       .filter((row) => !needle || `${row.name} ${row.team} ${row.position || ""} ${row.playerId}`.toLowerCase().includes(needle))
       .sort((a, b) => {
+        if (leaderLabel(type, sort.key)) return compareLeaders(sort.key, a, b, sort.direction);
         const primary = compareValues(a, b, column);
         if (primary !== 0) return sort.direction === "asc" ? primary : -primary;
         return String(a.name || "").localeCompare(String(b.name || ""));
       });
-  }, [columns, query, rows, sort, team]);
+  }, [columns, query, rows, sort, team, type]);
 
   const changeSort = (key) => {
     setSort((current) => current.key === key
       ? { key, direction: current.direction === "asc" ? "desc" : "asc" }
-      : { key, direction: columns.find((item) => item.key === key)?.number ? "desc" : "asc" });
+      : { key, direction: key === "gaa" ? "asc" : columns.find((item) => item.key === key)?.number ? "desc" : "asc" });
   };
 
   return (
@@ -126,7 +128,7 @@ export default function DetailedStatsTable({ type, rows }) {
             </select>
           </label>
         </div>
-        <p className="text-xs font-black uppercase tracking-[0.14em] text-[#000B36]/35">{displayedRows.length} players</p>
+        <p className="text-xs font-black uppercase tracking-[0.14em] text-[#000B36]/35">{displayedRows.length} players · {leaderLabel(type, sort.key) || columns.find(c => c.key === sort.key)?.label} {sort.direction === "asc" ? "↑" : "↓"}</p>
       </div>
 
       <div className="mt-5 overflow-hidden rounded-3xl border border-[#000B36]/10 bg-white shadow-sm">
@@ -137,7 +139,7 @@ export default function DetailedStatsTable({ type, rows }) {
                 {columns.map((column) => {
                   const active = sort.key === column.key;
                   return (
-                    <th key={column.key} className={`${column.align === "left" ? "text-left" : "text-center"} px-3 py-0 first:px-5`}>
+                    <th key={column.key} aria-sort={active ? (sort.direction === "asc" ? "ascending" : "descending") : undefined} className={`${column.align === "left" ? "text-left" : "text-center"} px-3 py-0 first:px-5`}>
                       <button
                         type="button"
                         onClick={() => changeSort(column.key)}

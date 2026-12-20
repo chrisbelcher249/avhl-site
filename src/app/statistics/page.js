@@ -1,7 +1,8 @@
+import { compareLeaders } from "@/lib/leaderSort";
 import Link from "next/link";
 import TeamMark from "@/components/TeamMark";
 import { getSeasonStats } from "@/lib/seasonStats";
-import { playerHistorySummary } from "@/lib/playerHistory";
+import { getHistoricalPlayers } from "@/lib/playerHistory";
 
 export const metadata = {
   title: "Statistics",
@@ -16,12 +17,16 @@ function EmptyLeaders({ label = "No official stats yet." }) {
   return <p className="px-5 py-7 text-sm font-semibold text-[#000B36]/42">{label}</p>;
 }
 
-function SkaterLeaderCard({ title, eyebrow, rows, value }) {
+function SkaterLeaderCard({ title, sortKey, eyebrow, rows, value }) {
   return (
     <div className="overflow-hidden rounded-3xl border border-[#000B36]/10 bg-white shadow-sm">
       <div className="border-b border-[#000B36]/8 bg-[#F7F9FC] px-5 py-4">
         <p className="text-[9px] font-black uppercase tracking-[0.18em] text-[#A90117]">{eyebrow}</p>
-        <h3 className="mt-1 text-xl font-black">{title}</h3>
+        <h3 className="mt-1 text-xl font-black">
+          <Link href={`/statistics/skaters?sort=${sortKey}`} className="flex items-center justify-between gap-2 hover:text-[#A90117] focus-visible:underline">
+            {title}<span aria-hidden="true" className="text-base text-[#A90117]">→</span>
+          </Link>
+        </h3>
       </div>
       {rows.length ? (
         <div className="divide-y divide-[#000B36]/8">
@@ -41,12 +46,16 @@ function SkaterLeaderCard({ title, eyebrow, rows, value }) {
   );
 }
 
-function GoalieLeaderCard({ title, rows, value }) {
+function GoalieLeaderCard({ title, sortKey, rows, value }) {
   return (
     <div className="overflow-hidden rounded-3xl border border-[#000B36]/10 bg-white shadow-sm">
       <div className="border-b border-[#000B36]/8 bg-[#F7F9FC] px-5 py-4">
         <p className="text-[9px] font-black uppercase tracking-[0.18em] text-[#A90117]">Goalie leaders</p>
-        <h3 className="mt-1 text-xl font-black">{title}</h3>
+        <h3 className="mt-1 text-xl font-black">
+          <Link href={`/statistics/goalies?sort=${sortKey}`} className="flex items-center justify-between gap-2 hover:text-[#A90117] focus-visible:underline">
+            {title}<span aria-hidden="true" className="text-base text-[#A90117]">→</span>
+          </Link>
+        </h3>
       </div>
       {rows.length ? (
         <div className="divide-y divide-[#000B36]/8">
@@ -69,18 +78,21 @@ function GoalieLeaderCard({ title, rows, value }) {
 export default async function StatisticsPage() {
   const stats = await getSeasonStats();
 
+  const playerIds = new Set(getHistoricalPlayers().map(p => p.id));
+  for (const row of [...stats.skaters, ...stats.goalies]) playerIds.add(row.playerId);
+
   const teamLeaders = stats.teams
     .filter((team) => team.gp > 0)
     .sort((a, b) => b.points - a.points || b.wins - a.wins || b.goalDifferential - a.goalDifferential || a.abbreviation.localeCompare(b.abbreviation))
     .slice(0, 5);
 
-  const pointLeaders = [...stats.skaters].sort((a, b) => b.points - a.points || b.goals - a.goals || b.assists - a.assists || a.name.localeCompare(b.name)).slice(0, 5);
-  const goalLeaders = [...stats.skaters].sort((a, b) => b.goals - a.goals || b.points - a.points || b.shots - a.shots || a.name.localeCompare(b.name)).slice(0, 5);
-  const assistLeaders = [...stats.skaters].sort((a, b) => b.assists - a.assists || b.points - a.points || b.goals - a.goals || a.name.localeCompare(b.name)).slice(0, 5);
+  const pointLeaders = [...stats.skaters].sort((a, b) => compareLeaders("points", a, b)).slice(0, 5);
+  const goalLeaders = [...stats.skaters].sort((a, b) => compareLeaders("goals", a, b)).slice(0, 5);
+  const assistLeaders = [...stats.skaters].sort((a, b) => compareLeaders("assists", a, b)).slice(0, 5);
   const goaliesUsed = stats.goalies.filter((goalie) => goalie.gp > 0 && goalie.toi > 0);
-  const savePctLeaders = [...goaliesUsed].sort((a, b) => b.savePct - a.savePct || b.saves - a.saves || b.gp - a.gp || a.name.localeCompare(b.name)).slice(0, 5);
-  const gaaLeaders = [...goaliesUsed].sort((a, b) => a.gaa - b.gaa || b.gp - a.gp || b.saves - a.saves || a.name.localeCompare(b.name)).slice(0, 5);
-  const shutoutLeaders = [...goaliesUsed].filter((goalie) => goalie.shutouts > 0).sort((a, b) => b.shutouts - a.shutouts || b.saves - a.saves || a.name.localeCompare(b.name)).slice(0, 5);
+  const savePctLeaders = [...goaliesUsed].sort((a, b) => compareLeaders("savePct", a, b)).slice(0, 5);
+  const gaaLeaders = [...goaliesUsed].sort((a, b) => compareLeaders("gaa", a, b)).slice(0, 5);
+  const shutoutLeaders = [...goaliesUsed].filter((goalie) => goalie.shutouts > 0).sort((a, b) => compareLeaders("shutouts", a, b)).slice(0, 5);
 
   return (
     <main className="min-h-screen bg-[#F4F7FB] text-[#000B36]">
@@ -150,9 +162,9 @@ export default async function StatisticsPage() {
             <h2 className="mt-1 text-3xl font-black">Top 5 by category</h2>
           </div>
           <div className="mt-5 grid gap-5 md:grid-cols-3">
-            <SkaterLeaderCard title="Points" eyebrow="PTS" rows={pointLeaders} value={(row) => row.points} />
-            <SkaterLeaderCard title="Goals" eyebrow="G" rows={goalLeaders} value={(row) => row.goals} />
-            <SkaterLeaderCard title="Assists" eyebrow="A" rows={assistLeaders} value={(row) => row.assists} />
+            <SkaterLeaderCard title="Points" eyebrow="PTS" sortKey="points" rows={pointLeaders} value={(row) => row.points} />
+            <SkaterLeaderCard title="Goals" eyebrow="G" sortKey="goals" rows={goalLeaders} value={(row) => row.goals} />
+            <SkaterLeaderCard title="Assists" eyebrow="A" sortKey="assists" rows={assistLeaders} value={(row) => row.assists} />
           </div>
         </div>
 
@@ -162,16 +174,16 @@ export default async function StatisticsPage() {
             <h2 className="mt-1 text-3xl font-black">Top 5 by category</h2>
           </div>
           <div className="mt-5 grid gap-5 md:grid-cols-3">
-            <GoalieLeaderCard title="Save percentage" rows={savePctLeaders} value={(row) => savePct(row.savePct)} />
-            <GoalieLeaderCard title="Goals-against average" rows={gaaLeaders} value={(row) => gaa(row.gaa)} />
-            <GoalieLeaderCard title="Shutouts" rows={shutoutLeaders} value={(row) => row.shutouts} />
+            <GoalieLeaderCard title="Save percentage" sortKey="savePct" rows={savePctLeaders} value={(row) => savePct(row.savePct)} />
+            <GoalieLeaderCard title="Goals-against average" sortKey="gaa" rows={gaaLeaders} value={(row) => gaa(row.gaa)} />
+            <GoalieLeaderCard title="Shutouts" sortKey="shutouts" rows={shutoutLeaders} value={(row) => row.shutouts} />
           </div>
         </div>
 
         <div className="mt-10 rounded-[2rem] bg-[#000B36] p-7 text-white md:p-9">
           <p className="text-xs font-black uppercase tracking-[0.2em] text-cyan-200">Permanent archive</p>
-          <h2 className="mt-2 text-3xl font-black">2022–23 through 2025–26</h2>
-          <p className="mt-3 max-w-2xl text-sm font-semibold leading-6 text-white/55 md:text-base">Search {playerHistorySummary.total.toLocaleString()} players with recorded AVHL statistics from the league&apos;s first four seasons.</p>
+          <h2 className="mt-2 text-3xl font-black">2022–23 through 2026–27</h2>
+          <p className="mt-3 max-w-2xl text-sm font-semibold leading-6 text-white/55 md:text-base">Search {playerIds.size.toLocaleString("en-US")} players with recorded AVHL statistics across all five seasons, including live 2026–27 results.</p>
           <Link href="/statistics/career" className="mt-6 inline-flex rounded-full bg-white px-5 py-2.5 text-xs font-black uppercase tracking-wide text-[#000B36]">Browse career stats →</Link>
         </div>
       </section>

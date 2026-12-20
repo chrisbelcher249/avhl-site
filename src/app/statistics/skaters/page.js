@@ -1,3 +1,4 @@
+import { leaderLabel } from "@/lib/leaderSort";
 import Link from "next/link";
 import DetailedStatsTable from "@/components/DetailedStatsTable";
 import { getSeasonStats } from "@/lib/seasonStats";
@@ -8,7 +9,9 @@ export const metadata = {
 };
 export const dynamic = "force-dynamic";
 
-export default async function DetailedSkaterStatsPage() {
+export default async function DetailedSkaterStatsPage({ searchParams }) {
+  const requested = (await searchParams)?.sort;
+  const initialSort = leaderLabel("skater", requested) ? requested : "points";
   const stats = await getSeasonStats();
   const rows = stats.skaters.map((row) => ({
     playerId: row.playerId,
@@ -50,7 +53,7 @@ export default async function DetailedSkaterStatsPage() {
       </section>
       <section className="mx-auto max-w-[1500px] px-4 py-8 sm:px-6 md:px-8 md:py-12">
         {stats.error ? <p className="mb-5 rounded-2xl border border-amber-300/50 bg-amber-50 px-4 py-3 text-sm font-bold text-amber-800">{stats.error}</p> : null}
-        <DetailedStatsTable type="skater" rows={rows} />
+        <DetailedStatsTable key={initialSort} initialSort={initialSort} type="skater" rows={rows} />
       </section>
     </main>
   );
