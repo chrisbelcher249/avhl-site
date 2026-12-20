@@ -10,6 +10,12 @@ for(let d=0;d<1000;d++){
   const board=deal(seed);
   assert.deepEqual(board,deal(seed));
   assert.equal(board.length,9);
+  assert.equal(new Set(board.map(x=>x.a)).size,3);
+  assert.equal(new Set(board.map(x=>x.b||x.stat)).size,3);
+  board.forEach((cell,i)=>{
+    assert.equal(cell.a,board[i-i%3].a);
+    assert.equal(cell.b||cell.stat,board[i%3].b||board[i%3].stat);
+  });
   assert.equal(board.filter(x=>x.b).length,3);
   for(const x of board){
     assert.ok(x.ids.length>=2);

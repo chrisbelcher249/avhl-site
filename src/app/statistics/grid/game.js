@@ -4,40 +4,58 @@ export function makeDeck({clubs,pool}) {
     ["50+ career goals", p=>p[4]>=50], ["100+ career points",p=>p[4]+p[5]>=100],
     ["75+ career assists",p=>p[5]>=75], ["30+ goals in a season",p=>p[8]>=30],
     ["200+ career points",p=>p[4]+p[5]>=200], ["500+ career saves",p=>p[6]>=500],
-    ["1,500+ career saves",p=>p[6]>=1500], ["All five seasons",p=>p[7]===5],
+    ["1,500+ career saves",p=>p[6]>=1500], ["All 5 AVHL seasons",p=>p[7]===5],
     ["3+ franchises",p=>p[3].length>=3], ["100+ career goals",p=>p[4]>=100]
   ];
-  const pairs=[], stats=[], goalies=[];
   const codes=Object.keys(clubs);
-  for(const [i,a] of codes.entries()){
-    const roster=pool.filter(p=>p[3].includes(a));
-    for(const b of codes.slice(i+1)){
-      const ids=roster.filter(p=>p[3].includes(b)).map(p=>p[0]);
-      if(ids.length>=2) pairs.push({a,b,ids});
-    }
-    for(const [stat,test] of rules){
-      const ids=roster.filter(test).map(p=>p[0]);
-      if(ids.length>=3) (stat.includes("saves")?goalies:stats).push({a,stat,ids});
-    }
+  const rosters=new Map(codes.map(c=>[c,pool.filter(p=>p[3].includes(c))]));
+  const options=new Map();
+  for(const a of codes){
+    const roster=rosters.get(a);
+    const ids=test=>roster.filter(test).map(p=>p[0]);
+    const choices=new Map();
+    for(const b of codes) if(b!==a)choices.set(b,{a,b,ids:ids(p=>p[3].includes(b))});
+    for(const [stat,test] of rules)choices.set(stat,{a,stat,ids:ids(test)});
+    options.set(a,choices);
   }
   return seed=>{
     let n=7;
     for(const c of seed) n=Math.imul(n^c.charCodeAt(0),16777619);
     const random=()=>((n=Math.imul(n,1664525)+1013904223>>>0)/4294967296);
-    const board=[];
-    for(const deck of [pairs,pairs,pairs,goalies,stats,stats,stats,stats,stats]){
-      const choices=deck.filter(x=>!board.some(y=>[y.a,y.b].includes(x.a)||(x.b&&[y.a,y.b].includes(x.b))||(x.stat&&x.stat===y.stat)));
-      // Keep an exclusive answer for each clue, even after any legal picks elsewhere.
-      while(choices.length){
-        const [x]=choices.splice(Math.floor(random()*choices.length),1);
-        const next=[...board,x];
-        if(next.every(y=>y.ids.some(id=>!next.some(z=>z!==y&&z.ids.includes(id))))){
-          board.push(x); break;
+    const shuffle=items=>{
+      const result=[...items];
+      for(let i=result.length-1;i>0;i--){
+        const j=Math.floor(random()*(i+1));
+        [result[i],result[j]]=[result[j],result[i]];
+      }
+      return result;
+    };
+    // One shared franchise, one goalie category and one other achievement.
+    // Backtrack until every cell has a player unique to that cell.
+    const exclusive=cells=>cells.every(x=>x.ids.some(id=>cells.every(y=>x===y||!y.ids.includes(id))));
+    const stats=rules.map(([label])=>label);
+    for(const stat of shuffle(stats.filter(x=>!x.includes("saves")))){
+      for(const goalie of shuffle(stats.filter(x=>x.includes("saves")))){
+        for(const team of shuffle(codes)){
+          const columns=shuffle([team,goalie,stat]);
+          const rows=shuffle(codes).filter(a=>a!==team)
+            .map(a=>columns.map(c=>options.get(a).get(c)))
+            .filter(row=>row.every(x=>x.ids.length>=2)&&exclusive(row));
+          function complete(start,cells){
+            if(cells.length===9)return cells;
+            for(let i=start;i<rows.length;i++){
+              const next=cells.concat(rows[i]);
+              if(!exclusive(next))continue;
+              const result=complete(i+1,next);
+              if(result)return result;
+            }
+          }
+          const board=complete(0,[]);
+          if(board)return board;
         }
       }
     }
-    if(board.length!==9)throw Error("Insufficient grid candidates");
-    return [4,0,5,1,3,6,7,8,2].map(i=>board[i]);
+    throw Error("No playable AVHL grid");
   };
 }
 
@@ -50,7 +68,18 @@ export function mount(root,data){
   const index=pool.map(p=>[norm(p[1]),p]);
   const name=p=>p[1].replaceAll("&","&amp;").replaceAll("<","&lt;");
   const logo=c=>`<img alt="${c}" title="${clubs[c][0]}" src="data:image/webp;base64,${data.logos[c]}">`;
-  const key="avhl-grid-728";
+  function explain(c){
+    if(clubs[c])return `The player must have represented the ${clubs[c][0]} in at least one AVHL season. Their other seasons can be with any team.`;
+    if(c==="All 5 AVHL seasons")return "The player must have played in all five AVHL seasons, with any combination of teams. They only need to have represented the team on the left once.";
+    if(c==="3+ franchises")return "The player must have represented at least three different AVHL franchises, including the team on the left.";
+    if(c==="30+ goals in a season")return "The player must have scored at least 30 goals in one AVHL season. Goals with all teams that season count.";
+    return `The player must have recorded at least ${c.replace("+ career","")} across all AVHL teams combined.`;
+  }
+  function header(c,side){
+    const label=clubs[c]?logo(c)+`<span>${c}</span>`:c;
+    return `<button class="ag-clue ${side}" data-clue="${c}" aria-label="${clubs[c]?.[0]||c}" aria-description="${explain(c)}">${label}</button>`;
+  }
+  const key="avhl-grid-cross-728";
   let date=day(), practice=false, daily=empty(), training, state, board;
   try{const saved=JSON.parse(localStorage.getItem(key));if(saved?.date===date)daily=saved.daily}catch{}
   const count=()=>state.picks.filter(Boolean).length;
@@ -67,21 +96,43 @@ export function mount(root,data){
       <div class="ag-tabs"><button id="daily" aria-pressed="${!practice}">Daily</button><button id="practice" aria-pressed="${practice}">Practice</button>
       <span>${practice?'<button id="new">New board ↻</button>':new Date(date+"T12:00Z").toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric",timeZone:"UTC"})}</span></div>
       <div class="ag-score" aria-live="polite"><strong>${done?(count()===9?"Lineup complete!":"Final score"):"​"+count()+" / 9 solved"}</strong><span>${state.misses} ${state.misses===1?"miss":"misses"}</span><b>${score()} PTS</b></div>
-      <div class="ag-board">${board.map(({a,b,ids,stat},i)=>{
-        const p=byId.get(state.picks[i]);
-        return `<button class="ag-tile ${p?"hit":""}" data-i="${i}">
-          <small>${p?"✓ SOLVED":ids.length+" ANSWERS"}</small>
-          <div>${logo(a)}${b?"<i>+</i>"+logo(b):""}</div>
-          <strong>${p?name(p):b?a+" + "+b:a}</strong>
-          <span>${p?(b?a+" + "+b:a+" · "+stat):b?"Both franchises":stat}</span></button>`;
-      }).join("")}</div>
-      <div class="ag-controls"><span>${done?count()+" of 9 solved":"One player per tile. No repeats."}</span><button id="finish">${done?"Share result":"Finish & review"}</button></div>
+      <div class="ag-board">
+        <div class="ag-corner" aria-hidden="true">AVHL</div>
+        ${board.slice(0,3).map(x=>header(x.b||x.stat,"ag-top")).join("")}
+        ${board.map(({a,b,stat},i)=>{
+          const p=byId.get(state.picks[i]);
+          const label=clubs[a][0]+" + "+(b?clubs[b][0]:stat);
+          return (i%3===0?header(a,"ag-left"):"")+`<button class="ag-tile ${p?"hit":""}" data-i="${i}"
+            aria-label="${label} · ${p?name(p):done?"Review answers":"Choose player"}">
+            ${p?`<small>✓</small><strong>${name(p)}</strong>`:done?"Review":""}</button>`;
+        }).join("")}
+        <div class="ag-tip" role="tooltip" hidden></div>
+      </div>
+      <div class="ag-controls"><span>${done?count()+" of 9 solved":"Hover or tap a clue for details."}</span><button id="finish">${done?"Share result":"Finish & review"}</button></div>
       <footer>2022–23 through Game 728 of 2026–27 · Stats count across all clubs.<br>${done?"Select a tile to see every answer.":"Daily board resets at midnight Eastern."}</footer>
       </div><dialog aria-labelledby="ag-title"></dialog>`;
+    const tip=$(".ag-tip");
+    const hide=()=>{tip.hidden=true};
+    root.querySelectorAll("[data-clue]").forEach(el=>{
+      const show=()=>{
+        tip.textContent=explain(el.dataset.clue);
+        tip.hidden=false;
+        const x=el.offsetLeft+el.offsetWidth/2-tip.offsetWidth/2;
+        tip.style.left=Math.max(0,Math.min(x,el.parentElement.clientWidth-tip.offsetWidth))+"px";
+        tip.style.top=(el.offsetTop+el.offsetHeight-4)+"px";
+      };
+      el.onpointerenter=e=>{if(e.pointerType==="mouse")show()};
+      el.onpointerleave=e=>{if(e.pointerType==="mouse")hide()};
+      el.onfocus=show;
+      el.onblur=hide;
+      el.onclick=show;
+      el.onkeydown=e=>{if(e.key==="Escape")hide()};
+    });
+    root.onpointerdown=e=>{if(!e.target.closest("[data-clue]"))hide()};
     $("#daily").onclick=()=>{practice=false;draw()};
     $("#practice").onclick=()=>{practice=true;training??={...empty(),seed:String(Math.random())};draw()};
     if(practice)$("#new").onclick=()=>{training=null;$("#practice").click()};
-    $("#guide").onclick=()=>modal("How to play",`<p>Pick a different player for each of the nine tiles. Two logos mean the player represented both franchises. A single logo means they represented that club and met the stat anywhere in their AVHL career.</p><p>Each correct answer earns 100 points. Misses cost 10 and an optional hint costs 25. You can keep guessing. Finish to see every eligible player.</p><p>Franchises follow their current logos through name changes. Listed backup goalies count even with zero shots. The daily board saves in this browser when storage is available. Practice is separate.</p>`);
+    $("#guide").onclick=()=>modal("How to play",`<p>Pick a different player for each empty square. Match the team on the left with the clue above it. Hover, focus or tap a clue for details. Two logos mean the player represented both franchises. A single logo means they represented that club and met the stat anywhere in their AVHL career.</p><p>Each correct answer earns 100 points. Misses cost 10 and an optional hint costs 25. You can keep guessing. Finish to see every eligible player.</p><p>Franchises follow their current logos through name changes. Listed backup goalies count even with zero shots. The daily board saves in this browser when storage is available. Practice is separate.</p>`);
     $("#finish").onclick=()=>{
       if(done){
         const result="AVHL Grid · "+(practice?"Practice":date)+"\n"+state.picks.map((p,i)=>(p?"🟦":"⬜")+((i+1)%3?"":"\n")).join("")+count()+"/9 · "+score()+" pts\nhttps://www.avhl.org/statistics/grid";
@@ -108,7 +159,7 @@ export function mount(root,data){
       modal(title,`<p>${pick?"Your pick · "+name(pick):"Unsolved"}</p>`+(done?ids.map(id=>byId.get(id)).map(p=>`<p>${name(p)} · ${p[2]}</p>`).join(""):""));
       return;
     }
-    modal(title,`<p>${ids.length} answers · ${b?"Played for both clubs":"Stats across all franchises"}</p>
+    modal(title,`<p>${b?"The player must have represented both franchises.":explain(stat)}</p><p>${ids.length} possible answers</p>
     <input type="search" aria-label="Player name" placeholder="Search players…" autocomplete="off">
     <div id="feedback" role="status"></div><div id="matches"></div><button id="hint"></button>`);
     const input=$("input"), list=$("#matches"), hint=$("#hint");
@@ -144,5 +195,5 @@ export function mount(root,data){
   draw();
   window.addEventListener("focus",refresh);
   root.addEventListener("pointerdown",refresh,true);
-  return ()=>{window.removeEventListener("focus",refresh);root.removeEventListener("pointerdown",refresh,true);root.replaceChildren()};
+  return ()=>{root.onpointerdown=null;window.removeEventListener("focus",refresh);root.removeEventListener("pointerdown",refresh,true);root.replaceChildren()};
 }
