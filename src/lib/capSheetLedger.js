@@ -18,7 +18,23 @@ const validTerm = (start, years, end) => Number.isInteger(start) && start >= 202
   Number.isInteger(years) && years > 0 && end === start + years - 1;
 const active = (start, end, season) => start <= season && season <= end;
 
-export function parseCapSheetLedger(csv, players = [], trades = [], waivers = []) {
+// The tracker lists approved trades before the 8:15 AM Eastern roster update.
+// Trade dates are calendar labels normalized by getTrades, not UTC instants.
+function easternClock(now) {
+  const parts = new Intl.DateTimeFormat("en-US", {
+    timeZone: "America/New_York", year: "numeric", month: "2-digit", day: "2-digit",
+    hour: "2-digit", minute: "2-digit", hourCycle: "h23",
+  }).formatToParts(now);
+  const { year, month, day, hour, minute } = Object.fromEntries(parts.map(p => [p.type, p.value]));
+  return `${year}-${month}-${day}T${hour}:${minute}`;
+}
+
+function retentionEntries(value) {
+  // Accept both tracker separators, preserving commas inside player names.
+  return clean(value).split(/[;\n]+|,(?=\s*(?:[FDG]\s+)?[^,;\n]+?[—–-]\s*[A-Z]{2,4}\s+retains\s+)/i).filter(Boolean);
+}
+
+export function parseCapSheetLedger(csv, players = [], trades = [], waivers = [], now = new Date()) {
   const rows = Array.isArray(csv) ? csv : parseCsv(csv);
   const headerIndex = rows.findIndex(r => r[0] === "Player ID" && r[7] === "Annual dead cap" && r[10] === "Player ID");
   const header = rows[headerIndex] || [];
@@ -67,7 +83,7 @@ export function parseCapSheetLedger(csv, players = [], trades = [], waivers = []
         end = number(r[19]), creditName = clean(r[20]), tradeNumber = number(r[21]);
       const key = [tradeNumber, id, team].join(":");
       const trade = tradeByNumber.get(tradeNumber);
-      const eventMatches = trade && clean(trade.salaryRetention).split(/[;\n]+/).some(raw => {
+      const eventMatches = trade && retentionEntries(trade.salaryRetention).some(raw => {
         const match = clean(raw).match(pattern);
         return match && waiverPlayerKey(match[1]) === waiverPlayerKey(name) && match[2].toUpperCase() === team && Number(match[3]) / 100 === rate;
       });
@@ -117,12 +133,20 @@ export function parseCapSheetLedger(csv, players = [], trades = [], waivers = []
   if (seen.size !== teams.length) errors.push("Sheet summary does not cover every official team");
   // Detect completed transactions that lack financial snapshots, without guessing
   // their historical AAV from a player's mutable current contract.
+  const clock = easternClock(now);
   for (const trade of trades) {
     const date = new Date(trade.date);
     const tradeSeason = date.getUTCMonth() >= 6 ? date.getUTCFullYear() : date.getUTCFullYear() - 1;
     if (tradeSeason !== season) continue;
-    for (const raw of clean(trade.salaryRetention).split(/[;\n]+/).filter(Boolean)) {
+    const effective = date.toISOString().slice(0, 10) + "T08:15";
+    for (const raw of retentionEntries(trade.salaryRetention)) {
       const m = clean(raw).match(pattern);
+      // Only defer missing snapshots while the player is still on the paying team.
+      // Existing snapshots, malformed entries and early roster moves stay checked.
+      if (m && clock < effective && players.some(player =>
+        teamByName.get(player.currentTeam) === m[2].toUpperCase() &&
+        waiverPlayerKey(player.name) === waiverPlayerKey(m[1])
+      )) continue;
       if (!m || !retentionNames.has([trade.number, m[2].toUpperCase(), waiverPlayerKey(m[1])].join(":"))) {
         warnings.push("Trade #" + trade.number + " requires a verified retention snapshot");
       }
