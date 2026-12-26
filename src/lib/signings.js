@@ -51,6 +51,8 @@ export function parseSignings(rows = []) {
       row: rowNumber, player, team: team.abbreviation, term, aav,
       submittedAt: headings.includes("Submitted At") ? field(row, "Submitted At") : "",
       historical: headings.includes("Historical") && field(row, "Historical").toLowerCase() === "yes",
+      status: headings.includes("Status") ? field(row, "Status").toLowerCase() : "",
+      rejectionReason: headings.includes("Rejection Reason") ? field(row, "Rejection Reason") : "",
     });
   });
   return { records, warnings };
@@ -69,10 +71,9 @@ export async function getSignings() {
   }
 }
 
-// Like waivers, these are derived website overlays. Never mutate the source
-// player/contract workbook. A signing applies only when the live record is
-// unassigned or already lists that team, preventing an old signing from
-// reversing a later trade or contract change in the authoritative database.
+// A tracker entry is not a completed roster move. The Player Ratings sheet
+// is authoritative for roster membership (including LTIR). Never add a UFA
+// to a roster just because a signing was submitted or an old row remains.
 export function applySignings(players = [], signings = []) {
   const updated = players.map((player) => ({ ...player }));
   const warnings = [];
@@ -84,7 +85,7 @@ export function applySignings(players = [], signings = []) {
   }
   for (const signing of signings) {
     // Historical records show past contracts without overwriting today's live player data.
-    if (signing.historical) continue;
+    if (signing.historical || ["rejected", "pending"].includes(signing.status)) continue;
     const matches = byName.get(waiverPlayerKey(signing.player)) || [];
     const team = teamByCode.get(signing.team);
     if (matches.length !== 1 || !team) {
@@ -92,8 +93,11 @@ export function applySignings(players = [], signings = []) {
       continue;
     }
     const player = matches[0];
-    if (player.currentTeam !== "UFA" && player.currentTeam !== team.name) {
-      // A later trade or other transaction may supersede this signing.
+    if (player.currentTeam !== team.name) {
+      if (player.currentTeam === "UFA") {
+        warnings.push(`Signings row ${signing.row}: ${signing.player} remains a UFA in Player Ratings; awaiting a confirmed roster assignment.`);
+      }
+      // A pending submission or superseded signing must not add a player.
       continue;
     }
     if (player.signedContract && player.signedContract.row === signing.row) continue;

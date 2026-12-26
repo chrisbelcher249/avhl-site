@@ -68,6 +68,7 @@ export function candidatesFromSheets(waivers = [], signings = []) {
       team: signing.team, teams: [signing.team], term: signing.term,
       aav: signing.aav, sheetRow: signing.row,
       occurredAt: signing.submittedAt || null, historical: Boolean(signing.historical),
+      ...(signing.status ? { status: signing.status } : {}),
     });
   }
   for (const waiver of waivers) {
@@ -118,10 +119,13 @@ export async function buildTransactionFeed(trades = [], waivers = [], signings =
       if (event?.id && ["signing", "waiver", "claim", "release"].includes(event.type)) seen[event.id] = event;
     } catch { /* Skip malformed archived entries rather than breaking the feed. */ }
   }
-  // Keep current entries visible even if persistence cannot be reached.
-  for (const event of candidates) if (!seen[event.id]) seen[event.id] = { ...event, loggedAt: null };
+  // Current sheet decisions supersede archived entries even when Redis is
+  // unavailable. Retain rejected rows in the audit journal, not the public feed.
+  for (const event of candidates) seen[event.id] = { ...event, loggedAt: seen[event.id]?.loggedAt || null };
 
-  const records = Object.values(seen).map((event) => ({
+  const records = Object.values(seen).filter((event) =>
+    !["rejected", "pending"].includes(event.status)
+  ).map((event) => ({
     ...event,
     date: event.occurredAt || event.loggedAt || null,
     dateKind: event.occurredAt ? "submitted" : "logged",

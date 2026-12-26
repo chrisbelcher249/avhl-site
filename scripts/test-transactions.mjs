@@ -30,7 +30,11 @@ const source = [{
   id: "0001", name: "John Smith", currentTeam: "UFA", aav: 3_000_000,
   yearsLeft: 1, role: "Skater", position: "C", overall: 80,
 }];
-const signed = applySignings(source, parsed.records);
+const pending = applySignings(source, parsed.records);
+assert.equal(pending.players[0].currentTeam, "UFA");
+assert.ok(pending.warnings.some((warning) => warning.includes("awaiting a confirmed roster assignment")));
+const confirmed = [{ ...source[0], currentTeam: teamName("CHI") }];
+const signed = applySignings(confirmed, parsed.records);
 assert.equal(signed.players[0].currentTeam, teamName("CHI"));
 assert.equal(signed.players[0].aav, 4_500_000);
 assert.equal(signed.players[0].yearsLeft, 3);
@@ -62,9 +66,17 @@ assert.equal(applyWaiverOutcomes([liveMoved], [{ ...oldClaim, claimedBy: "" }]).
 const oldContract = [{ ...source[0], aav: 4_000_000, yearsLeft: 2 }];
 const release = { row: 2, team: "DEN", player: "John Smith", outcome: "Cleared", claimedBy: "" };
 const afterWaiver = applyWaiverOutcomes(oldContract, [release]);
-const afterNewContract = applySignings(afterWaiver.players, [{
+// An unconfirmed signing cannot remove the old contract from the UFA record.
+const unconfirmedNewContract = applySignings(afterWaiver.players, [{
   row: 2, player: "John Smith", team: "CHI", term: 3, aav: 3_000_000,
 }]);
+assert.equal(unconfirmedNewContract.players[0].currentTeam, "UFA");
+assert.equal(computeCapObligations(unconfirmedNewContract.players, [], [release]).deadCapByTeam.DEN, 1_000_000);
+// Exercise cap accounting with a known previous-contract snapshot, independent
+// of the roster overlay (which must now wait for the authoritative assignment).
+const afterNewContract = { players: [{ ...afterWaiver.players[0], currentTeam: teamName("CHI"), aav: 3_000_000, yearsLeft: 3,
+  signedContract: { row: 2, player: "John Smith", team: "CHI", term: 3, aav: 3_000_000,
+    previous: { team: "UFA", aav: 4_000_000, yearsLeft: 2 } } }] };
 const obligations = computeCapObligations(afterNewContract.players, [], [release]);
 assert.equal(obligations.deadCapByTeam.DEN, 1_000_000);
 assert.equal(obligations.ledger.find((entry) => entry.type === "release").yearsLeft, 2);
@@ -116,6 +128,26 @@ assert.equal(computeCapObligations(afterCutoff.players, [], [newWaiver]).deadCap
 const historicalSigning = { row: 8, player: "John Smith", team: "CHI", term: 2, aav: 1_000_000, historical: true };
 const olderSigned = applySignings([{ ...source[0], currentTeam: "UFA" }], [historicalSigning]);
 assert.equal(olderSigned.players[0].currentTeam, "UFA");
+
+// Regression: four rejected Portland signings must not create a 32-man roster.
+const por = teamName("POR");
+const fullRoster = Array.from({ length: 28 }, (_, i) => ({ id: `por-${i}`, name: `Portland Player ${i}`, currentTeam: por, aav: 900_000, yearsLeft: 1 }));
+const rejects = ["Dominic Toninato", "Dysin Mayo", "Eetu Tuulola", "Nikita Prishchepov"];
+const freeAgents = rejects.map((name, i) => ({ id: `ufa-${i}`, name, currentTeam: "UFA", aav: 0, yearsLeft: 0 }));
+const rejectedRows = parseSignings([["Player", "Team", "Term", "AAV", "Status", "Rejection Reason"], ...rejects.map(name => [name, "POR", "1", "$900,000", "Rejected", "Roster full"])]).records;
+assert.ok(rejectedRows.every(r => r.status === "rejected"));
+assert.equal(applySignings([...fullRoster, ...freeAgents], rejectedRows).players.filter(p => p.currentTeam === por).length, 28);
+// The same protection applies even to an unmarked row or a stale approval.
+for (const status of ["", "approved", "pending"]) {
+  assert.equal(applySignings([...fullRoster, ...freeAgents], rejectedRows.map(r => ({ ...r, status }))).players.filter(p => p.currentTeam === por).length, 28);
+}
+const rejectedConfirmed = applySignings([{ ...freeAgents[0], currentTeam: por }], rejectedRows.slice(0, 1));
+assert.equal(rejectedConfirmed.players[0].aav, 0, "rejected records must not override confirmed player contracts");
+const claim = { row: 101, team: "ARI", player: freeAgents[0].name, outcome: "Claimed", claimedBy: "POR" };
+const beforeClaim = [...fullRoster, { ...freeAgents[0], currentTeam: teamName("ARI") }];
+assert.equal(applyWaiverOutcomes(beforeClaim, [claim]).players.filter(p => p.currentTeam === por).length, 28);
+const afterClaim = [{ ...freeAgents[0], currentTeam: por }];
+assert.equal(applyWaiverOutcomes(afterClaim, [claim]).players[0].currentTeam, por);
 assert.equal(olderSigned.players[0].aav, source[0].aav);
 
 console.log("AVHL transactions: signings, waiver history cutoff, previous liabilities and transaction types PASS");

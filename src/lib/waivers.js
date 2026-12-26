@@ -81,10 +81,13 @@ export function applyWaiverOutcomes(players, records) {
         warnings.push(`Waivers row ${record.row}: Claimed requires a valid, different Claiming Team in "Claimed By".`);
         continue;
       }
-      if (player.currentTeam === original.name || player.currentTeam === destination.name) {
-        player.currentTeam = destination.name;
+      // Claims may be logged before the authoritative roster update. Do not
+      // add a player to a team (or remove from the original team) until the
+      // Player Ratings processor has confirmed the move. This also prevents
+      // the website from bypassing the active roster limit or LTIR checks.
+      if (player.currentTeam === original.name) {
+        warnings.push(`Waivers row ${record.row}: ${record.player} still belongs to ${original.name} in Player Ratings; awaiting a confirmed claim.`);
       }
-      // A later move may supersede this claim; preserve live ownership silently.
     }
     if (record.outcome === "Cleared") {
       if (player.currentTeam === original.name || player.currentTeam === "UFA") player.currentTeam = "UFA";

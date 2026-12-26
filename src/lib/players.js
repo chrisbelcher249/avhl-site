@@ -259,8 +259,8 @@ export async function getPlayers() {
 
   const originalPlayers = [...(liveSkaters || fallbackSkaters), ...(liveGoalies || fallbackGoalies)];
   const [waivers, signings] = await Promise.all([getWaiverRecords(), getSignings()]);
-  // Waiver and signing results update the site's roster/cap view only;
-  // the original player contracts and source spreadsheet are never edited.
+  // The player workbook is authoritative for incoming roster assignments.
+  // A signing/claim entry alone must not add a player to a team.
   const afterWaivers = applyWaiverOutcomes(originalPlayers, waivers.records);
   const updated = applySignings(afterWaivers.players, signings.records);
   return {
