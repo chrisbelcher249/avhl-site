@@ -994,7 +994,7 @@
   // when we have all the identities, the scoring end and a recorded origin.
   function replayForDisplay(event) {
     const old = event.replay;
-    if (old.template === "possession-v2" || !old.goalLight?.end || !old.tracks?.length ||
+    if (old.template === "possession-v3" || !old.goalLight?.end || !old.tracks?.length ||
         !event.details?.origin || !Array.isArray(event.details.assists)) return event;
     const tracks = old.tracks.map(({keyframes, ...p}) => {
       const player = getPlayer(p.playerId);
@@ -1025,7 +1025,7 @@
   let puckTrail;
   function buildTouches(replay) {
     touchesBar.replaceChildren();
-    if (replay.template !== "possession-v2") return;
+    if (replay.template !== "possession-v3") return;
     replay.sequence.forEach((play,i) => {
       const track = replay.tracks.find(p => p.playerId === play.playerId);
       const button = document.createElement("button");
@@ -1052,7 +1052,7 @@
   }
 
   function updatePossession(replay, t) {
-    if (replay.template !== "possession-v2") return null;
+    if (replay.template !== "possession-v3") return null;
     const seq = replay.sequence;
     const index = seq.findIndex(p => t < p.t);
     const prev = index < 0 ? seq.at(-1) : seq[index-1];
@@ -1062,8 +1062,9 @@
     const jersey = id => "#" + replay.tracks.find(p => p.playerId === id)?.number;
     const active = index < 0 ? seq.length-1 : inFlight ? index-1 : index;
     Array.from(touchesBar.children).forEach((b,i) => b.classList.toggle("active", i === active));
+    const finish = {bank:"Bank off goalie", "short-side":"Short side", "far-side":"Far side"}[replay.finish];
     const action = drawing ? "Faceoff" : t >= replay.buildupSeconds ? "GOAL · " + jersey(replay.scorerId) :
-      index < 0 ? jersey(replay.scorerId) + " · " + replay.shot.technique :
+      index < 0 ? jersey(replay.scorerId) + " · " + (finish || replay.shot.technique) :
       !inFlight ? jersey(owner) + " · Possession" :
       prev.type === "rebound" ? (t < prev.saveTime ? "Shot on net" : "Rebound") :
       jersey(prev.playerId) + " → " + jersey(prev.secondaryPlayerId);
@@ -1113,7 +1114,8 @@
     elements.replayPlayers.replaceChildren();
     elements.replayTrails.replaceChildren();
     elements.replayPuck.setAttribute("opacity", "1");
-    elements.replayCaption.textContent = event.text;
+    const finishNote = {bank:"Off the goalie and in", "short-side":"Short side", "far-side":"Far side"}[event.replay.finish];
+    elements.replayCaption.textContent = event.text + (finishNote ? " Replay reconstruction · " + finishNote : "");
     elements.replayButton.disabled = false;
     elements.replayProgress.disabled = false;
     elements.replayProgress.max = String(event.replay.durationSeconds);

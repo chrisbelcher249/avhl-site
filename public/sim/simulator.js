@@ -3561,15 +3561,32 @@ class AVHLGameSimulator {
     const origin = flip(shot.origin);
     const random = key => (AVHLGameSimulator.hashString([id, scorerId, origin.x, key].join('|')) >>> 0) / 4294967296;
     const side = origin.y < mid ? -1 : 1;
-    const wrap = shot.technique === 'wraparound' || origin.x > 189;
+    const depth = 189-origin.x, width = Math.abs(origin.y-mid);
+    const goalie = tracks.find(p => p.teamId !== scoringTeamId && p.isGoalie);
+    const sharp = width >= 12 && depth <= .4*width && shot.technique !== 'wraparound';
+    const wrap = shot.technique === 'wraparound' || (depth <= 0 && !sharp);
     const rebound = shot.context === 'rebound' || shot.technique?.includes('rebound');
     const instant = ['one-timer', 'tip'].includes(shot.technique);
     const rush = ['breakaway', 'entry', 'rush'].includes(shot.context) || shot.technique === 'deke';
     const aim = { 'glove high': -4, 'stick high': 4, 'glove low': -2, 'stick low': 2 };
-    const target = point(189, mid + (wrap ? side * 3.8 : aim[shot.actualTarget] ?? 0));
-    const post = point(187.6, mid + side * 7.8);
+    // A low shot along the goal line needs a change of direction. Plan
+    // that contact before timing the shot, without changing the recorded
+    // origin, technique, target metadata or scoring decision.
+    const highShot = shot.actualTarget?.endsWith('high');
+    const bank = sharp && goalie && !shot.emptyNet && (depth <= 1 || (!highShot && depth <= 4));
+    const near = sharp && !bank && (highShot || depth < 5);
+    const finish = bank ? 'bank' : sharp && !shot.emptyNet && goalie ?
+      (near ? 'short-side' : 'far-side') : wrap ? 'wraparound' : null;
+    const target = point(189, mid + (sharp ? side*(bank ? 2 : near ? 4.8 : -3.6) :
+      wrap ? side*3.8 : aim[shot.actualTarget] ?? 0));
+    // Bend outside the drawn goal frame for a wrap or a puck coming
+    // from behind the line. The post-side edge of the goalie is the
+    // contact point for a bank, followed by a slower carom into the net.
+    const bend = bank || wrap || depth <= 0;
+    const post = point(bank ? 186.5 : 187.6, mid + side*(bank ? 7.2 : 7.8));
     const speed = wrap ? 49 : clamp(105 + (shotPower - 75) * 1.5, 90, 146);
-    const flight = Math.max(.1, (wrap ? dist(origin, post) + dist(post, target) : dist(origin, target)) / speed);
+    const flight = Math.max(.1, bend ?
+      dist(origin,post)/speed + dist(post,target)/(bank ? 39 : speed) : dist(origin,target)/speed);
     const release = goal - flight;
     const chain = [...assists].reverse().concat(scorerId);
     const selfRebound = rebound && !assists.length && !shot.emptyNet && !wrap;
@@ -3616,6 +3633,14 @@ class AVHLGameSimulator {
       body.y = mid + side * Math.max(8, Math.abs(origin.y-mid) + 2.4);
     }
     if (wrap) Object.assign(body, point(Math.min(196, origin.x), mid + side * Math.max(10, Math.abs(origin.y - mid) + 3)));
+    const drive = !wrap && !rebound && !instant &&
+      (sharp || ['wrist shot','snap shot','slap shot','backhand'].includes(shot.technique));
+    // On the wing the puck comes off the inside of the skater's arc.
+    // Keep space for the stick, including when the boards limit the turn.
+    if (sharp) {
+      body.x = origin.x - (width > 33 ? 3.1 : 1.7);
+      body.y = mid + side*Math.min(38,width+2.6);
+    }
     const focus = t => {
       let p = anchors[0];
       plays.forEach((pass, i) => {
@@ -3646,7 +3671,6 @@ class AVHLGameSimulator {
     const high = p => /D$/.test(p.position);
     const rank = p => high(p) ? 0 : p.position === 'C' ? 1 : 2;
     defenders.sort((a,b) => rank(a)-rank(b));
-    const goalie = tracks.find(p => p.teamId !== scoringTeamId && p.isGoalie);
     const slot = (x,y) => point(x,mid + side*y);
     const formation = {
       '1-3-1': [[134,0],[158,28],[158,-28],[164,0],[180,-2]],
@@ -3696,6 +3720,11 @@ class AVHLGameSimulator {
       const depth = 1.5 + (1-push)*4.3*ease((185-read.x)/21);
       let q = point(188.3-depth*Math.cos(angle),mid+5.5*Math.sin(angle)+push*(target.y-mid)*.56);
       if (wrap) q = blend(q,slot(187.6,6.3),ease((t-release+1.5)/1.3));
+      if (sharp && !rebound) {
+        const recover = ease((t-goal)/.55);
+        const seal = bank ? slot(187,4.6) : near ? slot(186,2.4) : slot(187.1,5.3);
+        q = blend(q,blend(seal,slot(187,2.1),recover),ease((t-release+1.45)/1.25));
+      }
       if (rebound && plays.length) {
         const save = plays.at(-1).t+.38;
         const pad = point(184.5,mid+clamp((anchors.at(-2).y-mid)*.22,-5,5));
@@ -3767,6 +3796,16 @@ class AVHLGameSimulator {
           6*wave*scale + (focus(t-.22).y-mid)*.14);
         if (steal && cut) q = blend(q,slot(181,25),.68*ease(gap/3));
       }
+      if (p===shooter && drive && gap < 2.1) {
+        // Decelerate into a cut. The final tangent points toward the
+        // shooting lane instead of carrying the player away from the net.
+        const stride = (transition ? 12 : sharp ? 7 : 6)*speed;
+        const lane = sharp ? 1.9 : Math.min(1,Math.abs(aim.y-mid)/22);
+        const turn = Math.min(lane*stride*gap,Math.max(0,38-Math.abs(aim.y-mid)));
+        const curl = point(aim.x - stride*gap*(sharp && width<33 ? .57 : 1.1) - 3*gap*gap,
+          aim.y + side*turn*(sharp ? .53 : .76));
+        q = blend(q,curl,ease((2.1-gap)/1.35));
+      }
       if (p===screen) q = blend(q,sight,ease((2.45-gap)/2.15));
       return q;
     };
@@ -3824,7 +3863,7 @@ class AVHLGameSimulator {
       const radius = dist(p, corner);
       if (radius > 17) Object.assign(p, blend(corner, p, 17 / radius));
       if (!player.isGoalie) {
-        if (wrap && player === shooter) {
+        if ((wrap || sharp) && player === shooter) {
           if (p.x > 184) p.y = mid + side * Math.max(9.8, side * (p.y - mid));
         } else {
           const limit = player === shooter ? 185 : 182;
@@ -4060,6 +4099,19 @@ class AVHLGameSimulator {
         }
       }
     }
+    // Pin the goalie's outside edge to a bank. Ease the slide across
+    // the preceding frames, including recovery from the first save.
+    const cross = bend ? release + flight * dist(origin,post) /
+      (dist(origin,post)+dist(post,target)*(bank ? speed/39 : 1)) : release;
+    if (bank) {
+      const path=paths[tracks.indexOf(goalie)];
+      const seal=slot(187,4.65);
+      path.forEach((q,k) => {
+        const delta=k/hz-cross;
+        const w=ease((delta+1.12)/.95)*(1-ease((delta-.15)/.85));
+        path[k]=blend(q,seal,w);
+      });
+    }
     const at = (p,t) => {
       const path = paths[tracks.indexOf(p)];
       const n = clamp(t * hz, 0, count), k = Math.min(count - 1, Math.floor(n));
@@ -4103,7 +4155,16 @@ class AVHLGameSimulator {
         play.save = at(goalie, play.saveTime);
       }
     });
-    const cross = wrap ? release + flight * dist(origin,post) / (dist(origin,post)+dist(post,target)) : release;
+    // Route feeds and rebounds around the outside of the post when
+    // the receiver is below the line. Never cut through the side net.
+    const feed = (from,to,u) => {
+      if (to.x<=188 || side*(to.y-mid)<7) return blend(from,to,u);
+      const corner=slot(186.5,9);
+      const frac=dist(from,corner)/Math.max(.01,dist(from,corner)+dist(corner,to));
+      const x=to.x-from.x;
+      if (x<=0 || side*(mix(from.y,to.y,(188-from.x)/x)-mid)>8) return blend(from,to,u);
+      return u<frac ? blend(from,corner,u/frac) : blend(corner,to,(u-frac)/(1-frac));
+    };
     const puckAt = t => {
       if (faceoff && t<.65) return blend(dot,stick(0,t),ease((t-.18)/.47));
       if (t >= goal) {
@@ -4112,8 +4173,8 @@ class AVHLGameSimulator {
           mix(target.y, mid + (target.y-mid) * .7, ease(dt/.45)));
       }
       if (t >= release) {
-        if (wrap && t < cross) return blend(origin, post, (t-release)/(cross-release));
-        return blend(wrap ? post : origin, target, (t-cross)/(goal-cross));
+        if (bend && t < cross) return blend(origin, post, (t-release)/(cross-release));
+        return blend(bend ? post : origin, target, (t-cross)/(goal-cross));
       }
       for (let i=0; i<plays.length; i++) {
         const play = plays[i];
@@ -4121,15 +4182,15 @@ class AVHLGameSimulator {
         if (t < play.arrival) {
           if (play.save) return t <= play.saveTime ?
             blend(play.from,play.save,(t-play.t)/(play.saveTime-play.t)) :
-            blend(play.save,play.location,(t-play.saveTime)/(play.arrival-play.saveTime));
-          return blend(play.from,play.location,(t-play.t)/(play.arrival-play.t));
+            feed(play.save,play.location,(t-play.saveTime)/(play.arrival-play.saveTime));
+          return feed(play.from,play.location,(t-play.t)/(play.arrival-play.t));
         }
       }
       return stick(chain.length-1,t);
     };
     // Track the solved puck rather than anticipating the next passer.
     // A goalie looking through traffic picks up a lateral feed later.
-    if (goalie && !rebound && !wrap) {
+    if (goalie && !rebound && !wrap && !bank) {
       const path=paths[tracks.indexOf(goalie)];
       let lateral=path[0].y;
       path.forEach((q,k) => {
@@ -4138,15 +4199,24 @@ class AVHLGameSimulator {
         const read = puckAt(Math.max(0,Math.min(release,t-(shot.screened ? .32 : .14))));
         const desired=mid+5.4*Math.sin(Math.atan2(read.y-mid,Math.max(1,189-read.x)));
         lateral+=clamp((desired-lateral)*.54,-1.95,1.95);
-        q.y=mix(q.y,lateral,(screen ? .56 : .92)*ease((release+.35-t)/.6));
+        const trackWeight = sharp ? ease((release-t)/1.2) : 1;
+        q.y=mix(q.y,lateral,trackWeight*(screen ? .56 : .92)*ease((release+.35-t)/.6));
       });
     }
     const times = [...new Set([...Array.from({length: duration*fps+1}, (_,k) => k/fps),
       ...plays.flatMap(p => [p.t,p.arrival,p.saveTime]), release, cross, goal+.12]
       .filter(Number.isFinite))].sort((a,b) => a-b);
+    const livePuck = t => {
+      const q=puckAt(t);
+      if (t<release && q.x>188 && Math.abs(q.y-mid)<7 && (sharp || wrap)) {
+        q.x=188;
+      }
+      return q;
+    };
     const sample = fn => times.map(t => ({t, ...flip(fn(t))}));
     return {
-      id, template: 'possession-v2', scoringTeamId, scorerId,
+      id, template: 'possession-v3', scoringTeamId, scorerId,
+      finish, ...(bank ? { bankContact: {t:cross, ...flip(post)} } : {}),
       tactics: { attack, defense, faceoff: Boolean(faceoff), drawWinner: faceoff ? draw.playerId : null, screen: screen?.playerId ?? null },
       framesPerSecond: fps, durationSeconds: duration, buildupSeconds: goal,
       goalType: rebound ? 'rebound' : wrap ? 'wraparound' : shot.technique,
@@ -4157,7 +4227,7 @@ class AVHLGameSimulator {
       tracks: tracks.map(p => ({...p, role:p === shooter ? 'scorer' : actors.includes(p) ? 'assist' : 'other',
         ...(p.setupOnly ? { exitsAt: touches[actors.indexOf(p)].end + .48 } : {}),
         keyframes:sample(t => at(p,t))})),
-      puck:sample(puckAt),
+      puck:sample(livePuck),
       shot:{...shot, flightSeconds:flight, shotSpeedFps:speed},
       postGoalPuck:{outcome:'settles-in-net', shotPower},
       goalLight:{end:direction > 0 ? 'high':'low', activatesAt:goal, deactivatesAt:duration}

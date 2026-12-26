@@ -116,4 +116,38 @@ for (const direction of [-1,1]) {
     assert.deepEqual(replay.puck,Simulator.choreographGoal(opts).puck);
   }
 }
-console.log("Goal replay checks passed for",goals.length,"simulated goals and 28 fixtures");
+
+// Mirrored goal-line wrist shots, below-line banks, high finishes, and
+// empty nets. Keep all recorded locations and goal credits intact.
+let angles = 0;
+for (const direction of [-1,1]) for (const side of [-1,1]) {
+  const mirror = x => direction>0 ? x : 200-x;
+  for (const [x,actualTarget,emptyNet,finish] of [
+    [187,"stick low",false,"bank"], [193,"glove high",false,"bank"],
+    [185,"glove high",false,"short-side"], [182,"stick low",false,"far-side"],
+    [187,"stick low",true,null]
+  ]) {
+    const origin={x:mirror(x),y:42.5+side*27};
+    const tracks = ["home","away"].flatMap(teamId =>
+      Array.from({length:6},(_,j)=>({teamId,playerId:teamId+j,isGoalie:j===5 && !(emptyNet && teamId==="away")})));
+    const shot={origin,actualTarget,emptyNet,technique:"wrist shot",context:"cycle"};
+    const replay=Simulator.choreographGoal({tracks,shot,direction,history:[],id:"angle",
+      scoringTeamId:"home",scorerId:"home0",assists:["home1"]});
+    verify(replay,"home0",["home1"],origin);
+    assert.equal(replay.finish,finish);
+    const release=replay.sequence.at(-1).t;
+    const net={x:mirror(189),y:42.5};
+    const path=replay.tracks[0].keyframes;
+    assert.ok(distance(path.find(f=>f.t===release),net)<distance(path.find(f=>f.t>=release-.5),net));
+    assert.ok(replay.puck.every(p=>p.t>=6 || mirror(p.x)<189 || Math.abs(p.y-net.y)>6));
+    if (finish==="bank") {
+      const contact=replay.bankContact;
+      assert.ok(contact.t>release && contact.t<6);
+      const keeper=replay.tracks.find(p=>p.teamId==="away" && p.isGoalie);
+      assert.ok(distance(keeper.keyframes.find(f=>f.t===contact.t),contact)<3);
+      assert.ok(distance(replay.puck.find(f=>f.t===contact.t),contact)<1e-6);
+    } else assert.equal(replay.bankContact,undefined);
+    angles++;
+  }
+}
+console.log("Goal replay checks passed for",goals.length,"goals, 28 general fixtures and",angles,"sharp angles");
