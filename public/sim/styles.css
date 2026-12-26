@@ -3966,3 +3966,51 @@ body {
   .team-logo-stack { gap: 4px; }
   .team-record { font-size: .52rem; }
 }
+
+/* Goal sequence and transport */
+#replay-touches:not(:empty) {
+  display: flex;
+  gap: 5px;
+  margin-top: 10px;
+}
+#replay-touches button {
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 32px;
+  padding: 5px;
+  font-size: .71rem;
+  font-weight: 700;
+  background: #111f39;
+  color: #dbe7f8;
+  border: 1px solid #354665;
+  border-radius: 6px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+#replay-touches button:is(.active,:hover,:focus-visible) {
+  border-color: #18bdfc;
+  color: #70daff;
+  background: #0a304d;
+}
+.replay-timeline .timeline-labels {
+  display: grid;
+  grid-template-columns: 75% 0 25%;
+}
+.replay-timeline .timeline-labels span:nth-child(2) { justify-self: center; }
+.replay-timeline .timeline-labels span:last-child { justify-self: end; }
+.replay-timeline .replay-time-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+#replay-speed {
+  width: 54px;
+  min-height: 30px;
+  height: 30px;
+  padding: 2px 4px;
+  font-size: .8rem;
+}
+#replay-action { flex: 1; color: #79dafe; text-align: center; }
+#replay-state { min-width: 52px; text-align: right; }
+#replay-puck { stroke: white; stroke-width: 1.5; }

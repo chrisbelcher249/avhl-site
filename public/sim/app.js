@@ -710,6 +710,9 @@
     replayPlaying = false;
     elements.replayPlayers.innerHTML = "";
     elements.replayTrails.innerHTML = "";
+    touchesBar.replaceChildren();
+    actionLabel.textContent = "";
+    replaySpeed.disabled = true;
     elements.replayPuck.setAttribute("opacity", "0");
     elements.replayRink?.querySelectorAll(".goal-light").forEach((light) => light.classList.remove("active"));
     elements.replayCaption.textContent = "The first completed goal will appear here.";
@@ -960,7 +963,7 @@
 
     const start = keyframes[index];
     const end = keyframes[index + 1];
-    const span = Math.max(0.001, end.t - start.t);
+    const span = Math.max(1e-9, end.t - start.t);
     const progress = Math.max(0, Math.min(1, (time - start.t) / span));
     return {
       x: start.x + (end.x - start.x) * progress,
@@ -987,16 +990,100 @@
     active?.classList.add("active");
   }
 
+  // Old official archives remain immutable. Rebuild only the display copy
+  // when we have all the identities, the scoring end and a recorded origin.
+  function replayForDisplay(event) {
+    const old = event.replay;
+    if (old.template === "possession-v1" || !old.goalLight?.end || !old.tracks?.length ||
+        !event.details?.origin || !Array.isArray(event.details.assists)) return event;
+    const tracks = old.tracks.map(({keyframes, ...p}) => ({...p, position:getPlayer(p.playerId)?.position}));
+    for (const key of [event.playerId, ...event.details.assists]) {
+      if (tracks.some(p => p.teamId === event.teamId && p.playerId === key && !p.isGoalie)) continue;
+      const player = teams[event.teamId]?.playerById?.[key];
+      if (!player) return event;
+      tracks.push({ playerId:key, teamId:event.teamId, number:player.number, name:player.name,
+        isGoalie:false, position:player.position, setupOnly:key !== event.playerId });
+    }
+    const index = events.findIndex(e => e.id === event.id);
+    const replay = window.AVHLGameSimulator.choreographGoal({
+      id: old.id, tracks, scoringTeamId:event.teamId, scorerId:event.playerId,
+      assists:event.details.assists, shot:event.details,
+      direction:old.goalLight.end === "high" ? 1 : -1,
+      shotPower:old.postGoalPuck?.shotPower,
+      history:index < 0 ? [] : events.slice(Math.max(0,index-10),index)
+    });
+    return {...event, replay};
+  }
+
+  const replaySpeed = document.getElementById("replay-speed");
+  const touchesBar = document.getElementById("replay-touches");
+  const actionLabel = document.getElementById("replay-action");
+  let puckTrail;
+  function buildTouches(replay) {
+    touchesBar.replaceChildren();
+    if (replay.template !== "possession-v1") return;
+    replay.sequence.forEach((play,i) => {
+      const track = replay.tracks.find(p => p.playerId === play.playerId);
+      const button = document.createElement("button");
+      button.type = "button";
+      const label = play.type === "shot" ? "Goal" : play.type === "rebound" ? "Shot" :
+        i === replay.sequence.length-2 ? "A1" : "A2";
+      button.textContent = label + "  #" + track.number + " " + (track.name || track.playerId).split(" ").at(-1);
+      button.title = "Jump to " + track.name;
+      button.addEventListener("click", () => {
+        pauseGoalReplay();
+        renderReplayFrame(Math.max(0, play.t - .35));
+      });
+      touchesBar.append(button);
+    });
+  }
+
+  function trailPath(frames, elapsed, span) {
+    let d = "";
+    for (let i=0; i<=8; i++) {
+      const q = rinkPoint(interpolateKeyframes(frames, elapsed - span * (1-i/8)));
+      d += (i ? "L" : "M") + q.x.toFixed(1) + " " + q.y.toFixed(1);
+    }
+    return d;
+  }
+
+  function updatePossession(replay, t) {
+    if (replay.template !== "possession-v1") return null;
+    const seq = replay.sequence;
+    const index = seq.findIndex(p => t < p.t);
+    const prev = index < 0 ? seq.at(-1) : seq[index-1];
+    const inFlight = prev && t < (prev.arrival ?? replay.buildupSeconds);
+    const owner = !inFlight && index >= 0 ? seq[index].playerId : null;
+    const jersey = id => "#" + replay.tracks.find(p => p.playerId === id)?.number;
+    const active = index < 0 ? seq.length-1 : inFlight ? index-1 : index;
+    Array.from(touchesBar.children).forEach((b,i) => b.classList.toggle("active", i === active));
+    const action = t >= replay.buildupSeconds ? "GOAL · " + jersey(replay.scorerId) :
+      index < 0 ? jersey(replay.scorerId) + " · " + replay.shot.technique :
+      !inFlight ? jersey(owner) + " · Possession" :
+      prev.type === "rebound" ? (t < prev.saveTime ? "Shot on net" : "Rebound") :
+      jersey(prev.playerId) + " → " + jersey(prev.secondaryPlayerId);
+    if (actionLabel.textContent !== action) actionLabel.textContent = action;
+    return owner;
+  }
+
   function renderReplayFrame(elapsed) {
     if (!currentReplayEvent?.replay) return;
     const replay = currentReplayEvent.replay;
     replayElapsed = Math.max(0, Math.min(replay.durationSeconds, elapsed));
     setGoalLightState(replay, replayElapsed);
 
+    const owner = updatePossession(replay, replayElapsed);
+    puckTrail.setAttribute("d", trailPath(replay.puck,replayElapsed,.145));
     for (const track of replay.tracks) {
       const position = interpolateKeyframes(track.keyframes, replayElapsed);
       const point = rinkPoint(position);
-      replayPlayerNodes.get(track.playerId)?.setAttribute("transform", `translate(${point.x} ${point.y})`);
+      const {group, trail, ring} = replayPlayerNodes.get(track.playerId);
+      const visible = track.exitsAt == null ? 1 : Math.min(1, Math.max(0,(track.exitsAt-replayElapsed)*4));
+      group.setAttribute("opacity", visible);
+      ring.setAttribute("opacity", track.playerId === owner ? 1 : 0);
+      trail.setAttribute("opacity", visible * (track.playerId === owner ? .72 : .32));
+      trail.setAttribute("d", trailPath(track.keyframes,replayElapsed,.67));
+      group.setAttribute("transform", `translate(${point.x} ${point.y})`);
     }
 
     const puckPosition = interpolateKeyframes(replay.puck, replayElapsed);
@@ -1011,7 +1098,11 @@
     if (!event?.replay) return;
     window.AVHL_RINK_GEOMETRY.ensureSvg(elements.replayRink);
     cancelReplay();
+    event = replayForDisplay(event);
     currentReplayEvent = event;
+    buildTouches(event.replay);
+    actionLabel.textContent = "";
+    replaySpeed.disabled = false;
     currentReplayEventId = event.id;
     elements.goalSelect.value = String(event.id);
     updateGoalCreditDisplay(event);
@@ -1030,9 +1121,10 @@
       const team = teams[track.teamId];
       const group = createSvgElement("g", { class: `replay-player ${track.role} ${track.isGoalie ? "goalie" : ""}` });
       const circle = createSvgElement("circle", {
-        r: track.isGoalie ? 14 : 12,
+        r: track.isGoalie ? 12.8 : 11.5,
         fill: team.primaryColor,
-        stroke: "none"
+        stroke: "#fff",
+        "stroke-width": 1.15
       });
       const number = createSvgElement("text", {
         "text-anchor": "middle",
@@ -1042,16 +1134,22 @@
         fill: team.numberColor ?? team.secondaryColor ?? "#ffffff"
       });
       number.textContent = track.number;
-      group.append(circle, number);
+      const trail = createSvgElement("path", {class:"replay-trail", fill:"none",
+        stroke: team.primaryColor, "stroke-width": 4, "stroke-linecap":"round"});
+      const ring = createSvgElement("circle", {r:14.5, stroke:"#071635", "stroke-width":2,
+        fill:"none", opacity:0});
+      elements.replayTrails.append(trail);
+      group.append(ring, circle, number);
       const title = createSvgElement("title");
       title.textContent = `${track.name}${track.isGoalie ? " (G)" : ""}`;
       group.append(title);
       elements.replayPlayers.append(group);
-      replayPlayerNodes.set(track.playerId, group);
-
-      // V6.7.1 intentionally draws no scorer/assist trajectory trails.
+      replayPlayerNodes.set(track.playerId, {group,trail,ring});
 
     }
+    puckTrail = createSvgElement("path", {class:"replay-trail", stroke:"#08142d", opacity:.75,
+      "stroke-width":2.5, "stroke-linecap":"round",fill:"none"});
+    elements.replayTrails.append(puckTrail);
 
     renderReplayFrame(0);
   }
@@ -1067,11 +1165,13 @@
     replayPlaying = true;
     elements.replayButton.textContent = "Pause";
     elements.replayState.textContent = "Playing";
-    replayStartedAt = performance.now() - replayElapsed * 1000;
+    replayStartedAt = performance.now();
 
     const animate = (timestamp) => {
       if (!replayPlaying || !currentReplayEvent?.replay) return;
-      const elapsed = Math.min(duration, (timestamp - replayStartedAt) / 1000);
+      const dt = Math.max(0, timestamp - replayStartedAt) / 1000;
+      replayStartedAt = timestamp;
+      const elapsed = Math.min(duration, replayElapsed + dt * Number(replaySpeed.value));
       renderReplayFrame(elapsed);
       if (elapsed < duration) {
         replayAnimationFrame = requestAnimationFrame(animate);

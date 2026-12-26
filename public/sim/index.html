@@ -5,12 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="theme-color" content="#000b36" />
   <title>AVHL Game Simulator V7.0.0</title>
-  <link rel="stylesheet" href="styles.css?v=7.0.0-dev" />
+  <link rel="stylesheet" href="styles.css?v=7.0.0-replay1" />
   <script src="rink.js?v=7.0.0-dev" defer></script>
   <script src="team-metadata.js?v=7.0.0-dev" defer></script>
   <script src="data.js?v=7.0.0-dev" defer></script>
-  <script src="simulator.js?v=7.0.0-dev" defer></script>
-  <script src="app.js?v=7.0.0-dev" defer></script>
+  <script src="simulator.js?v=7.0.0-replay1" defer></script>
+  <script src="app.js?v=7.0.0-replay1" defer></script>
 </head>
 <body>
   <main class="app-shell">
@@ -231,7 +231,7 @@
             <div>
               <p class="panel-kicker">Replay center</p>
               <h2>Goal replay</h2>
-              <p class="panel-subtitle">Full rink · 6 seconds of buildup + 2 seconds after</p>
+              <p class="panel-subtitle">Reconstructed play · 6 seconds before the goal</p>
             </div>
           </div>
 
@@ -269,6 +269,7 @@
             </div>
           </div>
 
+          <div id="replay-touches" aria-label="Jump to scoring touch"></div>
           <div class="replay-timeline" aria-label="Goal replay timeline">
             <div class="timeline-labels" aria-hidden="true">
               <span>−6.0s</span>
@@ -278,6 +279,12 @@
             <input id="replay-progress" type="range" min="0" max="8" step="0.01" value="0" disabled aria-label="Scrub goal replay" />
             <div class="replay-time-row">
               <span id="replay-time">−6.0s</span>
+              <strong id="replay-action"></strong>
+              <select id="replay-speed" aria-label="Replay speed" disabled>
+                <option value="0.25">¼×</option>
+                <option value="0.5">½×</option>
+                <option value="1" selected>1×</option>
+              </select>
               <span id="replay-state">Paused</span>
             </div>
           </div>
