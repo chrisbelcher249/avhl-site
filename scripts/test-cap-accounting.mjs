@@ -70,9 +70,11 @@ assert.equal(released.retainedByTeam.ARI, 6_000_000);
 assert.equal(released.retainedByTeam.CHI, 3_000_000);
 assert.equal(buildTeamRosterAndCap(waived.players, teamName("DEN"), { obligations: released }).payroll, 750_000);
 
-const claimed = applyWaiverOutcomes([{ ...basePlayer, currentTeam: teamName("ARI") }], [{
-  row: 3, team: "ARI", player: "John Smith", outcome: "Claimed", claimedBy: "DEN",
-}]);
+const claimRecord = { row: 3, team: "ARI", player: "John Smith", outcome: "Claimed", claimedBy: "DEN" };
+const unconfirmedClaim = applyWaiverOutcomes([{ ...basePlayer, currentTeam: teamName("ARI") }], [claimRecord]);
+assert.equal(unconfirmedClaim.players[0].currentTeam, teamName("ARI"));
+assert.ok(unconfirmedClaim.warnings.some(warning => warning.includes("awaiting a confirmed claim")));
+const claimed = applyWaiverOutcomes([basePlayer], [claimRecord]);
 assert.equal(claimed.players[0].currentTeam, teamName("DEN"));
 assert.equal(computeCapObligations(claimed.players, [], []).deadCapByTeam.ARI || 0, 0);
 const malformed = computeCapObligations([basePlayer], [{ number: 3, salaryRetention: "F John Smith — ARI retains 60%" }], []);
