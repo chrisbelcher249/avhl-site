@@ -1079,25 +1079,15 @@
 
     const owner = updatePossession(replay, replayElapsed);
     puckTrail.setAttribute("d", trailPath(replay.puck,replayElapsed,.145));
-    const positions = new Map(replay.tracks.map(p => [p,rinkPoint(interpolateKeyframes(p.keyframes,replayElapsed))]));
     for (const track of replay.tracks) {
-      const point = positions.get(track);
+      const point = rinkPoint(interpolateKeyframes(track.keyframes, replayElapsed));
       const {group, trail, ring} = replayPlayerNodes.get(track.playerId);
       const visible = track.exitsAt == null ? 1 : Math.min(1, Math.max(0,(track.exitsAt-replayElapsed)*4));
       group.setAttribute("opacity", visible);
       ring.setAttribute("opacity", track.playerId === owner ? 1 : 0);
       trail.setAttribute("opacity", visible * (track.playerId === owner ? .72 : .32));
       trail.setAttribute("d", trailPath(track.keyframes,replayElapsed,.67));
-      // Keep the marker centered on the true track. In a battle, shrink
-      // only the jersey badge so opposing numbers stay legible.
-      let nearest = 30;
-      for (const other of replay.tracks) {
-        if (other===track || other.exitsAt<=replayElapsed) continue;
-        const q = positions.get(other);
-        nearest = Math.min(nearest,Math.hypot(q.x-point.x,q.y-point.y));
-      }
-      const size = Math.min(1,Math.max(.72,nearest/(track.isGoalie ? 22 : 20)));
-      group.setAttribute("transform", `translate(${point.x} ${point.y}) scale(${size})`);
+      group.setAttribute("transform", `translate(${point.x} ${point.y})`);
     }
 
     const puckPosition = interpolateKeyframes(replay.puck, replayElapsed);
@@ -1131,7 +1121,12 @@
     elements.replayRink?.querySelectorAll(".goal-light").forEach((light) => light.classList.remove("active"));
     replayPlayerNodes = new Map();
 
-    for (const track of event.replay.tracks) {
+    // SVG paints later siblings on top. Sort a copy once per goal.
+    const paintOrder = [...event.replay.tracks].sort((a, b) =>
+      Number(a.teamId === homeId) - Number(b.teamId === homeId) ||
+      (Number(a.number) || 0) - (Number(b.number) || 0)
+    );
+    for (const track of paintOrder) {
       const team = teams[track.teamId];
       const group = createSvgElement("g", { class: `replay-player ${track.role} ${track.isGoalie ? "goalie" : ""}` });
       const circle = createSvgElement("circle", {
