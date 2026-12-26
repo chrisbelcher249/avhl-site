@@ -3531,7 +3531,8 @@ class AVHLGameSimulator {
       for (const playerId of ids) {
         const player = playerId === goalie?.id ? goalie : team.playerById[playerId];
         tracks.push({ playerId, teamId, number: player?.number, name: player?.name,
-          position: player?.position, setupOnly: playerId !== scorer.id && !state.onIce[teamId].includes(playerId) && player !== goalie,
+          position: player?.position, speed: player?.speed, acceleration: player?.acceleration,
+          setupOnly: playerId !== scorer.id && !state.onIce[teamId].includes(playerId) && player !== goalie,
           isGoalie: playerId === goalie?.id });
       }
     }
@@ -3622,65 +3623,197 @@ class AVHLGameSimulator {
       });
       return p;
     };
-    const spare = attackers.filter(p => !actors.includes(p)).sort((a,b) =>
-      Number(/D$/.test(a.position)) - Number(/D$/.test(b.position)));
-    const screen = spare.find(p => p.playerId === shot.screeningPlayerId);
-    if (screen) spare.unshift(...spare.splice(spare.indexOf(screen), 1));
-    const lanes = [[179, mid - side * 9], [161, mid - side * 26], [136, mid + side * 22],
-      [134, mid - side * 19], [158, mid + side * 28]];
-    const shell = [[180, 42.5], [166, 24], [165, 61], [149, 36], [146, 54], [172, 48]];
-    const route = (p, t) => {
+    // Assign jobs to the actual unit, including forwards playing the point.
+    // A credit from a previous shift doesn't change the manpower situation.
+    const unit = attackers.filter(p => !p.setupOnly);
+    const n = unit.length, m = defenders.length;
+    const extra = n >= 6 && !tracks.some(p => p.isGoalie && p.teamId === scoringTeamId);
+    const pp = n > m && !extra, short = n < m && !shot.emptyNet;
+    const transition = !wrap && !rebound && (rush || short || shot.emptyNet || origin.x < 123);
+    const steal = ['forecheck-turnover','turnover','recovery'].includes(shot.context);
+    const draw = shot.context === 'faceoff' && recent.find(e => e.type === 'faceoff');
+    const dot = draw && draw.teamId === scoringTeamId && draw.location &&
+      (draw.secondaryPlayerId || draw.playerId) === chain[0] && flip(draw.location);
+    const faceoff = dot && dot.x > 125 && !transition && touches[0].end > 2.3;
+    const screen = !shot.emptyNet && !wrap && !rebound && origin.x < 180 &&
+      unit.find(p => p !== shooter && p.playerId === shot.screeningPlayerId);
+    const attack = transition ? (shot.emptyNet ? 'empty-net' : short ? 'counter' : 'rush') :
+      extra ? 'extra-attacker' : pp ? (n === 4 ? 'diamond' : '1-3-1') :
+      n === 3 ? 'rotation' : n === 4 ? 'four-wide' : steal ? 'forecheck' : 'cycle';
+    const defense = transition ? 'gap' : pp ? (m === 3 ? 'triangle' : 'box') :
+      m <= 4 ? 'match' : extra ? 'collapse' : 'box-plus-one';
+    const pace = p => clamp(1 + ((p.speed ?? 83) - 83)*.009 + ((p.acceleration ?? 83)-83)*.006, .8, 1.15);
+    const high = p => /D$/.test(p.position);
+    const rank = p => high(p) ? 0 : p.position === 'C' ? 1 : 2;
+    defenders.sort((a,b) => rank(a)-rank(b));
+    const goalie = tracks.find(p => p.teamId !== scoringTeamId && p.isGoalie);
+    const slot = (x,y) => point(x,mid + side*y);
+    const formation = {
+      '1-3-1': [[134,0],[158,28],[158,-28],[164,0],[180,-2]],
+      'diamond': [[135,0],[159,26],[159,-26],[180,0]],
+      'extra-attacker': [[135,15],[138,-17],[162,30],[164,-28],[171,1],[181,-2]],
+      rotation: [[141,-7],[163,26],[177,-15]],
+      'four-wide': [[136,-18],[148,24],[176,17],[172,-19]],
+      forecheck: [[135,22],[139,-17],[154,4],[178,-6],[183,25]],
+      cycle: [[135,21],[137,-21],[161,-10],[179,-4],[180,27]]
+    };
+    const lanes = (transition ? [[178,-9],[170,20],[151,-23],[118,12],[106,-14],[137,22]] :
+      formation[attack]).map(([x,y]) => slot(x,y));
+    const jobs = new Map();
+    function assign(p, target, bias = 0) {
+      if (!lanes.length) return;
+      const cost = a => dist(a,target) + (high(p) ? a.x-135 : 0)*bias;
+      const best = lanes.reduce((a,b) => cost(a)<cost(b) ? a : b);
+      jobs.set(p,lanes.splice(lanes.indexOf(best),1)[0]);
+    }
+    if (screen) assign(screen,slot(181,0));
+    for (const p of [...new Set(actors)].reverse()) {
+      if (!p.setupOnly && !jobs.has(p)) assign(p,p === shooter ? body : anchors[actors.indexOf(p)]);
+    }
+    const support = unit.filter(p => !actors.includes(p) && p !== screen).sort((a,b) => rank(a)-rank(b));
+    for (const p of support) assign(p,high(p) ? slot(132,p.position === 'LD' ? -20 : 20) : slot(179,0),1);
+    const scale = transition ? 1 : pp && m === 3 ? .49 : pp || extra ? .68 : n <= 4 ? 1.48 :
+      .86 + .5*random('tempo');
+    // Start settled units in distinct lanes before moving into the
+    // recorded passes. Avoid assigning two receivers to the same flank.
+    if (pp || extra) {
+      for (const [p,job] of jobs) {
+        const i = actors.indexOf(p);
+        if (i>=0 && p!==shooter) Object.assign(anchors[i],blend(anchors[i],job,.7));
+      }
+    }
+    if (transition && plays.length) {
+      // Keep passing options staggered as the carrier crosses the line.
+      plays.forEach((play,i) => {
+        anchors[i].x = clamp(body.x - (release-play.t)*12,137+i*7,169);
+      });
+    }
+    const entry = Math.max(0,touches[0].end - (anchors[0].x-125)/20);
+    const goalieRoute = t => {
+      const read = focus(t - (shot.screened ? .48 : .21));
+      const angle = Math.atan2(read.y-mid, Math.max(1,189-read.x));
+      const push = ease((t-release+.04)/(flight+.3));
+      const depth = 1.5 + (1-push)*4.3*ease((185-read.x)/21);
+      let q = point(188.3-depth*Math.cos(angle),mid+5.5*Math.sin(angle)+push*(target.y-mid)*.56);
+      if (wrap) q = blend(q,slot(187.6,6.3),ease((t-release+1.5)/1.3));
+      if (rebound && plays.length) {
+        const save = plays.at(-1).t+.38;
+        const pad = point(184.5,mid+clamp((anchors.at(-2).y-mid)*.22,-5,5));
+        q = blend(q,pad,ease((t-save+.5)/.5)*(1-ease((t-save-.12)/.85)));
+      }
+      return q;
+    };
+    // A screen must actually intersect the goalie's view. When the passer
+    // screens too, the pass has to originate close enough to get there.
+    const sight = screen && blend(goalieRoute(release),origin,clamp(8/dist(goalieRoute(release),origin),.18,.57));
+    const starts = new Map();
+    if (faceoff) {
+      const center = unit.find(p => p.playerId === draw.playerId) || actors[0];
+      starts.set(center,point(dot.x-3.6,dot.y));
+      if (center !== actors[0]) starts.set(actors[0],point(dot.x-8,dot.y+Math.sign(mid-dot.y)*10));
+      const opponent = defenders.find(p => p.position === 'C') || defenders[0];
+      starts.set(opponent,point(dot.x+3.6,dot.y));
+      for (const group of [unit,defenders]) {
+        const sign = group===unit ? -1 : 1;
+        group.filter(p => !starts.has(p)).sort((a,b)=>rank(a)-rank(b)).forEach((p,j) => {
+          const lane = j%2 ? 1 : -1;
+          starts.set(p,point(dot.x+sign*(j<2 ? (sign<0 ? 28 : 12) : 4),
+            clamp(dot.y+lane*(j<2 ? 17 : 10),6,79)));
+        });
+      }
+    }
+    // Build skating arcs backwards from each player's touch. The point
+    // holds, a weak-side cutter accelerates, and the passer follows through.
+    const attackRoute = (p,t) => {
+      const job = jobs.get(p) || slot(145,0);
       const i = actors.indexOf(p), key = p.playerId;
-      const u = Math.min(t, release), f = focus(u - .22);
-      const phase = random(key) * Math.PI * 2;
-      const sway = Math.sin(u * .96 + phase);
-      if (p.isGoalie) {
-        if (p.teamId === scoringTeamId) return point(14 + .8 * sway, mid + (f.y - mid) * .075);
-        const read = focus(t - .32);
-        const angle = Math.atan2(read.y - mid, Math.max(2, 189 - read.x));
-        const push = ease((t - release + .08) / (flight + .36));
-        const depth = (4.5 - 2.5 * push) * (.44 + .56 * ease((181 - read.x) / 14));
-        return point(189 - depth * Math.cos(angle) - 1.2,
-          mid + 4.8 * Math.sin(angle) + push * (target.y - mid) * .42);
-      }
-      if (i >= 0) {
-        const touch = p === shooter ? touches.at(-1) : touches[i], dt = u - touch.end;
-        const a = p === shooter ? body : touch.anchor;
-        const gap = Math.max(0, -dt);
-        if (p === shooter && rush && !wrap && !assists.length) {
-          const progress = ease(gap / 7);
-          return point(a.x - (a.x - 85) * progress, a.y +
-            (mid-a.y) * progress + 10 * Math.sin(gap*1.2) * Math.sin(phase));
+      const touch = p === shooter ? touches.at(-1) : touches[i];
+      const dt = t-(touch?.end ?? release), back = Math.max(0,-dt);
+      const gap = Math.max(0,release-t);
+      const aim = p === shooter ? body : touch?.anchor || job;
+      const phase = random(key)*Math.PI*2, speed = pace(p);
+      const wave = Math.sin(phase + t*1.25);
+      let q;
+      if (transition) {
+        const lone = shot.context === 'breakaway' && !assists.length;
+        const finish = lone && p!==shooter ? Math.min(aim.x,body.x-26) : aim.x;
+        const stride = (17+random(key+'rush')*6)*speed;
+        const skatingTime = Math.max(.6,(touch?.end ?? release)-entry);
+        const drive = i===0 ? stride : clamp((finish-117)/skatingTime,2,stride);
+        const run = dt < 0 ? -drive*Math.min(skatingTime,back) -
+          stride*Math.max(0,back-skatingTime)/(1+.038*Math.max(0,back-skatingTime)) :
+          Math.min(181-finish,stride*dt*.72);
+        q = point(finish+run, aim.y + (mid-aim.y)*ease(back/6)*.65 +
+          8*Math.sin(dt*1.21)*Math.cos(phase));
+      } else if (p === shooter && wrap) {
+        q = point(aim.x-32*ease((back-.45)/4.4),aim.y+(mid+side*33-aim.y)*ease(back/3));
+      } else if (touch) {
+        const feed = aim.x < 147;
+        const glide = 1-Math.exp(-back/2.65);
+        const lead = (feed ? -6 : 24+random(key+'lead')*17)*scale*speed;
+        q = point(aim.x-lead*glide+3*Math.sin(dt),
+          aim.y+((mid-aim.y)*.72+18*Math.cos(phase))*glide*scale+6*Math.sin(dt*1.42)*scale);
+        if (dt>0) {
+          const follow = ease(dt/2.65);
+          q = blend(q,job,.58*follow);
+          q.x += Math.min(181-aim.x,8)*Math.sin(dt*1.3)*scale;
+          q.y += 7*scale*Math.sin(dt*1.6+phase)*ease(dt/.75);
         }
-        const lead = p === shooter && rush ? 17 : 6 + random(key + 'pace') * 4;
-        const v = 1 - Math.exp(-gap / 3.7);
-        const lateral = (mid - a.y) * .65 + 17 * Math.cos(phase);
-        if (a.x < 146) {
-          // A point shooter glides laterally along the line to open a lane.
-          return point(a.x + 7 * v + 3 * Math.sin(dt),
-            a.y + ((mid - a.y) * .88 + 19 * Math.cos(phase)) * v + 5 * Math.sin(dt));
-        }
-        if (p === shooter && wrap) {
-          return point(a.x - 28 * ease((gap - .7) / 4.7),
-            a.y + (mid + side * 32 - a.y) * ease(gap / 3.4));
-        }
-        return point(a.x - lead * 3.7 * v + Math.max(dt, 0) * 4.5,
-          a.y + lateral * v + 5.5 * Math.sin(dt * .87) * Math.sin(phase));
+      } else {
+        const cut = job.x>155;
+        const travel = (cut ? 21+random(key+'cut')*12 : 5)*scale*speed;
+        const arrive = 1-Math.exp(-gap/1.42);
+        q = point(job.x-travel*arrive+3*wave,job.y + (cut ? Math.sign(job.y-mid)*16 : 7)*arrive*scale+
+          6*wave*scale + (focus(t-.22).y-mid)*.14);
+        if (steal && cut) q = blend(q,slot(181,25),.68*ease(gap/3));
       }
-      if (p.teamId === scoringTeamId) {
-        const [x,y] = lanes[spare.indexOf(p) % lanes.length];
-        const cut = ease(u / release);
-        const screenShift = p === screen ? (origin.y - mid) * .24 + side * 9 : 0;
-        return point(x - (1 - cut) * (x > 155 ? 24 : 7) + 3.5 * sway + (f.x - 160) * .16,
-          y + screenShift + (f.y - mid) * .22 + (1 - cut) * 11 * Math.cos(phase) + 4 * sway);
+      if (p===screen) q = blend(q,sight,ease((2.45-gap)/2.15));
+      return q;
+    };
+    const threats = [...unit].sort((a,b) => (b===screen ? 200 : jobs.get(b)?.x||0)-(a===screen ? 200 : jobs.get(a)?.x||0));
+    const cover = (p,t) => {
+      const j = defenders.indexOf(p), gap = release-t;
+      const f = focus(t-.28), swing = clamp((f.y-mid)/19,-1,1);
+      const wave = Math.cos(t*1.36+random(p.playerId)*6.28);
+      const drift = speed => wave*speed*pace(p)*scale;
+      if (transition) {
+        const lone = shot.context === 'breakaway' && !assists.length;
+        const trailer = j>=2 || lone || shot.emptyNet;
+        const end = trailer ? body.x-16-8*j : Math.min(181,body.x+7-j*5);
+        const lane = mid + (j%2 ? -1 : 1)*(j<2 ? 10 : 18);
+        return point(end-(trailer ? 23 : 18)*pace(p)*gap/(1+gap*.035),
+          mix(lane,f.y,j===0 ? .55 : .21)+drift(5));
       }
-      const j = defenders.indexOf(p);
-      const [x,y] = shell[j % shell.length];
-      const pressure = j === (side > 0 ? 2 : 1);
-      const cover = pressure ? .58 : j === 0 ? .19 : .3;
-      const gap = rush ? 25 * (1 - ease(u / release)) : 0;
-      return point(mix(x, Math.min(181, f.x + 6), cover) + 3 * sway - gap,
-        mix(y, f.y, cover) + 3.6 * Math.cos(phase + u));
+      // A checker stays goal-side of the closest net threat, even when the
+      // puck rotates high. On a kill the other skaters guard the seams.
+      const mark = threats[j%threats.length];
+      const man = attackRoute(mark,t-.13);
+      const inside = point(man.x + (man.x>180 ? -2 : 2.8),man.y + (man.y>mid ? -3 : 3));
+      if (defense==='match') return blend(inside,point(177,mid),.12+.06*j);
+      if (pp) {
+        const [x,y] = (m===3 ? [[178,-9],[178,9],[157,0]] :
+          [[176,-11],[176,11],[155,-12],[155,12]])[j] || [165,0];
+        const press = ((y*swing>0 || !y) && (x>170)===(f.x>167)) ? .34 : .08;
+        const q = blend(point(x+drift(3),mid+y+swing*6+drift(4)),f,press);
+        return j===0 && screen ? blend(q,inside,.9*ease(2-gap)) : q;
+      }
+      if (j===0) {
+        const crease = point(179+drift(3),mid+swing*6+drift(4));
+        return blend(crease,inside,screen ? .98 : .9*ease((man.x-149)/21));
+      }
+      if (j===1) return blend(point(172+drift(6),mid+drift(11)),point(Math.min(183,f.x+4),f.y),.56);
+      if (j===2) return point(165+swing*4+drift(6),mid+swing*8+drift(9));
+      const flank = j===3 ? -1 : 1;
+      const step = ease((160-f.x)/23)*(.5+.5*flank*swing);
+      return point(151-12*step+drift(8)+(extra ? 9 : 0),
+        mid+flank*(11+6*step)+swing*7+drift(8));
+    };
+    const route = (p,t) => {
+      if (p.isGoalie) return p===goalie ? goalieRoute(t) : point(14,mid+(focus(t).y-mid)*.08);
+      const u = Math.min(t,release);
+      let q = p.teamId === scoringTeamId ? attackRoute(p,u) : cover(p,u);
+      if (starts.has(p)) q = blend(starts.get(p),q,ease((t-.32)/Math.min(3.5,touches[0].end-.22)));
+      return q;
     };
     // Solve the whole shift together on a small control mesh. Spread each
     // collision correction through neighboring times before resampling it.
@@ -3694,7 +3827,7 @@ class AVHLGameSimulator {
         if (wrap && player === shooter) {
           if (p.x > 184) p.y = mid + side * Math.max(9.8, side * (p.y - mid));
         } else {
-          const limit = player === shooter ? 185 : 177.3;
+          const limit = player === shooter ? 185 : 182;
           p.x = Math.min(p.x, limit + (187-limit) * ease((Math.abs(p.y-mid)-4) / 11));
         }
       }
@@ -3716,8 +3849,12 @@ class AVHLGameSimulator {
             (p.teamId === scoringTeamId ? 1 : .12));
         }
         if (p.teamId === scoringTeamId && !p.isGoalie) {
-          if (rush && !wrap && !assists.length && !rebound) {
-            if (p !== shooter) pos.x = Math.min(pos.x, route(shooter,t).x - 9 + 64 * ease((route(shooter,t).x - 125) / 48));
+          if (transition) {
+            const carrier = actors[0];
+            if (p !== carrier && t < touches[0].end) {
+              const lead = route(carrier,t).x;
+              pos.x = Math.min(pos.x,lead - 6 + 60*ease((lead-123)/48));
+            }
           } else if (pos.x < 135) pos.x = 135 - 7 * Math.tanh((135 - pos.x) / 7);
         }
         return bound(pos, p);
@@ -3726,7 +3863,7 @@ class AVHLGameSimulator {
     // Resolve a pair's closest approach across a time neighborhood, so
     // skaters choose a side before contact instead of swapping places.
     const separate = (i,j,k,dx,dy) => {
-      const weight = p => p.isGoalie ? .01 : p === shooter ? .001 : actors.includes(p) ? .43 : 1;
+      const weight = p => p.isGoalie ? .01 : p === shooter || p === screen ? .001 : actors.includes(p) ? .43 : 1;
       const a = weight(tracks[i]), b = weight(tracks[j]);
       for (let h = Math.max(0,k-17); h <= Math.min(count,k+17); h++) {
         const amount = .88 * ease(1 - Math.abs(h-k)/18) / (a+b);
@@ -3739,7 +3876,8 @@ class AVHLGameSimulator {
     for (let iter = 0; iter < 20; iter++) {
       for (let i = 0; i < paths.length; i++) {
         for (let j = 0; j < i; j++) {
-          const gap = tracks[i].isGoalie || tracks[j].isGoalie ? 7.3 : 7.6;
+          const gap = tracks[i].isGoalie || tracks[j].isGoalie ? 5.8 :
+            tracks[i].teamId === tracks[j].teamId ? 5.9 : 3.55;
           let best = gap, k = -1;
           for (let h = 0; h <= count; h++) {
             const r = dist(paths[i][h],paths[j][h]);
@@ -3754,29 +3892,42 @@ class AVHLGameSimulator {
           separate(i,j,k,Math.cos(angle)*(gap-best),Math.sin(angle)*(gap-best));
         }
       }
-      // A completed pass needs a clear lane at the moment it goes through.
-      // Move coverage across the lane before/after the puck travels through.
-      for (const play of plays) {
+      // Resolve close approaches in time as well as space. A defender
+      // crossing half a second after the puck has gone needs no correction.
+      for (const [idx,play] of plays.entries()) {
         if (play.type !== 'pass') continue;
-        const from = actors[chain.indexOf(play.playerId)], to = actors[chain.indexOf(play.secondaryPlayerId)];
-        const a = paths[tracks.indexOf(from)][Math.round(play.t*hz)];
-        const b = paths[tracks.indexOf(to)][Math.round(play.arrival*hz)];
-        const length = Math.max(.1, dist(a,b));
+        const from = actors[idx], to = actors[idx+1];
+        const releaseAt = (p,t) => {
+          const h = Math.floor(t*hz), path = paths[tracks.indexOf(p)];
+          return blend(path[h],path[h+1],t*hz-h);
+        };
+        const start = releaseAt(from,play.t), end = releaseAt(to,play.arrival);
+        const stickAt = (q,i,t) => {
+          const dest = anchors[i+1] || target;
+          const theta = Math.atan2(dest.y-q.y,dest.x-q.x)+Math.sin(t*5+i)*.24;
+          return point(q.x+3.55*Math.cos(theta),q.y+3.55*Math.sin(theta));
+        };
+        const a = stickAt(start,idx,play.t);
+        const b = to===shooter && instant ? origin : stickAt(end,idx+1,play.arrival);
+        const length = Math.max(.1,dist(a,b));
         const normal = point((b.y-a.y)/length,(a.x-b.x)/length);
         tracks.forEach((p,i) => {
-          if (p === from || p === to || p.isGoalie) return;
-          const halfway = Math.round((play.t + play.arrival)*.5*hz);
-          const q = paths[i][halfway];
-          const u = ((q.x-a.x)*(b.x-a.x) + (q.y-a.y)*(b.y-a.y)) / (length*length);
-          if (u < .05 || u > .95) return;
-          const k = Math.round(mix(play.t,play.arrival,u)*hz), pos = paths[i][k];
-          const offset = (pos.x-a.x)*normal.x + (pos.y-a.y)*normal.y;
-          if (Math.abs(offset) >= 5.5) return;
-          const shift = ((offset < 0 ? -5.5 : 5.5) - offset) * (p === shooter ? .1 : .63);
-          for (let h=Math.max(0,k-15); h<=Math.min(count,k+15); h++) {
-            const amount = shift * ease(1-Math.abs(h-k)/16);
-            paths[i][h].x += amount * normal.x;
-            paths[i][h].y += amount * normal.y;
+          if (p===from || p===to || p.isGoalie) return;
+          let best = 4.1, k = -1, offset = 0;
+          for (let h=Math.ceil(play.t*hz); h<=play.arrival*hz; h++) {
+            const q=paths[i][h], puck=blend(a,b,(h/hz-play.t)/(play.arrival-play.t));
+            const delta=dist(puck,q);
+            if (delta>=best) continue;
+            best=delta; k=h;
+            offset=(q.x-puck.x)*normal.x+(q.y-puck.y)*normal.y;
+          }
+          if (k<0) return;
+          const shift = ((offset<0 ? -4.5 : 4.5)-offset) *
+            (p===shooter || p===screen ? .15 : .6);
+          for (let h=Math.max(0,k-12); h<=Math.min(count,k+12); h++) {
+            const amount = shift * ease(1-Math.abs(h-k)/13);
+            paths[i][h].x += amount*normal.x;
+            paths[i][h].y += amount*normal.y;
           }
         });
       }
@@ -3809,6 +3960,106 @@ class AVHLGameSimulator {
       q.y += dy*w;
       bound(q,shooter);
     });
+    // Pin the sight line after steering. Spread corrections over adjacent
+    // samples and cap travel in both directions around the instant of release.
+    const pivot = Math.round(release*hz);
+    paths.forEach((path,i) => {
+      const p = tracks[i];
+      if (starts.has(p)) {
+        const start = starts.get(p), dx=start.x-path[0].x, dy=start.y-path[0].y;
+        path.forEach((q,k) => {
+          const w = ease(1-k/15);
+          q.x+=dx*w; q.y+=dy*w;
+          bound(q,p);
+        });
+      }
+      if (p===screen) {
+        const delta = point(sight.x-path[pivot].x,sight.y-path[pivot].y);
+        path.forEach((q,k) => {
+          const w = ease(1-Math.abs(k-pivot)/16);
+          q.x += delta.x*w; q.y += delta.y*w;
+          bound(q,p);
+        });
+      }
+      const stride = (p.isGoalie ? 23 : clamp(31*pace(p),26,35))/hz;
+      for (const step of [-1,1]) {
+        for (let k=pivot+step; k>=0 && k<=count; k+=step) {
+          const prev=path[k-step], length=dist(prev,path[k]);
+          if (length>stride) path[k]=blend(prev,path[k],stride/length);
+        }
+      }
+    });
+    // Carry the puck across the blue line once. Keep receivers behind
+    // the puck through entry and prevent an early pass back to neutral ice.
+    if (transition) {
+      const lead = paths[tracks.indexOf(actors[0])];
+      const receive = Math.floor(touches[0].end*hz);
+      for (const p of unit) {
+        const path = paths[tracks.indexOf(p)];
+        if (path!==lead) {
+          for (let k=receive; k>=0; k--) {
+            const limit = lead[k].x-5+38*ease((lead[k].x-125)/18);
+            path[k].x = Math.max(6,Math.min(path[k].x,limit));
+          }
+        }
+        const i=actors.indexOf(p);
+        if (path!==lead) {
+          for (let k=1; k<=count; k++) path[k].x=Math.min(path[k].x,path[k-1].x+2.55);
+        }
+        if (i<0 || (i===0 && !plays.length)) continue;
+        const start = Math.max(0,Math.floor(touches[i].start*hz)-1);
+        const end = Math.min(pivot,Math.ceil(touches[i].end*hz));
+        for (let k=i===0 ? receive : start; k<=end; k++) {
+          const limit = p===shooter ? Math.min(131,body.x+Math.max(0,pivot-k)*.55) : 131;
+          path[k].x=Math.max(path[k].x,limit);
+        }
+        for (let k=end+1; k<=count; k++) {
+          path[k].x=Math.max(path[k].x,path[k-1].x-2.55);
+        }
+        for (let k=(i===0 ? receive : start)-1; k>=0; k--) {
+          path[k].x=Math.max(path[k].x,path[k+1].x-2.75);
+        }
+      }
+      for (const p of unit) {
+        const path=paths[tracks.indexOf(p)];
+        // Ease into and out of the blue-line hold without an abrupt
+        // change of velocity when the puck crosses.
+        const pivot = p===shooter ? Math.round(release*hz) : -1;
+        for (let it=0;it<4;it++) {
+          const smooth=path.map((q,k) => !k || k===count || k===pivot ? q :
+            blend(q,blend(path[k-1],path[k+1],.5),.65));
+          path.splice(0,path.length,...smooth);
+        }
+        for (const step of [-1,1]) {
+          const start=pivot<0 ? Math.round(entry*hz) : pivot;
+          for (let k=start+step;k>=0 && k<=count;k+=step) {
+            const prev=path[k-step],length=dist(prev,path[k]);
+            if (length>3.15) path[k]=blend(prev,path[k],3.15/length);
+          }
+        }
+      }
+      // The line hold can slow an attacker into a backchecker's path.
+      // Steer the backchecker around the encounter without moving the puck.
+      for (const checker of defenders) {
+        const path = paths[tracks.indexOf(checker)];
+        for (const skater of unit) {
+          const other = paths[tracks.indexOf(skater)];
+          let k=-1, gap=2.6;
+          path.forEach((q,h) => {
+            const r=dist(q,other[h]);
+            if (r<gap) { gap=r; k=h; }
+          });
+          if (k<0) continue;
+          const angle = Math.atan2(path[k].y-other[k].y,path[k].x-other[k].x);
+          for (let h=Math.max(0,k-12);h<=Math.min(count,k+12);h++) {
+            const push=(3.4-gap)*ease(1-Math.abs(k-h)/13);
+            path[h].x+=Math.cos(angle)*push;
+            path[h].y+=Math.sin(angle)*push;
+            bound(path[h],checker);
+          }
+        }
+      }
+    }
     const at = (p,t) => {
       const path = paths[tracks.indexOf(p)];
       const n = clamp(t * hz, 0, count), k = Math.min(count - 1, Math.floor(n));
@@ -3836,8 +4087,15 @@ class AVHLGameSimulator {
       }
       return tip;
     };
-    const goalie = defenders.length && tracks.find(p => p.teamId !== scoringTeamId && p.isGoalie);
+
     plays.forEach((play,i) => {
+      // Short bump passes should take less time than cross-ice feeds.
+      if (play.type==='pass') {
+        const length=dist(stick(i,play.t),stick(i+1,play.arrival));
+        const later=Math.max(play.t,play.arrival-Math.max(.11,length/48));
+        if (dist(stick(i,later),stick(i+1,play.arrival))>2) play.t=later;
+        else play.t=play.arrival-.06; // adjacent sticks, direct handoff
+      }
       play.from = stick(i, play.t);
       play.location = stick(i+1, play.arrival);
       if (play.type === 'rebound' && goalie) {
@@ -3847,6 +4105,7 @@ class AVHLGameSimulator {
     });
     const cross = wrap ? release + flight * dist(origin,post) / (dist(origin,post)+dist(post,target)) : release;
     const puckAt = t => {
+      if (faceoff && t<.65) return blend(dot,stick(0,t),ease((t-.18)/.47));
       if (t >= goal) {
         const dt = t - goal;
         return point(189 + (dt < .12 ? dt * 28 : 2.1 + 1.26 * Math.exp(-6 * (dt-.12))),
@@ -3868,12 +4127,27 @@ class AVHLGameSimulator {
       }
       return stick(chain.length-1,t);
     };
+    // Track the solved puck rather than anticipating the next passer.
+    // A goalie looking through traffic picks up a lateral feed later.
+    if (goalie && !rebound && !wrap) {
+      const path=paths[tracks.indexOf(goalie)];
+      let lateral=path[0].y;
+      path.forEach((q,k) => {
+        const t=k/hz;
+        if (t>release+.35) return;
+        const read = puckAt(Math.max(0,Math.min(release,t-(shot.screened ? .32 : .14))));
+        const desired=mid+5.4*Math.sin(Math.atan2(read.y-mid,Math.max(1,189-read.x)));
+        lateral+=clamp((desired-lateral)*.54,-1.95,1.95);
+        q.y=mix(q.y,lateral,(screen ? .56 : .92)*ease((release+.35-t)/.6));
+      });
+    }
     const times = [...new Set([...Array.from({length: duration*fps+1}, (_,k) => k/fps),
       ...plays.flatMap(p => [p.t,p.arrival,p.saveTime]), release, cross, goal+.12]
       .filter(Number.isFinite))].sort((a,b) => a-b);
     const sample = fn => times.map(t => ({t, ...flip(fn(t))}));
     return {
-      id, template: 'possession-v1', scoringTeamId, scorerId,
+      id, template: 'possession-v2', scoringTeamId, scorerId,
+      tactics: { attack, defense, faceoff: Boolean(faceoff), drawWinner: faceoff ? draw.playerId : null, screen: screen?.playerId ?? null },
       framesPerSecond: fps, durationSeconds: duration, buildupSeconds: goal,
       goalType: rebound ? 'rebound' : wrap ? 'wraparound' : shot.technique,
       sequence: [...plays.map(p => ({...p, teamId: scoringTeamId, from: flip(p.from),

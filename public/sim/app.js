@@ -994,9 +994,13 @@
   // when we have all the identities, the scoring end and a recorded origin.
   function replayForDisplay(event) {
     const old = event.replay;
-    if (old.template === "possession-v1" || !old.goalLight?.end || !old.tracks?.length ||
+    if (old.template === "possession-v2" || !old.goalLight?.end || !old.tracks?.length ||
         !event.details?.origin || !Array.isArray(event.details.assists)) return event;
-    const tracks = old.tracks.map(({keyframes, ...p}) => ({...p, position:getPlayer(p.playerId)?.position}));
+    const tracks = old.tracks.map(({keyframes, ...p}) => {
+      const player = getPlayer(p.playerId);
+      return {...p, position:p.position ?? player?.position,
+        speed:p.speed ?? player?.speed, acceleration:p.acceleration ?? player?.acceleration};
+    });
     for (const key of [event.playerId, ...event.details.assists]) {
       if (tracks.some(p => p.teamId === event.teamId && p.playerId === key && !p.isGoalie)) continue;
       const player = teams[event.teamId]?.playerById?.[key];
@@ -1021,7 +1025,7 @@
   let puckTrail;
   function buildTouches(replay) {
     touchesBar.replaceChildren();
-    if (replay.template !== "possession-v1") return;
+    if (replay.template !== "possession-v2") return;
     replay.sequence.forEach((play,i) => {
       const track = replay.tracks.find(p => p.playerId === play.playerId);
       const button = document.createElement("button");
@@ -1048,16 +1052,17 @@
   }
 
   function updatePossession(replay, t) {
-    if (replay.template !== "possession-v1") return null;
+    if (replay.template !== "possession-v2") return null;
     const seq = replay.sequence;
     const index = seq.findIndex(p => t < p.t);
     const prev = index < 0 ? seq.at(-1) : seq[index-1];
     const inFlight = prev && t < (prev.arrival ?? replay.buildupSeconds);
-    const owner = !inFlight && index >= 0 ? seq[index].playerId : null;
+    const drawing = replay.tactics?.faceoff && t < .65;
+    const owner = drawing ? null : !inFlight && index >= 0 ? seq[index].playerId : null;
     const jersey = id => "#" + replay.tracks.find(p => p.playerId === id)?.number;
     const active = index < 0 ? seq.length-1 : inFlight ? index-1 : index;
     Array.from(touchesBar.children).forEach((b,i) => b.classList.toggle("active", i === active));
-    const action = t >= replay.buildupSeconds ? "GOAL · " + jersey(replay.scorerId) :
+    const action = drawing ? "Faceoff" : t >= replay.buildupSeconds ? "GOAL · " + jersey(replay.scorerId) :
       index < 0 ? jersey(replay.scorerId) + " · " + replay.shot.technique :
       !inFlight ? jersey(owner) + " · Possession" :
       prev.type === "rebound" ? (t < prev.saveTime ? "Shot on net" : "Rebound") :
@@ -1074,16 +1079,25 @@
 
     const owner = updatePossession(replay, replayElapsed);
     puckTrail.setAttribute("d", trailPath(replay.puck,replayElapsed,.145));
+    const positions = new Map(replay.tracks.map(p => [p,rinkPoint(interpolateKeyframes(p.keyframes,replayElapsed))]));
     for (const track of replay.tracks) {
-      const position = interpolateKeyframes(track.keyframes, replayElapsed);
-      const point = rinkPoint(position);
+      const point = positions.get(track);
       const {group, trail, ring} = replayPlayerNodes.get(track.playerId);
       const visible = track.exitsAt == null ? 1 : Math.min(1, Math.max(0,(track.exitsAt-replayElapsed)*4));
       group.setAttribute("opacity", visible);
       ring.setAttribute("opacity", track.playerId === owner ? 1 : 0);
       trail.setAttribute("opacity", visible * (track.playerId === owner ? .72 : .32));
       trail.setAttribute("d", trailPath(track.keyframes,replayElapsed,.67));
-      group.setAttribute("transform", `translate(${point.x} ${point.y})`);
+      // Keep the marker centered on the true track. In a battle, shrink
+      // only the jersey badge so opposing numbers stay legible.
+      let nearest = 30;
+      for (const other of replay.tracks) {
+        if (other===track || other.exitsAt<=replayElapsed) continue;
+        const q = positions.get(other);
+        nearest = Math.min(nearest,Math.hypot(q.x-point.x,q.y-point.y));
+      }
+      const size = Math.min(1,Math.max(.72,nearest/(track.isGoalie ? 22 : 20)));
+      group.setAttribute("transform", `translate(${point.x} ${point.y}) scale(${size})`);
     }
 
     const puckPosition = interpolateKeyframes(replay.puck, replayElapsed);
@@ -1121,7 +1135,7 @@
       const team = teams[track.teamId];
       const group = createSvgElement("g", { class: `replay-player ${track.role} ${track.isGoalie ? "goalie" : ""}` });
       const circle = createSvgElement("circle", {
-        r: track.isGoalie ? 12.8 : 11.5,
+        r: track.isGoalie ? 11.4 : 9.6,
         fill: team.primaryColor,
         stroke: "#fff",
         "stroke-width": 1.15
@@ -1129,14 +1143,14 @@
       const number = createSvgElement("text", {
         "text-anchor": "middle",
         "dominant-baseline": "central",
-        "font-size": track.number >= 10 ? 10 : 11,
+        "font-size": track.number >= 10 ? 9 : 10,
         "font-weight": 900,
         fill: team.numberColor ?? team.secondaryColor ?? "#ffffff"
       });
       number.textContent = track.number;
       const trail = createSvgElement("path", {class:"replay-trail", fill:"none",
         stroke: team.primaryColor, "stroke-width": 4, "stroke-linecap":"round"});
-      const ring = createSvgElement("circle", {r:14.5, stroke:"#071635", "stroke-width":2,
+      const ring = createSvgElement("circle", {r:12.4, stroke:"#071635", "stroke-width":2,
         fill:"none", opacity:0});
       elements.replayTrails.append(trail);
       group.append(ring, circle, number);

@@ -27,7 +27,12 @@ function verify(replay, scorer, assists, origin) {
     track.keyframes.forEach(({t,x,y},j) => {
       assert.equal(t,puck[j].t);
       assert.ok(x >= 0 && x <= 200 && y >= 0 && y <= 85);
-      if (j) assert.ok(t > puck[j-1].t);
+      if (j) {
+        const dt=t-puck[j-1].t;
+        assert.ok(dt>0);
+        assert.ok(distance(track.keyframes[j-1],track.keyframes[j]) <= 39*dt + 1e-6,
+          "Avoid snapping to position on entry or at the shot");
+      }
     });
   }
   sequence.forEach((play,i) => {
@@ -57,6 +62,8 @@ for (const e of goals) verify(e.replay,e.playerId,e.details.assists,e.details.or
 for (const direction of [-1,1]) {
   for (const [context, count, players, opponents] of [
     ["breakaway",0,5,5], ["one-timer",2,5,4], ["rush",1,3,3],
+    ["cycle",2,5,3], ["cycle",2,4,3], ["cycle",2,3,3], ["cycle",2,4,4],
+    ["cycle",1,6,5], ["faceoff",2,5,5], ["turnover",1,5,5], ["rush",2,4,5],
     ["rebound",0,5,5], ["rebound",2,5,5], ["empty",2,5,6]
   ]) {
     const tracks = [];
@@ -66,14 +73,47 @@ for (const direction of [-1,1]) {
     }
     const assists = ["home1","home2"].slice(0,count);
     const origin = {x:direction === 1 ? 171 : 29, y:35};
+    const dot = {x:direction===1 ? 169 : 31,y:22};
+    const logs = context==="faceoff" ?
+      [{type:"faceoff",location:dot,playerId:"home2",teamId:"home"}] : [];
     const opts = {id:"example", scoringTeamId:"home", scorerId:"home0", assists, direction,
-      tracks, history:[], shot:{origin, context, emptyNet:context === "empty",
+      tracks, history:logs, shot:{origin, context,
+        screeningPlayerId:context==="one-timer" ? "home1" : null, emptyNet:context === "empty",
         technique:context === "one-timer" ? context : "wrist shot"}};
     const before = JSON.stringify(opts);
     const replay = Simulator.choreographGoal(opts);
     verify(replay,opts.scorerId,assists,origin);
+    const {attack,defense}=replay.tactics;
+    if (context==="faceoff") {
+      assert.equal(replay.tactics.faceoff,true);
+      assert.ok(distance(replay.puck[0],dot)<1e-6);
+    }
+    if (context==="cycle") {
+      if (players===6) assert.equal(attack,"extra-attacker");
+      if (players>opponents && opponents===3) assert.equal(defense,"triangle");
+      if (players===opponents) assert.equal(defense,"match");
+      if (players===4 && opponents===3) assert.equal(attack,"diamond");
+    }
+    if (context==="one-timer") {
+      assert.equal(attack,"1-3-1");
+      assert.equal(defense,"box");
+      const atShot = id => replay.tracks.find(t => t.playerId===id).keyframes
+        .find(p => p.t===replay.sequence.at(-1).t);
+      const g=atShot("awayG"), screen=atShot("home1");
+      const x=g.x-origin.x, y=g.y-origin.y, sx=screen.x-origin.x, sy=screen.y-origin.y;
+      const u=(x*sx+y*sy)/(x*x+y*y);
+      assert.ok(u>0 && u<1 && Math.abs(x*sy-y*sx)/Math.hypot(x,y)<2);
+    }
+    if (["rush","breakaway","empty"].includes(context)) {
+      const forward=x=>direction>0 ? x : 200-x;
+      const entry=replay.puck.findIndex(p=>forward(p.x)>=125);
+      assert.ok(entry>0);
+      for (const p of replay.tracks.filter(t=>!t.isGoalie && t.teamId==="home")) {
+        assert.ok(forward(p.keyframes[entry-1].x)<128);
+      }
+    }
     assert.equal(JSON.stringify(opts),before);
     assert.deepEqual(replay.puck,Simulator.choreographGoal(opts).puck);
   }
 }
-console.log("Goal replay checks passed for",goals.length,"simulated goals and 12 fixtures");
+console.log("Goal replay checks passed for",goals.length,"simulated goals and 28 fixtures");
