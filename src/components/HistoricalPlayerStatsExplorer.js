@@ -45,6 +45,7 @@ export default function HistoricalPlayerStatsExplorer({ players }) {
         if (sortBy === "sv") return (b.stats?.sv || 0) - (a.stats?.sv || 0) || a.name.localeCompare(b.name);
         return (b.stats?.svPct || 0) - (a.stats?.svPct || 0) || (b.stats?.sv || 0) - (a.stats?.sv || 0) || a.name.localeCompare(b.name);
       }
+      if (sortBy === "gp") return (b.stats?.gp ?? 0) - (a.stats?.gp ?? 0) || a.name.localeCompare(b.name);
       if (sortBy === "g") return (b.stats?.g || 0) - (a.stats?.g || 0) || (b.stats?.pts || 0) - (a.stats?.pts || 0) || a.name.localeCompare(b.name);
       if (sortBy === "a") return (b.stats?.a || 0) - (a.stats?.a || 0) || (b.stats?.pts || 0) - (a.stats?.pts || 0) || a.name.localeCompare(b.name);
       return (b.stats?.pts || 0) - (a.stats?.pts || 0) || (b.stats?.g || 0) - (a.stats?.g || 0) || a.name.localeCompare(b.name);
@@ -86,6 +87,7 @@ export default function HistoricalPlayerStatsExplorer({ players }) {
           <label>
             <span className="text-[10px] font-black uppercase tracking-[0.16em] text-[#000B36]/40">Sort</span>
             <select value={sortBy} onChange={(event) => setSortBy(event.target.value)} className="mt-2 w-full rounded-xl border border-[#000B36]/12 bg-[#F6F8FC] px-4 py-3 text-sm font-black outline-none focus:border-[#18BDFC]">
+              {!goalie && <option value="gp">Games played</option>}
               <option value="primary">{goalie ? "Save percentage" : "Points"}</option>
               {goalie ? <option value="sv">Saves</option> : <option value="g">Goals</option>}
               {goalie ? <option value="sa">Shots against</option> : <option value="a">Assists</option>}
@@ -115,6 +117,7 @@ export default function HistoricalPlayerStatsExplorer({ players }) {
                   </>
                 ) : (
                   <>
+                    <th className="px-5 py-3.5 text-center">GP</th>
                     <th className="px-5 py-3.5 text-center">G</th>
                     <th className="px-5 py-3.5 text-center">A</th>
                     <th className="px-5 py-3.5 text-center">PTS</th>
@@ -140,6 +143,7 @@ export default function HistoricalPlayerStatsExplorer({ players }) {
                     </>
                   ) : (
                     <>
+                      <td className="px-5 py-3.5 text-center text-sm font-bold tabular-nums">{player.stats?.gp ?? 0}</td>
                       <td className="px-5 py-3.5 text-center text-sm font-bold tabular-nums">{player.stats?.g ?? 0}</td>
                       <td className="px-5 py-3.5 text-center text-sm font-bold tabular-nums">{player.stats?.a ?? 0}</td>
                       <td className="px-5 py-3.5 text-center text-sm font-black tabular-nums">{player.stats?.pts ?? 0}</td>

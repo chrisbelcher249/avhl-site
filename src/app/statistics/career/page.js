@@ -31,6 +31,7 @@ function liveArchive(historicalPlayers, seasonStats, currentPlayers) {
       role: "Skater",
       seasons: [...existing.seasons.filter((row) => row.season !== "2026-27"), {
         season: "2026-27",
+        gp: skater.gp,
         g: skater.goals,
         a: skater.assists,
         pts: skater.points,

@@ -70,7 +70,7 @@ export default async function PlayerProfilePage({ params }) {
   const careerTotals = mergeCareerStats(role, history?.career || current?.career || {}, currentSeasonStats);
   const careerBlocks = goalie
     ? [["Shots against", careerTotals.sa.toLocaleString()], ["Saves", careerTotals.sv.toLocaleString()], ["Save percentage", pct(careerTotals.svPct)]]
-    : [["Goals", careerTotals.g.toLocaleString()], ["Assists", careerTotals.a.toLocaleString()], ["Points", careerTotals.pts.toLocaleString()]];
+    : [["Games played", careerTotals.gp.toLocaleString()], ["Goals", careerTotals.g.toLocaleString()], ["Assists", careerTotals.a.toLocaleString()], ["Points", careerTotals.pts.toLocaleString()]];
 
   return (
     <main className="min-h-screen bg-[#F4F7FB] text-[#000B36]">
@@ -146,7 +146,7 @@ export default async function PlayerProfilePage({ params }) {
           <div className="rounded-3xl bg-[#000B36] p-6 text-white shadow-sm md:p-8">
             <p className="text-xs font-black uppercase tracking-[0.2em] text-cyan-200">AVHL career</p>
             <h2 className="mt-2 text-3xl font-black">Career totals</h2>
-            <div className="mt-6 grid gap-3 sm:grid-cols-3 lg:grid-cols-1 xl:grid-cols-3">
+            <div className={`mt-6 grid gap-3 ${goalie ? "sm:grid-cols-3 lg:grid-cols-1 xl:grid-cols-3" : "grid-cols-2"}`}>
               {careerBlocks.map(([label, value]) => (
                 <div key={label} className="rounded-2xl border border-white/10 bg-white/[0.06] p-4">
                   <p className="text-2xl font-black tabular-nums">{value}</p>
@@ -169,7 +169,7 @@ export default async function PlayerProfilePage({ params }) {
                     <tr>
                       <th className="px-6 py-3">Season</th>
                       <th className="px-4 py-3">Team</th>
-                      {goalie ? <><th className="px-6 py-3 text-center">SA</th><th className="px-6 py-3 text-center">SV</th><th className="px-6 py-3 text-center">SV%</th></> : <><th className="px-6 py-3 text-center">G</th><th className="px-6 py-3 text-center">A</th><th className="px-6 py-3 text-center">PTS</th></>}
+                      {goalie ? <><th className="px-6 py-3 text-center">SA</th><th className="px-6 py-3 text-center">SV</th><th className="px-6 py-3 text-center">SV%</th></> : <><th className="px-6 py-3 text-center">GP</th><th className="px-6 py-3 text-center">G</th><th className="px-6 py-3 text-center">A</th><th className="px-6 py-3 text-center">PTS</th></>}
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-[#000B36]/8">
@@ -177,7 +177,7 @@ export default async function PlayerProfilePage({ params }) {
                       <tr key={row.season}>
                         <td className="px-6 py-4 font-black">{row.season}</td>
                         <td className="px-4 py-3"><SeasonTeam name={row.team} logo={historicalLogo(row)} /></td>
-                        {goalie ? <><td className="px-6 py-4 text-center font-bold tabular-nums">{row.sa}</td><td className="px-6 py-4 text-center font-bold tabular-nums">{row.sv}</td><td className="px-6 py-4 text-center font-black tabular-nums">{row.sa ? pct(row.svPct) : "—"}</td></> : <><td className="px-6 py-4 text-center font-bold tabular-nums">{row.g}</td><td className="px-6 py-4 text-center font-bold tabular-nums">{row.a}</td><td className="px-6 py-4 text-center font-black tabular-nums">{row.pts}</td></>}
+                        {goalie ? <><td className="px-6 py-4 text-center font-bold tabular-nums">{row.sa}</td><td className="px-6 py-4 text-center font-bold tabular-nums">{row.sv}</td><td className="px-6 py-4 text-center font-black tabular-nums">{row.sa ? pct(row.svPct) : "—"}</td></> : <><td className="px-6 py-4 text-center font-bold tabular-nums">{row.gp}</td><td className="px-6 py-4 text-center font-bold tabular-nums">{row.g}</td><td className="px-6 py-4 text-center font-bold tabular-nums">{row.a}</td><td className="px-6 py-4 text-center font-black tabular-nums">{row.pts}</td></>}
                       </tr>
                     ))}
                     {current ? (
@@ -196,6 +196,7 @@ export default async function PlayerProfilePage({ params }) {
                           </>
                         ) : (
                           <>
+                            <td className="px-6 py-4 text-center font-bold tabular-nums">{currentSeasonStats?.gp ?? 0}</td>
                             <td className="px-6 py-4 text-center font-bold tabular-nums">{currentSeasonStats?.goals ?? 0}</td>
                             <td className="px-6 py-4 text-center font-bold tabular-nums">{currentSeasonStats?.assists ?? 0}</td>
                             <td className="px-6 py-4 text-center font-black tabular-nums">{currentSeasonStats?.points ?? 0}</td>
@@ -205,7 +206,7 @@ export default async function PlayerProfilePage({ params }) {
                     ) : null}
                     <tr className="bg-[#000B36] text-white">
                       <td className="px-6 py-4 font-black" colSpan={2}>Career</td>
-                      {goalie ? <><td className="px-6 py-4 text-center font-black tabular-nums">{careerTotals.sa}</td><td className="px-6 py-4 text-center font-black tabular-nums">{careerTotals.sv}</td><td className="px-6 py-4 text-center font-black tabular-nums">{pct(careerTotals.svPct)}</td></> : <><td className="px-6 py-4 text-center font-black tabular-nums">{careerTotals.g}</td><td className="px-6 py-4 text-center font-black tabular-nums">{careerTotals.a}</td><td className="px-6 py-4 text-center font-black tabular-nums">{careerTotals.pts}</td></>}
+                      {goalie ? <><td className="px-6 py-4 text-center font-black tabular-nums">{careerTotals.sa}</td><td className="px-6 py-4 text-center font-black tabular-nums">{careerTotals.sv}</td><td className="px-6 py-4 text-center font-black tabular-nums">{pct(careerTotals.svPct)}</td></> : <><td className="px-6 py-4 text-center font-black tabular-nums">{careerTotals.gp}</td><td className="px-6 py-4 text-center font-black tabular-nums">{careerTotals.g}</td><td className="px-6 py-4 text-center font-black tabular-nums">{careerTotals.a}</td><td className="px-6 py-4 text-center font-black tabular-nums">{careerTotals.pts}</td></>}
                     </tr>
                   </tbody>
                 </table>

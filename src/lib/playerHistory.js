@@ -1,4 +1,5 @@
-import { historicalPlayers, historicalPlayerSummary } from "../../data/playerHistory";
+import { playersWithHistoricalGP as historicalPlayers } from "./careerStats.js";
+import { historicalPlayerSummary } from "../../data/playerHistory";
 import { players as fallbackPlayers } from "../../data/players";
 
 const historyById = new Map(historicalPlayers.map((player) => [player.id, player]));

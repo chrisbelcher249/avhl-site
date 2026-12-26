@@ -51,3 +51,20 @@ assert.deepEqual(liveClubs({ gameRows }).map(t => t.name), ["Columbus Cougars", 
 const returned = liveClubs({ gameRows: [{ gameId: 801, team: "COL" }, ...gameRows] });
 assert.deepEqual(returned.map(t => t.firstGameId), [10, 711, 801]);
 assert.deepEqual(liveClubs(null), []);
+
+import { playersWithHistoricalGP, mergePlayerCareer, mergeCareerStats } from "../src/lib/careerStats.js";
+for (const p of playersWithHistoricalGP) {
+  if (p.role === "Goalie") {
+    assert.equal(p, archive.get(p.id));
+    continue;
+  }
+  const scored = new Set(p.seasons.filter(s => s.pts > 0).map(s => s.season));
+  const expected = 82 * scored.size + (scored.has("2023-24") ? 2 : 0);
+  assert.equal(p.career.gp, expected);
+  for (const row of p.seasons) {
+    assert.equal(row.gp, row.pts ? (row.season === "2023-24" ? 84 : 82) : 0);
+  }
+  const live = { skaterById: { [p.id]: { gp: 37, points: 0 } } };
+  assert.equal(mergePlayerCareer(archive.get(p.id), live).career.gp, expected + 37);
+}
+assert.equal(mergeCareerStats("Skater", {}, { gp: 12 }).gp, 12);
