@@ -3,6 +3,7 @@
 import { useState } from "react";
 
 const batchSize = 10;
+const buttonClass = "block w-full px-4 py-4 text-sm font-black text-[#000B36] transition hover:bg-[#18BDFC]/10 focus-visible:outline-offset-[-3px]";
 
 export default function PlayerGameLog({ goalie, rows }) {
   const [limit, setLimit] = useState(5);
@@ -34,13 +35,15 @@ export default function PlayerGameLog({ goalie, rows }) {
         </table>
       </div>
       {next > 0 && (
-        <button
-          type="button"
-          onClick={() => setLimit(count => count + batchSize)}
-          className="block w-full border-t border-[#000B36]/10 bg-[#F6F8FC] px-4 py-4 text-sm font-black text-[#000B36] transition hover:bg-[#18BDFC]/10 focus-visible:outline-offset-[-3px]"
-        >
-          Show {next} more {next === 1 ? "game" : "games"}
-        </button>
+        <div className="border-t border-[#000B36]/10 bg-[#F6F8FC]">
+          <button type="button" className={buttonClass} onClick={() => setLimit(count => count + batchSize)}>
+            Show {next} more {next === 1 ? "game" : "games"}
+          </button>
+          <div aria-hidden="true" className="mx-auto h-px w-28 bg-[#000B36]/15" />
+          <button type="button" className={buttonClass} onClick={() => setLimit(rows.length)}>
+            Show all games
+          </button>
+        </div>
       )}
     </div>
   );
