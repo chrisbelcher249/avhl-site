@@ -27,7 +27,7 @@ function savePercentage(value) {
 
 function careerLine(player) {
   if (player.role === "Goalie") {
-    return `${savePercentage(player.career?.svPct)} SV% · ${player.career?.sv ?? 0} SV · ${player.career?.sa ?? 0} SA`;
+    return `${player.career?.gp ?? 0} GP · ${savePercentage(player.career?.svPct)} SV% · ${player.career?.sv ?? 0} SV · ${player.career?.sa ?? 0} SA`;
   }
   return `${player.career?.gp ?? 0} GP · ${player.career?.g ?? 0} G · ${player.career?.a ?? 0} A · ${player.career?.pts ?? 0} P`;
 }

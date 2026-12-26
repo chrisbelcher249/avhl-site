@@ -178,7 +178,7 @@ export default function RosterSection({ roster, primary, teamSlug, injuredPlayer
               <SortHeader label="Years left" column="yearsLeft" sort={sort} onSort={handleSort} align="center" />
               <SortHeader label="AAV" column="aav" sort={sort} onSort={handleSort} align="center" />
               <SortHeader label="Cap hit" column="capHit" sort={sort} onSort={handleSort} align="center" />
-              {!isGoalie && <SortHeader label="Career GP" column="careerGP" sort={sort} onSort={handleSort} align="center" />}
+              <SortHeader label="Career GP" column="careerGP" sort={sort} onSort={handleSort} align="center" />
               <SortHeader label={isGoalie ? "Career SA" : "Career G"} column="careerOne" sort={sort} onSort={handleSort} align="center" />
               <SortHeader label={isGoalie ? "Career SV" : "Career A"} column="careerTwo" sort={sort} onSort={handleSort} align="center" />
               <SortHeader label={isGoalie ? "Career SV%" : "Career PTS"} column="careerStat" sort={sort} onSort={handleSort} align="center" />
@@ -211,7 +211,7 @@ export default function RosterSection({ roster, primary, teamSlug, injuredPlayer
                     </span>
                   ) : null}
                 </td>
-                {!isGoalie && <td className="px-5 py-4 text-center text-sm font-black">{player.career?.gp ?? 0}</td>}
+                <td className="px-5 py-4 text-center text-sm font-black">{player.career?.gp ?? 0}</td>
                 <td className="px-5 py-4 text-center text-sm font-black">{isGoalie ? player.career?.sa ?? 0 : player.career?.g ?? 0}</td>
                 <td className="px-5 py-4 text-center text-sm font-black">{isGoalie ? player.career?.sv ?? 0 : player.career?.a ?? 0}</td>
                 <td className="px-5 py-4 text-center text-sm font-black">{isGoalie ? pct(player.career?.svPct ?? 0) : player.career?.pts ?? 0}</td>

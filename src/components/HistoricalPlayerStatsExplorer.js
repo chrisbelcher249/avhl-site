@@ -40,12 +40,12 @@ export default function HistoricalPlayerStatsExplorer({ players }) {
 
     rows.sort((a, b) => {
       if (sortBy === "name") return a.name.localeCompare(b.name);
+      if (sortBy === "gp") return (b.stats?.gp ?? 0) - (a.stats?.gp ?? 0) || a.name.localeCompare(b.name);
       if (role === "Goalie") {
         if (sortBy === "sa") return (b.stats?.sa || 0) - (a.stats?.sa || 0) || a.name.localeCompare(b.name);
         if (sortBy === "sv") return (b.stats?.sv || 0) - (a.stats?.sv || 0) || a.name.localeCompare(b.name);
         return (b.stats?.svPct || 0) - (a.stats?.svPct || 0) || (b.stats?.sv || 0) - (a.stats?.sv || 0) || a.name.localeCompare(b.name);
       }
-      if (sortBy === "gp") return (b.stats?.gp ?? 0) - (a.stats?.gp ?? 0) || a.name.localeCompare(b.name);
       if (sortBy === "g") return (b.stats?.g || 0) - (a.stats?.g || 0) || (b.stats?.pts || 0) - (a.stats?.pts || 0) || a.name.localeCompare(b.name);
       if (sortBy === "a") return (b.stats?.a || 0) - (a.stats?.a || 0) || (b.stats?.pts || 0) - (a.stats?.pts || 0) || a.name.localeCompare(b.name);
       return (b.stats?.pts || 0) - (a.stats?.pts || 0) || (b.stats?.g || 0) - (a.stats?.g || 0) || a.name.localeCompare(b.name);
@@ -87,7 +87,7 @@ export default function HistoricalPlayerStatsExplorer({ players }) {
           <label>
             <span className="text-[10px] font-black uppercase tracking-[0.16em] text-[#000B36]/40">Sort</span>
             <select value={sortBy} onChange={(event) => setSortBy(event.target.value)} className="mt-2 w-full rounded-xl border border-[#000B36]/12 bg-[#F6F8FC] px-4 py-3 text-sm font-black outline-none focus:border-[#18BDFC]">
-              {!goalie && <option value="gp">Games played</option>}
+              <option value="gp">Games played</option>
               <option value="primary">{goalie ? "Save percentage" : "Points"}</option>
               {goalie ? <option value="sv">Saves</option> : <option value="g">Goals</option>}
               {goalie ? <option value="sa">Shots against</option> : <option value="a">Assists</option>}
@@ -111,6 +111,7 @@ export default function HistoricalPlayerStatsExplorer({ players }) {
                 {historical ? <th className="px-5 py-3.5">Team</th> : null}
                 {goalie ? (
                   <>
+                    <th className="px-5 py-3.5 text-center">GP</th>
                     <th className="px-5 py-3.5 text-center">SA</th>
                     <th className="px-5 py-3.5 text-center">SV</th>
                     <th className="px-5 py-3.5 text-center">SV%</th>
@@ -137,6 +138,7 @@ export default function HistoricalPlayerStatsExplorer({ players }) {
                   {historical ? <td className="px-5 py-3"><SeasonTeam name={player.stats.team} logo={player.stats.logo} /></td> : null}
                   {goalie ? (
                     <>
+                      <td className="px-5 py-3.5 text-center text-sm font-bold tabular-nums">{player.stats?.gp ?? 0}</td>
                       <td className="px-5 py-3.5 text-center text-sm font-bold tabular-nums">{player.stats?.sa ?? 0}</td>
                       <td className="px-5 py-3.5 text-center text-sm font-bold tabular-nums">{player.stats?.sv ?? 0}</td>
                       <td className="px-5 py-3.5 text-center text-sm font-black tabular-nums">{pct(player.stats?.svPct ?? 0)}</td>

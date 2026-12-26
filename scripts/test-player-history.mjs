@@ -55,7 +55,13 @@ assert.deepEqual(liveClubs(null), []);
 import { playersWithHistoricalGP, mergePlayerCareer, mergeCareerStats } from "../src/lib/careerStats.js";
 for (const p of playersWithHistoricalGP) {
   if (p.role === "Goalie") {
-    assert.equal(p, archive.get(p.id));
+    const expected = p.seasons.reduce((sum, row) => sum + row.gp, 0);
+    assert.equal(p.career.gp, expected);
+    const live = { goalieById: { [p.id]: { gp: 13, saves: 257, shotsAgainst: 274 } } };
+    const totals = mergePlayerCareer(archive.get(p.id), live).career;
+    assert.equal(totals.gp, expected + 13);
+    assert.equal(totals.sa, p.career.sa + 274);
+    assert.equal(totals.sv, p.career.sv + 257);
     continue;
   }
   const scored = new Set(p.seasons.filter(s => s.pts > 0).map(s => s.season));
@@ -68,3 +74,19 @@ for (const p of playersWithHistoricalGP) {
   assert.equal(mergePlayerCareer(archive.get(p.id), live).career.gp, expected + 37);
 }
 assert.equal(mergeCareerStats("Skater", {}, { gp: 12 }).gp, 12);
+
+for (const [season, games] of Object.entries({"2022-23":82,"2023-24":84,"2024-25":82,"2025-26":82})) {
+  const teams = new Map();
+  for (const p of playersWithHistoricalGP.filter(p => p.role === "Goalie")) {
+    const row = p.seasons.find(s => s.season === season);
+    if (!row?.team) continue;
+    assert.ok(Number.isInteger(row.gp) && row.gp <= games && (row.sa ? row.gp > 0 : row.gp === 0));
+    if (!teams.has(row.team)) teams.set(row.team, []);
+    teams.get(row.team).push(row.gp);
+  }
+  for (const pair of teams.values()) {
+    assert.equal(pair.length, 2);
+    if (season === "2025-26") assert.equal(pair[0] + pair[1], games);
+    else assert.equal(Math.max(...pair), games);
+  }
+}

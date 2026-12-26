@@ -54,6 +54,7 @@ function liveArchive(historicalPlayers, seasonStats, currentPlayers) {
       role: "Goalie",
       seasons: [...existing.seasons.filter((row) => row.season !== "2026-27"), {
         season: "2026-27",
+        gp: goalie.gp,
         sa: goalie.shotsAgainst,
         sv: goalie.saves,
         svPct: goalie.savePct,
@@ -103,6 +104,7 @@ export default async function CareerStatisticsPage() {
           <h2 className="mt-2 text-3xl font-black tracking-tight md:text-4xl">Season and career totals</h2>
           <p className="mt-3 text-sm font-semibold leading-6 text-[#000B36]/52 md:text-base">
             Career totals include live 2026–27 results. Choose a past season to see team names and current franchise logos.
+            Official goalie GP through 2024–25 credits starters with the full schedule and estimates relief appearances from shots faced. GP since 2025–26 comes from recorded appearances.
           </p>
         </div>
         <HistoricalPlayerStatsExplorer players={players} />
