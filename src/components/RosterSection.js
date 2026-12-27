@@ -10,8 +10,19 @@ const currency = new Intl.NumberFormat("en-US", {
   maximumFractionDigits: 0,
 });
 
+const millions = new Intl.NumberFormat("en-US", {
+  style: "currency",
+  currency: "USD",
+  minimumFractionDigits: 0,
+  maximumFractionDigits: 3,
+});
+
 function money(value) {
-  return value === null || value === undefined ? "—" : currency.format(value);
+  return value === null || value === undefined ? "—" : (
+    <span className="whitespace-nowrap" title={currency.format(value)}>
+      {millions.format(value / 1_000_000)}M
+    </span>
+  );
 }
 
 function pct(value) {
@@ -86,14 +97,16 @@ function SortHeader({ label, column, sort, onSort, align = "left" }) {
   const ariaSort = active ? (sort.direction === "asc" ? "ascending" : "descending") : "none";
 
   return (
-    <th className={`px-5 py-3 ${align === "center" ? "text-center" : "text-left"}`} aria-sort={ariaSort}>
+    <th className={`px-2 py-3 ${align === "center" ? "text-center" : "text-left"}`} aria-sort={ariaSort}>
       <button
         type="button"
         onClick={() => onSort(column)}
         className={`inline-flex items-center gap-1.5 whitespace-nowrap transition hover:text-[#000B36] ${align === "center" ? "justify-center" : "justify-start"} ${active ? "text-[#000B36]" : "text-[#000B36]/45"}`}
         title={`Sort by ${label}`}
       >
-        <span>{label}</span>
+        {label.startsWith("Career ") ? (
+          <span><span className="block text-[9px] tracking-wide">Career</span>{label.slice(7)}</span>
+        ) : <span>{label}</span>
         <span className={`text-[8px] ${active ? "text-[#A90117]" : "text-[#000B36]/25"}`} aria-hidden="true">{arrow}</span>
       </button>
     </th>
@@ -167,7 +180,7 @@ export default function RosterSection({ roster, primary, teamSlug, injuredPlayer
       </div>
 
       <div className="overflow-x-auto">
-        <table className="w-full min-w-[1100px] border-collapse text-left">
+        <table className="w-full min-w-[960px] border-collapse text-left [&_tr>:first-child]:pl-4 [&_tr>:last-child]:pr-4">
           <thead className="bg-[#F6F8FC] text-[10px] font-black uppercase tracking-[0.14em]">
             <tr>
               <SortHeader label="#" column="number" sort={sort} onSort={handleSort} />
@@ -187,21 +200,21 @@ export default function RosterSection({ roster, primary, teamSlug, injuredPlayer
           <tbody className="divide-y divide-[#000B36]/8">
             {players.map((player) => (
               <tr key={player.id} className="transition hover:bg-[#F8FAFD]">
-                <td className="px-5 py-4 text-sm font-black text-[#000B36]/40">{player.number ?? "—"}</td>
-                <td className="px-5 py-4">
-                  <Link href={`/players/${player.id}`} className="font-black hover:underline" style={{ textDecorationColor: primary }}>
+                <td className="px-2 py-3 text-sm font-black text-[#000B36]/40">{player.number ?? "—"}</td>
+                <td className="min-w-[16rem] whitespace-nowrap px-2 py-3">
+                  <Link href={`/players/${player.id}`} className="inline-flex items-center font-black hover:underline" style={{ textDecorationColor: primary }}>
                     {player.name}
                     {leaders.filter(p => p.id === player.id).map(p => <span key={p.id} className="ml-2"><Letter letter={p.letter} /></span>)}
                     {injuredPlayerIds.includes(String(player.id)) ? <span className="ml-2 rounded-full bg-[#A90117]/10 px-2 py-0.5 text-[10px] font-black uppercase tracking-wide text-[#A90117]">INJ</span> : null}
                   </Link>
                   <p className="mt-0.5 text-xs font-semibold text-[#000B36]/40">{player.proTeam || `AVHL ID ${player.id}`}</p>
                 </td>
-                <td className="px-5 py-4 text-sm font-bold">{player.position || "—"}</td>
-                <td className="px-5 py-4 text-center"><span className="inline-flex min-w-10 justify-center rounded-full px-2.5 py-1 text-sm font-black text-white" style={{ backgroundColor: primary }}>{player.overall ?? "—"}</span></td>
-                <td className="px-5 py-4 text-center text-sm font-bold">{player.age ?? "—"}</td>
-                <td className="px-5 py-4 text-center text-sm font-bold">{player.yearsLeft ?? "—"}</td>
-                <td className="px-5 py-4 text-center text-sm font-black">{money(player.aav)}</td>
-                <td className="px-5 py-4 text-center text-sm font-black">
+                <td className="px-2 py-3 text-sm font-bold">{player.position || "—"}</td>
+                <td className="px-2 py-3 text-center"><span className="inline-flex min-w-10 justify-center rounded-full px-2.5 py-1 text-sm font-black text-white" style={{ backgroundColor: primary }}>{player.overall ?? "—"}</span></td>
+                <td className="px-2 py-3 text-center text-sm font-bold">{player.age ?? "—"}</td>
+                <td className="px-2 py-3 text-center text-sm font-bold">{player.yearsLeft ?? "—"}</td>
+                <td className="px-2 py-3 text-center text-sm font-black">{money(player.aav)}</td>
+                <td className="px-2 py-3 text-center text-sm font-black">
                   <span className={player.retainedByOtherTeams > 0 ? "text-emerald-700" : ""}>
                     {money(player.capHit ?? player.aav)}
                   </span>
@@ -211,10 +224,10 @@ export default function RosterSection({ roster, primary, teamSlug, injuredPlayer
                     </span>
                   ) : null}
                 </td>
-                <td className="px-5 py-4 text-center text-sm font-black">{player.career?.gp ?? 0}</td>
-                <td className="px-5 py-4 text-center text-sm font-black">{isGoalie ? player.career?.sa ?? 0 : player.career?.g ?? 0}</td>
-                <td className="px-5 py-4 text-center text-sm font-black">{isGoalie ? player.career?.sv ?? 0 : player.career?.a ?? 0}</td>
-                <td className="px-5 py-4 text-center text-sm font-black">{isGoalie ? pct(player.career?.svPct ?? 0) : player.career?.pts ?? 0}</td>
+                <td className="px-2 py-3 text-center text-sm font-black">{player.career?.gp ?? 0}</td>
+                <td className="px-2 py-3 text-center text-sm font-black">{isGoalie ? player.career?.sa ?? 0 : player.career?.g ?? 0}</td>
+                <td className="px-2 py-3 text-center text-sm font-black">{isGoalie ? player.career?.sv ?? 0 : player.career?.a ?? 0}</td>
+                <td className="px-2 py-3 text-center text-sm font-black">{isGoalie ? pct(player.career?.svPct ?? 0) : player.career?.pts ?? 0}</td>
               </tr>
             ))}
           </tbody>
