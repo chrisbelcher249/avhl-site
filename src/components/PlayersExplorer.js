@@ -151,7 +151,7 @@ function RangeFilter({ label, min, max, step, minValue, maxValue, onMinChange, o
 function PlayerCard({ player }) {
   const avhlTeam = teamByName[player.currentTeam];
   return (
-    <article className="grid gap-4 rounded-2xl border border-[#000B36]/10 bg-white p-4 shadow-sm transition hover:border-[#18BDFC] md:grid-cols-[minmax(0,1.55fr)_minmax(0,1.2fr)_0.45fr_0.45fr_minmax(0,1.1fr)_minmax(0,1.05fr)] md:items-center md:px-5">
+    <article className="grid gap-4 rounded-2xl border border-[#000B36]/10 bg-white p-4 shadow-sm transition hover:border-[#18BDFC] md:grid-cols-[minmax(0,1.55fr)_minmax(0,1.2fr)_0.45fr_0.45fr_minmax(0,1.1fr)_minmax(0,1.05fr)] lg:grid-cols-[minmax(0,1.55fr)_minmax(0,1.2fr)_0.32fr_0.32fr_minmax(0,1.1fr)_clamp(15rem,22vw,18rem)] md:items-center md:px-5">
       <div className="min-w-0">
         <div className="flex items-center gap-2">
           <Link href={`/players/${player.id}`} className="truncate text-base font-black transition hover:text-[#A90117] hover:underline md:text-lg">{player.name}</Link>
@@ -416,7 +416,7 @@ export default function PlayersExplorer({ players, playerCounts }) {
         </div>
       </div>
 
-      <div className="mt-6 hidden grid-cols-[minmax(0,1.55fr)_minmax(0,1.2fr)_0.45fr_0.45fr_minmax(0,1.1fr)_minmax(0,1.05fr)] gap-4 px-5 text-[10px] font-black uppercase tracking-[0.14em] text-[#000B36]/35 md:grid">
+      <div className="mt-6 hidden grid-cols-[minmax(0,1.55fr)_minmax(0,1.2fr)_0.45fr_0.45fr_minmax(0,1.1fr)_minmax(0,1.05fr)] lg:grid-cols-[minmax(0,1.55fr)_minmax(0,1.2fr)_0.32fr_0.32fr_minmax(0,1.1fr)_clamp(15rem,22vw,18rem)] gap-4 px-5 text-[10px] font-black uppercase tracking-[0.14em] text-[#000B36]/35 md:grid">
         <span>Player</span><span>AVHL status</span><span>Pos.</span><span>OVR</span><span>Details</span><span>Career</span>
       </div>
 
