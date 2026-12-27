@@ -106,7 +106,7 @@ function SortHeader({ label, column, sort, onSort, align = "left" }) {
       >
         {label.startsWith("Career ") ? (
           <span><span className="block text-[9px] tracking-wide">Career</span>{label.slice(7)}</span>
-        ) : <span>{label}</span>
+        ) : <span>{label}</span>}
         <span className={`text-[8px] ${active ? "text-[#A90117]" : "text-[#000B36]/25"}`} aria-hidden="true">{arrow}</span>
       </button>
     </th>
