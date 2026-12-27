@@ -1,7 +1,7 @@
 import { teamCaptains } from "@/lib/captains";
 import { getTeams } from "@/lib/teams";
 import SeasonTeam from "@/components/SeasonTeam";
-import { historicalLogo, liveClubs } from "@/lib/historicalTeams";
+import { historicalLogo } from "@/lib/historicalTeams";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -23,6 +23,63 @@ function normalizeId(value) {
 function pct(value) {
   if (value === null || value === undefined) return "—";
   return Number(value).toFixed(3).replace(/^0/, "");
+}
+
+// Game rows in the season aggregate are already deduplicated. Group by the
+// team recorded in each game, not the player's present-day roster assignment.
+function liveTeamStats(stats, goalie) {
+  const byTeam = new Map();
+  const games = [...(stats?.gameRows || [])].sort((a, b) => a.gameId - b.gameId);
+  for (const game of games) {
+    const code = game.team || "";
+    if (!byTeam.has(code)) {
+      const club = teams.find(team => team.abbreviation === code);
+      byTeam.set(code, {
+        key: code || "unknown",
+        name: club?.name || code || "Unknown team",
+        logo: club?.assets.logo,
+        gp: 0, goals: 0, assists: 0, points: 0, shotsAgainst: 0, saves: 0,
+      });
+    }
+    const row = byTeam.get(code);
+    if (goalie) {
+      // Dressed backups do not count as games played, consistent with seasonStats.
+      row.gp += game.toi > 0 ? 1 : 0;
+      row.shotsAgainst += game.shotsAgainst;
+      row.saves += game.saves;
+    } else {
+      row.gp += 1;
+      row.goals += game.goals;
+      row.assists += game.assists;
+      row.points += game.points;
+    }
+  }
+  return [...byTeam.values()].map(row => ({
+    ...row,
+    savePct: row.shotsAgainst ? row.saves / row.shotsAgainst : null,
+  }));
+}
+
+function LiveSeasonStatCells({ goalie, stats, total = false }) {
+  const numberClass = `px-6 py-4 text-center ${total ? "font-black" : "font-bold"} tabular-nums`;
+  return (
+    <>
+      <td className={numberClass}>{stats?.gp ?? 0}</td>
+      {goalie ? (
+        <>
+          <td className={numberClass}>{stats?.shotsAgainst ?? 0}</td>
+          <td className={numberClass}>{stats?.saves ?? 0}</td>
+          <td className="px-6 py-4 text-center font-black tabular-nums">{stats?.shotsAgainst ? pct(stats.savePct) : "—"}</td>
+        </>
+      ) : (
+        <>
+          <td className={numberClass}>{stats?.goals ?? 0}</td>
+          <td className={numberClass}>{stats?.assists ?? 0}</td>
+          <td className="px-6 py-4 text-center font-black tabular-nums">{stats?.points ?? 0}</td>
+        </>
+      )}
+    </>
+  );
 }
 
 function money(value) {
@@ -66,7 +123,7 @@ export default async function PlayerProfilePage({ params }) {
   const accent = currentTeam?.colors?.primary || "#18BDFC";
   const hasCurrentRecord = Boolean(current);
   const currentSeasonStats = goalie ? seasonStats.goalieById[playerId] || null : seasonStats.skaterById[playerId] || null;
-  const liveTeams = liveClubs(currentSeasonStats);
+  const liveTeams = liveTeamStats(currentSeasonStats, goalie);
   const careerTotals = mergeCareerStats(role, history?.career || current?.career || {}, currentSeasonStats);
   const careerBlocks = goalie
     ? [["Games played", careerTotals.gp.toLocaleString()], ["Shots against", careerTotals.sa.toLocaleString()], ["Saves", careerTotals.sv.toLocaleString()], ["Save percentage", pct(careerTotals.svPct)]]
@@ -160,7 +217,7 @@ export default async function PlayerProfilePage({ params }) {
             <div className="border-b border-[#000B36]/8 p-6 md:p-7">
               <p className="text-xs font-black uppercase tracking-[0.18em] text-[#A90117]">Season by season</p>
               <h2 className="mt-1 text-3xl font-black">Season-by-season statistics</h2>
-              <p className="mt-2 text-sm font-semibold text-[#000B36]/45">Historical team names appear with current franchise logos. The 2026–27 row updates from game logs.{goalie && " Official goalie GP through 2024–25 credits starters with the full schedule and estimates relief appearances from shots faced. GP since 2025–26 comes from recorded appearances."}</p>
+              <p className="mt-2 text-sm font-semibold text-[#000B36]/45">Historical team names appear with current franchise logos. The 2026–27 team splits update from game logs.{goalie && " Official goalie GP through 2024–25 credits starters with the full schedule and estimates relief appearances from shots faced. GP since 2025–26 comes from recorded appearances."}</p>
             </div>
             {history || current ? (
               <div className="overflow-x-auto">
@@ -182,29 +239,29 @@ export default async function PlayerProfilePage({ params }) {
                         {goalie ? <><td className="px-6 py-4 text-center font-bold tabular-nums">{row.sa}</td><td className="px-6 py-4 text-center font-bold tabular-nums">{row.sv}</td><td className="px-6 py-4 text-center font-black tabular-nums">{row.sa ? pct(row.svPct) : "—"}</td></> : <><td className="px-6 py-4 text-center font-bold tabular-nums">{row.g}</td><td className="px-6 py-4 text-center font-bold tabular-nums">{row.a}</td><td className="px-6 py-4 text-center font-black tabular-nums">{row.pts}</td></>}
                       </tr>
                     ))}
-                    {current ? (
-                      <tr className="bg-[#18BDFC]/[0.06]">
-                        <td className="px-6 py-4 font-black">2026–27 <span className="ml-2 text-[9px] font-black uppercase tracking-[0.12em] text-[#A90117]">Live</span></td>
-                        <td className="px-4 py-3">
-                          <div className="flex flex-col gap-1">
-                            {liveTeams.length ? liveTeams.map(team => <SeasonTeam key={team.firstGameId} {...team} />) : "—"}
-                          </div>
-                        </td>
-                        <td className="px-6 py-4 text-center font-bold tabular-nums">{currentSeasonStats?.gp ?? 0}</td>
-                        {goalie ? (
-                          <>
-                            <td className="px-6 py-4 text-center font-bold tabular-nums">{currentSeasonStats?.shotsAgainst ?? 0}</td>
-                            <td className="px-6 py-4 text-center font-bold tabular-nums">{currentSeasonStats?.saves ?? 0}</td>
-                            <td className="px-6 py-4 text-center font-black tabular-nums">{pct(currentSeasonStats?.savePct ?? 0)}</td>
-                          </>
-                        ) : (
-                          <>
-                            <td className="px-6 py-4 text-center font-bold tabular-nums">{currentSeasonStats?.goals ?? 0}</td>
-                            <td className="px-6 py-4 text-center font-bold tabular-nums">{currentSeasonStats?.assists ?? 0}</td>
-                            <td className="px-6 py-4 text-center font-black tabular-nums">{currentSeasonStats?.points ?? 0}</td>
-                          </>
-                        )}
-                      </tr>
+                    {(current || currentSeasonStats) ? (
+                      liveTeams.length > 1 ? (
+                        <>
+                          {liveTeams.map(team => (
+                            <tr key={team.key} className="bg-[#18BDFC]/[0.06]">
+                              <td className="px-6 py-4 font-black">2026–27</td>
+                              <td className="px-4 py-3"><SeasonTeam name={team.name} logo={team.logo} /></td>
+                              <LiveSeasonStatCells goalie={goalie} stats={team} />
+                            </tr>
+                          ))}
+                          <tr className="bg-[#18BDFC]/[0.13]">
+                            <td className="px-6 py-4 font-black">2026–27 <span className="ml-2 text-[9px] font-black uppercase tracking-[0.12em] text-[#A90117]">Live</span></td>
+                            <td className="px-4 py-3 text-sm font-black">Season total</td>
+                            <LiveSeasonStatCells goalie={goalie} stats={currentSeasonStats} total />
+                          </tr>
+                        </>
+                      ) : (
+                        <tr className="bg-[#18BDFC]/[0.06]">
+                          <td className="px-6 py-4 font-black">2026–27 <span className="ml-2 text-[9px] font-black uppercase tracking-[0.12em] text-[#A90117]">Live</span></td>
+                          <td className="px-4 py-3">{liveTeams.length ? <SeasonTeam name={liveTeams[0].name} logo={liveTeams[0].logo} /> : "—"}</td>
+                          <LiveSeasonStatCells goalie={goalie} stats={currentSeasonStats} />
+                        </tr>
+                      )
                     ) : null}
                     <tr className="bg-[#000B36] text-white">
                       <td className="px-6 py-4 font-black" colSpan={2}>Career</td>
