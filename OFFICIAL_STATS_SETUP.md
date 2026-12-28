@@ -47,3 +47,7 @@ Player IDs are normalized to four text digits (`1` -> `0001`, `174` -> `0174`). 
 SNS / EA games can be entered manually into the same three stats tabs using the same columns. Once both `Team Stats` rows for a Game ID are present and consistent, the website treats that game as final and joins the result back to the static fixture in `Schedule`.
 
 For an OT or shootout loss to count correctly in standings, enter `Finish` as `OT` or `SO` on both team rows. Use `REG` for regulation finals.
+
+## Position ID
+
+New official SIM rows include the frozen pregame even-strength lineup slot: Skater Stats Y and Goalie Stats U. IDs are LW/C/RW across lines 1–4 (1–12), LD/RD across pairs 1–3 (13–18), starter (19), and backup (20). Existing historical rows remain unchanged. IDs are not actual shared ice time and do not change after in-game substitutions.

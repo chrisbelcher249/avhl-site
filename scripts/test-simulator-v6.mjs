@@ -166,8 +166,8 @@ for (const teamId of [g1.awayId, g1.homeId]) {
 console.log('Official GP row coverage check: PASS (18 skaters + 2 dressed goalies per team).');
 
 const officialRows = buildOfficialSheetRows(1, {
-  away: { id: g1.awayId, abbreviation: data.away.abbreviation, fullName: data.away.fullName, score: g1.finalSummary.score[g1.awayId] },
-  home: { id: g1.homeId, abbreviation: data.home.abbreviation, fullName: data.home.fullName, score: g1.finalSummary.score[g1.homeId] },
+  away: { ...data.away, id: g1.awayId, abbreviation: data.away.abbreviation, fullName: data.away.fullName, score: g1.finalSummary.score[g1.awayId] },
+  home: { ...data.home, id: g1.homeId, abbreviation: data.home.abbreviation, fullName: data.home.fullName, score: g1.finalSummary.score[g1.homeId] },
   summary: g1.finalSummary,
   finish: 'REG',
 });
