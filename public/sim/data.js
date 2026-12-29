@@ -160,6 +160,7 @@ window.AVHL_DATA = {
     return {
       id: `${abbreviation.toLowerCase()}-${player.id}`,
       avhlId: player.id,
+      ...(player.formSnapshot ? {formSnapshot:player.formSnapshot} : {}),
       name: player.name,
       number: Number.isFinite(Number(player.number)) ? Number(player.number) : null,
       listedPosition: player.position || "",
