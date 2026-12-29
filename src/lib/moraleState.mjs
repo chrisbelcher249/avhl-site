@@ -1,4 +1,10 @@
 import {cap,demand,tradeBoost,meetingEffect} from './moraleModel.mjs'
+const easternDay=new Intl.DateTimeFormat('sv-SE',{timeZone:'America/New_York'})
+// Use civil dates so the Monday boundary follows Eastern daylight saving time.
+function weekOf(day){
+ const d=new Date(day+'T00:00:00Z')
+ return d.getTime()-((d.getUTCDay()+6)%7)*86400000
+}
 export function updateLedger(data,old,date,trades,meeting){
  const {P,clubs}=data
  const state=structuredClone(old||{revision:0,players:{},meetings:[],games:{}})
@@ -8,12 +14,21 @@ export function updateLedger(data,old,date,trades,meeting){
  if((state.games[c]||0)>games.length)throw Error('Outdated team results')
  state.games[c]=games.length
  }
+ const week=weekOf(meeting?easternDay.format(meeting.at):date)
+ const remaining=data.individualRemaining=Object.fromEntries(Object.keys(clubs).map(c=>[c,5]))
+ for(const e of state.meetings){
+   if(e.player && remaining[e.team]>0 && weekOf(easternDay.format(e.at))===week)remaining[e.team]--
+ }
  if(meeting){
  const {team,player,id}=meeting
  if(!clubs[team]||(player&&P[player]?.team!==team))throw Error('Invalid meeting')
  const gp=state.games[team],previous=state.meetings.filter(e=>e.team===team&&e.player===player&&gp-e.gp<10)
  if(state.meetings.some(e=>e.id===id)||previous.some(e=>meeting.at-e.at<15000))throw Error('Duplicate meeting')
  
+ if(player){
+   if(!remaining[team])throw Error('Weekly individual meeting limit')
+   remaining[team]--
+ }
  state.meetings.push({...meeting,gp,delta:meetingEffect(previous.length)})
  changed=true
  }

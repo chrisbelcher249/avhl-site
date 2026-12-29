@@ -12,6 +12,7 @@ async function respond(meeting){
  const data=await loadMorale(players,meeting)
  return Response.json(data,{headers:{'Cache-Control':'no-store'}})
  }catch(e){
+ if(e.message==='Weekly individual meeting limit')return Response.json({error:'All five individual meetings used. Resets Monday at midnight ET.'},{status:429})
  console.error('Morale unavailable',e.message)
  return Response.json({error:e.message==='Duplicate meeting'?'Meeting already submitted. Wait 15 seconds.':e.message==='Meeting limit'?'Ten meetings in this window.':'Unable to verify current data. Refresh before trying again.'},{status:503})
  }
