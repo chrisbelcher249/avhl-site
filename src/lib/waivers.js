@@ -52,6 +52,28 @@ export function latestWaiverRecords(records) {
   return [...byKey.values()];
 }
 
+// Pending waivers are a display status only; roster slots and salary remain
+// until a confirmed release or claim is processed.
+export function pendingWaiverPlayerIdsByTeam(players = [], records = []) {
+  const byName = new Map();
+  for (const player of players) {
+    const key = waiverPlayerKey(player.name);
+    if (!byName.has(key)) byName.set(key, []);
+    byName.get(key).push(player);
+  }
+  const pending = {};
+  for (const record of latestWaiverRecords(records)) {
+    if (record.outcome !== "On Waivers" || isLegacyWaiver(record)) continue;
+    const team = teamByAbbreviation.get(record.team);
+    const matches = byName.get(waiverPlayerKey(record.player)) || [];
+    if (!team || matches.length !== 1 || matches[0].currentTeam !== team.name) continue;
+    const id = String(matches[0].id);
+    const ids = (pending[record.team] ||= []);
+    if (!ids.includes(id)) ids.push(id);
+  }
+  return pending;
+}
+
 export function applyWaiverOutcomes(players, records) {
   const warnings = [];
   const updated = (players || []).map((player) => ({ ...player }));

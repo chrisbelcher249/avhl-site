@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { teams } from "../data/teams.js";
 import { buildTeamRosterAndCap, rosterRules } from "../data/salaryCap.js";
 import { computeCapObligations } from "../src/lib/capObligations.js";
-import { applyWaiverOutcomes } from "../src/lib/waivers.js";
+import { applyWaiverOutcomes, pendingWaiverPlayerIdsByTeam } from "../src/lib/waivers.js";
 import { parseCapSheetLedger, compareCapLedgers } from "../src/lib/capSheetLedger.js";
 
 const teamName = (abbreviation) => {
@@ -88,6 +88,37 @@ const roster29 = Array.from({ length: 29 }, (_, index) => ({
 }));
 assert.equal(buildTeamRosterAndCap(roster29, teamName("DEN")).rosterSizeCompliant, false);
 assert.equal(buildTeamRosterAndCap(roster29.slice(0, 28), teamName("DEN")).rosterSizeCompliant, true);
+
+// Pending waivers annotate roster excess without changing enforcement.
+const fullRoster = roster29.map((player, index) => ({
+  ...player, aav: 3_000_000,
+  position: index < 18 ? "C" : index < 26 ? "D" : "G",
+  role: index < 26 ? "Skater" : "Goalie",
+}));
+const pendingWaiver = { row: 10, team: "DEN", player: "F Test Player 1", outcome: "On Waivers" };
+const pendingIds = pendingWaiverPlayerIdsByTeam(fullRoster, [pendingWaiver]);
+assert.deepEqual(pendingIds, { DEN: ["0001"] });
+assert.equal(applyWaiverOutcomes(fullRoster, [pendingWaiver]).players[0].currentTeam, teamName("DEN"));
+const pendingRoster = buildTeamRosterAndCap(fullRoster, teamName("DEN"), { pendingWaiverPlayerIds: pendingIds.DEN });
+assert.equal(pendingRoster.count, 29);
+assert.equal(pendingRoster.payroll, 87_000_000);
+assert.equal(pendingRoster.rosterSizeCompliant, false);
+assert.equal(pendingRoster.compliant, false);
+assert.equal(pendingRoster.rosterSizeWaiverPending, true);
+assert.equal(pendingRoster.rosterActionRequired, false);
+assert.equal(pendingRoster.waiverPending, true);
+assert.equal(pendingRoster.status, "Waiver pending");
+assert.equal(buildTeamRosterAndCap(fullRoster, teamName("DEN")).rosterActionRequired, true);
+const tooMany = [...fullRoster, { ...fullRoster[0], id: "0030", name: "Extra skater" }];
+assert.equal(buildTeamRosterAndCap(tooMany, teamName("DEN"), { pendingWaiverPlayerIds: pendingIds.DEN }).waiverPending, false);
+const overCapPending = fullRoster.map(player => ({ ...player, aav: 4_000_000 }));
+assert.equal(buildTeamRosterAndCap(overCapPending, teamName("DEN"), { pendingWaiverPlayerIds: pendingIds.DEN }).waiverPending, false);
+assert.equal(buildTeamRosterAndCap(tooMany, teamName("DEN"), { pendingWaiverPlayerIds: pendingIds.DEN, ltirPlayerIds: ["0001"] }).rosterSizeWaiverPending, false);
+assert.deepEqual(pendingWaiverPlayerIdsByTeam(fullRoster, [pendingWaiver, { ...pendingWaiver, row: 11, outcome: "Cleared" }]), {});
+assert.deepEqual(pendingWaiverPlayerIdsByTeam(fullRoster, [{ ...pendingWaiver, team: "POR" }]), {});
+assert.deepEqual(pendingWaiverPlayerIdsByTeam(fullRoster, [{ ...pendingWaiver, submittedAt: "2026-10-01" }]), {});
+assert.deepEqual(pendingWaiverPlayerIdsByTeam(fullRoster, [pendingWaiver, pendingWaiver]), { DEN: ["0001"] });
+console.log("Pending-waiver display status and unchanged roster enforcement PASS");
 
 // The floor is assessed before LTIR relief, but the $100M ceiling
 // and active-roster requirements continue to apply after LTIR.

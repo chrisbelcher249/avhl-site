@@ -9,16 +9,16 @@ function compactMoney(value) {
   return `${value < 0 ? "−" : ""}$${Math.abs(millions).toFixed(Number.isInteger(Math.abs(millions)) ? 0 : 2)}M`;
 }
 
-function StatusDot({ passed }) {
-  return <span className={`inline-block h-2.5 w-2.5 rounded-full ${passed ? "bg-emerald-600" : "bg-[#A90117]"}`} aria-hidden="true" />;
+function StatusDot({ passed, pending = false }) {
+  return <span className={`inline-block h-2.5 w-2.5 rounded-full ${passed ? "bg-emerald-600" : pending ? "bg-amber-500" : "bg-[#A90117]"}`} aria-hidden="true" />;
 }
 
-function CountCell({ value, required, maximum = false }) {
+function CountCell({ value, required, maximum = false, pending = false }) {
   const passed = maximum ? value <= required : value >= required;
   return (
     <div className="flex items-center justify-center gap-2 font-black">
-      <StatusDot passed={passed} />
-      <span>{value}</span>
+      <StatusDot passed={passed} pending={pending} />
+      <span>{maximum && !passed ? `${value}/${required}` : value}</span>
     </div>
   );
 }
@@ -37,7 +37,7 @@ const columns = [
 
 function sortValue(row, key) {
   if (key === "team") return row.team.abbreviation;
-  if (key === "status") return row.roster.compliant ? 0 : 1;
+  if (key === "status") return row.roster.compliant ? 0 : row.roster.waiverPending ? 1 : 2;
   return row.roster[key];
 }
 
@@ -118,7 +118,7 @@ export default function CapComplianceTable({ rows, rosterRules }) {
                   <td className={`px-4 py-4 text-right text-sm font-black ${roster.capSpace < 0 ? "text-[#A90117]" : "text-[#000B36]/65"}`}>
                     {compactMoney(roster.capSpace)}
                   </td>
-                  <td className="px-4 py-4 text-center"><CountCell value={roster.count} required={rosterRules.maximumPlayers} maximum /></td>
+                  <td className="px-4 py-4 text-center"><CountCell value={roster.count} required={rosterRules.maximumPlayers} maximum pending={roster.rosterSizeWaiverPending} /></td>
                   <td className="px-4 py-4 text-center"><CountCell value={roster.forwardsCount} required={rosterRules.minimumForwards} /></td>
                   <td className="px-4 py-4 text-center"><CountCell value={roster.defensemenCount} required={rosterRules.minimumDefensemen} /></td>
                   <td className="px-4 py-4 text-center"><CountCell value={roster.goaliesCount} required={rosterRules.minimumGoalies} /></td>
@@ -128,8 +128,15 @@ export default function CapComplianceTable({ rows, rosterRules }) {
                       <span className="inline-flex rounded-full bg-emerald-50 px-3 py-1.5 text-xs font-black uppercase tracking-wide text-emerald-700">Compliant</span>
                     ) : (
                       <div>
-                        <span className="inline-flex rounded-full bg-red-50 px-3 py-1.5 text-xs font-black uppercase tracking-wide text-[#A90117]">Needs action</span>
-                        <p className="mt-1.5 max-w-64 text-[11px] font-bold leading-4 text-[#000B36]/45">{roster.issues.join(" · ")}</p>
+                        <span className={`inline-flex rounded-full px-3 py-1.5 text-xs font-black uppercase tracking-wide ${roster.waiverPending ? "bg-amber-50 text-amber-800" : "bg-red-50 text-[#A90117]"}`}>
+                          {roster.waiverPending ? "Waiver pending" : "Needs action"}
+                        </span>
+                        <p className="mt-1.5 max-w-64 text-[11px] font-bold leading-4 text-[#000B36]/55">
+                          {roster.waiverPending ? `${roster.count}/${rosterRules.maximumPlayers} — awaiting waiver outcome` : roster.issues.join(" · ")}
+                        </p>
+                        {roster.pendingWaiverNames?.length > 0 && !roster.rosterCompliant ? (
+                          <p className="mt-1 max-w-64 text-[11px] font-semibold text-amber-800">On waivers: {roster.pendingWaiverNames.join(", ")}</p>
+                        ) : null}
                       </div>
                     )}
                   </td>

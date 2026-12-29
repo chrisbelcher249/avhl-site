@@ -1,4 +1,5 @@
 import { getTrades } from "./trades";
+import { pendingWaiverPlayerIdsByTeam } from "./waivers";
 import { loadCapSheet } from "./capSheetLedger";
 import { readCapLedgerValues } from "./googleSheetsWrite";
 import { PLAYER_SHEET_ID } from "./players";
@@ -66,13 +67,15 @@ export async function getCapContext(players = [], waiverRecords = [], injuryStat
     ? "The official financial ledger requires review." : null;
   const error = ltir.error || tradeResult.error || ledgerError;
   const capSheetAudit = options.auditSheet ? { snapshots: obligations.ledger.length, errors: obligations.errors, warnings: obligations.warnings } : null;
-  return { ...ltir, obligations, capSheetAudit, warnings, error };
+  const pendingWaiversByTeam = waiverError ? {} : pendingWaiverPlayerIdsByTeam(players, waiverRecords);
+  return { ...ltir, obligations, capSheetAudit, warnings, error, pendingWaiversByTeam };
 }
 
 export function teamCapOptions(teamAbbreviation, context) {
   return {
     obligations: context?.obligations || {},
     ltirPlayerIds: context?.ltirPlayerIdsByTeam?.[teamAbbreviation] || [],
+    pendingWaiverPlayerIds: context?.pendingWaiversByTeam?.[teamAbbreviation] || [],
     capDataError: Boolean(context?.error),
   };
 }

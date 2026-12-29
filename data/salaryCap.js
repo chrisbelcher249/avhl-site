@@ -114,6 +114,15 @@ export function buildTeamRosterAndCap(playerList, teamName, options = {}) {
   const rosterSizeCompliant = rosterPlayers.length <= rosterRules.maximumPlayers;
   const rosterCompliant = forwardsCompliant && defensemenCompliant && goaliesCompliant && rosterSizeCompliant;
   const compliant = salaryCompliant && rosterCompliant;
+  // Pending waivers must not alter payroll or enforcement. Only distinguish
+  // an excess already covered by waivers from an unaddressed excess.
+  const pendingWaiverIds = new Set((options.pendingWaiverPlayerIds || []).map(String));
+  const pendingWaiverPlayers = rosterPlayers.filter(player => pendingWaiverIds.has(String(player.id)));
+  const rosterExcess = Math.max(0, rosterPlayers.length - rosterRules.maximumPlayers);
+  const rosterSizeWaiverPending = rosterExcess > 0 && pendingWaiverPlayers.length >= rosterExcess;
+  const rosterActionRequired = !forwardsCompliant || !defensemenCompliant || !goaliesCompliant ||
+    (!rosterSizeCompliant && !rosterSizeWaiverPending);
+  const waiverPending = salaryCompliant && !rosterCompliant && !rosterActionRequired;
 
   const issues = [];
   if (options.capDataError) issues.push("Cap accounting data unavailable");
@@ -167,10 +176,14 @@ export function buildTeamRosterAndCap(playerList, teamName, options = {}) {
     defensemenCompliant,
     goaliesCompliant,
     rosterSizeCompliant,
+    rosterSizeWaiverPending,
+    rosterActionRequired,
+    pendingWaiverPlayers,
+    waiverPending,
     rosterCompliant,
     compliant,
     issues,
-    status: compliant ? "Fully compliant" : "Needs attention",
+    status: compliant ? "Fully compliant" : waiverPending ? "Waiver pending" : "Needs attention",
   };
 }
 

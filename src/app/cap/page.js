@@ -49,6 +49,10 @@ export default async function CapPage() {
           overCap: roster.overCap,
           belowFloor: roster.belowFloor,
           rosterCompliant: roster.rosterCompliant,
+          rosterActionRequired: roster.rosterActionRequired,
+          rosterSizeWaiverPending: roster.rosterSizeWaiverPending,
+          waiverPending: roster.waiverPending,
+          pendingWaiverNames: roster.pendingWaiverPlayers.map(player => player.name),
           compliant: roster.compliant,
           issues: roster.issues,
         },
@@ -60,7 +64,8 @@ export default async function CapPage() {
     compliant: teamRows.filter(({ roster }) => roster.compliant).length,
     overCap: teamRows.filter(({ roster }) => roster.overCap).length,
     belowFloor: teamRows.filter(({ roster }) => roster.belowFloor).length,
-    rosterIssues: teamRows.filter(({ roster }) => !roster.rosterCompliant).length,
+    rosterIssues: teamRows.filter(({ roster }) => roster.rosterActionRequired).length,
+    waiverPending: teamRows.filter(({ roster }) => roster.waiverPending).length,
   };
 
   return (
@@ -73,12 +78,13 @@ export default async function CapPage() {
           <p className="mt-5 max-w-3xl text-base font-semibold leading-7 text-white/65 md:text-lg">
             Live salary and roster compliance for every AVHL team. The {compactMoney(salaryCapRules.floor)} floor applies before LTIR relief; effective payroll can fall below it due to LTIR and still be compliant. The {compactMoney(salaryCapRules.cap)} ceiling, minimums of {rosterRules.minimumForwards} F, {rosterRules.minimumDefensemen} D, and {rosterRules.minimumGoalies} G, and {rosterRules.maximumPlayers}-player active roster maximum still apply.
           </p>
-          <div className="mt-8 grid max-w-4xl gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-8 grid max-w-5xl gap-3 sm:grid-cols-2 lg:grid-cols-5">
             {[
               [summary.compliant, "Fully compliant"],
               [summary.overCap, "Over cap"],
               [summary.belowFloor, "Below floor"],
               [summary.rosterIssues, "Roster issues"],
+              [summary.waiverPending, "Waiver pending"],
             ].map(([value, label]) => (
               <div key={label} className="rounded-2xl border border-white/12 bg-white/[0.06] px-5 py-4 backdrop-blur">
                 <p className="text-3xl font-black">{value}</p>
@@ -95,7 +101,7 @@ export default async function CapPage() {
             <p className="text-xs font-black uppercase tracking-[0.18em] text-[#A90117]">All 40 teams</p>
             <h2 className="mt-1 text-3xl font-black">Current compliance</h2>
           </div>
-          <p className="text-xs font-bold text-[#000B36]/45">Click a column heading to sort · Green dot = requirement met · Red dot = action required</p>
+          <p className="text-xs font-bold text-[#000B36]/45">Click a column heading to sort · Green = requirement met · Amber = waiver pending · Red = action required</p>
         </div>
 
         {context.error ? (
@@ -121,7 +127,7 @@ export default async function CapPage() {
         <CapComplianceTable rows={teamRows} rosterRules={rosterRules} />
 
         <p className="mt-5 text-xs font-semibold leading-5 text-[#000B36]/42">
-          Salary figures include active roster obligations, retained salary, waiver-release dead cap, and LTIR relief where applicable. The original contract salaries remain unchanged. Top 20 Avg OVR is based on the highest-rated available roster players. Team pages use the same cap accounting.
+          Salary figures include active roster obligations, retained salary, waiver-release dead cap, and LTIR relief where applicable. Pending waivers retain their roster slots and cap charges until resolved. The original contract salaries remain unchanged. Top 20 Avg OVR is based on the highest-rated available roster players. Team pages use the same cap accounting.
         </p>
       </section>
     </main>

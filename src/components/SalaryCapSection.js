@@ -18,11 +18,11 @@ function compactMoney(value) {
   return `$${Math.round(value / 1_000)}K`;
 }
 
-function Check({ passed, children }) {
+function Check({ passed, pending = false, children }) {
   return (
     <div className="flex items-start gap-3 rounded-2xl border border-[#000B36]/10 bg-white p-4">
-      <span className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-xs font-black text-white ${passed ? "bg-emerald-600" : "bg-[#A90117]"}`}>
-        {passed ? "✓" : "×"}
+      <span className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-xs font-black text-white ${passed ? "bg-emerald-600" : pending ? "bg-amber-600" : "bg-[#A90117]"}`}>
+        {passed ? "✓" : pending ? "…" : "×"}
       </span>
       <p className="pt-0.5 text-sm font-bold leading-5">{children}</p>
     </div>
@@ -30,7 +30,7 @@ function Check({ passed, children }) {
 }
 
 export default function SalaryCapSection({ roster, primary }) {
-  const statusColor = roster.compliant ? "#087A4A" : "#A90117";
+  const statusColor = roster.compliant ? "#087A4A" : roster.waiverPending ? "#A16207" : "#A90117";
   const payrollWidth = Math.max(0, Math.min(100, (roster.payroll / salaryCapRules.cap) * 100));
   const capSpaceText = roster.capSpace >= 0
     ? `${formatMoney(roster.capSpace)} available`
@@ -61,7 +61,7 @@ export default function SalaryCapSection({ roster, primary }) {
               ["Current payroll", formatMoney(roster.payroll)],
               ["Cap position", capSpaceText],
               ["Floor position (pre-LTIR)", floorText],
-              ["Active roster", `${roster.count} players`],
+              ["Active roster", `${roster.count}/${rosterRules.maximumPlayers} players`],
             ].map(([label, value]) => (
               <div key={label} className="rounded-2xl border border-[#000B36]/10 bg-[#F6F8FC] p-5">
                 <p className="text-[10px] font-black uppercase tracking-[0.16em] text-[#000B36]/40">{label}</p>
@@ -115,11 +115,20 @@ export default function SalaryCapSection({ roster, primary }) {
             ) : null}
           </div>
 
+          {roster.pendingWaiverPlayers?.length > 0 && !roster.rosterSizeCompliant ? (
+            <div className="mt-6 rounded-2xl border border-amber-200 bg-amber-50 p-4 text-sm font-semibold text-amber-950">
+              <p className="font-black">On waivers: {roster.pendingWaiverPlayers.map(player => player.name).join(", ")}</p>
+              <p className="mt-1">Pending waivers still occupy roster slots and count toward payroll until a release or claim is confirmed.{roster.rosterSizeWaiverPending ? " The current roster excess is covered by pending waivers." : " Additional roster action is still required."}</p>
+            </div>
+          ) : null}
+
           <div className="mt-6 grid gap-3 md:grid-cols-2 xl:grid-cols-4">
             <Check passed={!roster.overCap}>Payroll is at or below the {formatMoney(salaryCapRules.cap)} salary cap.</Check>
             <Check passed={!roster.belowFloor}>Cap obligations before LTIR meet the {formatMoney(salaryCapRules.floor)} salary floor.</Check>
             <Check passed={roster.contractsCompliant}>Every salary is between {formatMoney(salaryCapRules.minimumSalary)} and {formatMoney(salaryCapRules.maximumSalary)}.</Check>
-            <Check passed={roster.rosterSizeCompliant}>Roster has no more than {rosterRules.maximumPlayers} total players.</Check>
+            <Check passed={roster.rosterSizeCompliant} pending={roster.rosterSizeWaiverPending}>
+              {roster.rosterSizeWaiverPending ? `${roster.count}/${rosterRules.maximumPlayers} — waiver pending.` : `Roster has no more than ${rosterRules.maximumPlayers} total players.`}
+            </Check>
             <Check passed={roster.forwardsCompliant}>At least {rosterRules.minimumForwards} forwards ({roster.forwardsCount} currently).</Check>
             <Check passed={roster.defensemenCompliant}>At least {rosterRules.minimumDefensemen} defensemen ({roster.defensemenCount} currently).</Check>
             <Check passed={roster.goaliesCompliant}>At least {rosterRules.minimumGoalies} goalies ({roster.goalies.length} currently).</Check>
