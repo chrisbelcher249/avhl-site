@@ -1,3 +1,4 @@
+import MoralePanel from "@/components/MoralePanel";
 import { teamCaptains } from "@/lib/captains";
 import { getTeams } from "@/lib/teams";
 import SeasonTeam from "@/components/SeasonTeam";
@@ -197,6 +198,7 @@ export default async function PlayerProfilePage({ params }) {
           </div>
         )}
 
+        <MoralePanel playerId={playerId} />
         <PlayerSeasonStatsSection goalie={goalie} stats={currentSeasonStats} scheduleById={seasonStats.scheduleById} />
 
         <div className="mt-8 grid gap-6 lg:grid-cols-[0.7fr_1.3fr]">
