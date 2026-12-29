@@ -34,6 +34,7 @@ export async function getLtirContext(players = [], injuryState = null, waiverErr
       warnings.push(`LTIR: ${player.name} is no longer on ${record.team}; designation must be reconciled.`);
       continue;
     }
+    if (player.onWaivers) continue;
     const injury = activeInjuries.get(String(player.id));
     const eligible = injury && injury.storageKey === record.injuryKey && injury.gamesRemaining > 0 && injury.gamesMissed >= 10;
     if (eligible) {

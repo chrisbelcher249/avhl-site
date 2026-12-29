@@ -62,7 +62,7 @@ assert.equal(trade303Players[0].aav, 4_000_000);
 assert.equal(trade303Players[1].aav, 5_000_000);
 
 const clearance = { row: 2, team: "DEN", player: "F John Smith", outcome: "Cleared", claimedBy: "" };
-const waived = applyWaiverOutcomes([basePlayer], [clearance]);
+const waived = applyWaiverOutcomes([{ ...basePlayer, currentTeam: "UFA" }], [clearance]);
 assert.equal(waived.players[0].currentTeam, "UFA");
 const released = computeCapObligations(waived.players, trades, [clearance]);
 assert.equal(released.deadCapByTeam.DEN, 750_000);
@@ -89,7 +89,7 @@ const roster29 = Array.from({ length: 29 }, (_, index) => ({
 assert.equal(buildTeamRosterAndCap(roster29, teamName("DEN")).rosterSizeCompliant, false);
 assert.equal(buildTeamRosterAndCap(roster29.slice(0, 28), teamName("DEN")).rosterSizeCompliant, true);
 
-// Pending waivers annotate roster excess without changing enforcement.
+// Pending waivers preserve ownership and remove cap/roster obligations.
 const fullRoster = roster29.map((player, index) => ({
   ...player, aav: 3_000_000,
   position: index < 18 ? "C" : index < 26 ? "D" : "G",
@@ -100,25 +100,34 @@ const pendingIds = pendingWaiverPlayerIdsByTeam(fullRoster, [pendingWaiver]);
 assert.deepEqual(pendingIds, { DEN: ["0001"] });
 assert.equal(applyWaiverOutcomes(fullRoster, [pendingWaiver]).players[0].currentTeam, teamName("DEN"));
 const pendingRoster = buildTeamRosterAndCap(fullRoster, teamName("DEN"), { pendingWaiverPlayerIds: pendingIds.DEN });
-assert.equal(pendingRoster.count, 29);
-assert.equal(pendingRoster.payroll, 87_000_000);
-assert.equal(pendingRoster.rosterSizeCompliant, false);
-assert.equal(pendingRoster.compliant, false);
-assert.equal(pendingRoster.rosterSizeWaiverPending, true);
+assert.equal(pendingRoster.count, 28);
+assert.equal(pendingRoster.payroll, 84_000_000);
+assert.equal(pendingRoster.rosterSizeCompliant, true);
+assert.equal(pendingRoster.compliant, true);
 assert.equal(pendingRoster.rosterActionRequired, false);
 assert.equal(pendingRoster.waiverPending, true);
-assert.equal(pendingRoster.status, "Waiver pending");
+assert.equal(pendingRoster.status, "Fully compliant");
+assert.equal(pendingRoster.displaySkaters.find(p => p.id === "0001").capHit, 0);
+assert.equal(pendingRoster.displaySkaters.find(p => p.id === "0001").aav, 3_000_000);
 assert.equal(buildTeamRosterAndCap(fullRoster, teamName("DEN")).rosterActionRequired, true);
 const tooMany = [...fullRoster, { ...fullRoster[0], id: "0030", name: "Extra skater" }];
-assert.equal(buildTeamRosterAndCap(tooMany, teamName("DEN"), { pendingWaiverPlayerIds: pendingIds.DEN }).waiverPending, false);
+assert.equal(buildTeamRosterAndCap(tooMany, teamName("DEN"), { pendingWaiverPlayerIds: pendingIds.DEN }).rosterActionRequired, true);
 const overCapPending = fullRoster.map(player => ({ ...player, aav: 4_000_000 }));
-assert.equal(buildTeamRosterAndCap(overCapPending, teamName("DEN"), { pendingWaiverPlayerIds: pendingIds.DEN }).waiverPending, false);
-assert.equal(buildTeamRosterAndCap(tooMany, teamName("DEN"), { pendingWaiverPlayerIds: pendingIds.DEN, ltirPlayerIds: ["0001"] }).rosterSizeWaiverPending, false);
+assert.equal(buildTeamRosterAndCap(overCapPending, teamName("DEN"), { pendingWaiverPlayerIds: pendingIds.DEN }).compliant, false);
+const overlap = buildTeamRosterAndCap(fullRoster, teamName("DEN"), { pendingWaiverPlayerIds: pendingIds.DEN, ltirPlayerIds: ["0001"] });
+assert.equal(overlap.payroll, 84_000_000);
+assert.equal(overlap.capBreakdown.ltirRelief, 0);
+assert.equal(overlap.capBreakdown.waiverRelief, 3_000_000);
+const legacyPending = applyWaiverOutcomes([{ ...fullRoster[0], currentTeam: "Pending UFA" }], [pendingWaiver]).players[0];
+assert.equal(legacyPending.currentTeam, teamName("DEN"));
+assert.equal(legacyPending.onWaivers, true);
+assert.equal(buildTeamRosterAndCap([legacyPending], teamName("DEN")).count, 0);
+assert.equal(buildTeamRosterAndCap([legacyPending], teamName("DEN"), { obligations: { retainedByPlayer: { "0001": { total: 1_000_000 } }, retainedByTeam: { DEN: 400_000 } } }).payroll, 400_000);
 assert.deepEqual(pendingWaiverPlayerIdsByTeam(fullRoster, [pendingWaiver, { ...pendingWaiver, row: 11, outcome: "Cleared" }]), {});
 assert.deepEqual(pendingWaiverPlayerIdsByTeam(fullRoster, [{ ...pendingWaiver, team: "POR" }]), {});
 assert.deepEqual(pendingWaiverPlayerIdsByTeam(fullRoster, [{ ...pendingWaiver, submittedAt: "2026-10-01" }]), {});
 assert.deepEqual(pendingWaiverPlayerIdsByTeam(fullRoster, [pendingWaiver, pendingWaiver]), { DEN: ["0001"] });
-console.log("Pending-waiver display status and unchanged roster enforcement PASS");
+console.log("Pending-waiver ownership, cap relief, roster and LTIR overlap PASS");
 
 // The floor is assessed before LTIR relief, but the $100M ceiling
 // and active-roster requirements continue to apply after LTIR.
@@ -159,7 +168,7 @@ assert.equal(invalidFloor.payroll, 57_500_000);
 assert.equal(invalidFloor.belowFloor, true);
 assert.equal(invalidFloor.ltirFloorException, false);
 assert.equal(invalidFloor.compliant, false);
-assert.ok(invalidFloor.issues.some((issue) => issue.includes("below floor before LTIR")));
+assert.ok(invalidFloor.issues.some((issue) => issue.includes("below floor before relief")));
 
 console.log("AVHL cap accounting: retention, double retention, waivers, 28 players, and LTIR-only floor exception PASS");
 
@@ -203,7 +212,7 @@ fixture[48] = [...fixture[47]];
 assert.ok(parseCapSheetLedger(asCsv()).errors.some(e => e.includes("duplicate")));
 console.log("Structured Cap sheet snapshot validation PASS");
 
-// A later contract must not erase an earlier cleared-waiver obligation.
+// Confirmed re-signing permanently extinguishes a prior release obligation.
 fixture[48] = Array(22).fill("");
 fixture[47] = Array(22).fill("");
 fixture[47][0] = "0001"; fixture[47][1] = "John Smith"; fixture[47][2] = teamName("DEN");
@@ -213,7 +222,20 @@ const resigned = {...basePlayer, aav:900000, yearsLeft:1, signedContract:{}};
 const reSigningLedger = parseCapSheetLedger(asCsv(), [resigned], [], [clearance]);
 assert.deepEqual(reSigningLedger.errors, []);
 assert.deepEqual(reSigningLedger.warnings, []);
-assert.equal(buildTeamRosterAndCap([resigned], teamName("DEN"), {obligations:reSigningLedger}).payroll, 1650000);
+assert.equal(buildTeamRosterAndCap([resigned], teamName("DEN"), {obligations:reSigningLedger}).payroll, 900000);
 fixture[47][9] = 3;
 assert.ok(parseCapSheetLedger(asCsv(), [resigned], [], [clearance]).errors.length);
-console.log("Authoritative waiver snapshot survives re-signing PASS");
+fixture[47][9] = 2;
+const laterClearance = { ...clearance, row: 4, team: "ARI" };
+const laterUfa = { ...basePlayer, currentTeam: "UFA" };
+const laterLedger = parseCapSheetLedger(asCsv(), [laterUfa], [], [clearance, laterClearance]);
+assert.equal(laterLedger.deadCapByTeam.DEN || 0, 0);
+assert.ok(laterLedger.warnings.some(w => w.includes("row 4")));
+fixture[47] = Array(22).fill("");
+for (const row of fixture.slice(1,41)) row[4] = 0;
+const deletedSnapshot = parseCapSheetLedger(asCsv(), [resigned], [], [clearance]);
+assert.deepEqual(deletedSnapshot.errors, []);
+assert.deepEqual(deletedSnapshot.warnings, []);
+assert.ok(parseCapSheetLedger(asCsv(), [laterUfa], [], [clearance]).warnings.length);
+assert.equal(applyWaiverOutcomes([resigned], [clearance]).players[0].currentTeam, teamName("DEN"));
+console.log("Confirmed signing extinguishes old dead cap; later waiver needs a fresh snapshot PASS");

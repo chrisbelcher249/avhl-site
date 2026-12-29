@@ -114,15 +114,15 @@ function SortHeader({ label, column, sort, onSort, align = "left" }) {
 }
 
 export default function RosterSection({ roster, primary, teamSlug, injuredPlayerIds = [], leaders = [] }) {
-  const hasSkaters = roster.skaters.length > 0;
-  const hasGoalies = roster.goalies.length > 0;
+  const hasSkaters = (roster.displaySkaters || roster.skaters).length > 0;
+  const hasGoalies = (roster.displayGoalies || roster.goalies).length > 0;
   const [type, setType] = useState(hasSkaters ? "skaters" : "goalies");
   const [sort, setSort] = useState({ key: "overall", direction: "desc" });
 
   const isGoalie = type === "goalies";
 
   const players = useMemo(() => {
-    const list = type === "goalies" ? roster.goalies : roster.skaters;
+    const list = type === "goalies" ? (roster.displayGoalies || roster.goalies) : (roster.displaySkaters || roster.skaters);
     return [...list].sort((a, b) => {
       const primaryComparison = compareValues(
         sortableValue(a, sort.key, isGoalie),
@@ -148,7 +148,7 @@ export default function RosterSection({ roster, primary, teamSlug, injuredPlayer
     setSort({ key: "overall", direction: "desc" });
   }
 
-  if (!roster.count) {
+  if (!roster.count && !roster.waiverCount) {
     return (
       <div className="rounded-3xl border border-dashed border-[#000B36]/20 bg-white p-8 text-center md:p-12">
         <p className="text-2xl font-black">No current players listed.</p>
@@ -164,10 +164,10 @@ export default function RosterSection({ roster, primary, teamSlug, injuredPlayer
           <p className="text-xs font-black uppercase tracking-[0.18em] text-[#A90117]">2026–27 active roster</p>
           <h2 className="mt-1 text-2xl font-black md:text-3xl">Current roster</h2>
           <p className="mt-1 text-sm font-semibold text-[#000B36]/45">
-            {roster.count} total · {roster.skaters.length} skaters · {roster.goalies.length} goalies · click any column to sort
+            {roster.count} active · {roster.skaters.length} skaters · {roster.goalies.length} goalies{roster.waiverCount > 0 ? ` · ${roster.waiverCount} on waivers` : ""} · click any column to sort
           </p>
           <p className="mt-1 text-xs font-semibold text-[#000B36]/55">
-            AAV is the full contract salary; cap hit is what this team pays after retained salary.
+            AAV is the full contract salary; cap hit excludes retained salary and players on waivers.
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-3">
@@ -204,6 +204,7 @@ export default function RosterSection({ roster, primary, teamSlug, injuredPlayer
                 <td className="min-w-[16rem] whitespace-nowrap px-2 py-3">
                   <Link href={`/players/${player.id}`} className="inline-flex items-center font-black hover:underline" style={{ textDecorationColor: primary }}>
                     {player.name}
+                     {player.onWaivers ? <span className="ml-2 whitespace-nowrap rounded-full bg-amber-100 px-2 py-1 text-[10px] font-black text-amber-900">ON WAIVERS</span> : null}
                     {leaders.filter(p => p.id === player.id).map(p => <span key={p.id} className="ml-2"><Letter letter={p.letter} /></span>)}
                     {injuredPlayerIds.includes(String(player.id)) ? <span className="ml-2 rounded-full bg-[#A90117]/10 px-2 py-0.5 text-[10px] font-black uppercase tracking-wide text-[#A90117]">INJ</span> : null}
                   </Link>

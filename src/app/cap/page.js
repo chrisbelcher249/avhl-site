@@ -84,7 +84,7 @@ export default async function CapPage() {
               [summary.overCap, "Over cap"],
               [summary.belowFloor, "Below floor"],
               [summary.rosterIssues, "Roster issues"],
-              [summary.waiverPending, "Waiver pending"],
+              [summary.waiverPending, "Teams with waivers"],
             ].map(([value, label]) => (
               <div key={label} className="rounded-2xl border border-white/12 bg-white/[0.06] px-5 py-4 backdrop-blur">
                 <p className="text-3xl font-black">{value}</p>
@@ -101,7 +101,7 @@ export default async function CapPage() {
             <p className="text-xs font-black uppercase tracking-[0.18em] text-[#A90117]">All 40 teams</p>
             <h2 className="mt-1 text-3xl font-black">Current compliance</h2>
           </div>
-          <p className="text-xs font-bold text-[#000B36]/45">Click a column heading to sort · Green = requirement met · Amber = waiver pending · Red = action required</p>
+          <p className="text-xs font-bold text-[#000B36]/45">Click a column heading to sort · Green = requirement met · Amber = on waivers · Red = action required</p>
         </div>
 
         {context.error ? (
@@ -127,7 +127,7 @@ export default async function CapPage() {
         <CapComplianceTable rows={teamRows} rosterRules={rosterRules} />
 
         <p className="mt-5 text-xs font-semibold leading-5 text-[#000B36]/42">
-          Salary figures include active roster obligations, retained salary, waiver-release dead cap, and LTIR relief where applicable. Pending waivers retain their roster slots and cap charges until resolved. The original contract salaries remain unchanged. Top 20 Avg OVR is based on the highest-rated available roster players. Team pages use the same cap accounting.
+          Salary figures include active roster obligations, retained salary, waiver-release dead cap, and LTIR relief where applicable. Pending waiver players remain on their owning team but do not count toward active roster limits or cap payroll. The $70M floor is assessed before temporary relief. Release dead cap applies only until a confirmed signing. The original contract salaries remain unchanged. Top 20 Avg OVR is based on the highest-rated available roster players. Team pages use the same cap accounting.
         </p>
       </section>
     </main>

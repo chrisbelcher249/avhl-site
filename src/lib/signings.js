@@ -93,6 +93,8 @@ export function applySignings(players = [], signings = []) {
       continue;
     }
     const player = matches[0];
+    // A pending waiver must retain the exact current contract.
+    if (player.onWaivers) continue;
     if (player.currentTeam !== team.name) {
       if (player.currentTeam === "UFA") {
         warnings.push(`Signings row ${signing.row}: ${signing.player} remains a UFA in Player Ratings; awaiting a confirmed roster assignment.`);

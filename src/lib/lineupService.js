@@ -18,7 +18,7 @@ export function fallbackTeamByAbbreviation(abbreviation) {
 export function rosterForTeam(players, abbreviation) {
   const team = fallbackTeamByAbbreviation(abbreviation);
   if (!team) return [];
-  return (players || []).filter((player) => player.currentTeam === team.name);
+  return (players || []).filter((player) => player.currentTeam === team.name && !player.onWaivers);
 }
 
 export async function getEffectiveLineup(abbreviation) {

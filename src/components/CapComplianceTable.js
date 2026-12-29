@@ -37,7 +37,7 @@ const columns = [
 
 function sortValue(row, key) {
   if (key === "team") return row.team.abbreviation;
-  if (key === "status") return row.roster.compliant ? 0 : row.roster.waiverPending ? 1 : 2;
+  if (key === "status") return row.roster.compliant ? 0 : 1;
   return row.roster[key];
 }
 
@@ -125,16 +125,17 @@ export default function CapComplianceTable({ rows, rosterRules }) {
                   <td className="px-4 py-4 text-center text-sm font-black tabular-nums">{Number.isFinite(roster.top20AverageOverall) ? roster.top20AverageOverall.toFixed(1) : "—"}</td>
                   <td className="px-5 py-4">
                     {roster.compliant ? (
-                      <span className="inline-flex rounded-full bg-emerald-50 px-3 py-1.5 text-xs font-black uppercase tracking-wide text-emerald-700">Compliant</span>
+                      <div><span className="inline-flex rounded-full bg-emerald-50 px-3 py-1.5 text-xs font-black uppercase tracking-wide text-emerald-700">Compliant</span>
+                        {roster.pendingWaiverNames?.length > 0 ? <p className="mt-1 text-[11px] font-semibold text-amber-800">On waivers: {roster.pendingWaiverNames.join(", ")}</p> : null}</div>
                     ) : (
                       <div>
-                        <span className={`inline-flex rounded-full px-3 py-1.5 text-xs font-black uppercase tracking-wide ${roster.waiverPending ? "bg-amber-50 text-amber-800" : "bg-red-50 text-[#A90117]"}`}>
-                          {roster.waiverPending ? "Waiver pending" : "Needs action"}
+                        <span className={`inline-flex rounded-full px-3 py-1.5 text-xs font-black uppercase tracking-wide bg-red-50 text-[#A90117]`}>
+                          Needs action
                         </span>
                         <p className="mt-1.5 max-w-64 text-[11px] font-bold leading-4 text-[#000B36]/55">
-                          {roster.waiverPending ? `${roster.count}/${rosterRules.maximumPlayers} — awaiting waiver outcome` : roster.issues.join(" · ")}
+                          {roster.issues.join(" · ")}
                         </p>
-                        {roster.pendingWaiverNames?.length > 0 && !roster.rosterCompliant ? (
+                        {roster.pendingWaiverNames?.length > 0 ? (
                           <p className="mt-1 max-w-64 text-[11px] font-semibold text-amber-800">On waivers: {roster.pendingWaiverNames.join(", ")}</p>
                         ) : null}
                       </div>

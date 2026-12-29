@@ -32,7 +32,7 @@ export async function getOfficialWriteState() { const tabs = [SEASON_TABS.teamSt
 const rangeForRows = (tab, startRow, rowCount, endColumn) => `${a1Tab(tab)}!A${startRow}:${endColumn}${startRow + rowCount - 1}`;
 export async function writeOfficialGameRows({ gameId, teamRows, skaterRows, goalieRows }) { if (!teamRows?.length || !skaterRows?.length || !goalieRows?.length) throw new Error("Official game rows are incomplete."); if (goalieRows.some((row) => row.length !== 21 || ![19, 20].includes(row[20]))) throw new Error("Expected goalie stats through Position ID in U."); if (skaterRows.some((row) => row.length !== 25 || !Number.isInteger(row[24]) || row[24] < 1 || row[24] > 18)) throw new Error("Expected skater stats through Position ID in Y."); const state = await getOfficialWriteState(); const id = String(gameId); for (const tab of [SEASON_TABS.teamStats, SEASON_TABS.skaterStats, SEASON_TABS.goalieStats]) if (state[tab].gameIds.has(id)) throw new Error(`Game ${id} has already been submitted to ${tab}.`); const data = [ { range: `${a1Tab(SEASON_TABS.skaterStats)}!P1`, majorDimension: "ROWS", values: [["PPT"]] }, { range: `${a1Tab(SEASON_TABS.skaterStats)}!X1`, majorDimension: "ROWS", values: [["PPT Provenance"]] }, { range: `${a1Tab(SEASON_TABS.goalieStats)}!S1`, majorDimension: "ROWS", values: [["GS"]] }, { range: `${a1Tab(SEASON_TABS.goalieStats)}!T1`, majorDimension: "ROWS", values: [["Decision"]] }, { range: `${a1Tab(SEASON_TABS.skaterStats)}!Y1`, majorDimension: "ROWS", values: [["Position ID"]] }, { range: `${a1Tab(SEASON_TABS.goalieStats)}!U1`, majorDimension: "ROWS", values: [["Position ID"]] }, { range: rangeForRows(SEASON_TABS.teamStats, state[SEASON_TABS.teamStats].nextRow, teamRows.length, "U"), majorDimension: "ROWS", values: teamRows }, { range: rangeForRows(SEASON_TABS.skaterStats, state[SEASON_TABS.skaterStats].nextRow, skaterRows.length, "Y"), majorDimension: "ROWS", values: skaterRows }, { range: rangeForRows(SEASON_TABS.goalieStats, state[SEASON_TABS.goalieStats].nextRow, goalieRows.length, "U"), majorDimension: "ROWS", values: goalieRows } ]; const result = await sheetsRequest("/values:batchUpdate", { method: "POST", body: JSON.stringify({ valueInputOption: "RAW", data }) }); return { gameId: id, teamRows: teamRows.length, skaterRows: skaterRows.length, goalieRows: goalieRows.length, updatedRanges: result.responses?.map((r) => r.updatedRange) || [] }; }
 
-/** Write only the dedicated LTIR snapshot inputs; never touch formulas or contracts. */
+/** Write only dedicated LTIR/waiver snapshot inputs; never touch formulas or contracts. */
 export async function writeLtirSheetSnapshot(snapshot, targetSpreadsheetId) {
   const range = "Cap!W1:X41";
   const current = await sheetsRequest("/values/" + encodeURIComponent(range), {}, targetSpreadsheetId);
@@ -40,6 +40,8 @@ export async function writeLtirSheetSnapshot(snapshot, targetSpreadsheetId) {
   if (values.length !== 41 || values[0]?.[0] !== "Team" || values[0]?.[1] !== "Team code") {
     throw new Error("Cap LTIR team map/header does not match the expected layout.");
   }
+  const waiverHeader = await sheetsRequest("/values/" + encodeURIComponent("Cap!AR1"), {}, targetSpreadsheetId);
+  if (waiverHeader.values?.[0]?.[0] !== "On-waiver player IDs") throw new Error("Cap waiver snapshot column is not configured.");
   const byCode = new Map(snapshot.teams.map(row => [row.team, row]));
   const used = new Set();
   const rows = values.slice(1).map(([name, code]) => {
@@ -50,9 +52,10 @@ export async function writeLtirSheetSnapshot(snapshot, targetSpreadsheetId) {
   });
   if (used.size !== 40 || byCode.size !== 40) throw new Error("LTIR snapshot does not cover all 40 teams.");
   const result = await sheetsRequest("/values:batchUpdate", { method: "POST", body: JSON.stringify({
-    valueInputOption: "RAW", data: [{ range: "Cap!Y2:AB41", majorDimension: "ROWS", values: rows }]
+    valueInputOption: "RAW", data: [{ range: "Cap!Y2:AB41", majorDimension: "ROWS", values: rows },
+      { range: "Cap!AR2:AR41", majorDimension: "ROWS", values: values.slice(1).map(([,code]) => [byCode.get(code).waiverIds.join("|")]) }]
   }) }, targetSpreadsheetId);
-  if (result.totalUpdatedRows !== 40) throw new Error("LTIR sheet did not acknowledge all 40 rows.");
+  if (result.responses?.length !== 2 || result.responses.some(response => response.updatedRows !== 40)) throw new Error("LTIR sheet did not acknowledge all 40 rows.");
   return { ok: true, checkedAt: snapshot.checkedAt, teams: 40 };
 }
 

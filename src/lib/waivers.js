@@ -9,6 +9,9 @@ export const WAIVER_PENALTY_START_DATE = "2026-11-06";
 export function isLegacyWaiver(record) {
   const raw = String(record?.submittedAt || "").trim();
   if (!raw) return false;
+  // ISO dates in the tracker are league calendar dates, not server-local times.
+  const isoDay = raw.match(/^\d{4}-\d{2}-\d{2}/)?.[0];
+  if (isoDay) return isoDay < WAIVER_PENALTY_START_DATE;
   const date = new Date(raw);
   return !Number.isNaN(date.getTime()) && date.getTime() < Date.UTC(2026, 10, 6);
 }
@@ -44,16 +47,15 @@ export async function getWaiverRecords() {
   }
 }
 
-// The most recent manual row for a player/team is the active administrative decision.
-// Prior rows are kept in the sheet for audit, rather than removed.
+// The latest waiver event for a player supersedes every prior release or waiver,
+// even across different teams. Keep all historical tracker rows for audit.
 export function latestWaiverRecords(records) {
   const byKey = new Map();
-  for (const record of records || []) byKey.set(`${record.team}:${waiverPlayerKey(record.player)}`, record);
+  for (const record of [...(records || [])].sort((a, b) => Number(a.row) - Number(b.row))) byKey.set(waiverPlayerKey(record.player), record);
   return [...byKey.values()];
 }
 
-// Pending waivers are a display status only; roster slots and salary remain
-// until a confirmed release or claim is processed.
+// Pending waivers preserve ownership but exclude the player from active roster and cap.
 export function pendingWaiverPlayerIdsByTeam(players = [], records = []) {
   const byName = new Map();
   for (const player of players) {
@@ -66,7 +68,7 @@ export function pendingWaiverPlayerIdsByTeam(players = [], records = []) {
     if (record.outcome !== "On Waivers" || isLegacyWaiver(record)) continue;
     const team = teamByAbbreviation.get(record.team);
     const matches = byName.get(waiverPlayerKey(record.player)) || [];
-    if (!team || matches.length !== 1 || matches[0].currentTeam !== team.name) continue;
+    if (!team || matches.length !== 1 || !(matches[0].currentTeam === team.name || matches[0].currentTeam === "Pending UFA")) continue;
     const id = String(matches[0].id);
     const ids = (pending[record.team] ||= []);
     if (!ids.includes(id)) ids.push(id);
@@ -97,6 +99,16 @@ export function applyWaiverOutcomes(players, records) {
       warnings.push(`Waivers row ${record.row}: unknown originating team ${record.team}.`);
       continue;
     }
+    if (record.outcome === "On Waivers") {
+      // Legacy bot writes "Pending UFA"; newer writes preserve the owning club.
+      if (player.currentTeam === original.name || player.currentTeam === "Pending UFA") {
+        player.currentTeam = original.name;
+        player.onWaivers = true;
+        player.waiverRow = record.row;
+      } else {
+        warnings.push("Waivers row " + record.row + ": pending player " + record.player + " has a different confirmed roster assignment.");
+      }
+    }
     if (record.outcome === "Claimed") {
       const destination = teamByAbbreviation.get(record.claimedBy);
       if (!destination || destination.abbreviation === original.abbreviation) {
@@ -111,10 +123,9 @@ export function applyWaiverOutcomes(players, records) {
         warnings.push(`Waivers row ${record.row}: ${record.player} still belongs to ${original.name} in Player Ratings; awaiting a confirmed claim.`);
       }
     }
-    if (record.outcome === "Cleared") {
-      if (player.currentTeam === original.name || player.currentTeam === "UFA") player.currentTeam = "UFA";
-      // A later signing or trade may supersede this clearance.
-    }
+    // Cleared, claimed, and traded transactions never overwrite a confirmed
+    // roster assignment. In particular, the original club may re-sign a UFA.
+    // The processor must update Player Ratings at the time the waiver resolves.
   }
   return { players: updated, warnings };
 }

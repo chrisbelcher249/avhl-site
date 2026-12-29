@@ -30,7 +30,7 @@ function Check({ passed, pending = false, children }) {
 }
 
 export default function SalaryCapSection({ roster, primary }) {
-  const statusColor = roster.compliant ? "#087A4A" : roster.waiverPending ? "#A16207" : "#A90117";
+  const statusColor = roster.compliant ? "#087A4A" : "#A90117";
   const payrollWidth = Math.max(0, Math.min(100, (roster.payroll / salaryCapRules.cap) * 100));
   const capSpaceText = roster.capSpace >= 0
     ? `${formatMoney(roster.capSpace)} available`
@@ -80,6 +80,7 @@ export default function SalaryCapSection({ roster, primary }) {
                   ["Retained from trades", roster.capBreakdown.retainedSalary],
                   ["Dead-cap penalties", roster.capBreakdown.deadCap],
                   ["Active LTIR relief", -roster.capBreakdown.ltirRelief],
+                   ["Waiver relief", -(roster.capBreakdown.waiverRelief || 0)],
                 ].map(([label, amount]) => (
                   <div key={label}>
                     <p className="text-[10px] font-black uppercase tracking-wide text-[#000B36]/45">{label}</p>
@@ -110,21 +111,21 @@ export default function SalaryCapSection({ roster, primary }) {
             </div>
             {roster.ltirFloorException ? (
               <p className="mt-4 text-sm font-bold text-emerald-700">
-                LTIR floor exception: {compactMoney(roster.payrollBeforeLtir)} before relief meets the {compactMoney(salaryCapRules.floor)} floor. Effective payroll is {compactMoney(roster.payroll)} after relief, and remains compliant with the salary floor.
+                Temporary relief floor exception: {compactMoney(roster.payrollBeforeLtir)} before relief meets the {compactMoney(salaryCapRules.floor)} floor. Effective payroll is {compactMoney(roster.payroll)} after relief, and remains compliant with the salary floor.
               </p>
             ) : null}
           </div>
 
-          {roster.pendingWaiverPlayers?.length > 0 && !roster.rosterSizeCompliant ? (
+          {roster.pendingWaiverPlayers?.length > 0 ? (
             <div className="mt-6 rounded-2xl border border-amber-200 bg-amber-50 p-4 text-sm font-semibold text-amber-950">
               <p className="font-black">On waivers: {roster.pendingWaiverPlayers.map(player => player.name).join(", ")}</p>
-              <p className="mt-1">Pending waivers still occupy roster slots and count toward payroll until a release or claim is confirmed.{roster.rosterSizeWaiverPending ? " The current roster excess is covered by pending waivers." : " Additional roster action is still required."}</p>
+              <p className="mt-1">These players remain assigned to the team and may be traded, but do not count toward active roster limits or cap payroll while on waivers.</p>
             </div>
           ) : null}
 
           <div className="mt-6 grid gap-3 md:grid-cols-2 xl:grid-cols-4">
             <Check passed={!roster.overCap}>Payroll is at or below the {formatMoney(salaryCapRules.cap)} salary cap.</Check>
-            <Check passed={!roster.belowFloor}>Cap obligations before LTIR meet the {formatMoney(salaryCapRules.floor)} salary floor.</Check>
+            <Check passed={!roster.belowFloor}>Cap obligations before temporary waiver and LTIR relief meet the {formatMoney(salaryCapRules.floor)} salary floor.</Check>
             <Check passed={roster.contractsCompliant}>Every salary is between {formatMoney(salaryCapRules.minimumSalary)} and {formatMoney(salaryCapRules.maximumSalary)}.</Check>
             <Check passed={roster.rosterSizeCompliant} pending={roster.rosterSizeWaiverPending}>
               {roster.rosterSizeWaiverPending ? `${roster.count}/${rosterRules.maximumPlayers} — waiver pending.` : `Roster has no more than ${rosterRules.maximumPlayers} total players.`}

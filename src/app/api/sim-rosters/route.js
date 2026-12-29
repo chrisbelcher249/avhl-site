@@ -38,7 +38,7 @@ export async function GET() {
       );
     }
     const rostered = players
-      .filter((player) => player.currentTeam && player.currentTeam !== "UFA")
+      .filter((player) => player.currentTeam && player.currentTeam !== "UFA" && player.currentTeam !== "Pending UFA" && !player.onWaivers)
       .map(compactPlayer);
     const [lineupState] = await Promise.all([getEffectiveLineupsForSimulator(players), attachMorale(players, rostered)]);
 

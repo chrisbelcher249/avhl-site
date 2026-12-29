@@ -63,11 +63,15 @@ function topAverageOverall(players, limit) {
 export function buildTeamRosterAndCap(playerList, teamName, options = {}) {
   const allRosterPlayers = playerList.filter((player) => player.currentTeam === teamName);
   const obligations = options.obligations || {};
+  const pendingWaiverIds = new Set((options.pendingWaiverPlayerIds || []).map(String));
+  const isWaived = player => Boolean(player.onWaivers || pendingWaiverIds.has(String(player.id)));
   const ltirPlayerIds = new Set((options.ltirPlayerIds || []).map(String));
+  const waivedPlayers = allRosterPlayers.filter(isWaived);
+  const pendingWaiverPlayers = waivedPlayers.map(player => ({ ...player, onWaivers: true, capHit: 0 }));
   // Expose each team's effective cap hit for roster displays, without changing
   // the authoritative contract AAV or the persistent retained-salary ledger.
   const rosterPlayers = allRosterPlayers
-    .filter((player) => !ltirPlayerIds.has(String(player.id)))
+    .filter((player) => !isWaived(player) && !ltirPlayerIds.has(String(player.id)))
     .map((player) => {
       const retainedByOtherTeams = player.signedContract && !obligations.authoritativeCredits
         ? 0 : (obligations.retainedByPlayer?.[player.id]?.total || 0);
@@ -88,11 +92,13 @@ export function buildTeamRosterAndCap(playerList, teamName, options = {}) {
   );
   const retainedSalary = obligations.retainedByTeam?.[abbreviation] || 0;
   const deadCap = obligations.deadCapByTeam?.[abbreviation] || 0;
+  const waiverRelief = waivedPlayers.reduce((total, player) => total + Math.max(0, (player.aav || 0) -
+    (player.signedContract && !obligations.authoritativeCredits ? 0 : (obligations.retainedByPlayer?.[player.id]?.total || 0))), 0);
   const ltirRelief = allRosterPlayers
-    .filter((player) => ltirPlayerIds.has(String(player.id)))
+    .filter((player) => !isWaived(player) && ltirPlayerIds.has(String(player.id)))
     .reduce((total, player) => total + Math.max(0, (player.aav || 0) - (player.signedContract && !obligations.authoritativeCredits ? 0 : (obligations.retainedByPlayer?.[player.id]?.total || 0))), 0);
   const payrollBeforeLtir = salaryBeforeAdjustments - previouslyRetained + retainedSalary + deadCap;
-  const payroll = payrollBeforeLtir - ltirRelief;
+  const payroll = payrollBeforeLtir - ltirRelief - waiverRelief;
   const contractViolations = allRosterPlayers.filter(
     (player) => player.aav === null
       || player.aav < salaryCapRules.minimumSalary
@@ -100,11 +106,10 @@ export function buildTeamRosterAndCap(playerList, teamName, options = {}) {
   );
 
   const overCap = payroll > salaryCapRules.cap;
-  // The $70M salary floor applies to contractual obligations before LTIR relief.
-  // Dropping below $70M solely because of LTIR remains compliant.
+  // The $70M floor applies before temporary waiver and LTIR relief.
   const belowFloor = payrollBeforeLtir < salaryCapRules.floor;
   const effectiveBelowFloor = payroll < salaryCapRules.floor;
-  const ltirFloorException = effectiveBelowFloor && !belowFloor && ltirRelief > 0;
+  const ltirFloorException = effectiveBelowFloor && !belowFloor && (ltirRelief + waiverRelief) > 0;
   const contractsCompliant = contractViolations.length === 0;
   const salaryCompliant = !overCap && !belowFloor && contractsCompliant && !options.capDataError;
 
@@ -114,20 +119,14 @@ export function buildTeamRosterAndCap(playerList, teamName, options = {}) {
   const rosterSizeCompliant = rosterPlayers.length <= rosterRules.maximumPlayers;
   const rosterCompliant = forwardsCompliant && defensemenCompliant && goaliesCompliant && rosterSizeCompliant;
   const compliant = salaryCompliant && rosterCompliant;
-  // Pending waivers must not alter payroll or enforcement. Only distinguish
-  // an excess already covered by waivers from an unaddressed excess.
-  const pendingWaiverIds = new Set((options.pendingWaiverPlayerIds || []).map(String));
-  const pendingWaiverPlayers = rosterPlayers.filter(player => pendingWaiverIds.has(String(player.id)));
-  const rosterExcess = Math.max(0, rosterPlayers.length - rosterRules.maximumPlayers);
-  const rosterSizeWaiverPending = rosterExcess > 0 && pendingWaiverPlayers.length >= rosterExcess;
-  const rosterActionRequired = !forwardsCompliant || !defensemenCompliant || !goaliesCompliant ||
-    (!rosterSizeCompliant && !rosterSizeWaiverPending);
-  const waiverPending = salaryCompliant && !rosterCompliant && !rosterActionRequired;
+  const rosterSizeWaiverPending = false;
+  const rosterActionRequired = !rosterCompliant;
+  const waiverPending = pendingWaiverPlayers.length > 0;
 
   const issues = [];
   if (options.capDataError) issues.push("Cap accounting data unavailable");
   if (overCap) issues.push(`$${((payroll - salaryCapRules.cap) / 1_000_000).toFixed(2)}M over cap`);
-  if (belowFloor) issues.push(`${((salaryCapRules.floor - payrollBeforeLtir) / 1_000_000).toFixed(2)}M below floor before LTIR`);
+  if (belowFloor) issues.push(`${((salaryCapRules.floor - payrollBeforeLtir) / 1_000_000).toFixed(2)}M below floor before relief`);
   if (!contractsCompliant) issues.push("Contract salary violation");
   if (!forwardsCompliant) issues.push(`Need ${rosterRules.minimumForwards - forwards.length} F`);
   if (!defensemenCompliant) issues.push(`Need ${rosterRules.minimumDefensemen - defensemen.length} D`);
@@ -137,7 +136,10 @@ export function buildTeamRosterAndCap(playerList, teamName, options = {}) {
   return {
     teamName,
     count: rosterPlayers.length,
-    ltirCount: allRosterPlayers.length - rosterPlayers.length,
+    ltirCount: allRosterPlayers.length - rosterPlayers.length - pendingWaiverPlayers.length,
+    waiverCount: pendingWaiverPlayers.length,
+    displaySkaters: [...skaters, ...pendingWaiverPlayers.filter(player => player.role === "Skater")],
+    displayGoalies: [...goalies, ...pendingWaiverPlayers.filter(player => player.role === "Goalie")],
     allRosterPlayers,
     skaters,
     goalies,
@@ -164,6 +166,7 @@ export function buildTeamRosterAndCap(playerList, teamName, options = {}) {
       retainedSalary,
       deadCap,
       ltirRelief,
+      waiverRelief,
     },
     capSpace: salaryCapRules.cap - payroll,
     floorPosition: payrollBeforeLtir - salaryCapRules.floor,
@@ -183,7 +186,7 @@ export function buildTeamRosterAndCap(playerList, teamName, options = {}) {
     rosterCompliant,
     compliant,
     issues,
-    status: compliant ? "Fully compliant" : waiverPending ? "Waiver pending" : "Needs attention",
+    status: compliant ? "Fully compliant" : "Needs attention",
   };
 }
 

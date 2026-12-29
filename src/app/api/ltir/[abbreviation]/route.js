@@ -71,6 +71,7 @@ export async function POST(request, { params }) {
     const data = await contextForTeam(abbreviation);
     const player = data.roster.players.find((item) => String(item.id) === playerId);
     if (!player || player.currentTeam !== team.name) return fail("The player is not on this team's roster.");
+    if (player.onWaivers) return fail("Players on waivers are not eligible for LTIR changes.");
     const previous = data.context.designations.find((record) => record.playerId === playerId);
     const activeInjury = data.eligibleInjuries.find((injury) => String(injury.playerId) === playerId);
 

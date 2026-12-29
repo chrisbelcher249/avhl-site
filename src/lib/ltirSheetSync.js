@@ -16,9 +16,15 @@ export async function getLtirSheetSnapshot(options = {}) {
     getCurrentInjuryState(roster.players, options), getLtirDesignations()
   ]);
   if (injuries.scheduleError || injuries.storage?.configured === false) throw new Error("Live injury schedule unavailable");
-  const rows = teams.map(team => ({ team: team.abbreviation, name: team.name, activeIds: [], pendingIds: [], status: "OK" }));
+  const rows = teams.map(team => ({ team: team.abbreviation, name: team.name, activeIds: [], pendingIds: [], waiverIds: [], status: "OK" }));
   const byTeam = new Map(rows.map(row => [row.team, row]));
   const players = new Map(roster.players.map(player => [String(player.id), player]));
+  for (const player of roster.players) {
+    if (!player.onWaivers) continue;
+    const row = byTeam.get(teamByName.get(player.currentTeam));
+    if (!row) throw new Error("Pending waiver has unknown owner");
+    row.waiverIds.push(String(player.id));
+  }
   const active = new Map((injuries.active || []).map(injury => [String(injury.playerId), injury]));
   for (const record of designations) {
     if (record.status !== "designated") continue;
@@ -32,6 +38,7 @@ export async function getLtirSheetSnapshot(options = {}) {
       if (currentTeam && byTeam.has(currentTeam)) byTeam.get(currentTeam).status = "REVIEW";
       continue;
     }
+    if (player.onWaivers) continue;
     const injury = active.get(id);
     if (injury && injury.storageKey === record.injuryKey && injury.gamesRemaining > 0 && injury.gamesMissed >= 10) row.activeIds.push(id);
     else row.pendingIds.push(id);
@@ -39,6 +46,7 @@ export async function getLtirSheetSnapshot(options = {}) {
   for (const row of rows) {
     row.activeIds.sort();
     row.pendingIds.sort();
+    row.waiverIds.sort();
   }
   return { ok: true, checkedAt, teams: rows };
 }

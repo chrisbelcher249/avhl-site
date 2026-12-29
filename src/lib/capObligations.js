@@ -90,13 +90,9 @@ export function computeCapObligations(players = [], trades = [], waivers = []) {
     if (!player) continue;
     // A historical clearance must not penalize a team if the player has
     // subsequently joined another franchise on a new contract.
-    const original = player.signedContract?.previous?.team === "UFA" ? player.signedContract.previous : null;
-    if (player.currentTeam !== "UFA" && !original) {
-      warnings.push(`Waivers row ${record.row}: ${player.name} is currently on ${player.currentTeam}; verify release history before assessing dead cap.`);
-      continue;
-    }
-    const releaseSalary = original?.aav ?? player.aav;
-    const releaseYears = original?.yearsLeft ?? player.yearsLeft;
+    if (player.currentTeam !== "UFA") continue;
+    const releaseSalary = player.aav;
+    const releaseYears = player.yearsLeft;
     if (!(releaseSalary > 0) || !(releaseYears > 0)) {
       warnings.push(`Waivers row ${record.row}: cannot determine ${player.name}'s contract salary and remaining term.`);
       continue;

@@ -1,6 +1,6 @@
 import { teams } from "../../data/teams.js";
 import { parseCsv } from "./trades.js";
-import { waiverPlayerKey, isLegacyWaiver } from "./waivers.js";
+import { waiverPlayerKey, isLegacyWaiver, latestWaiverRecords } from "./waivers.js";
 
 const teamByName = new Map(teams.map(team => [team.name, team.abbreviation]));
 const clean = value => String(value ?? "").trim();
@@ -49,6 +49,14 @@ export function parseCapSheetLedger(csv, players = [], trades = [], waivers = []
   const deadKeys = new Set(), retentionKeys = new Set(), deadNames = new Set(),
     retentionNames = new Set(), retentionGroups = new Map();
   const playerMap = new Map(players.map(p => [playerId(p.id), p]));
+  const rawDeadCapByTeam = {};
+  const closedReleaseRows = [];
+  const latestWaiverByName = new Map(latestWaiverRecords(waivers).map(w => [waiverPlayerKey(w.player), w]));
+  const playersByName = new Map();
+  for (const player of players) {
+    const key = waiverPlayerKey(player.name);
+    playersByName.set(key, [...(playersByName.get(key) || []), player]);
+  }
   const waiverByRow = new Map(waivers.map(w => [Number(w.row), w]));
   const tradeByNumber = new Map(trades.map(t => [Number(t.number), t]));
   const pattern = /^(?:[FDG]\s+)?(.+?)\s*[—–-]\s*([A-Z]{2,4})\s+retains\s+(\d+(?:\.\d+)?)%\s*(?:of\s+remaining)?\s*$/i;
@@ -69,10 +77,23 @@ export function parseCapSheetLedger(csv, players = [], trades = [], waivers = []
       } else {
         deadKeys.add(key);
         if (active(start, end, season)) {
-          deadNames.add(key);
-          add(deadCapByTeam, team, amount);
+          // Reconcile stored snapshot totals against the sheet independently
+          // of closed snapshots not yet removed by the transaction processor.
+          add(rawDeadCapByTeam, team, amount);
+          const player = playerMap.get(id);
+          const latest = latestWaiverByName.get(waiverPlayerKey(name));
+          const samePlayer = player && waiverPlayerKey(player.name) === waiverPlayerKey(name);
+          if (players.length && !samePlayer) errors.push("Dead-cap snapshot player mismatch at row " + row);
+          const closed = (samePlayer && teamByName.has(player.currentTeam)) ||
+            (latest && Number(latest.row) !== waiverRow);
+          if (closed) {
+            closedReleaseRows.push({ sourceRow: row, waiverRow, team, playerId: id, playerName: name, annualCharge: amount });
+          } else {
+            deadNames.add(key);
+            add(deadCapByTeam, team, amount);
           ledger.push({ type: "release", team, playerId: id, playerName: name, annualCharge: amount,
             yearsLeft: end - season + 1, startsSeasonYear: start, expiresAfterSeasonYear: end, waiverRow, sourceRow: row });
+          }
         }
       }
     }
@@ -126,7 +147,7 @@ export function parseCapSheetLedger(csv, players = [], trades = [], waivers = []
     const team = teamByName.get(clean(r[0]));
     if (!team || seen.has(team)) { errors.push("Missing or duplicate official team in summary"); continue; }
     seen.add(team);
-    if (number(r[4]) !== (deadCapByTeam[team] || 0) ||
+    if (number(r[4]) !== (rawDeadCapByTeam[team] || 0) ||
         number(r[5]) !== (retainedByTeam[team] || 0) ||
         number(r[6]) !== (creditByTeam[team] || 0)) errors.push("Ledger totals disagree with sheet summary for " + team);
   }
@@ -152,13 +173,14 @@ export function parseCapSheetLedger(csv, players = [], trades = [], waivers = []
       }
     }
   }
-  for (const w of waivers) {
-    if (w.outcome === "Cleared" && !isLegacyWaiver(w) &&
-        !deadKeys.has(String(w.row))) {
-      warnings.push("Waivers row " + w.row + " requires a verified release snapshot: " + w.player);
-    }
+  for (const w of latestWaiverRecords(waivers)) {
+    if (w.outcome !== "Cleared" || isLegacyWaiver(w) || deadKeys.has(String(w.row))) continue;
+    const matches = playersByName.get(waiverPlayerKey(w.player)) || [];
+    // Missing historical snapshots are expected after a confirmed signing.
+    if (matches.length === 1 && teamByName.has(matches[0].currentTeam)) continue;
+    warnings.push("Waivers row " + w.row + " requires a verified release snapshot: " + w.player);
   }
-  return { season, authoritativeCredits: true, retainedByPlayer, retainedByTeam, deadCapByTeam, creditByTeam, ledger, errors, warnings };
+  return { season, authoritativeCredits: true, retainedByPlayer, retainedByTeam, deadCapByTeam, creditByTeam, ledger, errors, warnings, closedReleaseRows };
 }
 
 export function compareCapLedgers(sheet, legacy, players) {

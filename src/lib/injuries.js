@@ -34,7 +34,7 @@ function rosterTeamForRecord(record, playerById) {
 
 export function teamReadinessForRoster(rosterPlayers, activeInjuries = []) {
   const injuredIds = new Set((activeInjuries || []).map((injury) => String(injury.playerId || "")));
-  const healthy = (rosterPlayers || []).filter((player) => !injuredIds.has(String(player.id)));
+  const healthy = (rosterPlayers || []).filter((player) => !player.onWaivers && !injuredIds.has(String(player.id)));
   const forwards = healthy.filter(isForwardPlayer).length;
   const defense = healthy.filter((player) => isDefensePlayer(player) && !isGoaliePlayer(player)).length;
   const goalies = healthy.filter(isGoaliePlayer).length;
@@ -121,7 +121,7 @@ export async function getCurrentInjuryState(players = [], { completedGameIds = [
 
   const readiness = {};
   for (const team of teams) {
-    const roster = (players || []).filter((player) => player.currentTeam === team.name);
+    const roster = (players || []).filter((player) => player.currentTeam === team.name && !player.onWaivers);
     readiness[team.abbreviation] = {
       abbreviation: team.abbreviation,
       teamName: team.name,

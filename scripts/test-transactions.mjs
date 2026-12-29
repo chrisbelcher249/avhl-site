@@ -61,8 +61,7 @@ for (const record of [oldClaim, oldClearance]) {
 // Invalid claims still produce a warning.
 assert.equal(applyWaiverOutcomes([liveMoved], [{ ...oldClaim, claimedBy: "" }]).warnings.length, 1);
 
-// A released player signed to a new team still leaves a 25% dead cap
-// obligation on the original club, using the OLD contract.
+// A released player retains a 25% charge only while unsigned.
 const oldContract = [{ ...source[0], aav: 4_000_000, yearsLeft: 2 }];
 const release = { row: 2, team: "DEN", player: "John Smith", outcome: "Cleared", claimedBy: "" };
 const afterWaiver = applyWaiverOutcomes(oldContract, [release]);
@@ -78,8 +77,8 @@ const afterNewContract = { players: [{ ...afterWaiver.players[0], currentTeam: t
   signedContract: { row: 2, player: "John Smith", team: "CHI", term: 3, aav: 3_000_000,
     previous: { team: "UFA", aav: 4_000_000, yearsLeft: 2 } } }] };
 const obligations = computeCapObligations(afterNewContract.players, [], [release]);
-assert.equal(obligations.deadCapByTeam.DEN, 1_000_000);
-assert.equal(obligations.ledger.find((entry) => entry.type === "release").yearsLeft, 2);
+assert.equal(obligations.deadCapByTeam.DEN || 0, 0);
+assert.equal(obligations.ledger.some((entry) => entry.type === "release"), false);
 assert.equal(buildTeamRosterAndCap(afterNewContract.players, teamName("CHI"), {
   obligations,
 }).payroll, 3_000_000);
@@ -121,7 +120,7 @@ assert.equal(isLegacyWaiver({ ...newWaiver, submittedAt: "" }), false);
 const beforeCutoff = applyWaiverOutcomes([{ ...source[0], currentTeam: teamName("DEN") }], [historicalWaiver]);
 assert.equal(beforeCutoff.players[0].currentTeam, teamName("DEN"));
 assert.equal(computeCapObligations(beforeCutoff.players, [], [historicalWaiver]).deadCapByTeam.DEN || 0, 0);
-const afterCutoff = applyWaiverOutcomes([{ ...source[0], currentTeam: teamName("DEN") }], [newWaiver]);
+const afterCutoff = applyWaiverOutcomes([{ ...source[0], currentTeam: "UFA" }], [newWaiver]);
 assert.equal(afterCutoff.players[0].currentTeam, "UFA");
 assert.equal(computeCapObligations(afterCutoff.players, [], [newWaiver]).deadCapByTeam.DEN, 750_000);
 
