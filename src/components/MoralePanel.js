@@ -44,7 +44,11 @@ export default function MoralePanel({club,playerId,record,password,names={}}){
  const requests=roster.filter(p=>p.request)
  function next(player){return meetingEffect(data.meetings.filter(e=>e.team===c&&e.player===player&&clubs[c].length-e.gp<10).length)}
  async function meet(player){
- if(busy||!password||!window.confirm('Hold a meeting with '+(player?P[player].name:c)+'? Projected morale change '+signed(next(player))+'.'))return
+ if(busy||!password)return
+ const prompt=player
+   ? 'Hold a meeting with '+P[player].name+'? Projected morale change '+signed(next(player))+'.'
+   : 'Hold a team meeting with '+c+'?'
+ if(!window.confirm(prompt))return
  setBusy(true);setMessage('')
  try{
  const r=await fetch('/api/morale',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({team:c,password,player,id:crypto.randomUUID()})})
@@ -77,7 +81,7 @@ export default function MoralePanel({club,playerId,record,password,names={}}){
  </div>
  <p className="my-2 text-xs text-slate-500">{data.pending?.length ? "Awaiting complete stats for game " + data.pending.join(", ") : ""}</p>
  {record&&<><h3 className="mt-4 font-bold">Projected Line Chemistry</h3><Lines record={record} D={D}/></>}
- {record&&password&&<div className="my-4 rounded-xl bg-slate-100 p-4"><div className="flex flex-wrap gap-2"><button type="button" disabled={busy} className={control} onClick={()=>meet('')}>Team meeting ({signed(next(''))})</button><select className={control} value={chosen} aria-label="Individual meeting player" onChange={e=>setChosen(e.target.value)}><option value="">Select player</option>{roster.map(p=><option key={p.id} value={p.id}>{p.name}</option>)}</select><button type="button" className={control} disabled={busy||!chosen} onClick={()=>meet(chosen)}>Individual meeting {chosen?'('+signed(next(chosen))+')':''}</button></div><p className="mt-2 text-xs">Repeated meetings within 10 team games lose effectiveness and can lower morale. Meetings take effect immediately.</p><p role="status">{message}</p></div>}
+ {record&&password&&<div className="my-4 rounded-xl bg-slate-100 p-4"><div className="flex flex-wrap gap-2"><button type="button" disabled={busy} className={control} onClick={()=>meet('')}>Team meeting</button><select className={control} value={chosen} aria-label="Individual meeting player" onChange={e=>setChosen(e.target.value)}><option value="">Select player</option>{roster.map(p=><option key={p.id} value={p.id}>{p.name}</option>)}</select><button type="button" className={control} disabled={busy||!chosen} onClick={()=>meet(chosen)}>Individual meeting {chosen?'('+signed(next(chosen))+')':''}</button></div><p className="mt-2 text-xs">Repeated meetings within 10 team games lose effectiveness and can lower morale. Meetings take effect immediately.</p><p role="status">{message}</p></div>}
  {!record&&<p className="my-3 text-sm">{data.date<'2027-01-10'?'Trade requests open January 10, 2027.':requests.length?'Trade requests · '+requests.map(p=>p.name+' ('+status(p)+')').join(', '):'No active trade requests.'}</p>}
  <details open={!club && !record}>
    <summary className="cursor-pointer border-t border-[#000B36]/10 pt-4 pb-2 font-black">Player Breakdowns</summary>
