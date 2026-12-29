@@ -2,7 +2,7 @@ import {teams} from '../../data/teams'
 import {fetchSeasonSheet,SEASON_TABS} from './seasonSheets'
 import {getTrades} from './trades'
 import {redisCommand} from './lineupStorage'
-import {compute,pairKey} from './moraleModel.mjs'
+import {compute,pairKey,completeGames} from './moraleModel.mjs'
 import {updateLedger} from './moraleState.mjs'
 import prior from './moraleHistory.json'
 
@@ -10,7 +10,9 @@ const key='avhl:morale:2026-27:v1:'+ (process.env.VERCEL_ENV==='production'?'liv
 const cas="local v=redis.call('GET',KEYS[1]); if (v and tonumber(cjson.decode(v).revision) or 0)~=tonumber(ARGV[1]) then return 0 end; redis.call('SET',KEYS[1],ARGV[2]); return 1"
 export async function loadMorale(players,meeting=null,retries=2){
  const [t,s,g,raw]=await Promise.all([SEASON_TABS.teamStats,SEASON_TABS.skaterStats,SEASON_TABS.goalieStats].map(x=>fetchSeasonSheet(x)).concat(redisCommand(['GET',key])))
- const data=compute(players,teams,[t.rows,s.rows,g.rows],prior)
+ const {ready,pending}=completeGames([t.rows,s.rows,g.rows])
+ const data=compute(players,teams,ready,prior)
+ data.pending=pending
  const date=new Intl.DateTimeFormat('sv-SE',{timeZone:'America/New_York'}).format(new Date())
  const old=raw?JSON.parse(raw):null
  const moved=Object.values(data.P).some(p=>p.team&&old?.players[p.id]&&old.players[p.id].c!==p.team)
