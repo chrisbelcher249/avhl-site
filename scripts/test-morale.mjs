@@ -31,3 +31,11 @@ assert(tradeBoost(20,false,.5)>20)
 assert.equal(moraleScore({gp:0}),70)
 assert.equal(demand(null,6,date,true),null)
 console.log('Morale state tests passed')
+import {completeGames} from '../src/lib/moraleModel.mjs'
+const teams=['A','B'].map(Team=>({Team,'Game ID':'797',Score:'2','Opp Score':'1'}))
+const rows=teams.flatMap(t=>Array.from({length:20},(_,i)=>({...t,'Player ID':String(i),'Position ID':i+1})))
+const sampleRows=[teams,rows.filter(r=>r['Position ID']<=18),rows.filter(r=>r['Position ID']>18)]
+assert.equal(completeGames(sampleRows).ready[0].length,2)
+sampleRows[1][1]['Position ID']=''
+assert.deepEqual(completeGames(sampleRows).pending,[797])
+assert.equal(completeGames(sampleRows).ready[1].length,0)
