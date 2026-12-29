@@ -107,3 +107,28 @@ export function compute(players,teams,rows,prior){
  }
  return {P,D,clubs,lines}
 }
+
+// A sheet save may span several requests. Publish complete games atomically.
+export function completeGames(rows){
+ const byId=new Map()
+ for(const [i,tab] of rows.entries())for(const row of tab){
+ const id=+row['Game ID']
+ if(!Number.isInteger(id)||id<1)continue
+ if(!byId.has(id))byId.set(id,[[],[],[]])
+ byId.get(id)[i].push(row)
+ }
+ const ready=[[],[],[]],pending=[]
+ for(const [id,[teams,skaters,goalies]] of byId){
+ const all=[...skaters,...goalies]
+ const ok=teams.length===2&&teams[0].Team!==teams[1].Team&&skaters.length===36&&goalies.length===4&&
+ teams.every(t=>{
+ const players=all.filter(v=>v.Team===t.Team)
+ const slots=players.map(v=>Number(v['Position ID'])).sort((a,b)=>a-b)
+ return String(t.Score??'').trim()&&String(t['Opp Score']??'').trim()&&players.length===20&&
+ new Set(players.map(v=>v['Player ID'])).size===20&&slots.every((n,i)=>n===i+1)
+ })
+ if(!ok){pending.push(id);continue}
+ ready[0].push(...teams);ready[1].push(...skaters);ready[2].push(...goalies)
+ }
+ return {ready,pending}
+}
