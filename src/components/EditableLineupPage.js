@@ -1,5 +1,6 @@
 "use client";
 
+import MoralePanel from "@/components/MoralePanel";
 import Image from "next/image";
 import Link from "next/link";
 import { useMemo, useState } from "react";
@@ -811,6 +812,7 @@ export default function EditableLineupPage({
           </div>
         )}
 
+        <MoralePanel club={team.abbreviation} record={record} password={authenticated ? activePassword : ""} />
         {displayedErrors.length ? (
           <div className="mb-8 rounded-2xl border border-[#A90117]/25 bg-[#A90117]/6 p-4" role="alert">
             <p className="text-xs font-black uppercase tracking-[0.12em] text-[#A90117]">Fix before saving</p>
