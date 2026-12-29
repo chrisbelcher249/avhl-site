@@ -262,8 +262,7 @@ export default async function TeamPage({ params }) {
 
       <TeamRecentGamesSection team={team} teams={teams} teamStats={currentSeasonTeamStats} schedule={scheduleResult.schedule} scheduleById={seasonStats.scheduleById} replayMetadata={replayMetadata} />
 
-      <MoralePanel club={team.abbreviation} />
-        <TeamSeasonStatsSection team={team} teamStats={currentSeasonTeamStats} skaters={currentSeasonSkaters} goalies={currentSeasonGoalies} playerDirectory={currentPlayerDirectory} />
+      <TeamSeasonStatsSection team={team} teamStats={currentSeasonTeamStats} skaters={currentSeasonSkaters} goalies={currentSeasonGoalies} playerDirectory={currentPlayerDirectory} />
 
       {injuryState.error ? <p className="mx-auto max-w-7xl px-6 pt-6 text-sm font-bold text-[#A90117]">Current injury status is temporarily unavailable.</p> : <TeamInjuriesSection team={team} injuries={currentTeamInjuries} playersById={currentPlayersById} />}
 
@@ -272,6 +271,9 @@ export default async function TeamPage({ params }) {
 
       <section id="roster" className="mx-auto max-w-7xl scroll-mt-24 px-6 pb-14 md:px-8 md:pb-20">
         <RosterSection leaders={leaders} roster={roster} primary={team.colors.primary} teamSlug={team.slug} injuredPlayerIds={injuredPlayerIds} />
+        <div className="mt-10 md:mt-14">
+          <MoralePanel club={team.abbreviation} />
+        </div>
       </section>
 
       <DraftPickSection team={team} picks={draftPicks} years={draftPickYears} error={draftPickError} />
