@@ -41,6 +41,7 @@ export default function MoralePanel({club,playerId,record,password,names={}}){
  const {P,D,clubs}=data,all=Object.values(P).filter(p=>p.team),c=club||filter
  if(playerId){const p=P[playerId];return p?.team?<section className={card+" my-5"}><h2 className="text-xl font-black">Morale · {p.m}/100</h2><Profile p={p} data={data}/></section>:null}
  const roster=all.filter(p=>p.team===c),visible=roster.filter(p=>p.name.toLowerCase().includes(q.trim().toLowerCase())).sort((a,b)=>sort==='Name'?a.name.localeCompare(b.name):sort==='Highest'?b.m-a.m:a.m-b.m)
+ const chemistryScores=roster.map(p=>p.chem).filter(Number.isFinite)
  const requests=roster.filter(p=>p.request)
  function next(player){return meetingEffect(data.meetings.filter(e=>e.team===c&&e.player===player&&clubs[c].length-e.gp<10).length)}
  async function meet(player){
@@ -76,7 +77,7 @@ export default function MoralePanel({club,playerId,record,password,names={}}){
    <div>
      {club&&<p className="text-xs font-black uppercase tracking-[0.18em] text-[#A90117]">2026–27 · {club}</p>}
      <h2 className="mt-1 text-2xl font-black md:text-3xl">{club?'Morale & Chemistry':teamName(c)}</h2>
-     <p className="mt-1 text-sm font-semibold text-[#000B36]/65">{roster.length} players · Average morale {mean(roster.map(p=>p.m))}/100</p>
+     <p className="mt-1 text-sm font-semibold text-[#000B36]/65">{roster.length} players · <span className="inline-block">Average morale {mean(roster.map(p=>p.m))}/100</span> · <span className="inline-block">Average chemistry {chemistryScores.length?mean(chemistryScores)+"/100":"—"}</span></p>
    </div>
  </div>
  <p className="my-2 text-xs text-slate-500">{data.pending?.length ? "Awaiting complete stats for game " + data.pending.join(", ") : ""}</p>
