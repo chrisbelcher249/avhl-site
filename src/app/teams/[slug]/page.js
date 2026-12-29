@@ -1,3 +1,4 @@
+import MoralePanel from "@/components/MoralePanel";
 import FranchiseLeaders from "@/components/FranchiseLeaders";
 import { franchiseLeaders, MIN_FRANCHISE_SHOTS } from "@/lib/franchiseLeaders";
 import Image from "next/image";
@@ -261,7 +262,8 @@ export default async function TeamPage({ params }) {
 
       <TeamRecentGamesSection team={team} teams={teams} teamStats={currentSeasonTeamStats} schedule={scheduleResult.schedule} scheduleById={seasonStats.scheduleById} replayMetadata={replayMetadata} />
 
-      <TeamSeasonStatsSection team={team} teamStats={currentSeasonTeamStats} skaters={currentSeasonSkaters} goalies={currentSeasonGoalies} playerDirectory={currentPlayerDirectory} />
+      <MoralePanel club={team.abbreviation} />
+        <TeamSeasonStatsSection team={team} teamStats={currentSeasonTeamStats} skaters={currentSeasonSkaters} goalies={currentSeasonGoalies} playerDirectory={currentPlayerDirectory} />
 
       {injuryState.error ? <p className="mx-auto max-w-7xl px-6 pt-6 text-sm font-bold text-[#A90117]">Current injury status is temporarily unavailable.</p> : <TeamInjuriesSection team={team} injuries={currentTeamInjuries} playersById={currentPlayersById} />}
 
