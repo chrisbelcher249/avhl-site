@@ -18,7 +18,7 @@ function redisConfig() {
   return url && token ? { url: url.replace(/\/+$/, ""), token } : null;
 }
 
-async function redisCommand(command) {
+export async function redisCommand(command) {
   const config = redisConfig();
   if (!config) throw new Error("Persistent lineup storage is not configured.");
   const response = await fetch(config.url, {
