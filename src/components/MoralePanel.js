@@ -2,7 +2,7 @@
 import {useEffect,useState} from 'react'
 import {pairKey,meetingEffect} from '../lib/moraleModel.mjs'
 const control="rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm font-bold text-[#000b36] max-w-full"
-const card="my-5 rounded-2xl border border-slate-200 bg-white p-4 text-left text-sm text-[#000b36] shadow-sm sm:p-6"
+const card="rounded-3xl border border-[#000B36]/10 bg-white p-4 text-left text-sm text-[#000b36] shadow-sm sm:p-6"
 const color=m=>m>=85?'#006447':m>=70?'#007968':m>=40?'#405679':'#a90117'
 const signed=n=>n>0?'+'+n:n
 const mean=a=>a.length?Math.round(a.reduce((x,y)=>x+y,0)/a.length):0
@@ -15,25 +15,25 @@ function Lines({record,D}){
 }
 function Profile({p,data}){
  const [filter,setFilter]=useState('Current'),[q,setQ]=useState('')
- const partners=Object.values(data.P).filter(a=>a.id!==p.id&&data.D[pairKey(a.id,p.id)]&&(filter==='All'||(filter==='Current')===(a.team===p.team))&&a.name.toLowerCase().includes(q.toLowerCase())).sort((a,b)=>data.D[pairKey(b.id,p.id)][0]-data.D[pairKey(a.id,p.id)][0])
+ const partners=Object.values(data.P).filter(a=>a.id!==p.id&&data.D[pairKey(a.id,p.id)]&&(filter==='All'||(filter==='Current')===(a.team===p.team))&&a.name.toLowerCase().includes(q.trim().toLowerCase())).sort((a,b)=>data.D[pairKey(b.id,p.id)][0]-data.D[pairKey(a.id,p.id)][0])
  return <div className="py-3">
  <p className="font-bold">{p.name} · {p.team} · {p.gp} GP · {status(p)}</p>
  <div className="my-4 grid grid-cols-2 gap-4 md:grid-cols-4">{[['Performance',p.form],['Team results',p.club],[p.role==='G'?'Starts':'Ice time',p.usage],['Chemistry',p.chem]].map(([l,v])=><div key={l}><span>{l} · {v}</span><div className="mt-2 h-2 overflow-hidden rounded-full bg-slate-100"><div className="h-full" style={{width:v+'%',background:color(v)}}/></div></div>)}</div>
  <p className="text-xs text-slate-600">{p.gp?'League expectation · '+(p.role==='G'?Math.round(p.target*100)+'% of starts':p.target.toFixed(1)+' minutes per game'):'Starting morale · no appearances yet'}</p>
- <details className="my-3"><summary className="cursor-pointer font-bold">Morale history since launch</summary><p className="py-2 text-xs">{p.history?.map(([c,g,m])=>c+' GP '+g+' · '+m).join(' → ')}</p></details>
+ <details className="my-3"><summary className="cursor-pointer font-bold">Morale History Since Launch</summary><p className="py-2 text-xs">{p.history?.map(([c,g,m])=>c+' GP '+g+' · '+m).join(' → ')}</p></details>
  <div className="flex flex-wrap items-center gap-2"><strong>Chemistry</strong><select aria-label="Teammate group" className={control} value={filter} onChange={e=>setFilter(e.target.value)}>{['Current','Former','All'].map(x=><option key={x}>{x}</option>)}</select><input className={control} placeholder="Search teammates" value={q} onChange={e=>setQ(e.target.value)}/></div>
  <div className="mt-2 max-h-72 overflow-auto"><table className="w-full text-right text-xs sm:text-sm"><thead className="sticky top-0 bg-slate-100"><tr><th className="p-2 text-left">Teammate</th><th>Line GP</th><th>Team GP</th><th>Chem</th></tr></thead><tbody>{partners.map(a=>{
  const [s,g,n,e]=data.D[pairKey(a.id,p.id)]
  return <tr key={a.id} className="border-b border-slate-100"><td className="py-2 text-left"><a href={'/players/'+a.id}>{a.name}</a> {a.team}</td><td>{[a.role,p.role].includes('G')?'—':(n+e)+(e?' ('+e+'*)':'')}</td><td>{g}</td><td style={{color:s<0?'#a90117':'#006447'}}>{signed(s)}</td></tr>})}</tbody></table>{!partners.length&&<p className="py-3">No matching pairings.</p>}</div>
  <p className="mt-2 text-xs text-slate-600">Team GP includes same-line games. * Estimated SNS assignments included. Historical roster cards contribute familiarity only.</p></div>
 }
-export default function MoralePanel({club,playerId,record,password}){
+export default function MoralePanel({club,playerId,record,password,names={}}){
  const [data,setData]=useState(null),[error,setError]=useState(''),[filter,setFilter]=useState(''),[q,setQ]=useState(''),[chosen,setChosen]=useState(''),[busy,setBusy]=useState(false),[message,setMessage]=useState(''),[sort,setSort]=useState('Lowest')
  useEffect(()=>{let live=true;fetch('/api/morale',{cache:'no-store'}).then(r=>r.json()).then(d=>{if(live){if(d.P)setData(d);else setError('Morale unavailable. Refresh to retry.')}}).catch(()=>{if(live)setError('Morale unavailable. Refresh to retry.')});return()=>{live=false}},[])
  if(!data)return <p className="py-3 text-sm text-slate-500">{error||'Loading morale…'}</p>
  const {P,D,clubs}=data,all=Object.values(P).filter(p=>p.team),c=club||filter
- if(playerId){const p=P[playerId];return p?.team?<section className={card}><h2 className="text-xl font-black">Morale · {p.m}/100</h2><Profile p={p} data={data}/></section>:null}
- const roster=all.filter(p=>!c||p.team===c),visible=roster.filter(p=>p.name.toLowerCase().includes(q.toLowerCase())).sort((a,b)=>sort==='Name'?a.name.localeCompare(b.name):sort==='Highest'?b.m-a.m:a.m-b.m)
+ if(playerId){const p=P[playerId];return p?.team?<section className={card+" my-5"}><h2 className="text-xl font-black">Morale · {p.m}/100</h2><Profile p={p} data={data}/></section>:null}
+ const roster=all.filter(p=>p.team===c),visible=roster.filter(p=>p.name.toLowerCase().includes(q.trim().toLowerCase())).sort((a,b)=>sort==='Name'?a.name.localeCompare(b.name):sort==='Highest'?b.m-a.m:a.m-b.m)
  const requests=roster.filter(p=>p.request)
  function next(player){return meetingEffect(data.meetings.filter(e=>e.team===c&&e.player===player&&clubs[c].length-e.gp<10).length)}
  async function meet(player){
@@ -46,14 +46,44 @@ export default function MoralePanel({club,playerId,record,password}){
  setData(d);setMessage('Meeting recorded · '+signed(d.meetings.at(-1).delta)+' morale')
  }catch(e){setMessage(e.message||'Refresh to confirm meeting status.')}finally{setBusy(false)}
  }
- return <section className={card}><div className="flex flex-wrap items-center justify-between gap-3"><h2 className="text-xl font-black">{club?'Morale & chemistry':'League overview'}</h2><a href="/morale" className="font-bold text-[#a90117]">{roster.length} players · {mean(roster.map(p=>p.m))} average</a></div>
+ const teamName=t=>names[t]||t
+ const picker=!club&&(
+   <label className="flex min-w-0 flex-col gap-2 text-xs font-black uppercase tracking-wider text-[#000B36]/60">
+     Team
+     <select className={control+" w-full min-w-0 normal-case tracking-normal sm:w-80"} value={filter}
+       onChange={e=>{setFilter(e.target.value);setQ('')}}>
+       <option value="" disabled>Select a team</option>
+       {Object.keys(clubs).sort((a,b)=>teamName(a).localeCompare(teamName(b))).map(t=>
+         <option key={t} value={t}>{teamName(t)} · {t}</option>)}
+     </select>
+   </label>
+ )
+ if(!c)return <section className={card}>{picker}</section>
+ return <section className={record?card+" mb-6":card}>
+ <div className="flex flex-wrap items-center justify-between gap-4">
+   {picker}
+   <div>
+     {club&&<p className="text-xs font-black uppercase tracking-[0.18em] text-[#A90117]">2026–27 · {club}</p>}
+     <h2 className="mt-1 text-2xl font-black md:text-3xl">{club?'Morale & Chemistry':teamName(c)}</h2>
+     <p className="mt-1 text-sm font-semibold text-[#000B36]/65">{roster.length} players · Average morale {mean(roster.map(p=>p.m))}/100</p>
+   </div>
+ </div>
  <p className="my-2 text-xs text-slate-500">{data.pending?.length ? "Awaiting complete stats for game " + data.pending.join(", ") : ""}</p>
- {record&&<><h3 className="mt-4 font-bold">Projected line chemistry</h3><Lines record={record} D={D}/></>}
+ {record&&<><h3 className="mt-4 font-bold">Projected Line Chemistry</h3><Lines record={record} D={D}/></>}
  {record&&password&&<div className="my-4 rounded-xl bg-slate-100 p-4"><div className="flex flex-wrap gap-2"><button type="button" disabled={busy} className={control} onClick={()=>meet('')}>Team meeting ({signed(next(''))})</button><select className={control} value={chosen} aria-label="Individual meeting player" onChange={e=>setChosen(e.target.value)}><option value="">Select player</option>{roster.map(p=><option key={p.id} value={p.id}>{p.name}</option>)}</select><button type="button" className={control} disabled={busy||!chosen} onClick={()=>meet(chosen)}>Individual meeting {chosen?'('+signed(next(chosen))+')':''}</button></div><p className="mt-2 text-xs">Repeated meetings within 10 team games lose effectiveness and can lower morale. Meetings take effect immediately.</p><p role="status">{message}</p></div>}
  {!record&&<p className="my-3 text-sm">{data.date<'2027-01-10'?'Trade requests open January 10, 2027.':requests.length?'Trade requests · '+requests.map(p=>p.name+' ('+status(p)+')').join(', '):'No active trade requests.'}</p>}
- <details open={!club}><summary className="cursor-pointer py-2 font-bold">Player breakdowns</summary>
- <div className="my-3 flex flex-wrap gap-2">{!club&&<select className={control} value={filter} onChange={e=>setFilter(e.target.value)} aria-label="Team"><option value="">All teams</option>{Object.keys(clubs).sort().map(t=><option key={t}>{t}</option>)}</select>}<input className={control} value={q} onChange={e=>setQ(e.target.value)} placeholder="Search players"/><select className={control} value={sort} onChange={e=>setSort(e.target.value)} aria-label="Sort by morale"><option>Lowest</option><option>Highest</option><option>Name</option></select></div>
- <div className="max-h-[70vh] overflow-y-auto">{visible.map(p=><Player key={p.id} p={p} data={data}/>)}</div>
+ <details open={!record}>
+   <summary className="cursor-pointer border-t border-[#000B36]/10 pt-4 pb-2 font-black">Player Breakdowns</summary>
+   <div className="my-3 flex flex-wrap gap-2">
+     <input type="search" className={control+" min-w-0"} value={q} onChange={e=>setQ(e.target.value)}
+       aria-label="Search players on this team" placeholder={'Search '+c+' players'}/>
+     <select className={control} value={sort} onChange={e=>setSort(e.target.value)} aria-label="Sort by morale">
+       <option value="Lowest">Lowest morale</option><option value="Highest">Highest morale</option><option value="Name">Player name</option>
+     </select>
+   </div>
+   <div key={c} className="max-h-[70vh] overflow-y-auto">
+     {visible.length?visible.map(p=><Player key={p.id} p={p} data={data}/>):<p className="py-4 text-slate-500">No matching players on this team.</p>}
+   </div>
  </details></section>
 }
 function Player({p,data}){
