@@ -2632,7 +2632,7 @@ class AVHLGameSimulator {
     const passSpeed = this.clamp(52 + (passer.passing - 75) * 0.75 + (purpose === "one-timer" ? 9 : 0), 46, 78);
     const fullFlight = this.clamp(distance / passSpeed, 0.12, 0.62);
 
-    if (!options.forceComplete && !this.random.chance(successProbability)) {
+    if (!options.forceComplete && !this.random.chance(this.formProbability(state,passer,recipient,successProbability))) {
       passer.stats.giveaways += 1;
       const canIntercept = laneDefender && laneDefender.lane.distance <= 6.5;
       const interception = canIntercept && this.random.chance(
@@ -3274,6 +3274,22 @@ class AVHLGameSimulator {
     if (technique.includes("wraparound")) probability += 0.01;
     if (technique.includes("jam")) probability += 0.018;
     return probability;
+  }
+
+  formProbability(state, a, b, probability, shot=false) {
+    if (!a.formSnapshot || !b.formSnapshot || state.period > 3 ||
+      Object.values(state.onIce).some(ids=>ids.length!==5) ||
+      !this.goalieOnIce(state,a.teamId) || !this.goalieOnIce(state,this.opponent(a.teamId))) return probability;
+    const effect=(player,other,goalie=false)=>{
+      const [v,n]=player.formSnapshot.pairs[other.avhlId] || [0,0];
+      const limit=goalie ? .005 : n>=100 ? .05 : n>=50 ? .03 : n>=25 ? .02 : n>=10 ? .01 : .005;
+      return v/100*(v<0 ? .5 : 1)*limit;
+    };
+    let delta=(a.formSnapshot.m-70+(shot ? 70-b.formSnapshot.m : b.formSnapshot.m-70))*.0003;
+    if (shot) {
+      for (const id of state.onIce[b.teamId]) delta-=effect(b,this.teams[b.teamId].playerById[id],true)/2;
+    } else delta+=effect(a,b);
+    return Math.min(.99,probability*(1+this.clamp(delta,-.04,.055)));
   }
 
   calculateGoalProbability(state, shooter, goalie, shot) {
@@ -4447,7 +4463,7 @@ class AVHLGameSimulator {
       execution: target.execution,
       emptyNet
     };
-    const goalProbability = emptyNet ? 1 : this.calculateGoalProbability(state, shooter, goalie, shot);
+    const goalProbability = emptyNet ? 1 : this.formProbability(state,shooter,goalie,this.calculateGoalProbability(state, shooter, goalie, shot),true);
 
     if (this.random.chance(goalProbability)) {
       const scoringSituation = this.teamSituation(state, teamId);
