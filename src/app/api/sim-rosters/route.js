@@ -1,3 +1,4 @@
+import { attachMorale } from "@/lib/morale";
 import { getPlayers } from "../../../lib/players";
 import { getEffectiveLineupsForSimulator } from "@/lib/lineupService";
 
@@ -39,7 +40,7 @@ export async function GET() {
     const rostered = players
       .filter((player) => player.currentTeam && player.currentTeam !== "UFA")
       .map(compactPlayer);
-    const lineupState = await getEffectiveLineupsForSimulator(players);
+    const [lineupState] = await Promise.all([getEffectiveLineupsForSimulator(players), attachMorale(players, rostered)]);
 
     return Response.json(
       {
