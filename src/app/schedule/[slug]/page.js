@@ -32,22 +32,22 @@ export default async function TeamSchedulePage({ params }) {
   const { team } = await getTeamBySlug(slug);
   if (!team) notFound();
 
-  const [{ schedule, source, error }, replayMetadata] = await Promise.all([
-    getSchedule(),
-    getReplayMetadataMap().catch((replayError) => {
+  const { schedule, source, error } = await getSchedule();
+  const teamGames = schedule.filter((game) => game.away === slug || game.home === slug);
+  const [replayMetadata, snsReplayLinks] = await Promise.all([
+    getReplayMetadataMap(teamGames.map((game) => game.id)).catch((replayError) => {
       console.error("Unable to load official replay metadata", replayError);
       return {};
     }),
+    source === "live"
+      ? observeSnsReplayLinks(schedule).catch((trackingError) => {
+          console.error("Unable to track SNS replay link age", trackingError);
+          return {};
+        })
+      : {},
   ]);
-  const snsReplayLinks = source === "live"
-    ? await observeSnsReplayLinks(schedule).catch((trackingError) => {
-        console.error("Unable to track SNS replay link age", trackingError);
-        return {};
-      })
-    : {};
   const recordsByDate = calculateRecordSnapshotsByDate(schedule);
-  const games = schedule
-    .filter((game) => game.away === slug || game.home === slug)
+  const games = teamGames
     .map((game) => {
       const replay = replayPresentationForGame(game, replayMetadata, snsReplayLinks);
       return {

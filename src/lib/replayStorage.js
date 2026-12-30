@@ -194,12 +194,29 @@ export async function deleteOfficialReplay(gameId) {
   await writeDevFile(data);
 }
 
-export async function getReplayMetadataMap() {
+// Team views need only their displayed games. Keep the unscoped path for
+// the full league schedule; do not cache this index or change replay retention.
+export async function getReplayMetadataMap(gameIds = null) {
   const status = replayStorageStatus();
   if (!status.configured) return {};
+  const keys = gameIds === null ? null : [...new Set(gameIds.map(cleanGameId).filter(Boolean).map(String))];
+  if (keys?.length === 0) return {};
+
   let raw;
-  if (status.mode === "redis") raw = parseRedisHash(await redisCommand(["HGETALL", REPLAY_META_HASH_KEY]));
-  else raw = (await readDevFile()).meta || {};
+  if (status.mode === "redis") {
+    if (keys === null) {
+      raw = parseRedisHash(await redisCommand(["HGETALL", REPLAY_META_HASH_KEY]));
+    } else {
+      const values = await redisCommand(["HMGET", REPLAY_META_HASH_KEY, ...keys]);
+      if (!Array.isArray(values) || values.length !== keys.length) {
+        throw new Error("Replay storage returned an invalid metadata response.");
+      }
+      raw = Object.fromEntries(keys.map((key, index) => [key, values[index]]));
+    }
+  } else {
+    const metadata = (await readDevFile()).meta || {};
+    raw = keys === null ? metadata : Object.fromEntries(keys.map((key) => [key, metadata[key]]));
+  }
   const output = {};
   for (const [key, value] of Object.entries(raw || {})) {
     try {

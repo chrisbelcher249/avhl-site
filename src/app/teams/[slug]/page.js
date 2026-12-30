@@ -79,15 +79,18 @@ export default async function TeamPage({ params }) {
   if (!team) notFound();
   const teamBySlug = Object.fromEntries(teams.map((candidate) => [candidate.slug, candidate]));
 
-  const [playerData, seasonStats, scheduleResult, replayMetadata] = await Promise.all([
+  const [playerData, seasonStats, scheduleResult] = await Promise.all([
     getPlayers(),
     getSeasonStats(),
     getSchedule(),
-    getReplayMetadataMap().catch((replayError) => {
-      console.error("Unable to load official replay metadata for team page", replayError);
-      return {};
-    }),
   ]);
+  // Match TeamRecentGamesSection, which renders only the first three game rows.
+  const replayMetadataPromise = getReplayMetadataMap(
+    (seasonStats.teamByAbbreviation[team.abbreviation]?.gameRows || []).slice(0, 3).map((row) => row.gameId)
+  ).catch((replayError) => {
+    console.error("Unable to load official replay metadata for team page", replayError);
+    return {};
+  });
   const { players } = playerData;
   const leaders = teamCaptains(team, players);
   const injuryState = await getCurrentInjuryState(players).catch((error) => {
@@ -110,6 +113,7 @@ export default async function TeamPage({ params }) {
   const currentSeasonSkaters = seasonStats.skaters.filter((player) => player.team === team.abbreviation);
   const currentSeasonGoalies = seasonStats.goalies.filter((player) => player.team === team.abbreviation);
   const currentPlayerDirectory = Object.fromEntries(players.map((player) => [player.id, { number: player.number, position: player.position }]));
+  const replayMetadata = await replayMetadataPromise;
   const uniforms = [
     ["Home", team.assets.home],
     ["Away", team.assets.away],

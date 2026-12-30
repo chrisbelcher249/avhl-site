@@ -56,6 +56,11 @@ try {
   assert.equal(store.size, 0, "Removing the link resets tracking");
   assert.equal(replayPresentationForGame(changed, {}, await observeSnsReplayLinks([changed])).available, true);
 
+  // These historical rollout assertions describe behavior immediately after
+  // the rollout, not months later when both URLs have naturally expired.
+  const originalNow = Date.now;
+  Date.now = () => Date.parse("2026-10-23T00:00:00Z");
+  try {
   const legacyGame = {
     id: 108, date: "2026-10-03",
     away: "florida-sunshine", home: "charleston-tsunami",
@@ -72,6 +77,9 @@ try {
   };
   assert.equal(replayPresentationForGame(legacyGame, {}, laterAddition).available, true,
     "SNS links genuinely added after rollout still receive seven days from observation");
+  } finally {
+    Date.now = originalNow;
+  }
 
   const other = { ...game, id: 31, date: "2026-09-20", replayUrl: "https://example.com/other" };
   assert.equal(replayPresentationForGame(other, {}, {}).available, true, "Ordinary external URLs remain unchanged");
