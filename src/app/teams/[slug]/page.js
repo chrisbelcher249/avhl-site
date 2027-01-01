@@ -27,6 +27,7 @@ import { getSchedule } from "@/lib/schedule";
 import { getCurrentInjuryState } from "@/lib/injuries";
 import { getCapContext, teamCapOptions } from "@/lib/capContext";
 import { mergePlayerCareer } from "@/lib/careerStats";
+import { rosterSeasonLine } from "@/lib/rosterSeasonStats";
 import { getReplayMetadataMap } from "@/lib/replayStorage";
 
 export const dynamic = "force-dynamic";
@@ -105,6 +106,9 @@ export default async function TeamPage({ params }) {
   const rosterTeamName = fallbackTeams.find((candidate) => candidate.abbreviation === team.abbreviation)?.name || team.name;
   const playersWithLiveCareer = players.map((player) => mergePlayerCareer(player, seasonStats));
   const roster = buildTeamRosterAndCap(playersWithLiveCareer, rosterTeamName, teamCapOptions(team.abbreviation, capContext));
+  const rosterSeasonById = Object.fromEntries(
+    [...roster.displaySkaters, ...roster.displayGoalies].map((player) => [player.id, rosterSeasonLine(player, seasonStats)])
+  );
   const { picks: draftPicks, years: draftPickYears, error: draftPickError } = await getDraftPicksForTeam(team.abbreviation);
   const rivals = getRivalsForTeam(team.slug).map((rival, index) => ({ ...rival, index, team: teamBySlug[rival.slug] })).filter((rival) => rival.team);
   const franchiseHistory = getFranchiseHistory(team.abbreviation);
@@ -274,7 +278,7 @@ export default async function TeamPage({ params }) {
       <LtirControls team={team} />
 
       <section id="roster" className="mx-auto max-w-7xl scroll-mt-24 px-6 pb-14 md:px-8 md:pb-20">
-        <RosterSection leaders={leaders} roster={roster} primary={team.colors.primary} teamSlug={team.slug} injuredPlayerIds={injuredPlayerIds} />
+        <RosterSection leaders={leaders} roster={roster} primary={team.colors.primary} teamSlug={team.slug} injuredPlayerIds={injuredPlayerIds} seasonById={rosterSeasonById} seasonStatsError={seasonStats.error} />
         <div className="mt-10 md:mt-14">
           <MoralePanel club={team.abbreviation} />
         </div>
