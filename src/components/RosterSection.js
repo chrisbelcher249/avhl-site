@@ -39,10 +39,10 @@ const DEFAULT_DIRECTIONS = {
   yearsLeft: "desc",
   aav: "desc",
   capHit: "desc",
-  careerGP: "desc",
-  careerOne: "desc",
-  careerTwo: "desc",
-  careerStat: "desc",
+  seasonGP: "desc",
+  seasonOne: "desc",
+  seasonTwo: "desc",
+  seasonStat: "desc",
 };
 
 function sortableValue(player, key, isGoalie) {
@@ -65,14 +65,14 @@ function sortableValue(player, key, isGoalie) {
       return player.aav ?? null;
     case "capHit":
       return player.capHit ?? player.aav ?? null;
-    case "careerGP":
-      return player.career?.gp ?? 0;
-    case "careerOne":
-      return isGoalie ? player.career?.sa ?? null : player.career?.g ?? null;
-    case "careerTwo":
-      return isGoalie ? player.career?.sv ?? null : player.career?.a ?? null;
-    case "careerStat":
-      return isGoalie ? player.career?.svPct ?? null : player.career?.pts ?? null;
+    case "seasonGP":
+      return player.rosterSeason?.gp ?? null;
+    case "seasonOne":
+      return isGoalie ? player.rosterSeason?.sa ?? null : player.rosterSeason?.g ?? null;
+    case "seasonTwo":
+      return isGoalie ? player.rosterSeason?.sv ?? null : player.rosterSeason?.a ?? null;
+    case "seasonStat":
+      return isGoalie ? player.rosterSeason?.svPct ?? null : player.rosterSeason?.pts ?? null;
     default:
       return null;
   }
@@ -104,8 +104,8 @@ function SortHeader({ label, column, sort, onSort, align = "left" }) {
         className={`inline-flex items-center gap-1.5 whitespace-nowrap transition hover:text-[#000B36] ${align === "center" ? "justify-center" : "justify-start"} ${active ? "text-[#000B36]" : "text-[#000B36]/45"}`}
         title={`Sort by ${label}`}
       >
-        {label.startsWith("Career ") ? (
-          <span><span className="block text-[9px] tracking-wide">Career</span>{label.slice(7)}</span>
+        {label.startsWith("2026–27 ") ? (
+          <span><span className="block text-[9px] tracking-wide">2026–27</span>{label.slice(8)}</span>
         ) : <span>{label}</span>}
         <span className={`text-[8px] ${active ? "text-[#A90117]" : "text-[#000B36]/25"}`} aria-hidden="true">{arrow}</span>
       </button>
@@ -113,7 +113,7 @@ function SortHeader({ label, column, sort, onSort, align = "left" }) {
   );
 }
 
-export default function RosterSection({ roster, primary, teamSlug, injuredPlayerIds = [], leaders = [] }) {
+export default function RosterSection({ roster, primary, teamSlug, injuredPlayerIds = [], leaders = [], seasonById = {}, seasonStatsError = null }) {
   const hasSkaters = (roster.displaySkaters || roster.skaters).length > 0;
   const hasGoalies = (roster.displayGoalies || roster.goalies).length > 0;
   const [type, setType] = useState(hasSkaters ? "skaters" : "goalies");
@@ -123,7 +123,7 @@ export default function RosterSection({ roster, primary, teamSlug, injuredPlayer
 
   const players = useMemo(() => {
     const list = type === "goalies" ? (roster.displayGoalies || roster.goalies) : (roster.displaySkaters || roster.skaters);
-    return [...list].sort((a, b) => {
+    return list.map((player) => ({ ...player, rosterSeason: seasonById[player.id] })).sort((a, b) => {
       const primaryComparison = compareValues(
         sortableValue(a, sort.key, isGoalie),
         sortableValue(b, sort.key, isGoalie),
@@ -132,7 +132,7 @@ export default function RosterSection({ roster, primary, teamSlug, injuredPlayer
       if (primaryComparison !== 0) return primaryComparison;
       return String(a.name || "").localeCompare(String(b.name || ""), undefined, { sensitivity: "base" });
     });
-  }, [roster, type, sort, isGoalie]);
+  }, [roster, type, sort, isGoalie, seasonById]);
 
   function handleSort(key) {
     setSort((current) => {
@@ -169,6 +169,10 @@ export default function RosterSection({ roster, primary, teamSlug, injuredPlayer
           <p className="mt-1 text-xs font-semibold text-[#000B36]/55">
             AAV is the full contract salary; cap hit excludes retained salary and players on waivers.
           </p>
+          <p className="mt-1 text-xs font-semibold text-[#000B36]/55">
+            Stats are 2026–27 regular-season totals across all teams. <Link href="/statistics/career" className="font-black hover:underline">Career stats →</Link>
+          </p>
+          {seasonStatsError ? <p className="mt-1 text-xs font-bold text-[#A90117]">{seasonStatsError}</p> : null}
         </div>
         <div className="flex flex-wrap items-center gap-3">
           {teamSlug ? <Link href={`/teams/${teamSlug}/lineup`} className="inline-flex items-center justify-center rounded-full border border-[#000B36]/15 bg-white px-4 py-2.5 text-xs font-black uppercase tracking-wide text-[#000B36] transition hover:border-[#18BDFC] hover:bg-[#F1F9FF] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#18BDFC]">Lineup →</Link> : null}
@@ -191,10 +195,10 @@ export default function RosterSection({ roster, primary, teamSlug, injuredPlayer
               <SortHeader label="Years left" column="yearsLeft" sort={sort} onSort={handleSort} align="center" />
               <SortHeader label="AAV" column="aav" sort={sort} onSort={handleSort} align="center" />
               <SortHeader label="Cap hit" column="capHit" sort={sort} onSort={handleSort} align="center" />
-              <SortHeader label="Career GP" column="careerGP" sort={sort} onSort={handleSort} align="center" />
-              <SortHeader label={isGoalie ? "Career SA" : "Career G"} column="careerOne" sort={sort} onSort={handleSort} align="center" />
-              <SortHeader label={isGoalie ? "Career SV" : "Career A"} column="careerTwo" sort={sort} onSort={handleSort} align="center" />
-              <SortHeader label={isGoalie ? "Career SV%" : "Career PTS"} column="careerStat" sort={sort} onSort={handleSort} align="center" />
+              <SortHeader label="2026–27 GP" column="seasonGP" sort={sort} onSort={handleSort} align="center" />
+              <SortHeader label={isGoalie ? "2026–27 SA" : "2026–27 G"} column="seasonOne" sort={sort} onSort={handleSort} align="center" />
+              <SortHeader label={isGoalie ? "2026–27 SV" : "2026–27 A"} column="seasonTwo" sort={sort} onSort={handleSort} align="center" />
+              <SortHeader label={isGoalie ? "2026–27 SV%" : "2026–27 PTS"} column="seasonStat" sort={sort} onSort={handleSort} align="center" />
             </tr>
           </thead>
           <tbody className="divide-y divide-[#000B36]/8">
@@ -225,10 +229,10 @@ export default function RosterSection({ roster, primary, teamSlug, injuredPlayer
                     </span>
                   ) : null}
                 </td>
-                <td className="px-2 py-3 text-center text-sm font-black">{player.career?.gp ?? 0}</td>
-                <td className="px-2 py-3 text-center text-sm font-black">{isGoalie ? player.career?.sa ?? 0 : player.career?.g ?? 0}</td>
-                <td className="px-2 py-3 text-center text-sm font-black">{isGoalie ? player.career?.sv ?? 0 : player.career?.a ?? 0}</td>
-                <td className="px-2 py-3 text-center text-sm font-black">{isGoalie ? pct(player.career?.svPct ?? 0) : player.career?.pts ?? 0}</td>
+                <td className="px-2 py-3 text-center text-sm font-black">{player.rosterSeason?.gp ?? "—"}</td>
+                <td className="px-2 py-3 text-center text-sm font-black">{isGoalie ? player.rosterSeason?.sa ?? "—" : player.rosterSeason?.g ?? "—"}</td>
+                <td className="px-2 py-3 text-center text-sm font-black">{isGoalie ? player.rosterSeason?.sv ?? "—" : player.rosterSeason?.a ?? "—"}</td>
+                <td className="px-2 py-3 text-center text-sm font-black">{isGoalie ? pct(player.rosterSeason?.svPct) : player.rosterSeason?.pts ?? "—"}</td>
               </tr>
             ))}
           </tbody>
