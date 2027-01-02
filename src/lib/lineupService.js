@@ -2,7 +2,7 @@ import { teams as fallbackTeams } from "../../data/teams";
 import { getPlayers } from "@/lib/players";
 import { buildProjectedLineup } from "@/lib/lineups";
 import { getSavedLineup, getSavedLineups, lineupStorageStatus } from "@/lib/lineupStorage";
-import { hydrateLineupRecord, recordFromProjected, validateLineupRecord } from "@/lib/lineupRecords";
+import { hydrateLineupRecord, normalizeGoaliePullStrategy, recordFromProjected, validateLineupRecord } from "@/lib/lineupRecords";
 import { blankUnavailableLineupRecord, repairLineupRecord } from "@/lib/lineupRepair";
 import { getCurrentInjuryState, healthyRosterForTeam } from "@/lib/injuries";
 import { getWaiverRecords } from "@/lib/waivers";
@@ -159,6 +159,7 @@ export async function getEffectiveLineupsForSimulator(players) {
         ? repair.record
         : {
             ...projected,
+            goaliePullStrategy: normalizeGoaliePullStrategy(saved.goaliePullStrategy),
             revision: Math.max(0, Number(saved.revision) || 0),
             updatedAt: typeof saved.updatedAt === "string" ? saved.updatedAt : null,
           };

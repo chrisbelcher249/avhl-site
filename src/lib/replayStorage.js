@@ -1,6 +1,7 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 import { gunzipSync } from "node:zlib";
+import { DEFAULT_GOALIE_PULL_STRATEGY, isValidGoaliePullStrategy, normalizeGoaliePullStrategy } from "./lineupRecords.js";
 import { validateSimReplayTimeline } from "./simReplaySafety.js";
 import { OFFICIAL_REPLAY_TTL_SECONDS, officialReplayIsExpired } from "./replayRetention.js";
 
@@ -138,6 +139,27 @@ export function validateReplayArchive({ gameId, archive, packet, scheduledAway, 
 
   const snapshotAwayId = snapshot.awayId || snapshot.matchupData.away.id;
   const snapshotHomeId = snapshot.homeId || snapshot.matchupData.home.id;
+  // Old tabs can ingest a newly customized lineup without applying its policy.
+  // Refuse those new submissions; never reinterpret an already official replay.
+  const appliedPolicies = snapshot.finalSummary.ratingModel?.goaliePullStrategy;
+  for (const [side, teamId] of [["home", snapshotHomeId], ["away", snapshotAwayId]]) {
+    const team = snapshot.matchupData[side];
+    const supplied = [team.goaliePullStrategy, team.lineupRecord?.goaliePullStrategy].filter(value => value !== undefined);
+    const canonical = value => JSON.stringify(normalizeGoaliePullStrategy(value));
+    if (supplied.some(value => !isValidGoaliePullStrategy(value)) ||
+        supplied.some(value => canonical(value) !== canonical(supplied[0]))) {
+      throw new Error("Official replay goalie pull strategy is invalid or inconsistent with the lineup.");
+    }
+    const expected = supplied[0] ?? DEFAULT_GOALIE_PULL_STRATEGY;
+    const customized = canonical(expected) !== canonical(DEFAULT_GOALIE_PULL_STRATEGY);
+    if (customized || snapshot.simulatorVersion === "V7.1.1" || appliedPolicies !== undefined) {
+      const actual = appliedPolicies?.[teamId];
+      if (snapshot.finalSummary.ratingModel?.version !== snapshot.simulatorVersion ||
+          !isValidGoaliePullStrategy(actual) || canonical(actual) !== canonical(expected)) {
+        throw new Error("Official replay did not apply the frozen goalie pull strategy. Refresh the simulator and regenerate the game.");
+      }
+    }
+  }
   const snapshotAwayScore = Number(snapshot.finalSummary?.score?.[snapshotAwayId]);
   const snapshotHomeScore = Number(snapshot.finalSummary?.score?.[snapshotHomeId]);
   if (snapshotAwayScore !== Number(packet?.away?.score) || snapshotHomeScore !== Number(packet?.home?.score)) {

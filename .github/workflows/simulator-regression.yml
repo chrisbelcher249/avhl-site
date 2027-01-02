@@ -27,6 +27,7 @@ jobs:
       - run: npm run test:ot-shootout-standings
       - run: npm run test:lineups
       - run: npm run test:sim-lineups
+      - run: npm run test:goalie-pull-strategy
       - run: npm run test:replays
       - run: node scripts/test-sim-period-integrity.mjs
       - run: npm run test:sim -- 1

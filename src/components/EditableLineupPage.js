@@ -6,6 +6,9 @@ import Link from "next/link";
 import { useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import {
+  DEFAULT_GOALIE_PULL_STRATEGY,
+  GOALIE_PULL_TIME_OPTIONS,
+  normalizeGoaliePullStrategy,
   isDefensePlayer,
   isForwardPlayer,
   isGoaliePlayer,
@@ -15,6 +18,16 @@ import {
 
 const FORWARD_POSITIONS = ["LW", "C", "RW"];
 const DEFENSE_POSITIONS = ["LD", "RD"];
+const GOALIE_PULL_ROWS = [
+  ["oneGoal", "Down 1 goal"],
+  ["twoGoals", "Down 2 goals"],
+  ["threeGoals", "Down 3 goals"],
+  ["fourPlusGoals", "Down 4+ goals"],
+];
+
+function pullTimeLabel(seconds) {
+  return seconds === null ? "Never" : `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`;
+}
 
 function clone(value) {
   return JSON.parse(JSON.stringify(value));
@@ -302,6 +315,16 @@ export default function EditableLineupPage({
       : [];
 
   const updatedText = formatUpdated(record.updatedAt);
+  const goaliePullStrategy = normalizeGoaliePullStrategy(record.goaliePullStrategy);
+
+  function updateGoaliePullStrategy(key, value) {
+    if (!editing || !authenticated) return;
+    setRecord((current) => ({
+      ...current,
+      goaliePullStrategy: { ...normalizeGoaliePullStrategy(current.goaliePullStrategy), [key]: value },
+    }));
+    setSaveErrors([]);
+  }
   const editAvailabilityIssue = !storage?.configured
     ? "Editing is unavailable until persistent lineup storage is connected."
     : injuryStorage && !injuryStorage.configured
@@ -731,7 +754,7 @@ export default function EditableLineupPage({
               <p className="mt-4 text-sm font-black uppercase tracking-[0.24em] text-white/60">{team.city}</p>
               <h1 className="mt-1 text-4xl font-black uppercase tracking-tight sm:text-5xl md:text-6xl">{team.nickname} Lineup</h1>
               <p className="mt-3 max-w-2xl text-sm font-semibold leading-6 text-white/55">
-                12 forwards, 6 defensemen and 2 goalies dressed. Special teams, two 3-on-3 groups and the first five shootout shooters are saved with the lineup.
+                12 forwards, 6 defensemen and 2 goalies dressed. Special teams, overtime groups, shootout order and goalie pull strategy are saved with the lineup.
               </p>
               {updatedText ? (
                 <p className="mt-2 text-[11px] font-bold text-white/38">
@@ -880,6 +903,43 @@ export default function EditableLineupPage({
                 <PlayerCard key={label} player={player} assignedPosition="G" roleLabel={label} team={team} />
               );
             })}
+          </div>
+        </section>
+
+        <section className="mt-10 md:mt-12">
+          <SectionHeading eyebrow="Coaching" title="Goalie pull strategy" copy="Choose the earliest time remaining in the third period to pull your goalie for each score deficit." />
+          <div className="mt-4 rounded-2xl border border-[#D7DFEA] bg-white p-3.5 shadow-[0_2px_10px_rgba(0,11,54,0.035)] md:p-4">
+            <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+              {GOALIE_PULL_ROWS.map(([key, label]) => (
+                <div key={key} className="min-w-0 rounded-xl border border-[#D7DFEA] bg-[#F8FAFC] p-3">
+                  <label htmlFor={editing ? `goalie-pull-${key}` : undefined} className="block text-xs font-black text-[#000B36]/60">{label}</label>
+                  {editing ? (
+                    <select id={`goalie-pull-${key}`} value={goaliePullStrategy[key] === null ? "never" : String(goaliePullStrategy[key])}
+                      onChange={(event) => updateGoaliePullStrategy(key, event.target.value === "never" ? null : Number(event.target.value))}
+                      className="mt-2 w-full rounded-lg border border-[#D7DFEA] bg-white px-3 py-2 text-base font-black text-[#000B36]">
+                      <option value="never">Never</option>
+                      {GOALIE_PULL_TIME_OPTIONS.map(seconds => <option key={seconds} value={seconds}>{pullTimeLabel(seconds)}</option>)}
+                    </select>
+                  ) : (
+                    <p className="mt-2 text-xl font-black tabular-nums text-[#000B36]">{pullTimeLabel(goaliePullStrategy[key])}</p>
+                  )}
+                </div>
+              ))}
+            </div>
+            <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-[#D7DFEA] pt-3">
+              {editing ? (
+                <label className="flex items-center gap-2 text-sm font-bold text-[#000B36]">
+                  <input type="checkbox" checked={goaliePullStrategy.powerPlayEarlier} onChange={(event) => updateGoaliePullStrategy("powerPlayEarlier", event.target.checked)} className="h-4 w-4 accent-[#000B36]" />
+                  Pull 30 seconds earlier on the power play
+                </label>
+              ) : (
+                <p className="text-sm font-bold text-[#000B36]">{goaliePullStrategy.powerPlayEarlier ? "Power play: 30 seconds earlier" : "Power play: same timing"}</p>
+              )}
+              {editing && (
+                <button type="button" onClick={() => { setRecord(current => ({ ...current, goaliePullStrategy: { ...DEFAULT_GOALIE_PULL_STRATEGY } })); setSaveErrors([]); }} className="rounded-lg border border-[#D7DFEA] px-3 py-2 text-xs font-bold text-[#000B36] hover:bg-[#F8FAFC]">Reset to defaults</button>
+              )}
+            </div>
+            <p className="mt-2 text-xs font-semibold leading-5 text-[#000B36]/55">The simulator waits for controlled possession or an offensive-zone faceoff before pulling the goalie. It will not pull on the penalty kill. Never also applies on the power play.</p>
           </div>
         </section>
 

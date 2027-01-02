@@ -1,5 +1,5 @@
 /*
-  AVHL Game Simulator V7.1.0
+  AVHL Game Simulator V7.1.1
   ----------------------
   Plain JavaScript, no packages, and intentionally separated from the UI.
 
@@ -13,7 +13,24 @@
   - V6 consumes the live AVHL CSV ratings directly and models seeded injuries.
 */
 
-const AVHL_ENGINE_VERSION = "V7.1.0";
+const AVHL_ENGINE_VERSION = "V7.1.1";
+
+// Keep these in sync with lineupRecords.js (tested by the strategy regression).
+// Older saved matchups lacking a policy exactly retain the V7.1.0 thresholds.
+const AVHL_DEFAULT_GOALIE_PULL_STRATEGY = Object.freeze({
+  oneGoal: 120, twoGoals: 160, threeGoals: 180, fourPlusGoals: null, powerPlayEarlier: true
+});
+const AVHL_GOALIE_PULL_TIMES = [30, 60, 90, 120, 150, 160, 180, 210, 240, 270, 300, 330, 360];
+function normalizeSimGoaliePullStrategy(raw) {
+  if (raw === undefined) return { ...AVHL_DEFAULT_GOALIE_PULL_STRATEGY };
+  const keys = ["oneGoal", "twoGoals", "threeGoals", "fourPlusGoals"];
+  if (!raw || typeof raw !== "object" || Array.isArray(raw) || Object.keys(raw).length !== 5 ||
+      !keys.every(key => Object.hasOwn(raw, key) && (raw[key] === null || AVHL_GOALIE_PULL_TIMES.includes(raw[key]))) ||
+      typeof raw.powerPlayEarlier !== "boolean") {
+    throw new Error("Invalid goalie pull strategy. Refresh the latest owner lineups.");
+  }
+  return { oneGoal: raw.oneGoal, twoGoals: raw.twoGoals, threeGoals: raw.threeGoals, fourPlusGoals: raw.fourPlusGoals, powerPlayEarlier: raw.powerPlayEarlier };
+}
 
 const AVHL_RINK = (typeof window !== "undefined" && window.AVHL_RINK_GEOMETRY) || {
   width: 200,
@@ -229,6 +246,14 @@ class AVHLGameSimulator {
       .map((player) => player.id);
     const shootoutOrder = [...new Set([...requestedShootout, ...automaticShootout])];
 
+    const goaliePullStrategy = normalizeSimGoaliePullStrategy(
+      rawTeam.goaliePullStrategy !== undefined ? rawTeam.goaliePullStrategy : rawTeam.lineupRecord?.goaliePullStrategy
+    );
+    if (rawTeam.lineupRecord?.goaliePullStrategy !== undefined &&
+        JSON.stringify(goaliePullStrategy) !== JSON.stringify(normalizeSimGoaliePullStrategy(rawTeam.lineupRecord.goaliePullStrategy))) {
+      throw new Error("Goalie pull strategy does not match the saved lineup. Refresh before simulating.");
+    }
+
     return {
       id: rawTeam.id,
       name: rawTeam.name,
@@ -266,6 +291,7 @@ class AVHLGameSimulator {
         ];
       })(),
       shootoutOrder,
+      goaliePullStrategy,
       lineupRevision: Number(rawTeam.lineupRevision) || 0,
       lineupUpdatedAt: rawTeam.lineupUpdatedAt || null,
       lineupSource: rawTeam.lineupSource || "automatic"
@@ -865,9 +891,12 @@ class AVHLGameSimulator {
   goaliePullThreshold(state, teamId) {
     if (state.period !== 3 || state.clock <= 0) return null;
     const deficit = state.score[this.opponent(teamId)] - state.score[teamId];
-    if (deficit < 1 || deficit > 3) return null;
-    const base = { 1: 120, 2: 160, 3: 180 }[deficit];
-    return base + (this.teamSituation(state, teamId) === "PP" ? 30 : 0);
+    if (deficit < 1) return null;
+    const strategy = this.teams[teamId].goaliePullStrategy;
+    const key = deficit === 1 ? "oneGoal" : deficit === 2 ? "twoGoals" : deficit === 3 ? "threeGoals" : "fourPlusGoals";
+    const base = strategy[key];
+    if (base === null) return null;
+    return base + (strategy.powerPlayEarlier && this.teamSituation(state, teamId) === "PP" ? 30 : 0);
   }
 
   shouldPullGoalie(state, teamId) {
@@ -5763,6 +5792,10 @@ class AVHLGameSimulator {
       },
       ratingModel: {
         version: AVHL_ENGINE_VERSION,
+        goaliePullStrategy: {
+          [this.homeId]: this.clone(this.teams[this.homeId].goaliePullStrategy),
+          [this.awayId]: this.clone(this.teams[this.awayId].goaliePullStrategy)
+        },
         syntheticRatings: false,
         skaterRatingsUsed: 26,
         goalieRatingsUsed: 20,
