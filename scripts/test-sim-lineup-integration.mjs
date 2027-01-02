@@ -17,6 +17,8 @@ for (const team of teams) {
   lineupSources[team.abbreviation] = "projected";
 }
 
+const customStrategy = { oneGoal: 240, twoGoals: null, threeGoals: 180, fourPlusGoals: 360, powerPlayEarlier: false };
+lineups.ARI.goaliePullStrategy = customStrategy;
 const rosteredPlayers = players.filter((player) => player.currentTeam && player.currentTeam !== "UFA");
 const payload = {
   ok: true,
@@ -65,6 +67,7 @@ for (let index = 0; index < teams.length; index += 1) {
     [raw.away, simulator.teams[simulator.awayId]],
   ];
   for (const [before, after] of checks) {
+    assert(JSON.stringify(after.goaliePullStrategy) === JSON.stringify(before.lineupRecord.goaliePullStrategy), `${before.abbreviation} goalie pull strategy changed during normalization.`);
     for (const key of ["pp1", "pp2", "pk1", "pk2"]) {
       assert(JSON.stringify(after.specialTeams[key]) === JSON.stringify(before.specialTeams[key]), `${before.abbreviation} ${key} changed during simulator normalization.`);
     }
@@ -126,6 +129,7 @@ payload.lineups.ARI = originalArizona;
 payload.lineupSources.ARI = "sim-repaired";
 await context.window.AVHL_LOAD_LIVE_ROSTERS();
 const repairedMatchup = context.window.AVHL_CREATE_MATCHUP_DATA("ARI", "ATL");
+assert(JSON.stringify(repairedMatchup.home.goaliePullStrategy) === JSON.stringify(customStrategy), "Owner goalie pull strategy did not survive the lineup handoff.");
 assert(repairedMatchup.home.lineupSource === "sim-repaired", "Temporary simulator repair source was not preserved into the matchup.");
 assert(JSON.stringify(repairedMatchup.home.lineupRecord) === JSON.stringify(originalArizona), "Exact temporary lineup record was not preserved for official verification.");
 payload.lineupSources.ARI = "projected";

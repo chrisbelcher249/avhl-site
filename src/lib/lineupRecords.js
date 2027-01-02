@@ -1,6 +1,36 @@
 const FORWARD_POSITIONS = ["LW", "C", "RW"];
 const DEFENSE_POSITIONS = ["LD", "RD"];
 
+// Seconds remaining in the third period. null means Never, including on a PP.
+export const DEFAULT_GOALIE_PULL_STRATEGY = Object.freeze({
+  oneGoal: 120,
+  twoGoals: 160,
+  threeGoals: 180,
+  fourPlusGoals: null,
+  powerPlayEarlier: true,
+});
+export const GOALIE_PULL_TIME_OPTIONS = Object.freeze([30, 60, 90, 120, 150, 160, 180, 210, 240, 270, 300, 330, 360]);
+const GOALIE_PULL_KEYS = ["oneGoal", "twoGoals", "threeGoals", "fourPlusGoals"];
+
+export function isValidGoaliePullStrategy(value) {
+  if (!value || typeof value !== "object" || Array.isArray(value)) return false;
+  if (Object.keys(value).length !== GOALIE_PULL_KEYS.length + 1) return false;
+  return GOALIE_PULL_KEYS.every((key) =>
+    Object.hasOwn(value, key) && (value[key] === null || GOALIE_PULL_TIME_OPTIONS.includes(value[key]))
+  ) && typeof value.powerPlayEarlier === "boolean";
+}
+
+export function normalizeGoaliePullStrategy(value) {
+  if (!isValidGoaliePullStrategy(value)) return { ...DEFAULT_GOALIE_PULL_STRATEGY };
+  return {
+    oneGoal: value.oneGoal,
+    twoGoals: value.twoGoals,
+    threeGoals: value.threeGoals,
+    fourPlusGoals: value.fourPlusGoals,
+    powerPlayEarlier: value.powerPlayEarlier,
+  };
+}
+
 function tokens(player) {
   return String(player?.position || "")
     .toUpperCase()
@@ -69,6 +99,7 @@ export function recordFromProjected(abbreviation, projected) {
     },
     overtimeUnits: projected.overtimeUnits.slice(0, 2).map((unit) => unit.map(itemId)),
     shootoutOrder: projected.shootoutOrder.map(itemId).slice(0, 5),
+    goaliePullStrategy: normalizeGoaliePullStrategy(projected.goaliePullStrategy),
   };
 }
 
@@ -105,6 +136,7 @@ export function normalizeLineupRecord(raw, abbreviation) {
       ? record.overtimeUnits.slice(0, 2).map(cleanIds)
       : [],
     shootoutOrder: cleanIds(record.shootoutOrder).slice(0, 5),
+    goaliePullStrategy: normalizeGoaliePullStrategy(record.goaliePullStrategy),
     revision: Number.isFinite(Number(record.revision)) ? Number(record.revision) : 0,
     updatedAt: typeof record.updatedAt === "string" ? record.updatedAt : null,
   };
@@ -139,6 +171,9 @@ function validateUnit({ ids, label, required, forwardIds, defenseIds, dressedSka
 export function validateLineupRecord(raw, rosterPlayers, abbreviation) {
   const record = normalizeLineupRecord(raw, abbreviation);
   const errors = [];
+  if (raw?.goaliePullStrategy !== undefined && !isValidGoaliePullStrategy(raw.goaliePullStrategy)) {
+    errors.push("Goalie pull strategy must specify four valid times (or Never) and a power-play option.");
+  }
   const rosterById = new Map((rosterPlayers || []).map((player) => [String(player.id), player]));
 
   if (!record.abbreviation || record.abbreviation !== String(abbreviation || "").toUpperCase()) {

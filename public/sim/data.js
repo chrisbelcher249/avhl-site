@@ -350,6 +350,7 @@ window.AVHL_DATA = {
     };
     team.overtimeUnits = lineup.overtimeUnits.map((unit) => unit.map((id) => simId(meta.abbreviation, id)));
     team.shootoutOrder = lineup.shootoutOrder.map((id) => simId(meta.abbreviation, id));
+    if (lineup.goaliePullStrategy !== undefined) team.goaliePullStrategy = clone(lineup.goaliePullStrategy);
     team.lineupRevision = Number(lineup.revision) || 0;
     team.lineupUpdatedAt = lineup.updatedAt || null;
     team.lineupSource = liveLineupSources[meta.abbreviation] || "projected";

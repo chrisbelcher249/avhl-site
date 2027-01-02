@@ -66,7 +66,15 @@ export async function POST(request, { params }) {
     const pendingLtir = new Set((ltirContext.ltirPendingByTeam[abbreviation] || []).map((record) => String(record.playerId)));
     const eligibleRosterPlayers = healthyRosterForTeam(rosterPlayers, activeInjuries)
       .filter((player) => !pendingLtir.has(String(player.id)));
-    const validation = validateLineupRecord(body?.lineup, eligibleRosterPlayers, abbreviation);
+    // Older cached lineup editors don't send this new optional field. Preserve
+    // the saved owner's policy in that case; the existing revision CAS still
+    // rejects a concurrent edit. New clients provide the complete strategy.
+    const submitted = body?.lineup;
+    const prior = submitted && submitted.goaliePullStrategy === undefined ? await getSavedLineup(abbreviation) : null;
+    const lineup = prior?.goaliePullStrategy !== undefined
+      ? { ...submitted, goaliePullStrategy: prior.goaliePullStrategy }
+      : submitted;
+    const validation = validateLineupRecord(lineup, eligibleRosterPlayers, abbreviation);
     if (!validation.ok) {
       return Response.json({ ok: false, error: "Lineup does not meet AVHL constraints. Injured players cannot be dressed.", errors: validation.errors }, { status: 400 });
     }
