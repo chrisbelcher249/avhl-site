@@ -11,6 +11,13 @@ for (const file of ["team-metadata.js", "data.js", "simulator.js"]) {
 }
 const Simulator = context.window.AVHLGameSimulator;
 const input = context.window.AVHL_DATA;
+assert.equal(context.window.AVHL_SIMULATOR_VERSION, "V7.1.0", "Engine must identify itself as V7.1.0");
+const appSource = fs.readFileSync(path.join(root, "app.js"), "utf8");
+const indexSource = fs.readFileSync(path.join(root, "index.html"), "utf8");
+assert.ok(appSource.includes('const SIMULATOR_VERSION = "V7.1.0";'));
+assert.ok(indexSource.includes('simulator.js?v=7.1.0'));
+assert.ok(indexSource.includes('app.js?v=7.1.0'));
+
 function initialized(seed = 1) {
   const sim = new Simulator(structuredClone(input), seed, { headless: true });
   sim.resetStats();
@@ -152,6 +159,7 @@ function initialized(seed = 1) {
 for (const seed of (process.env.SIM_TEST_SEEDS || "1,10").split(",").map(Number)) {
   const sim = new Simulator(structuredClone(input), seed, { headless: true });
   const game = sim.simulateGame();
+  assert.equal(game.finalSummary.ratingModel.version, "V7.1.0");
   if (seed === 1) {
     const full = new Simulator(structuredClone(input), seed).simulateGame();
     validateSimReplayTimeline(full.events);

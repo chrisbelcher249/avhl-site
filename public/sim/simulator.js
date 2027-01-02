@@ -1,5 +1,5 @@
 /*
-  AVHL Game Simulator V6.7.2
+  AVHL Game Simulator V7.1.0
   ----------------------
   Plain JavaScript, no packages, and intentionally separated from the UI.
 
@@ -12,6 +12,8 @@
   - Randomness is constrained by physically and tactically plausible ranges.
   - V6 consumes the live AVHL CSV ratings directly and models seeded injuries.
 */
+
+const AVHL_ENGINE_VERSION = "V7.1.0";
 
 const AVHL_RINK = (typeof window !== "undefined" && window.AVHL_RINK_GEOMETRY) || {
   width: 200,
@@ -5760,7 +5762,7 @@ class AVHLGameSimulator {
         [this.awayId]: aggregateGoalieStats(this.awayId)
       },
       ratingModel: {
-        version: "V7.0.0",
+        version: AVHL_ENGINE_VERSION,
         syntheticRatings: false,
         skaterRatingsUsed: 26,
         goalieRatingsUsed: 20,
@@ -5849,3 +5851,4 @@ class AVHLGameSimulator {
 
 window.SeededRandom = SeededRandom;
 window.AVHLGameSimulator = AVHLGameSimulator;
+window.AVHL_SIMULATOR_VERSION = AVHL_ENGINE_VERSION;

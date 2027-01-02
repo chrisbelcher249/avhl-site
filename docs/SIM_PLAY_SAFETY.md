@@ -1,4 +1,4 @@
-# V7 forward-only play safety update — January 2027
+# V7.1.0 forward-only play safety update — January 2027
 
 ## Scope
 This update affects newly simulated games and new official submissions only. Historical game results, box scores, replay archives, standings, injuries already recorded, and player statistics are not rewritten. The injury probability/duration model, rating weights, goal probability formulas, morale/chemistry, owner lineup settings, and roster rules are unchanged.
@@ -8,7 +8,7 @@ This update affects newly simulated games and new official submissions only. His
 - Rejected checks and unavailable passing lanes resolve as real retained-possession outcomes using the already-simulated positions. The neutral-zone branch that attempted to assign a check to the puck carrier's own team is now an uncontested carry outcome. No artificial shots, passes, hits, or goals are credited.
 - Possession action intervals use a 1.08 timing multiplier to offset the additional real play restored by continuous puck recovery. This is a cadence adjustment, not a change to chance weights or finishing probabilities.
 - New regulation periods reconcile to exactly 1,200 seconds of simulated movement. Non-scoring overtime reconciles to 300 seconds. The simulation and server reject timelines with event gaps exceeding 20 seconds or post-injury participation. Existing archive reads bypass the new submission validation.
-- Browser simulator asset query is changed so refreshed game-center tabs pick up the new engine. The engine version label is unchanged; exact odds caches use an engine-source hash and will need the normal refresh for the changed engine (no bulk refresh is triggered by this patch).
+- Browser simulator asset query is changed so refreshed game-center tabs pick up the new engine. The release identifies itself as V7.1.0 in the UI, engine summary, and new official replay/export metadata. Engine and application asset URLs are versioned; the new UI refuses to generate a game with mismatched engine metadata. Older replay metadata remains unchanged. Exact odds caches use an engine-source hash and will need the normal refresh for the changed engine (no bulk refresh is triggered by this patch).
 
 ## Paired-seed local calibration
 24 games, six matchups from bundled 2026–27 AVHL ratings with projected lines (not live owner assignments), four seeds per matchup. Identical seeds and roster inputs were used for each version. Goals refer to scoreboard goals, including shootout credit.
