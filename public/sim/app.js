@@ -2,7 +2,7 @@
   "use strict";
 
   const SVG_NS = "http://www.w3.org/2000/svg";
-  const SIMULATOR_VERSION = "V7.0.0";
+  const SIMULATOR_VERSION = "V7.1.0";
   const RECENT_GAMES_KEY = "avhlSimulatorRecentGames";
   const RECENT_GAME_LIMIT = 8;
 
@@ -643,6 +643,9 @@
       currentGameInput = cloneData(matchupData);
       const simulator = new window.AVHLGameSimulator(matchupData, seed);
       const nextGame = simulator.simulateGame();
+      if (nextGame.finalSummary?.ratingModel?.version !== SIMULATOR_VERSION) {
+        throw new Error("Simulator version mismatch. Refresh the game center before generating a new game.");
+      }
       elements.seedInput.value = String(seed);
       game = nextGame;
       events = game.events;
