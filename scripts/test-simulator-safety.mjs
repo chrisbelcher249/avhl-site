@@ -100,6 +100,54 @@ function initialized(seed = 1) {
   assert.ok(state.absoluteTime <= 0.201);
   assert.equal(state.puckCarrierId, pursued);
 }
+// Full game with three deterministic forced injuries, including the reported
+// late-third-period carrier scenario, a penalty-kill skater and a goalie.
+// A player must never accrue TOI after injury, even through later unit changes.
+{
+  const sim = new Simulator(structuredClone(input), 937001);
+  const original = sim.simulatePossessionStep;
+  const injuredToi = new Map();
+  let specialTeamInjury, lateCarrierInjury, lateGoalieInjury;
+  function forceInjury(s, player, cause) {
+    const injury = sim.registerInjury(s, player, cause, 1);
+    if (injury) injuredToi.set(player.id, player.stats.toi);
+    return injury;
+  }
+  sim.simulatePossessionStep = function(s) {
+    if (s.period === 2 && !specialTeamInjury &&
+        ["PP", "PK"].includes(this.teamSituation(s, this.homeId))) {
+      const id = s.onIce[this.homeId].find(id => id !== s.puckCarrierId);
+      const player = this.getPlayerById(id);
+      if (player) specialTeamInjury = forceInjury(s, player, "block");
+    }
+    if (s.period === 3 && s.clock <= 104 && s.clock > 40 &&
+        s.puckCarrierId && !lateCarrierInjury) {
+      const player = this.getPlayerById(s.puckCarrierId);
+      lateCarrierInjury = forceInjury(s, player, "hit");
+      if (lateCarrierInjury) {
+        assert.equal(s.puckCarrierId, null);
+        assert.equal(s.onIce[player.teamId].includes(player.id), false);
+      }
+    }
+    if (s.period === 3 && s.clock <= 30 && s.clock > 8 && !lateGoalieInjury) {
+      const team = this.teams[this.awayId];
+      const goalie = team.goalie;
+      lateGoalieInjury = forceInjury(s, goalie, "goalie");
+      if (lateGoalieInjury) assert.notEqual(team.goalie.id, goalie.id);
+    }
+    return original.call(this, s);
+  };
+  const game = sim.simulateGame();
+  assert.ok(specialTeamInjury, "must exercise an injury during special-teams play");
+  assert.ok(lateCarrierInjury, "must exercise an injury late in regulation");
+  assert.ok(lateGoalieInjury, "must exercise a goalie injury close to the horn");
+  validateSimReplayTimeline(game.events);
+  for (const [id, toi] of injuredToi) {
+    assert.equal(sim.getPlayerById(id).stats.toi, toi, "TOI increased after injury");
+  }
+  console.log("Full-game forced injury cases: special teams, late-third carrier, and late goalie; no post-injury time on ice.");
+}
+
 // Actual seeded game: old code reproduced a 93.5-second event drought.
 for (const seed of (process.env.SIM_TEST_SEEDS || "1,10").split(",").map(Number)) {
   const sim = new Simulator(structuredClone(input), seed, { headless: true });
@@ -108,6 +156,9 @@ for (const seed of (process.env.SIM_TEST_SEEDS || "1,10").split(",").map(Number)
     const full = new Simulator(structuredClone(input), seed).simulateGame();
     validateSimReplayTimeline(full.events);
     assert.deepEqual(full.finalSummary, game.finalSummary);
+    const scoreOnly = new Simulator(structuredClone(input), seed).simulateScoreOnly();
+    assert.equal(scoreOnly.homeScore, game.finalSummary.score[game.homeId]);
+    assert.equal(scoreOnly.awayScore, game.finalSummary.score[game.awayId]);
     assert.deepEqual(full.events.map(e => [e.type, e.absoluteTime, e.playerId]),
       game.events.map(e => [e.type, e.absoluteTime, e.playerId]));
     const invalid = structuredClone(full.events);
