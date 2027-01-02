@@ -541,6 +541,7 @@ class AVHLGameSimulator {
       },
       positions: {},
       movementOverrides: {},
+      loosePuckChase: null,
       nextFaceoff: null,
       reboundDepth: 0,
       gameOver: false,
@@ -570,6 +571,28 @@ class AVHLGameSimulator {
   }
 
   addEvent(state, type, text, options = {}) {
+    // Reject impossible future games in both full and headless modes. The
+    // injury announcement itself and the outgoing goalie in a replacement
+    // announcement describe the injury, not subsequent participation.
+    if (type !== "injury" && state.injuries?.length) {
+      const injured = new Set(state.injuries.map((entry) => entry.playerId));
+      for (const teamId of [this.homeId, this.awayId]) {
+        if (state.onIce[teamId].some((id) => injured.has(id)) ||
+            (this.goalieOnIce(state, teamId) && injured.has(this.teams[teamId].goalie.id))) {
+          throw new Error("Simulation invariant: injured player remains on the ice.");
+        }
+      }
+      if (injured.has(options.playerId) ||
+          (type !== "goalie-change" && injured.has(options.secondaryPlayerId)) ||
+          options.details?.assists?.some((id) => injured.has(id))) {
+        throw new Error("Simulation invariant: injured player credited with a new play.");
+      }
+    }
+    const previous = this.events.at(-1);
+    if (typeof state.period === "number" && previous?.period === state.period &&
+        state.absoluteTime - previous.absoluteTime > 20.001) {
+      throw new Error(`Simulation invariant: ${this.periodLabel(state.period)} had over 20 seconds without a play event.`);
+    }
     // Monte Carlo odds runs use the exact same hockey engine, but do not need
     // heavyweight presentation payloads (spatial snapshots, replay data, text,
     // or full stat snapshots). Keep only the tiny event history needed by the
@@ -903,6 +926,10 @@ class AVHLGameSimulator {
     }
   }
 
+  isInjured(state, playerId) {
+    return Boolean(playerId && state.injuries?.some((injury) => injury.playerId === playerId));
+  }
+
   unavailablePlayerIds(state, teamId) {
     const ids = new Set(
       state.activePenalties
@@ -1020,17 +1047,20 @@ class AVHLGameSimulator {
       }
     );
 
+    if (state.movementOverrides) delete state.movementOverrides[player.id];
+    state.assistQueue = state.assistQueue.filter((id) => id !== player.id);
     if (player.position === "G") {
       this.substituteInjuredGoalie(state, player.teamId, player);
     } else {
-      const wasCarrier = state.puckCarrierId === player.id;
-      this.refreshUnits(state, false);
-      delete state.positions[player.id];
-      if (wasCarrier) {
+      // Clear injured puck possession BEFORE rebuilding units. Otherwise the
+      // safe-change carrier exception returns the injured skater to the ice.
+      if (state.puckCarrierId === player.id) {
         state.possessionTeam = null;
         state.puckCarrierId = null;
         state.assistQueue = [];
       }
+      this.refreshUnits(state, false);
+      delete state.positions[player.id];
     }
     return injury;
   }
@@ -1173,7 +1203,7 @@ class AVHLGameSimulator {
   setOnIce(state, teamId, playerIds, countShift = true) {
     const team = this.teams[teamId];
     const previous = new Set(state.onIce[teamId]);
-    const resolvedIds = [...playerIds];
+    const resolvedIds = playerIds.filter((id) => !this.isInjured(state, id));
 
     // A puck carrier cannot disappear during a line change. If a safe-change
     // decision selects a unit without the active carrier, keep that player on
@@ -1182,6 +1212,7 @@ class AVHLGameSimulator {
       state.possessionTeam === teamId &&
       state.puckCarrierId &&
       team.playerById[state.puckCarrierId] &&
+      !this.isInjured(state, state.puckCarrierId) &&
       !resolvedIds.includes(state.puckCarrierId)
     ) {
       resolvedIds[Math.max(0, resolvedIds.length - 1)] = state.puckCarrierId;
@@ -2020,7 +2051,7 @@ class AVHLGameSimulator {
     return expired;
   }
 
-  advanceClock(state, requestedSeconds, context = "play") {
+  advanceClock(state, requestedSeconds, context = "play", stopWhen = null) {
     if (state.period === "SO") return [];
     const totalSeconds = Math.min(Math.max(0, requestedSeconds), state.clock);
     if (totalSeconds <= 0) return [];
@@ -2065,6 +2096,7 @@ class AVHLGameSimulator {
         break;
       }
 
+      if (stopWhen && stopWhen()) break;
       remaining -= step;
     }
 
@@ -2240,45 +2272,138 @@ class AVHLGameSimulator {
     state.possessionTeam = null;
     state.puckCarrierId = null;
 
+    // Track the SAME unresolved puck across possession steps. The closest
+    // skater may be physically blocked by the net or other players; a new
+    // pursuer is preferable to repeating an identical failed route forever.
+    const maximumChaseSeconds = 12;
+    const prior = state.loosePuckChase;
+    const chase = prior && prior.period === state.period &&
+      Math.hypot(prior.location.x - location.x, prior.location.y - location.y) < 0.5
+      ? prior
+      : { period: state.period, location: { ...location }, started: state.absoluteTime, failedIds: [], attempts: 0 };
+    state.loosePuckChase = chase;
+    const remainingBudget = () => Math.max(0, maximumChaseSeconds - (state.absoluteTime - chase.started));
+    const whistle = () => {
+      if (state.clock <= 0.0001) return null;
+      state.assistQueue = [];
+      state.loosePuckChase = null;
+      for (const id of chase.failedIds) delete state.movementOverrides?.[id];
+      const spots = AVHL_RINK.faceoffSpots;
+      const high = location.x > AVHL_RINK.blueLines.high;
+      const low = location.x < AVHL_RINK.blueLines.low;
+      const left = location.y < AVHL_RINK.height / 2;
+      const spot = high ? (left ? spots.highLeft : spots.highRight) :
+        low ? (left ? spots.lowLeft : spots.lowRight) : spots.center;
+      state.nextFaceoff = { ...spot, reason: "puck tied up" };
+      state.lastContext = "stoppage";
+      this.addEvent(state, "stoppage", "The loose puck becomes tied up in traffic. The officials whistle play dead.", {
+        location: { ...location },
+        details: { reason: "puck tied up", recoveryAttempts: chase.attempts, recoverySeconds: state.absoluteTime - chase.started }
+      });
+      return null;
+    };
+    if (remainingBudget() <= 0.0001 || chase.attempts >= 6) return whistle();
+
+    // Normal safe-change rules still apply; after a stalled pursuit in a
+    // safe area, overdue shifts can rotate instead of exhausting one unit.
+    if (chase.attempts > 0) this.maybeChangeLines(state, true);
+
     const candidates = [];
     for (const teamId of [this.homeId, this.awayId]) {
       const team = this.teams[teamId];
       for (const id of state.onIce[teamId]) {
         const player = team.playerById[id];
-        if (!player || !state.positions[id]) continue;
+        if (!player || !state.positions[id] || this.isInjured(state, id)) continue;
         const manpowerRecovery = this.teamSituation(state, teamId) === "PP" ? 0.958 : 1;
         const time = this.estimatePuckRecoveryTime(state, player, location) * manpowerRecovery + this.random.range(0, 0.11);
         candidates.push({ teamId, player, time });
       }
     }
     candidates.sort((a, b) => a.time - b.time);
-    const winner = candidates[0];
-    if (!winner) return null;
+    const pursuer = candidates.find((candidate) => !chase.failedIds.includes(candidate.player.id)) ??
+      candidates[0];
+    if (!pursuer) return whistle();
+    chase.attempts += 1;
 
-    let chaseTime = this.clamp(winner.time * 1.12, 0.18, 2.65);
-    this.setMovementOverride(state, winner.player.id, location, chaseTime + 0.18);
-    this.advanceClock(state, chaseTime, "loose-puck");
-
-    // Do not award a loose puck simply because an ETA timer expired. If the
-    // player still has meaningful distance to cover, let the chase continue
-    // for a short physical correction instead of teleporting ownership.
-    let pickup = state.positions[winner.player.id] ?? location;
-    let remaining = Math.hypot(pickup.x - location.x, pickup.y - location.y);
-    if (remaining > 3.25 && state.clock > 0.2) {
-      const extra = this.clamp(remaining / 17.5, 0.12, 1.15);
-      this.setMovementOverride(state, winner.player.id, location, extra + 0.16);
-      this.advanceClock(state, extra, "loose-puck");
-      chaseTime += extra;
-      pickup = state.positions[winner.player.id] ?? location;
-      remaining = Math.hypot(pickup.x - location.x, pickup.y - location.y);
+    // A puck is reachable at ANY physical substep, not only at the end of a
+    // guessed ETA. A skating player could previously pass within stick reach
+    // and then move away before the engine checked, losing a real pickup.
+    // Allow whichever eligible player physically reaches it first; never
+    // award possession through the net or teleport a player to the puck.
+    const cages = this.goalCageRects(0);
+    const clearReach = (position) => !cages.some(rect => this.segmentIntersectsRect(position, location, rect));
+    let winner = null;
+    let coveringGoalie = null;
+    const checkPickup = () => {
+      let closest = null;
+      for (const teamId of [this.homeId, this.awayId]) {
+        const team = this.teams[teamId];
+        for (const id of state.onIce[teamId]) {
+          const player = team.playerById[id], position = state.positions[id];
+          if (!player || !position || this.isInjured(state, id)) continue;
+          const distance = Math.hypot(position.x - location.x, position.y - location.y);
+          if (distance <= 5.25 && (!closest || distance < closest.distance) && clearReach(position)) {
+            closest = { teamId, player, distance, position: { ...position } };
+          }
+        }
+      }
+      if (closest) {
+        winner = closest;
+        return true;
+      }
+      // An unclaimed puck immediately in front of a goalie can be covered
+      // legally. No fictional save or shot is credited for the loose puck.
+      for (const teamId of [this.homeId, this.awayId]) {
+        const goalie = this.teams[teamId].goalie, position = state.positions[goalie.id];
+        const goalX = this.ownGoalX(teamId, state.period);
+        const direction = this.attackDirection(teamId, state.period);
+        const inFront = (location.x - goalX) * direction >= 0;
+        if (this.goalieOnIce(state, teamId) && position && !this.isInjured(state, goalie.id) &&
+            inFront && Math.hypot(location.x - goalX, location.y - 42.5) <= 9 &&
+            Math.hypot(position.x - location.x, position.y - location.y) <= 3.5 && clearReach(position)) {
+          coveringGoalie = goalie;
+          return true;
+        }
+      }
+      return false;
+    };
+    const pursuitStart = state.absoluteTime;
+    const initialPosition = state.positions[pursuer.player.id];
+    const initialDistance = Math.hypot(initialPosition.x - location.x, initialPosition.y - location.y);
+    let chaseTime = Math.min(remainingBudget(), this.clamp(pursuer.time * 1.25, 0.18, 3.8));
+    this.setMovementOverride(state, pursuer.player.id, location, chaseTime + 0.18);
+    this.advanceClock(state, chaseTime, "loose-puck", checkPickup);
+    let position = state.positions[pursuer.player.id];
+    let remaining = position ? Math.hypot(position.x - location.x, position.y - location.y) : Infinity;
+    // Give a genuinely approaching pursuer time to finish the recovery
+    // instead of discarding momentum after a rigid ETA expires.
+    if (!winner && !coveringGoalie && remaining < initialDistance - 1 && state.clock > 0.2 &&
+        remainingBudget() > 0.0001 && state.onIce[pursuer.teamId].includes(pursuer.player.id)) {
+      const extra = Math.min(remainingBudget(), this.clamp(remaining / 12 + 0.5, 0.35, 2.2));
+      this.setMovementOverride(state, pursuer.player.id, location, extra + 0.16);
+      this.advanceClock(state, extra, "loose-puck", checkPickup);
     }
-    // Possession is established where the player actually reaches the puck.
-    // A small stick-reach tolerance is fine; long-distance pickups are not.
-    if (remaining > 5.25) {
-      state.puck = { ...location };
+    chaseTime = state.absoluteTime - pursuitStart;
+    if (coveringGoalie) {
+      delete state.movementOverrides?.[pursuer.player.id];
+      state.assistQueue = [];
+      state.loosePuckChase = null;
+      state.nextFaceoff = { ...this.faceoffLocationForStoppage(state, coveringGoalie.teamId, location.y), reason: "loose puck covered" };
+      this.addEvent(state, "stoppage", `${coveringGoalie.name} covers the loose puck for a whistle.`, {
+        teamId: coveringGoalie.teamId, playerId: coveringGoalie.id, location: { ...location },
+        details: { reason: "loose puck covered", recoverySeconds: state.absoluteTime - chase.started }
+      });
       return null;
     }
-    state.puck = { x: pickup.x, y: pickup.y };
+    if (!winner) {
+      state.puck = { ...location };
+      chase.failedIds.push(pursuer.player.id);
+      delete state.movementOverrides?.[pursuer.player.id];
+      if (remainingBudget() <= 0.0001 || chase.attempts >= 6) return whistle();
+      return null;
+    }
+    delete state.movementOverrides?.[pursuer.player.id];
+    state.puck = { x: winner.position.x, y: winner.position.y };
     this.setPossession(state, winner.teamId, winner.player.id, winner.teamId !== attackingTeamId);
     state.lastContext = winner.teamId === attackingTeamId ? "recovery" : "turnover";
     this.addEvent(
@@ -2330,6 +2455,10 @@ class AVHLGameSimulator {
   }
 
   setPossession(state, teamId, playerId, resetAssists = false) {
+    if (this.isInjured(state, playerId)) {
+      throw new Error("Simulation invariant: injured player cannot acquire puck possession.");
+    }
+    state.loosePuckChase = null;
     if (state.possessionTeam && state.possessionTeam !== teamId) {
       state.assistQueue = [];
     }
@@ -2340,7 +2469,7 @@ class AVHLGameSimulator {
   }
 
   addAssistCandidate(state, playerId) {
-    if (!playerId) return;
+    if (!playerId || this.isInjured(state, playerId)) return;
     const player = this.getPlayerById(playerId);
     if (!player || player.teamId !== state.possessionTeam) return;
     state.assistQueue = state.assistQueue.filter((id) => id !== playerId);
@@ -2351,6 +2480,7 @@ class AVHLGameSimulator {
   chooseOnIcePlayer(state, teamId, weightFunction, filters = () => true) {
     const team = this.teams[teamId];
     const pool = state.onIce[teamId]
+      .filter((id) => !this.isInjured(state, id))
       .map((id) => team.playerById[id])
       .filter(Boolean)
       .filter(filters);
@@ -2422,6 +2552,7 @@ class AVHLGameSimulator {
     // Correct any temporary 4v4 / 5v4 / 5v5 OT formation at the whistle,
     // before selecting the on-ice units for the faceoff.
     if (state.period === 4) state.otCarryoverSkaters = null;
+    state.loosePuckChase = null;
     this.maybeChangeLines(state, true);
     this.refreshUnits(state, false);
     state.puck = { ...location };
@@ -2545,8 +2676,12 @@ class AVHLGameSimulator {
       teamId,
       (player) => player.puckControl + player.passing
     );
+    if (!passer) return false;
     const recipient = this.choosePassRecipient(state, teamId, passer, purpose, options);
-    if (!passer || !recipient) return false;
+    if (!recipient) {
+      state.unresolvedPlay = { kind: "pass", reason: "no eligible lane", purpose };
+      return false;
+    }
 
     // On an entry pass, an attacker who is already across while the puck is
     // still in the neutral zone creates a real offside rather than a replay fix.
@@ -4264,7 +4399,7 @@ class AVHLGameSimulator {
         player.slapShotAccuracy * 0.35 +
         (5 - player.usageTier) * 6
     );
-    if (!shooter) return { goal: false, stopped: false };
+    if (!shooter || this.isInjured(state, shooter.id)) return { goal: false, stopped: false };
 
     const context = this.validateShotContext(state, teamId, shooter, requestedContext);
     const currentPosition = state.positions[shooter.id] ?? state.puck;
@@ -4497,12 +4632,12 @@ class AVHLGameSimulator {
       else goalie.stats.goalsAgainst += 1;
       const forcedAssistIds = Array.isArray(options.forcedAssistIds)
         ? options.forcedAssistIds
-            .filter((id) => id && id !== shooter.id && team.playerById[id])
+            .filter((id) => id && id !== shooter.id && team.playerById[id] && !this.isInjured(state, id))
             .filter((id, index, array) => array.indexOf(id) === index)
             .slice(0, 2)
         : null;
       const assistIds = forcedAssistIds ?? state.assistQueue
-        .filter((id) => id !== shooter.id)
+        .filter((id) => id !== shooter.id && !this.isInjured(state, id))
         .filter((id, index, array) => array.indexOf(id) === index)
         .slice(-2)
         .reverse();
@@ -4784,7 +4919,10 @@ class AVHLGameSimulator {
       .filter(Boolean)
       .sort((a, b) => b.score - a.score);
     const candidate = candidates[0];
-    if (!candidate) return;
+    if (!candidate) {
+      state.unresolvedPlay = { kind: "check", reason: "no opponent within reach" };
+      return;
+    }
     const hitter = candidate.player;
 
     const closeSpeed = Math.max(12, 17 + (hitter.speed - 80) * 0.12 + (hitter.acceleration - 80) * 0.08);
@@ -4794,7 +4932,10 @@ class AVHLGameSimulator {
     const currentVictim = state.positions[victim.id] ?? victimPos;
     const currentHitter = state.positions[hitter.id] ?? currentVictim;
     const contactDistance = Math.hypot(currentHitter.x - currentVictim.x, currentHitter.y - currentVictim.y);
-    if (contactDistance > 9.5) return;
+    if (contactDistance > 9.5) {
+      state.unresolvedPlay = { kind: "check", reason: "missed contact", hitterId: hitter.id, contactDistance };
+      return;
+    }
 
     const location = { x: currentVictim.x, y: currentVictim.y };
     const legalScore =
@@ -5059,7 +5200,11 @@ class AVHLGameSimulator {
       : zone === "NZ"
         ? this.random.range(6, 12.5)
         : this.random.range(5, 11.5);
-    this.advanceClock(state, dt, "play");
+    // Continuous puck recovery restores previously lost playing time. Pace
+    // possession decisions slightly more deliberately to keep aggregate shot
+    // and goal volume close to the existing V7 calibration. Every second
+    // still advances physical movement, fatigue, possession and penalties.
+    this.advanceClock(state, dt * 1.08, "play");
     if (state.clock <= 0 || state.nextFaceoff) return;
 
     // A possession step can last several seconds. The puck may legitimately
@@ -5167,7 +5312,12 @@ class AVHLGameSimulator {
       } else if (roll < 0.7) {
         this.simulatePass(state, teamId, "entry");
       } else if (roll < 0.82) {
-        this.simulateHit(state, this.random.chance(0.62) ? opponentId : teamId);
+        // The old 38% branch asked the carrier's OWN teammate to hit him;
+        // simulateHit correctly declined, silently wasting the entire step.
+        // Preserve the original split between a defensive challenge and
+        // uncontested controlled movement, without inventing an extra hit.
+        if (this.random.chance(0.62)) this.simulateHit(state, opponentId);
+        else state.unresolvedPlay = { kind: "carry", reason: "controlled regroup" };
       } else if (roll < 0.925) {
         const carrier = this.teams[teamId].playerById[state.puckCarrierId];
         const takeaway = carrier ? this.chooseTakeawayPlayer(state, opponentId, carrier.id, 11.5) : null;
@@ -5281,8 +5431,40 @@ class AVHLGameSimulator {
     }
   }
 
+  recordRetainedPossession(state, startPuck) {
+    const teamId = state.possessionTeam;
+    const carrier = teamId && this.teams[teamId]?.playerById[state.puckCarrierId];
+    if (!carrier || this.isInjured(state, carrier.id) || !state.onIce[teamId].includes(carrier.id)) return;
+    const zone = this.zoneForTeam(state.puck.x, teamId, state.period);
+    const zoneName = { OZ: "offensive zone", NZ: "neutral zone", DZ: "defensive zone" }[zone];
+    const priorZone = this.zoneForTeam(startPuck.x, teamId, state.period);
+    const displacement = Math.hypot(state.puck.x - startPuck.x, state.puck.y - startPuck.y);
+    const decision = state.unresolvedPlay || {};
+    const hitter = decision.hitterId && this.getPlayerById(decision.hitterId);
+    let text;
+    if (decision.reason === "missed contact" && hitter && !this.isInjured(state, hitter.id)) {
+      text = `${carrier.name} eludes ${hitter.name}'s attempted check and keeps the puck in the ${zoneName}.`;
+    } else if (decision.kind === "pass") {
+      text = `${carrier.name} finds no available passing lane and retains control in the ${zoneName}.`;
+    } else if (zone !== priorZone) {
+      text = `${carrier.name} carries the puck into the ${zoneName}.`;
+    } else if (displacement >= 3) {
+      text = `${carrier.name} skates with control in the ${zoneName}${decision.kind === "check" ? " beyond the defender's reach" : ""}.`;
+    } else {
+      text = `${carrier.name} retains control in the ${zoneName}${decision.kind === "check" ? " as the defense holds its lanes" : ""}.`;
+    }
+    // Report the ACTUAL result of a failed action or executed movement. No
+    // pass, shot, hit, turnover, RNG draw or extra clock time is manufactured.
+    this.addEvent(state, "possession", text, {
+      teamId, playerId: carrier.id, location: { ...state.puck },
+      details: { retainedPossession: true, decision, from: startPuck, to: { ...state.puck }, displacement }
+    });
+  }
+
   simulatePeriod(state, period, lengthSeconds, overtime = false) {
     state.period = period;
+    const periodStartedAt = state.absoluteTime;
+    state.loosePuckChase = null;
     state.periodLength = lengthSeconds;
     state.clock = lengthSeconds;
     state.nextFaceoff = null;
@@ -5314,8 +5496,24 @@ class AVHLGameSimulator {
     while (state.clock > 0.0001) {
       const clockBefore = state.clock;
       const scoreBefore = { ...state.score };
+      const eventBefore = this.events.length;
+      const startPuck = { ...state.puck };
+      state.unresolvedPlay = null;
       this.simulatePossessionStep(state);
       periodSteps += 1;
+      if (!Number.isFinite(state.clock) || !Number.isFinite(state.absoluteTime)) {
+        throw new Error("Simulation invariant: invalid period clock.");
+      }
+      // Each completed possession decision must resolve visibly even when a
+      // defender cannot make contact or a proposed pass has no legal lane.
+      // This records real, already-simulated movement/control, not filler.
+      const incidentalEvents = this.events.slice(eventBefore).every(e =>
+        ["goalie-pull", "goalie-return", "penalty-end"].includes(e.type));
+      if (state.clock > 0.0001 && !state.nextFaceoff && state.clock < clockBefore - 0.000001 &&
+          incidentalEvents && state.absoluteTime - this.events.at(-1).absoluteTime > 2 &&
+          state.possessionTeam && state.puckCarrierId) {
+        this.recordRetainedPossession(state, startPuck);
+      }
       if (overtime && (state.score[this.homeId] !== scoreBefore[this.homeId] || state.score[this.awayId] !== scoreBefore[this.awayId])) {
         state.clock = 0;
         return true;
@@ -5340,6 +5538,9 @@ class AVHLGameSimulator {
       }
     }
 
+    if (Math.abs(state.absoluteTime - periodStartedAt - lengthSeconds) > 0.001) {
+      throw new Error("Simulation invariant: period elapsed time does not match its scheduled length.");
+    }
     state.clock = 0;
     this.addEvent(state, "period-end", `${this.periodLabel(period)} period ends.`);
     return false;

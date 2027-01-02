@@ -1,6 +1,7 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 import { gunzipSync } from "node:zlib";
+import { validateSimReplayTimeline } from "./simReplaySafety.js";
 import { OFFICIAL_REPLAY_TTL_SECONDS, officialReplayIsExpired } from "./replayRetention.js";
 
 const REPLAY_META_HASH_KEY = "avhl:official-replay-meta:v1";
@@ -143,6 +144,8 @@ export function validateReplayArchive({ gameId, archive, packet, scheduledAway, 
     throw new Error("Official replay final score does not match the submitted game.");
   }
 
+  // Only invoked for a new official submission; historical replay reads are unchanged.
+  validateSimReplayTimeline(snapshot.events);
   return snapshot;
 }
 
